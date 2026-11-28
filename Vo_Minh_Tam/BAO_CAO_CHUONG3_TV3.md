@@ -42,12 +42,12 @@ Bảng 3.2. Trễ lớn nhất và năng lượng mỗi phép của cổng XOR2 
 
 | Cell | NN trước layout | NN sau layout | SS sau layout | FF sau layout | Năng lượng NN sau layout |
 |---|---|---|---|---|---|
-| XOR2_X1 | 136,0 ps | 121,6 ps | 170,7 ps | 95,4 ps | 0,017 pJ |
-| XOR2_TG | 147,4 ps | 113,9 ps | 159,1 ps | 89,7 ps | 0,017 pJ |
-| XOR2_TG6 | 137,6 ps | 113,9 ps | 160,6 ps | 88,8 ps | 0,016 pJ |
+| XOR2_X1 | 81,9 ps | 100,1 ps | 139,9 ps | 78,9 ps | 0,0125 pJ |
+| XOR2_TG | 75,1 ps | 91,6 ps | 127,2 ps | 72,8 ps | 0,0134 pJ |
+| XOR2_TG6 | 72,3 ps | 90,8 ps | 127,7 ps | 70,9 ps | 0,0117 pJ |
 
-Trễ sau layout nhỏ hơn trước layout vì netlist trước layout không ghi diện tích cực nguồn, máng; model gpdk090 khi đó
-lấy mặc định 1 µm² cho mỗi cực, lớn gấp khoảng 20 lần giá trị thực trên layout, nên điện dung tiếp giáp bị tính dư.
+Số đo bằng Virtuoso ADE L: trước layout từ schematic (diện tích, chu vi cực nguồn, máng tính theo W qua callback CDF của gpdk090),
+sau layout từ view av_extracted (Assura RCX, R + C). Trễ sau layout lớn hơn trước layout 20 đến 25 % do thêm tụ và điện trở dây.
 
 Để đánh giá trong bộ 8 bit, ngõ ra được tải 8 inverter (FO8), tương đương 8 ngõ vào D của thanh ghi (Bảng 3.3).
 
@@ -55,21 +55,21 @@ Bảng 3.3. Cổng XOR2 với tải 8 cổng, sau layout
 
 | Cell | Trễ NN | Trễ SS | Trễ FF | Năng lượng NN |
 |---|---|---|---|---|
-| XOR2_X1 | 137,8 ps | 193,3 ps | 108,3 ps | 0,027 pJ |
-| XOR2_TG | 135,4 ps | 188,7 ps | 107,1 ps | 0,031 pJ |
-| XOR2_TG6 | 135,0 ps | 190,1 ps | 106,4 ps | 0,029 pJ |
+| XOR2_X1 | 118,3 ps | 165,4 ps | 93,5 ps | 0,0213 pJ |
+| XOR2_TG | 116,0 ps | 160,7 ps | 92,5 ps | 0,0253 pJ |
+| XOR2_TG6 | 115,2 ps | 159,9 ps | 91,9 ps | 0,0241 pJ |
 
-Nhận xét: sau layout ba cấu trúc có trễ gần bằng nhau (chênh dưới 3 ps ở NN, dưới 5 ps ở SS). XOR2_TG6 dùng ít hơn
+Nhận xét: sau layout ba cấu trúc có trễ gần bằng nhau ở tải 8 cổng (chênh dưới 4 ps ở NN, dưới 7 ps ở SS); ở tải FO4 hai cổng truyền nhanh hơn CMOS khoảng 9 %. XOR2_TG6 dùng ít hơn
 50 % transistor và nhỏ hơn 44 % diện tích so với CMOS 12T. XOR2_X1 tốn ít năng lượng nhất khi tải lớn và luôn phục hồi
 mức logic về ray. Hai cổng cổng truyền không phục hồi mức: nối tiếp hai XOR 6T làm suy mức logic, trễ tăng khoảng 25 %
-(274,9 ps NN trước layout). Do đó XORTAP8 dùng XOR2_TG6 ở tầng 1 (ngõ vào lấy từ flip-flop) và XOR2_X1 ở tầng 2.
+(đo bằng netlist trước đây). Do đó XORTAP8 dùng XOR2_TG6 ở tầng 1 (ngõ vào lấy từ flip-flop) và XOR2_X1 ở tầng 2.
 
 Bảng 3.4. Mạng hồi tiếp XORTAP8 (16 tổ hợp, sau layout)
 
 | Khối | Transistor | Diện tích cell | Trễ NN | Trễ SS | Năng lượng NN |
 |---|---|---|---|---|---|
-| XORTAP8_CMOS (3 XOR CMOS) | 36 | 40,2 µm² | 196,5 ps | 278,0 ps | 0,026 pJ |
-| XORTAP8 (2 XOR 6T + 1 XOR CMOS) | 24 | 28,3 µm² | 195,2 ps | 277,9 ps | 0,024 pJ |
+| XORTAP8_CMOS (3 XOR CMOS) | 36 | 40,2 µm² | 174,8 ps | 247,1 ps | 0,0213 pJ |
+| XORTAP8 (2 XOR 6T + 1 XOR CMOS) | 24 | 28,3 µm² | 171,4 ps | 244,1 ps | 0,0186 pJ |
 
 ## 3.x.3 Cơ chế chống kẹt trạng thái 0 (CFSR)
 
@@ -89,11 +89,11 @@ Bảng 3.5. Khối hồi tiếp đầy đủ CFSR (256 tổ hợp ngõ vào, sau
 
 | Khối | Transistor | Diện tích cell | Trễ NN | Trễ SS | Trễ FF | Năng lượng NN |
 |---|---|---|---|---|---|---|
-| CFSR_FB_CMOS | 74 | 83,5 µm² | 281,0 ps | 398,5 ps | 218,5 ps | 0,043 pJ |
-| CFSR_FB | 56 | 62,6 µm² | 275,5 ps | 390,6 ps | 214,9 ps | 0,040 pJ |
+| CFSR_FB_CMOS | 74 | 83,5 µm² | 259,5 ps | 367,8 ps | 202,1 ps | 0,0367 pJ |
+| CFSR_FB | 56 | 62,6 µm² | 251,9 ps | 356,6 ps | 196,7 ps | 0,0334 pJ |
 
-CFSR_FB đúng cả 256/256 tổ hợp ở ba góc công nghệ, giảm 24 % transistor, 25 % diện tích, 7 % năng lượng và nhanh hơn
-2 % so với bản CMOS. Trễ 390,6 ps ở SS là phần tổ hợp giữa hai flip-flop của bộ LFSR.
+CFSR_FB đúng cả 256/256 tổ hợp ở ba góc công nghệ, giảm 24 % transistor, 25 % diện tích, 9 % năng lượng và nhanh hơn
+3 % so với bản CMOS. Trễ 356,6 ps ở SS là phần tổ hợp giữa hai flip-flop của bộ LFSR.
 
 ## 3.x.4 Layout và kiểm tra DRC/LVS
 
@@ -138,7 +138,7 @@ Q0 = 0 thì Q5 = 0, nên nhánh phát hiện 0 không cần xét Q5:
 Giá trị !W được tạo bằng một cổng AOI21 (6 transistor), thay cho NAND2, NOR2 và một XOR CMOS của CFSR_FB. Tầng cuối
 dùng XNOR2 CMOS để phục hồi mức logic khi lái ngõ D: FB = XNOR(Q6 ⊕ Q7, !W). Mạch còn 42 transistor và 3 tầng trên
 đường dài nhất (CFSR_FB: 56 transistor, 4 tầng); mô hình chuẩn và mô phỏng ở ba góc công nghệ đều cho 256/256 tổ hợp đúng.
-Năm phương án thu nhỏ hoặc tăng kích thước AOI21, NOR3, XNOR2 đều chậm hơn từ 1 đến 6 % mà năng lượng gần như không đổi, nên
+Năm phương án thu nhỏ hoặc tăng kích thước AOI21, NOR3, XNOR2 đều chậm hơn từ 1 đến 6 % mà năng lượng gần như không đổi (đo bằng netlist trước đây), nên
 khối giữ kích thước của các cell gốc.
 
 Về layout, cell XOR2_X1 được sắp lại thứ tự transistor để chỉ còn một chỗ đứt vùng khuếch tán: bề rộng giảm từ 17 xuống
@@ -159,12 +159,12 @@ Bảng 3.8. So sánh ba khối hồi tiếp đầy đủ (256 tổ hợp, sau la
 
 | Khối | Transistor | Diện tích cell | Trễ NN | Trễ SS | Trễ FF | Năng lượng NN |
 |---|---|---|---|---|---|---|
-| CFSR_FB_CMOS | 74 | 83,5 µm² | 281,0 ps | 398,5 ps | 218,5 ps | 0,043 pJ |
-| CFSR_FB | 56 | 62,6 µm² | 275,5 ps | 390,6 ps | 214,9 ps | 0,040 pJ |
-| CFSR_FB_OPT | 42 | 44,7 µm² | 244,8 ps | 350,5 ps | 188,4 ps | 0,036 pJ |
+| CFSR_FB_CMOS | 74 | 83,5 µm² | 259,5 ps | 367,8 ps | 202,1 ps | 0,0367 pJ |
+| CFSR_FB | 56 | 62,6 µm² | 251,9 ps | 356,6 ps | 196,7 ps | 0,0334 pJ |
+| CFSR_FB_OPT | 42 | 44,7 µm² | 220,6 ps | 316,2 ps | 169,9 ps | 0,0292 pJ |
 
-So với CFSR_FB, CFSR_FB_OPT giảm 25 % transistor, 29 % diện tích cell, 10 % trễ ở góc SS và 10 % năng lượng; tích
-diện tích × trễ × năng lượng giảm 43 % (so với bản CMOS: 61 %).
+So với CFSR_FB, CFSR_FB_OPT giảm 25 % transistor, 29 % diện tích cell, 11 % trễ ở góc SS và 13 % năng lượng; tích
+diện tích × trễ × năng lượng giảm 46 % (so với bản CMOS: 63 %).
 
 ![Hình 3.4](layout/hinh/XOR2_X1_OPT.png)
 Hình 3.4. Layout XOR2_X1 bản nén 15 cột (so với 17 cột ở Hình 3.2).
@@ -182,12 +182,12 @@ Bảng 3.9. Trễ và công suất trung bình của cổng XOR2 sau layout
 
 | Cổng | Tải | Trễ NN | Trễ SS | Trễ FF | Công suất NN | Công suất SS | Công suất FF |
 |---|---|---|---|---|---|---|---|
-| XOR2_X1 (CMOS 12T) | FO4 | 121,6 ps | 170,7 ps | 95,4 ps | 16,8 µW | 16,1 µW | 17,6 µW |
-| XOR2_TG (8T) | FO4 | 113,9 ps | 159,1 ps | 89,7 ps | 17,3 µW | 16,5 µW | 18,3 µW |
-| XOR2_TG6 (6T) | FO4 | 113,9 ps | 160,6 ps | 88,8 ps | 15,7 µW | 15,0 µW | 16,5 µW |
-| XOR2_X1 (CMOS 12T) | 8 cổng | 137,8 ps | 193,3 ps | 108,3 ps | 26,8 µW | 25,6 µW | 28,3 µW |
-| XOR2_TG (8T) | 8 cổng | 135,4 ps | 188,7 ps | 107,1 ps | 30,5 µW | 28,7 µW | 32,7 µW |
-| XOR2_TG6 (6T) | 8 cổng | 135,0 ps | 190,1 ps | 106,4 ps | 29,2 µW | 27,6 µW | 31,1 µW |
+| XOR2_X1 (CMOS 12T) | FO4 | 100,1 ps | 139,9 ps | 78,9 ps | 12,50 µW | 11,83 µW | 13,34 µW |
+| XOR2_TG (8T) | FO4 | 91,6 ps | 127,2 ps | 72,8 ps | 13,35 µW | 12,47 µW | 14,42 µW |
+| XOR2_TG6 (6T) | FO4 | 90,8 ps | 127,7 ps | 70,9 ps | 11,74 µW | 11,01 µW | 12,63 µW |
+| XOR2_X1 (CMOS 12T) | 8 cổng | 118,3 ps | 165,4 ps | 93,5 ps | 21,25 µW | 19,89 µW | 22,86 µW |
+| XOR2_TG (8T) | 8 cổng | 116,0 ps | 160,7 ps | 92,5 ps | 25,35 µW | 23,39 µW | 27,61 µW |
+| XOR2_TG6 (6T) | 8 cổng | 115,2 ps | 159,9 ps | 91,9 ps | 24,08 µW | 22,35 µW | 26,04 µW |
 
 Công suất là công suất trung bình lấy từ nguồn VDD của cả testbench (cổng, inverter đệm và tải) khi mỗi vector kéo dài
 1 ns. Tính cả bộ đệm vì cổng truyền lấy một phần dòng từ ngõ vào.
@@ -239,9 +239,9 @@ Hình 3.14. Kết quả DRC và LVS của CFSR_FB_OPT.
 
 Phần TV3 đã xây dựng thư viện cổng INV, NAND2, NOR2, NOR3, AOI21, XNOR2, ba cấu trúc XOR2 và khối hồi tiếp CFSR 8 bit
 với đủ schematic, symbol, layout và view trích ký sinh; mọi cell và khối đạt DRC 0 lỗi, LVS khớp. So với bản dùng toàn
-cổng CMOS, khối CFSR_FB giảm 24 % transistor và 25 % diện tích, nhanh hơn 2 % và tốn ít hơn 7 % năng lượng. Bản tối ưu
+cổng CMOS, khối CFSR_FB giảm 24 % transistor và 25 % diện tích, nhanh hơn 3 % và tốn ít hơn 9 % năng lượng. Bản tối ưu
 CFSR_FB_OPT rút gọn hàm hồi tiếp bằng quan hệ loại trừ giữa các số hạng, giảm tiếp 25 % transistor, 29 % diện tích cell,
-10 % trễ và 10 % năng lượng so với CFSR_FB, đồng thời vẫn bảo đảm thanh ghi không kẹt ở trạng thái toàn 0.
+12 % trễ và 13 % năng lượng so với CFSR_FB, đồng thời vẫn bảo đảm thanh ghi không kẹt ở trạng thái toàn 0.
 Hướng tiếp theo: ghép CFSR_FB_OPT với flip-flop TSPC của TV2 thành TSPC_LFSR_8bit và đo trễ trên đường hồi tiếp thực tế.
 
 ## Tài liệu tham khảo

@@ -31,19 +31,19 @@ Công nghệ gpdk090, VDD 1,2 V, Spectre, Assura 4.1, Encounter. Chân nguồn t
 | Tuần 4: phần Chương 3 | `BAO_CAO_CHUONG3_TV3.docx`, `BAO_CAO_CHUONG3_TV3.md` |
 | Cung cấp thư viện cổng cho nhóm | `cadence/`, cách dùng ở `HUONG_DAN_TV3.md` mục 6 |
 
-## Số liệu chính (sau layout, corner NN)
+## Số liệu chính (sau layout, corner NN, đo bằng ADE L, khối cần thử dùng view av_extracted)
 
 | Cell / khối | Transistor | Diện tích cell (µm²) | Trễ | Năng lượng |
 |---|---|---|---|---|
-| XOR2_X1 (CMOS 12T) | 12 | 13,41 (bản nén 11,92) | 121,6 ps | 0,017 pJ |
-| XOR2_TG (8T) | 8 | 8,94 | 113,9 ps | 0,017 pJ |
-| XOR2_TG6 (6T) | 6 | 7,45 | 113,9 ps | 0,016 pJ |
-| XORTAP8 | 24 | 28,3 | 195,2 ps | 0,024 pJ |
-| CFSR_FB_CMOS (đối chứng) | 74 | 83,5 | 281,0 ps (SS 398,5 ps) | 0,043 pJ |
-| CFSR_FB | 56 | 62,6 | 275,5 ps (SS 390,6 ps) | 0,040 pJ |
-| CFSR_FB_OPT (tối ưu) | 42 | 44,7 | 244,8 ps (SS 350,5 ps) | 0,036 pJ |
+| XOR2_X1 (CMOS 12T) | 12 | 13,41 (bản nén 11,92) | 100,1 ps | 0,0125 pJ |
+| XOR2_TG (8T) | 8 | 8,94 | 91,6 ps | 0,0134 pJ |
+| XOR2_TG6 (6T) | 6 | 7,45 | 90,8 ps | 0,0117 pJ |
+| XORTAP8 | 24 | 28,3 | 171,4 ps | 0,0186 pJ |
+| CFSR_FB_CMOS (đối chứng) | 74 | 83,5 | 259,5 ps (SS 367,8 ps) | 0,0367 pJ |
+| CFSR_FB | 56 | 62,6 | 251,9 ps (SS 356,6 ps) | 0,0334 pJ |
+| CFSR_FB_OPT (tối ưu) | 42 | 44,7 | 220,6 ps (SS 316,2 ps) | 0,0292 pJ |
 
-So với CFSR_FB, CFSR_FB_OPT giảm 25 % transistor, 29 % diện tích cell, 11 % trễ, 10 % năng lượng;
+So với CFSR_FB, CFSR_FB_OPT giảm 25 % transistor, 29 % diện tích cell, 12 % trễ, 13 % năng lượng;
 khung layout cả vòng nguồn 99,2 µm² (CFSR_FB: 271,9 µm²; cùng cấu hình P&R mới: 123,8 µm²).
 So sánh đầy đủ: `KET_QUA_TV3.md` mục 10.
 

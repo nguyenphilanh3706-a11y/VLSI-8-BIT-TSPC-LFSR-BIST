@@ -1,6 +1,6 @@
 # Kết quả TV3: cổng XOR, mạng hồi tiếp LFSR, CFSR
 
-Spectre, 27 °C, VDD 1,2 V. Mỗi ngõ vào qua 2 INV_X1 đệm (giống ngõ ra flip-flop), mỗi ngõ ra tải 4 INV_X1.
+Virtuoso ADE L (Spectre), 27 °C, VDD 1,2 V. Số trễ và năng lượng ở mọi mục là bảng Outputs của ADE L (chi tiết, ảnh, log: mục 14). Mỗi ngõ vào qua 2 INV_X1 đệm (giống ngõ ra flip-flop), mỗi ngõ ra tải 4 INV_X1.
 Trễ = lần cắt 0,6 V cuối cùng của ngõ ra, tính từ giữa sườn vào, lấy lớn nhất trên mọi vector.
 Tổng W = tổng bề rộng kênh của các transistor (đại diện diện tích trước khi vẽ layout).
 
@@ -10,33 +10,34 @@ Cách chạy testbench: `HUONG_DAN_TV3.md` mục 4.
 
 | Cell | Transistor | Tổng W | Trễ NN | Trễ SS | Trễ FF | Năng lượng NN |
 |---|---|---|---|---|---|---|
-| XOR2_X1 (CMOS tĩnh) | 12 | 3,60 µm | 136,0 ps | 191,8 ps | 106,3 ps | 0,020 pJ |
-| XOR2_TG (cổng truyền) | 8 | 2,16 µm | 147,4 ps | 207,1 ps | 115,6 ps | 0,021 pJ |
-| XOR2_TG6 (6T) | 6 | 1,44 µm | 137,6 ps | 194,9 ps | 106,6 ps | 0,019 pJ |
+| XOR2_X1 (CMOS tĩnh) | 12 | 3,60 µm | 81,9 ps | 114,0 ps | 64,9 ps | 0,0108 pJ |
+| XOR2_TG (cổng truyền) | 8 | 2,16 µm | 75,1 ps | 103,6 ps | 60,1 ps | 0,0113 pJ |
+| XOR2_TG6 (6T) | 6 | 1,44 µm | 72,3 ps | 101,0 ps | 57,1 ps | 0,0099 pJ |
 
-XOR2_TG6 giảm 50% transistor và 60% tổng W so với CMOS, trễ chỉ chậm hơn 1,6 ps (NN), năng lượng thấp hơn 5%.
-Kích thước chọn sau khi quét 8 bộ: cặp đảo B (MN1/MP1) 0,24/0,48 µm, cổng truyền và inverter nhỏ nhất.
-Làm cặp đảo lớn hơn nữa (0,36/0,72) không nhanh thêm mà tốn năng lượng.
+Trước layout, testbench `TB_XOR2_*_CMP` (ngõ vào qua 2 INV đệm, tải 4 INV_X1, 1 ns/vector).
+XOR2_TG6 giảm 50% transistor và 60% tổng W so với CMOS, nhanh hơn 12 % (NN) và 11 % (SS), năng lượng thấp hơn 8 %.
+Kích thước chọn sau khi quét 8 bộ (đo bằng netlist trước đây): cặp đảo B (MN1/MP1) 0,24/0,48 µm, cổng truyền và inverter nhỏ nhất.
 
 ## 2. Mạng XOR hồi tiếp FB = Q0 ^ Q5 ^ Q6 ^ Q7 (16 tổ hợp)
 
 | Khối | Transistor | Tổng W | Trễ NN | Trễ SS | Trễ FF | Năng lượng NN |
 |---|---|---|---|---|---|---|
-| XORTAP8_CMOS (3 XOR CMOS) | 36 | 10,80 µm | 220,0 ps | 312,7 ps | 170,8 ps | 0,029 pJ |
-| XORTAP8 (2 XOR 6T + 1 XOR CMOS) | 24 | 6,48 µm | 225,0 ps | 321,5 ps | 173,1 ps | 0,026 pJ |
+| XORTAP8_CMOS (3 XOR CMOS) | 36 | 10,80 µm | 128,6 ps | 180,5 ps | 101,1 ps | 0,0161 pJ |
+| XORTAP8 (2 XOR 6T + 1 XOR CMOS) | 24 | 6,48 µm | 120,0 ps | 169,5 ps | 93,5 ps | 0,0137 pJ |
 
-Tầng cuối giữ XOR CMOS: hai XOR 6T nối tiếp làm suy mức logic, trễ tăng 25% (đo được 274,9 ps NN).
+XORTAP8 giảm 33 % transistor, nhanh hơn 7 % (NN) và 6 % (SS), năng lượng thấp hơn 15 %.
+Tầng cuối giữ XOR CMOS để phục hồi mức logic sau hai XOR 6T (hai XOR 6T nối tiếp làm suy mức; đo bằng netlist trước đây, trễ tăng khoảng 25 %).
 
 ## 3. CFSR_FB: hồi tiếp đầy đủ (256 tổ hợp)
 
 | Khối | Transistor | Tổng W | Trễ NN | Trễ SS | Trễ FF | Năng lượng NN |
 |---|---|---|---|---|---|---|
-| CFSR_FB_CMOS (XOR CMOS, cây NOR2/NAND2) | 74 | 21,48 µm | 305,8 ps | 434,6 ps | 237,6 ps | 0,048 pJ |
-| CFSR_FB (XORTAP8 + ZERO7 + XOR CMOS) | 56 | 15,84 µm | 316,7 ps | 437,3 ps | 250,1 ps | 0,045 pJ |
+| CFSR_FB_CMOS (XOR CMOS, cây NOR2/NAND2) | 74 | 21,48 µm | 182,3 ps | 256,2 ps | 143,5 ps | 0,0271 pJ |
+| CFSR_FB (XORTAP8 + ZERO7 + XOR CMOS) | 56 | 15,84 µm | 174,2 ps | 244,1 ps | 138,4 ps | 0,0247 pJ |
 
-CFSR_FB giảm 24% transistor, 26% tổng W, 6% năng lượng; ở SS (corner quyết định tần số) trễ chỉ tăng 0,6%.
+CFSR_FB giảm 24% transistor, 26% tổng W, 9 % năng lượng; ở SS (corner quyết định tần số) nhanh hơn 5 %.
 ZERO7 phát hiện Q0..Q6 = 0 bằng 2 NOR3 + NAND2 + NOR2 (20T, thay cho 26T).
-Các phương án đã thử và bỏ: dùng XOR 6T cả 4 cổng (44T, 468 ps NN), XOR 6T hai tầng đầu (50T, 326 ps NN).
+Các phương án đã thử và bỏ (đo bằng netlist trước đây): XOR 6T cả 4 cổng (44T, chậm hơn khoảng 50 %), XOR 6T hai tầng đầu (50T, chậm hơn).
 
 ## 4. Mô hình chuẩn
 LFSR (FB = Q0^Q5^Q6^Q7, dịch Q0 -> Q7) có 255 trạng thái khác nhau;
@@ -44,18 +45,20 @@ CFSR có 256 trạng thái, gồm cả 00000000. Bảng giá trị mong đợi c
 
 ## 5. Testbench từng cell (tải FO4, ngõ vào sườn 20 ps)
 
-| Cell | Vector | Trễ NN | Trễ SS | Trễ FF |
-|---|---|---|---|---|
-| INV_X1 | 3/3 | 34,1 ps | 45,6 ps | 28,1 ps |
-| NAND2_X1 | 9/9 | 53,4 ps | 72,2 ps | 43,4 ps |
-| NOR2_X1 | 9/9 | 50,1 ps | 67,2 ps | 40,4 ps |
-| NOR3_X1 | 9/9 | 64,8 ps | 86,9 ps | 52,2 ps |
-| XOR2_X1 | 9/9 | 77,3 ps | 108,5 ps | 60,6 ps |
-| XOR2_TG | 9/9 | 82,6 ps | 114,5 ps | 65,7 ps |
-| XOR2_TG6 | 9/9 | 75,5 ps | 106,4 ps | 58,5 ps |
+| Cell | Vector | Trễ NN | Trễ SS | Trễ FF | Năng lượng NN |
+|---|---|---|---|---|---|
+| INV_X1 | 3/3 | 26,4 ps | 34,6 ps | 22,1 ps | 0,0038 pJ |
+| NAND2_X1 | 9/9 | 33,3 ps | 44,1 ps | 27,7 ps | 0,0028 pJ |
+| NOR2_X1 | 9/9 | 32,8 ps | 43,5 ps | 26,8 ps | 0,0031 pJ |
+| NOR3_X1 | 9/9 | 39,1 ps | 51,8 ps | 31,9 ps | 0,0021 pJ |
+| AOI21_X1 | 9/9 | 31,9 ps | 43,6 ps | 25,7 ps | 0,0030 pJ |
+| XNOR2_X1 | 9/9 | 53,4 ps | 73,4 ps | 42,6 ps | 0,0079 pJ |
+| XOR2_X1 | 9/9 | 47,3 ps | 65,6 ps | 37,7 ps | 0,0078 pJ |
+| XOR2_TG | 9/9 | 46,5 ps | 63,2 ps | 37,8 ps | 0,0058 pJ |
+| XOR2_TG6 | 9/9 | 39,9 ps | 55,4 ps | 31,5 ps | 0,0033 pJ |
 
-Ngõ vào lấy trực tiếp từ nguồn PWL (không qua INV đệm) nên trễ nhỏ hơn bảng mục 1.
-Cách dùng testbench và mô tả từng cell: `HUONG_DAN_TV3.md`.
+Testbench `TB_<CELL>`: ngõ vào lấy trực tiếp từ nguồn PWL (không qua INV đệm), 500 ps/vector, STRICT, nên trễ nhỏ hơn bảng mục 1.
+Cách dùng testbench và mô tả từng cell: `HUONG_DAN_TV3.md`, `huong_dan/`.
 
 ## 6. Schematic và symbol (thư viện TV3_CELLS)
 Chân thống nhất của nhóm: VDD, GND. 12 cell: INV_X1, NAND2_X1, NOR2_X1, NOR3_X1, XOR2_X1, XOR2_TG, XOR2_TG6,
@@ -92,38 +95,39 @@ LVS trên thư viện Virtuoso so với netlist xuất từ schematic (`layout/c
 GDS: `layout/gds/`; báo cáo LVS khối: `layout/assura/`; ảnh layout: `layout/hinh/`.
 
 ## 8. Mô phỏng sau layout (Assura RCX, R + C)
-Netlist trích ký sinh: `layout/rcx/<CELL>_rcx.scs`; testbench `layout/rcx/tb_*_post_<corner>.scs` dùng lại bảng mong đợi cũ.
+Testbench sau layout: config view `post` của `TB_<tên>`, khối cần thử dùng view `av_extracted` (Assura RCX, R + C),
+INV_X1 đệm và tải giữ schematic. Netlist RCX dạng Spectre `layout/rcx/<CELL>_rcx.scs` giữ để đối chiếu.
 Mọi testbench sau layout PASS (XOR 9/9, XORTAP8 16/16, CFSR_FB 256/256 ở cả NN/SS/FF).
 
 | Cell / khối | Trễ NN trước → sau | Trễ SS sau | Trễ FF sau | Năng lượng NN sau |
 |---|---|---|---|---|
-| XOR2_X1 | 136,0 → 121,6 ps | 170,7 ps | 95,4 ps | 0,017 pJ |
-| XOR2_TG | 147,4 → 113,9 ps | 159,1 ps | 89,7 ps | 0,017 pJ |
-| XOR2_TG6 | 137,6 → 113,9 ps | 160,6 ps | 88,8 ps | 0,016 pJ |
-| XORTAP8_CMOS | 220,0 → 196,5 ps | 278,0 ps | 153,0 ps | 0,026 pJ |
-| XORTAP8 | 225,0 → 195,2 ps | 277,9 ps | 150,8 ps | 0,024 pJ |
-| CFSR_FB_CMOS | 305,8 → 281,0 ps | 398,5 ps | 218,5 ps | 0,043 pJ |
-| CFSR_FB | 316,7 → 275,5 ps | 390,6 ps | 214,9 ps | 0,040 pJ |
+| XOR2_X1 | 81,9 → 100,1 ps | 139,9 ps | 78,9 ps | 0,0125 pJ |
+| XOR2_TG | 75,1 → 91,6 ps | 127,2 ps | 72,8 ps | 0,0134 pJ |
+| XOR2_TG6 | 72,3 → 90,8 ps | 127,7 ps | 70,9 ps | 0,0117 pJ |
+| XORTAP8_CMOS | 128,6 → 174,8 ps | 247,1 ps | 136,5 ps | 0,0213 pJ |
+| XORTAP8 | 120,0 → 171,4 ps | 244,1 ps | 132,6 ps | 0,0186 pJ |
+| CFSR_FB_CMOS | 182,3 → 259,5 ps | 367,8 ps | 202,1 ps | 0,0367 pJ |
+| CFSR_FB | 174,2 → 251,9 ps | 356,6 ps | 196,7 ps | 0,0334 pJ |
 
-Trễ sau layout nhỏ hơn trước layout vì netlist trước layout không ghi diện tích/chu vi cực nguồn, máng (ad, as, pd, ps):
-model `gpdk090_nmos1v`/`pmos1v` khi đó lấy mặc định ad = as = 1 µm², pd = ps = 1 µm, lớn gấp khoảng 20 lần
-giá trị đo trên layout (MOS 0,24 µm có ad khoảng 0,05 µm²). Điện dung tiếp giáp bị tính dư nhiều hơn phần điện dung dây thêm vào.
-Sau layout, XOR cổng truyền nhanh hơn CMOS (113,9 so với 121,6 ps ở NN); CFSR_FB nhanh hơn CFSR_FB_CMOS
-2 % ở NN và SS, tốn ít hơn 7 % năng lượng.
+Trễ sau layout lớn hơn trước layout 20 đến 45 % vì thêm tụ và điện trở dây. Cả trước và sau layout đều dùng as/ad/ps/pd
+đúng theo W (callback CDF). Bảng cũ đo bằng netlist viết tay không ghi as/ad nên model lấy mặc định 1 µm², làm số trước layout lớn hơn số sau layout.
+Sau layout XOR cổng truyền nhanh hơn CMOS (90,8 và 91,6 so với 100,1 ps ở NN);
+CFSR_FB nhanh hơn CFSR_FB_CMOS 3 % ở NN và SS, tốn ít hơn 9 % năng lượng.
 
 ## 9. XOR2 với tải 8 cổng (FO8)
-Testbench `tb/tb_XOR2_*_fo8_<corner>.scs` giống bản so sánh mục 1 nhưng ngõ ra tải 8 INV_X1 (tương đương 8 ngõ vào D
-của thanh ghi 8 bit). Sau layout: `layout/rcx/tb_XOR2_*_fo8_post_<corner>.scs`.
+Testbench `TB_XOR2_*_FO8` giống bản so sánh mục 1 nhưng ngõ ra tải 8 INV_X1 (tương đương 8 ngõ vào D
+của thanh ghi 8 bit); sau layout: view `post`.
 
 | Cell | Trễ NN trước / sau | Trễ SS trước / sau | Trễ FF trước / sau | Năng lượng NN trước / sau |
 |---|---|---|---|---|
-| XOR2_X1 | 152,5 / 137,8 ps | 214,8 / 193,3 ps | 119,5 / 108,3 ps | 0,031 / 0,027 pJ |
-| XOR2_TG | 169,2 / 135,4 ps | 237,0 / 188,7 ps | 133,3 / 107,1 ps | 0,035 / 0,031 pJ |
-| XOR2_TG6 | 158,2 / 135,0 ps | 223,7 / 190,1 ps | 122,7 / 106,4 ps | 0,034 / 0,029 pJ |
+| XOR2_X1 | 100,2 / 118,3 ps | 139,5 / 165,4 ps | 79,5 / 93,5 ps | 0,0194 / 0,0213 pJ |
+| XOR2_TG | 99,4 / 116,0 ps | 137,0 / 160,7 ps | 79,7 / 92,5 ps | 0,0230 / 0,0253 pJ |
+| XOR2_TG6 | 101,8 / 115,2 ps | 141,5 / 159,9 ps | 81,1 / 91,9 ps | 0,0216 / 0,0241 pJ |
+| XNOR2_X1 | 101,8 / 119,0 ps | 141,6 / 166,4 ps | 80,9 / 94,0 ps | 0,0194 / 0,0211 pJ |
 
-Với tải 8 cổng, sau layout ba cấu trúc chênh nhau dưới 3 ps ở NN và dưới 5 ps ở SS; XOR2_X1 tốn ít năng lượng nhất (ngõ ra được kéo thẳng về ray),
+Với tải 8 cổng, sau layout các cấu trúc chênh nhau dưới 4 ps ở NN và dưới 7 ps ở SS; XOR2_X1 tốn ít năng lượng nhất (ngõ ra được kéo thẳng về ray),
 XOR2_TG6 có diện tích nhỏ nhất. Vì vậy tầng đầu mạng hồi tiếp (ngõ vào từ flip-flop, tải 1 cổng) dùng XOR2_TG6,
-tầng cuối (lái ngõ D) dùng XOR2_X1.
+tầng cuối (lái ngõ D) dùng XOR2_X1 / XNOR2_X1.
 
 ## 10. Bản tối ưu CFSR_FB_OPT (so sánh với CFSR_FB)
 
@@ -153,13 +157,13 @@ Kích thước giữ như cell gốc sau khi quét 5 phương án (giảm pMOS c
 
 | Cell | Hàm | T | Rộng x cao (µm) | Diện tích (µm²) | Trễ FO4 NN / SS / FF | DRC | LVS |
 |---|---|---|---|---|---|---|---|
-| AOI21_X1 | Y = !(A1.A2 + B) | 6 | 2,16 x 2,76 | 5,96 | 51,6 / 73,0 / 39,8 ps | 0 lỗi | Match |
-| XNOR2_X1 | Y = !(A ^ B) | 12 | 4,32 x 2,76 | 11,92 | 92,7 / 129,4 / 73,0 ps | 0 lỗi | Match |
+| AOI21_X1 | Y = !(A1.A2 + B) | 6 | 2,16 x 2,76 | 5,96 | 31,9 / 43,6 / 25,7 ps | 0 lỗi | Match |
+| XNOR2_X1 | Y = !(A ^ B) | 12 | 4,32 x 2,76 | 11,92 | 53,4 / 73,4 / 42,6 ps | 0 lỗi | Match |
 | XOR2_X1 bản nén (thư viện TV3_OPT) | Y = A ^ B | 12 | 4,32 x 2,76 | 11,92 | như XOR2_X1 | 0 lỗi | Match |
 
 XOR2_X1 cũ rộng 17 cột (4,86 µm, 2 chỗ đứt khuếch tán). Thứ tự transistor mới chỉ còn 1 chỗ đứt: 15 cột, nhỏ hơn 11 %.
 Cấu trúc 2 inverter + cổng phức không đặt được trên một vệt khuếch tán liền cho cả hai hàng, nên 15 cột là mức nhỏ nhất.
-Sau layout bản nén có trễ và năng lượng như bản cũ (FO4 NN 121,5 / 121,6 ps; FO8 NN 137,8 / 137,8 ps; 0,017 pJ).
+Sau layout bản nén có trễ như bản cũ (FO4 NN 100,1 / 100,1 ps; FO8 NN 118,3 / 118,3 ps), năng lượng thấp hơn 2 % (0,0123 / 0,0125 pJ); testbench `TB_XOR2_X1_OPT_CMP`, `TB_XOR2_X1_OPT_FO8`.
 Ảnh so sánh: `layout/hinh/XOR2_X1.png`, `layout/hinh/XOR2_X1_OPT.png`.
 
 ### 10.3 Layout khối
@@ -178,37 +182,38 @@ Cellview: CFSR_FB_OPT, AOI21_X1, XNOR2_X1 đủ 4 view trong TV3_CELLS; XOR2_X1 
 
 | Khối | Trễ NN trước → sau | Trễ SS sau | Trễ FF sau | Năng lượng NN sau |
 |---|---|---|---|---|
-| CFSR_FB_CMOS | 305,8 → 281,0 ps | 398,5 ps | 218,5 ps | 0,043 pJ |
-| CFSR_FB | 316,7 → 275,5 ps | 390,6 ps | 214,9 ps | 0,040 pJ |
-| CFSR_FB_OPT | 275,1 → 244,8 ps | 350,5 ps | 188,4 ps | 0,036 pJ |
+| CFSR_FB_CMOS | 182,3 → 259,5 ps | 367,8 ps | 202,1 ps | 0,0367 pJ |
+| CFSR_FB | 174,2 → 251,9 ps | 356,6 ps | 196,7 ps | 0,0334 pJ |
+| CFSR_FB_OPT | 160,8 → 220,6 ps | 316,2 ps | 169,9 ps | 0,0292 pJ |
 
 | CFSR_FB_OPT so với | Transistor | Diện tích cell | Trễ NN | Trễ SS | Năng lượng | Diện tích x trễ x năng lượng |
 |---|---|---|---|---|---|---|
-| CFSR_FB | -25 % | -29 % | -11 % | -10 % | -10 % | -43 % |
-| CFSR_FB_CMOS | -43 % | -46 % | -13 % | -12 % | -16 % | -61 % |
+| CFSR_FB | -25 % | -29 % | -12 % | -11 % | -13 % | -46 % |
+| CFSR_FB_CMOS | -43 % | -46 % | -15 % | -14 % | -20 % | -63 % |
 
-Trễ lớn nhất sau layout ở cả 3 corner rơi vào vector 128 (Q0..Q6 từ 1 về 0, Q7 từ 0 lên 1): tín hiệu đi qua
-NOR3 (3 pMOS nối tiếp), AOI21 rồi XNOR2.
-Chạy lại: `layout/rcx/tb_CFSR_FB_OPT_post_<NN|SS|FF>.scs`, cách chạy ở `HUONG_DAN_TV3.md` mục 4.
+Đường dài nhất của CFSR_FB_OPT đi qua NOR3 (3 pMOS nối tiếp), AOI21 rồi XNOR2.
+Chạy lại: `TB_CFSR_FB_OPT` (schematic, `ade_NN`) và view `post` (`ade_NN_post`), cách chạy ở `HUONG_DAN_TV3.md` mục 4.
 
 ## 11. Trễ và công suất XOR2 (sau layout)
 
 | Cổng | Tải | Trễ NN | Trễ SS | Trễ FF | Công suất NN | Công suất SS | Công suất FF |
 |---|---|---|---|---|---|---|---|
-| XOR2_X1 (CMOS 12T) | FO4 | 121,6 ps | 170,7 ps | 95,4 ps | 16,8 µW | 16,1 µW | 17,6 µW |
-| XOR2_TG (8T) | FO4 | 113,9 ps | 159,1 ps | 89,7 ps | 17,3 µW | 16,5 µW | 18,3 µW |
-| XOR2_TG6 (6T) | FO4 | 113,9 ps | 160,6 ps | 88,8 ps | 15,7 µW | 15,0 µW | 16,5 µW |
-| XOR2_X1 (CMOS 12T) | 8 cổng | 137,8 ps | 193,3 ps | 108,3 ps | 26,8 µW | 25,6 µW | 28,3 µW |
-| XOR2_TG (8T) | 8 cổng | 135,4 ps | 188,7 ps | 107,1 ps | 30,5 µW | 28,7 µW | 32,7 µW |
-| XOR2_TG6 (6T) | 8 cổng | 135,0 ps | 190,1 ps | 106,4 ps | 29,2 µW | 27,6 µW | 31,1 µW |
+| XOR2_X1 (CMOS 12T) | FO4 | 100,1 ps | 139,9 ps | 78,9 ps | 12,50 µW | 11,83 µW | 13,34 µW |
+| XOR2_TG (8T) | FO4 | 91,6 ps | 127,2 ps | 72,8 ps | 13,35 µW | 12,47 µW | 14,42 µW |
+| XOR2_TG6 (6T) | FO4 | 90,8 ps | 127,7 ps | 70,9 ps | 11,74 µW | 11,01 µW | 12,63 µW |
+| XNOR2_X1 (CMOS 12T) | FO4 | 100,8 ps | 140,9 ps | 79,4 ps | 12,39 µW | 11,73 µW | 13,23 µW |
+| XOR2_X1 (CMOS 12T) | 8 cổng | 118,3 ps | 165,4 ps | 93,5 ps | 21,25 µW | 19,89 µW | 22,86 µW |
+| XOR2_TG (8T) | 8 cổng | 116,0 ps | 160,7 ps | 92,5 ps | 25,35 µW | 23,39 µW | 27,61 µW |
+| XOR2_TG6 (6T) | 8 cổng | 115,2 ps | 159,9 ps | 91,9 ps | 24,08 µW | 22,35 µW | 26,04 µW |
+| XNOR2_X1 (CMOS 12T) | 8 cổng | 119,0 ps | 166,4 ps | 94,0 ps | 21,07 µW | 19,73 µW | 22,64 µW |
 
 Công suất là công suất trung bình lấy từ nguồn VDD của cả testbench (cổng, inverter đệm và tải) khi mỗi vector kéo dài
 1 ns. Tính cả bộ đệm vì cổng truyền lấy một phần dòng từ ngõ vào.
-XOR2_TG6 tốn ít công suất nhất ở FO4; với tải 8 cổng XOR2_X1 tốn ít nhất.
+XOR2_TG6 tốn ít công suất nhất ở FO4; với tải 8 cổng XOR2_X1 / XNOR2_X1 tốn ít nhất.
 
 ## 12. CFSR trong vòng kín
 
-Testbench `tb/tb_CFSR_loop_<NN|SS|FF>.scs`: khối hồi tiếp sau layout nối với 8 flip-flop mẫu (`tb/dff_mau.scs`, lý tưởng).
+Testbench `TB_CFSR_LOOP` (view `post`, state `ade_<corner>_post`): khối hồi tiếp sau layout (`av_extracted`) nối với 8 flip-flop mẫu (`tb/dff_mau.scs`, lý tưởng).
 Bảng `tb/tb_CFSR_loop.exp` so cả 40 bit ở từng chu kỳ: 258/258 đúng ở mỗi corner.
 
 | Thanh ghi | Trạng thái đầu | Kết quả sau 258 chu kỳ 1 GHz (NN, SS, FF) |
