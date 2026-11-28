@@ -61,8 +61,8 @@ Bảng 3.3. Cổng XOR2 với tải 8 cổng, sau layout
 
 Nhận xét: sau layout ba cấu trúc có trễ gần bằng nhau ở tải 8 cổng (chênh dưới 4 ps ở NN, dưới 7 ps ở SS); ở tải FO4 hai cổng truyền nhanh hơn CMOS khoảng 9 %. XOR2_TG6 dùng ít hơn
 50 % transistor và nhỏ hơn 44 % diện tích so với CMOS 12T. XOR2_X1 tốn ít năng lượng nhất khi tải lớn và luôn phục hồi
-mức logic về ray. Hai cổng cổng truyền không phục hồi mức: nối tiếp hai XOR 6T làm suy mức logic, trễ tăng khoảng 25 %
-(đo bằng netlist trước đây). Do đó XORTAP8 dùng XOR2_TG6 ở tầng 1 (ngõ vào lấy từ flip-flop) và XOR2_X1 ở tầng 2.
+mức logic về ray. Hai cổng cổng truyền không phục hồi mức về ray; đo bằng ADE L, bản ba XOR 6T nối tiếp (XORTAP8_6T) có trễ
+116,9 ps so với 120,0 ps của XORTAP8 ở NN, tức không chậm hơn ở mức khối. Để giữ mức logic đủ ray cho XOR cuối, XORTAP8 dùng XOR2_TG6 ở tầng 1 (ngõ vào lấy từ flip-flop) và XOR2_X1 ở tầng 2.
 
 Bảng 3.4. Mạng hồi tiếp XORTAP8 (16 tổ hợp, sau layout)
 

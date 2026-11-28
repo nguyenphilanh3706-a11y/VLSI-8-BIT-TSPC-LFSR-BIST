@@ -1,0 +1,151 @@
+SES sevSession1
+  SO VECTOR DUNG = 16
+  tre lon nhat (ps) = 116.8981
+  cong suat TB (uW) = 6.987435
+  nang luong / phep (pJ) = 0.01397487
+TB_VIEW XORTAP8_6T NN: 2 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XORTAP8_6T_NN.png
+SES sevSession2
+  SO VECTOR DUNG = 16
+  tre lon nhat (ps) = 163.8676
+  cong suat TB (uW) = 6.37342
+  nang luong / phep (pJ) = 0.01274684
+TB_VIEW XORTAP8_6T SS: 2 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XORTAP8_6T_SS.png
+SES sevSession3
+  SO VECTOR DUNG = 16
+  tre lon nhat (ps) = 92.29134
+  cong suat TB (uW) = 7.835064
+  nang luong / phep (pJ) = 0.01567013
+TB_VIEW XORTAP8_6T FF: 2 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XORTAP8_6T_FF.png
+SES sevSession4
+  SO VECTOR DUNG = 256
+  tre lon nhat (ps) = 175.779
+  cong suat TB (uW) = 11.75744
+  nang luong / phep (pJ) = 0.02351488
+TB_VIEW CFSR_FB_6T3 NN: 2 strip, anh /home/buet/TSPC_TV3/tb_ade/img/CFSR_FB_6T3_NN.png
+SES sevSession5
+  SO VECTOR DUNG = 256
+  tre lon nhat (ps) = 247.4241
+  cong suat TB (uW) = 10.757
+  nang luong / phep (pJ) = 0.021514
+TB_VIEW CFSR_FB_6T3 SS: 2 strip, anh /home/buet/TSPC_TV3/tb_ade/img/CFSR_FB_6T3_SS.png
+SES sevSession6
+  SO VECTOR DUNG = 256
+  tre lon nhat (ps) = 138.2215
+  cong suat TB (uW) = 13.15348
+  nang luong / phep (pJ) = 0.02630696
+TB_VIEW CFSR_FB_6T3 FF: 2 strip, anh /home/buet/TSPC_TV3/tb_ade/img/CFSR_FB_6T3_FF.png
+SES sevSession7
+  SO VECTOR DUNG = 256
+  tre lon nhat (ps) = 192.1691
+  cong suat TB (uW) = 13.70669
+  nang luong / phep (pJ) = 0.02741337
+TB_VIEW CFSR_FB_6T4 NN: 2 strip, anh /home/buet/TSPC_TV3/tb_ade/img/CFSR_FB_6T4_NN.png
+SES sevSession8
+  SO VECTOR DUNG = 256
+  tre lon nhat (ps) = 274.7392
+  cong suat TB (uW) = 12.53924
+  nang luong / phep (pJ) = 0.02507849
+TB_VIEW CFSR_FB_6T4 SS: 2 strip, anh /home/buet/TSPC_TV3/tb_ade/img/CFSR_FB_6T4_SS.png
+SES sevSession9
+  SO VECTOR DUNG = 256
+  tre lon nhat (ps) = 150.0381
+  cong suat TB (uW) = 15.2496
+  nang luong / phep (pJ) = 0.0304992
+TB_VIEW CFSR_FB_6T4 FF: 2 strip, anh /home/buet/TSPC_TV3/tb_ade/img/CFSR_FB_6T4_FF.png
+SES sevSession10
+  SO VECTOR DUNG = 9
+  tre lon nhat (ps) = 77.23143
+  cong suat TB (uW) = 9.466451
+  nang luong / phep (pJ) = 0.009466451
+TB_VIEW XOR2_TG6_SW_cmp NN_wn120_wp240: 3 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XOR2_TG6_SW_cmp_NN_wn120_wp240.png
+SES sevSession11
+  SO VECTOR DUNG = 9
+  tre lon nhat (ps) = 106.9948
+  cong suat TB (uW) = 8.818939
+  nang luong / phep (pJ) = 0.008818939
+TB_VIEW XOR2_TG6_SW_cmp SS_wn120_wp240: 3 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XOR2_TG6_SW_cmp_SS_wn120_wp240.png
+SES sevSession12
+  SO VECTOR DUNG = 9
+  tre lon nhat (ps) = 72.20328
+  cong suat TB (uW) = 9.576911
+  nang luong / phep (pJ) = 0.009576911
+TB_VIEW XOR2_TG6_SW_cmp NN_wn180_wp360: 3 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XOR2_TG6_SW_cmp_NN_wn180_wp360.png
+SES sevSession13
+  SO VECTOR DUNG = 9
+  tre lon nhat (ps) = 101.0319
+  cong suat TB (uW) = 8.931759
+  nang luong / phep (pJ) = 0.008931759
+TB_VIEW XOR2_TG6_SW_cmp SS_wn180_wp360: 3 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XOR2_TG6_SW_cmp_SS_wn180_wp360.png
+SES sevSession14
+  SO VECTOR DUNG = 9
+  tre lon nhat (ps) = 72.27663
+  cong suat TB (uW) = 9.85651
+  nang luong / phep (pJ) = 0.00985651
+TB_VIEW XOR2_TG6_SW_cmp NN_wn240_wp480: 3 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XOR2_TG6_SW_cmp_NN_wn240_wp480.png
+SES sevSession15
+  SO VECTOR DUNG = 9
+  tre lon nhat (ps) = 101.0254
+  cong suat TB (uW) = 9.191993
+  nang luong / phep (pJ) = 0.009191993
+TB_VIEW XOR2_TG6_SW_cmp SS_wn240_wp480: 3 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XOR2_TG6_SW_cmp_SS_wn240_wp480.png
+SES sevSession16
+  SO VECTOR DUNG = 9
+  tre lon nhat (ps) = 74.09004
+  cong suat TB (uW) = 10.19215
+  nang luong / phep (pJ) = 0.01019215
+TB_VIEW XOR2_TG6_SW_cmp NN_wn300_wp600: 3 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XOR2_TG6_SW_cmp_NN_wn300_wp600.png
+SES sevSession17
+  SO VECTOR DUNG = 9
+  tre lon nhat (ps) = 103.004
+  cong suat TB (uW) = 9.502649
+  nang luong / phep (pJ) = 0.009502649
+TB_VIEW XOR2_TG6_SW_cmp SS_wn300_wp600: 3 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XOR2_TG6_SW_cmp_SS_wn300_wp600.png
+SES sevSession18
+  SO VECTOR DUNG = 9
+  tre lon nhat (ps) = 76.96605
+  cong suat TB (uW) = 10.55284
+  nang luong / phep (pJ) = 0.01055284
+TB_VIEW XOR2_TG6_SW_cmp NN_wn360_wp720: 3 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XOR2_TG6_SW_cmp_NN_wn360_wp720.png
+SES sevSession19
+  SO VECTOR DUNG = 9
+  tre lon nhat (ps) = 106.961
+  cong suat TB (uW) = 9.835327
+  nang luong / phep (pJ) = 0.009835327
+TB_VIEW XOR2_TG6_SW_cmp SS_wn360_wp720: 3 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XOR2_TG6_SW_cmp_SS_wn360_wp720.png
+SES sevSession20
+  SO VECTOR DUNG = 9
+  tre lon nhat (ps) = 83.61426
+  cong suat TB (uW) = 11.30485
+  nang luong / phep (pJ) = 0.01130485
+TB_VIEW XOR2_TG6_SW_cmp NN_wn480_wp960: 3 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XOR2_TG6_SW_cmp_NN_wn480_wp960.png
+SES sevSession21
+  SO VECTOR DUNG = 9
+  tre lon nhat (ps) = 116.0862
+  cong suat TB (uW) = 10.53022
+  nang luong / phep (pJ) = 0.01053022
+TB_VIEW XOR2_TG6_SW_cmp SS_wn480_wp960: 3 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XOR2_TG6_SW_cmp_SS_wn480_wp960.png
+SES sevSession22
+  SO VECTOR DUNG = 9
+  tre lon nhat (ps) = 79.70277
+  cong suat TB (uW) = 9.490535
+  nang luong / phep (pJ) = 0.009490535
+TB_VIEW XOR2_TG6_SW_cmp NN_wn240_wp240: 3 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XOR2_TG6_SW_cmp_NN_wn240_wp240.png
+SES sevSession23
+  SO VECTOR DUNG = 9
+  tre lon nhat (ps) = 110.9052
+  cong suat TB (uW) = 8.848755
+  nang luong / phep (pJ) = 0.008848755
+TB_VIEW XOR2_TG6_SW_cmp SS_wn240_wp240: 3 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XOR2_TG6_SW_cmp_SS_wn240_wp240.png
+SES sevSession24
+  SO VECTOR DUNG = 9
+  tre lon nhat (ps) = 75.56229
+  cong suat TB (uW) = 10.36265
+  nang luong / phep (pJ) = 0.01036265
+TB_VIEW XOR2_TG6_SW_cmp NN_wn240_wp720: 3 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XOR2_TG6_SW_cmp_NN_wn240_wp720.png
+SES sevSession25
+  SO VECTOR DUNG = 9
+  tre lon nhat (ps) = 105.7789
+  cong suat TB (uW) = 9.66261
+  nang luong / phep (pJ) = 0.00966261
+TB_VIEW XOR2_TG6_SW_cmp SS_wn240_wp720: 3 strip, anh /home/buet/TSPC_TV3/tb_ade/img/XOR2_TG6_SW_cmp_SS_wn240_wp720.png
+ALL_DONE

@@ -16,7 +16,7 @@ Cách chạy testbench: `HUONG_DAN_TV3.md` mục 4.
 
 Trước layout, testbench `TB_XOR2_*_CMP` (ngõ vào qua 2 INV đệm, tải 4 INV_X1, 1 ns/vector).
 XOR2_TG6 giảm 50% transistor và 60% tổng W so với CMOS, nhanh hơn 12 % (NN) và 11 % (SS), năng lượng thấp hơn 8 %.
-Kích thước chọn sau khi quét 8 bộ (đo bằng netlist trước đây): cặp đảo B (MN1/MP1) 0,24/0,48 µm, cổng truyền và inverter nhỏ nhất.
+Kích thước chọn sau khi quét 8 bộ bằng ADE L (mục 15.1): cặp đảo B (MN1/MP1) 0,24/0,48 µm, cổng truyền và inverter nhỏ nhất. Bộ 0,18/0,36 µm nhanh ngang (72,2 ps so với 72,3 ps ở NN) và tốn ít hơn 3 % năng lượng, nhưng sát kích thước tối thiểu nên giữ 0,24/0,48 µm làm dự trữ.
 
 ## 2. Mạng XOR hồi tiếp FB = Q0 ^ Q5 ^ Q6 ^ Q7 (16 tổ hợp)
 
@@ -26,7 +26,7 @@ Kích thước chọn sau khi quét 8 bộ (đo bằng netlist trước đây): 
 | XORTAP8 (2 XOR 6T + 1 XOR CMOS) | 24 | 6,48 µm | 120,0 ps | 169,5 ps | 93,5 ps | 0,0137 pJ |
 
 XORTAP8 giảm 33 % transistor, nhanh hơn 7 % (NN) và 6 % (SS), năng lượng thấp hơn 15 %.
-Tầng cuối giữ XOR CMOS để phục hồi mức logic sau hai XOR 6T (hai XOR 6T nối tiếp làm suy mức; đo bằng netlist trước đây, trễ tăng khoảng 25 %).
+Tầng cuối giữ XOR CMOS để phục hồi mức logic về ray trước khi vào XOR cuối của CFSR_FB. Đo lại bằng ADE L (mục 15.2): bản ba XOR 6T (XORTAP8_6T) không chậm hơn ở mức khối (116,9 ps so với 120,0 ps ở NN), nên con số "trễ tăng khoảng 25 %" trước đây không đúng với testbench hiện tại.
 
 ## 3. CFSR_FB: hồi tiếp đầy đủ (256 tổ hợp)
 
@@ -37,7 +37,7 @@ Tầng cuối giữ XOR CMOS để phục hồi mức logic sau hai XOR 6T (hai 
 
 CFSR_FB giảm 24% transistor, 26% tổng W, 9 % năng lượng; ở SS (corner quyết định tần số) nhanh hơn 5 %.
 ZERO7 phát hiện Q0..Q6 = 0 bằng 2 NOR3 + NAND2 + NOR2 (20T, thay cho 26T).
-Các phương án đã thử và bỏ (đo bằng netlist trước đây): XOR 6T cả 4 cổng (44T, chậm hơn khoảng 50 %), XOR 6T hai tầng đầu (50T, chậm hơn).
+Các phương án đã thử và bỏ, đo lại bằng ADE L (mục 15.3): XOR 6T cả 4 cổng (CFSR_FB_6T4, 44T) chậm hơn 10 % và tốn thêm 11 % năng lượng; XOR 6T ở XORTAP8 (CFSR_FB_6T3, 50T) có trễ ngang CFSR_FB (+1 %) và ít hơn 5 % năng lượng, nhưng đều kém CFSR_FB_OPT (42T, 160,8 ps).
 
 ## 4. Mô hình chuẩn
 LFSR (FB = Q0^Q5^Q6^Q7, dịch Q0 -> Q7) có 255 trạng thái khác nhau;
@@ -294,3 +294,42 @@ Sau layout, CFSR_FB_OPT nhanh nhất ở mọi corner (SS: 316,2 ps so với 356
 | FF | 258/258 | 52,58 µW |
 
 L (LFSR thuần, bắt đầu 00) nằm yên ở 00; S (LFSR, bắt đầu 01) đi 255 trạng thái; C, B, P (ba bản CFSR) rời 00 ngay chu kỳ đầu và đi đủ 256 trạng thái.
+
+
+## 15. Đo lại bằng ADE L ba nhận định cũ (trước layout, 25 lần chạy, đều PASS)
+
+Mỗi lần chạy có log trong `log/bien_the.log`, ảnh ADE L trong `anh/ade_l/` (tên `<tb>_<góc>[_wn.._wp..].png`).
+Testbench: `tb/tb_XOR2_TG6_SW_cmp` (schematic TB_XOR2_TG6_SW_CMP), `tb/tb_XORTAP8_6T`, `tb/tb_CFSR_FB_6T3`, `tb/tb_CFSR_FB_6T4`; cell trong `cadence/TV3_CELLS`.
+
+### 15.1 Quét cặp đảo B của XOR2_TG6 (cell XOR2_TG6_SW, biến thiết kế wn, wp; tải FO4, 9/9 vector)
+
+| MN1/MP1 (µm) | Trễ NN (ps) | Trễ SS (ps) | Năng lượng NN (pJ) |
+|---|---|---|---|
+| 0,12/0,24 | 77,2 | 107,0 | 0,0095 |
+| 0,18/0,36 | 72,2 | 101,0 | 0,0096 |
+| 0,24/0,48 (chọn) | 72,3 | 101,0 | 0,0099 |
+| 0,30/0,60 | 74,1 | 103,0 | 0,0102 |
+| 0,36/0,72 | 77,0 | 107,0 | 0,0106 |
+| 0,48/0,96 | 83,6 | 116,1 | 0,0113 |
+| 0,24/0,24 | 79,7 | 110,9 | 0,0095 |
+| 0,24/0,72 | 75,6 | 105,8 | 0,0104 |
+
+### 15.2 Hai XOR 6T nối tiếp (16/16 vector)
+
+| Khối | Transistor | Trễ NN | Trễ SS | Trễ FF | Năng lượng NN |
+|---|---|---|---|---|---|
+| XORTAP8_CMOS | 36 | 128,6 ps | 180,5 ps | 101,1 ps | 0,0161 pJ |
+| XORTAP8 (chọn) | 24 | 120,0 ps | 169,5 ps | 93,5 ps | 0,0137 pJ |
+| XORTAP8_6T | 18 | 116,9 ps | 163,9 ps | 92,3 ps | 0,0140 pJ |
+
+### 15.3 Các phương án CFSR_FB (256/256 vector)
+
+| Khối | Transistor | Trễ NN | Trễ SS | Trễ FF | Năng lượng NN |
+|---|---|---|---|---|---|
+| CFSR_FB_CMOS | 74 | 182,3 ps | 256,2 ps | 143,5 ps | 0,0271 pJ |
+| CFSR_FB | 56 | 174,2 ps | 244,1 ps | 138,4 ps | 0,0247 pJ |
+| CFSR_FB_6T3 | 50 | 175,8 ps | 247,4 ps | 138,2 ps | 0,0235 pJ |
+| CFSR_FB_6T4 | 44 | 192,2 ps | 274,7 ps | 150,0 ps | 0,0274 pJ |
+| CFSR_FB_OPT | 42 | 160,8 ps | 228,8 ps | 124,6 ps | 0,0223 pJ |
+
+Nhận xét: CFSR_FB_OPT vẫn tốt nhất cả về số transistor, trễ và năng lượng. CFSR_FB_6T4 chậm nhất vì XOR cuối là cổng truyền lái tải ngõ ra.

@@ -13,3 +13,10 @@ I0 (Q0 Q5 t05 VDD GND) XOR2_X1
 I1 (Q6 Q7 t67 VDD GND) XOR2_X1
 I2 (t05 t67 FB VDD GND) XOR2_X1
 ends XORTAP8_CMOS
+
+// Phuong an doi chung: ca 3 cong la XOR2_TG6 (2 XOR 6T noi tiep, khong phuc hoi muc logic), 18 transistor
+subckt XORTAP8_6T Q0 Q5 Q6 Q7 FB VDD GND
+I0 (Q0 Q5 t05 VDD GND) XOR2_TG6
+I1 (Q6 Q7 t67 VDD GND) XOR2_TG6
+I2 (t05 t67 FB VDD GND) XOR2_TG6
+ends XORTAP8_6T

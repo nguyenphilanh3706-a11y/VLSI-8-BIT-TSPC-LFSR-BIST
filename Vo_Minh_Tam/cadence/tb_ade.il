@@ -202,11 +202,12 @@ procedure(tbDelay(tb)
     worst * 1e12))
 
 ; ---------------- phien ADE L ----------------
-procedure(tbAde(tb corner @key (post nil) (plotNets nil))
+procedure(tbAde(tb corner @key (post nil) (plotNets nil) (vars nil) (tagx nil))
   let((ses asi an e cell vsrc tag view)
     cell = upperCase(strcat("TB_" tb))
     e = tbReadExp(tb)
     tag = cond((listp(post) && post strcat(corner "_post_" lowerCase(cadar(post)))) (post strcat(corner "_post")) (t corner))
+    when(tagx tag = strcat(tag "_" tagx))
     tbCur = tag
     ; nguon cap VDD (Vvdd hoac VVDD) de do cong suat
     vsrc = car(setof(it tbParse(sprintf(nil "%s/tb_%s.scs" tbDir tb)) car(it) == 'V && nth(2 it) == "VDD"))
@@ -225,6 +226,8 @@ procedure(tbAde(tb corner @key (post nil) (plotNets nil))
       if(car(kv) == "maxstep" then asiSetAnalysisOptionVal(an 'maxstep cadr(kv))
         else asiSetAnalysisFieldVal(an car(kv) cadr(kv))))
     asiEnableAnalysis(an)
+    ; bien thiet ke (quet kich thuoc): list(list("wn" "240n") ...)
+    when(vars asiSetDesignVarList(asi vars))
     ; flip-flop mau (vong kin) chi co netlist: Setup > Simulation Files > Definition Files
     when(tbUses(tb "dff_mau")
       asiSetEnvOptionVal(asi 'definitionFiles list(strcat(tbDir "/dff_mau.scs"))))
@@ -389,3 +392,42 @@ procedure(tbReport(tb corner @optional (view "schematic"))
     tag = cond((view == "schematic" corner) (view == "post" strcat(corner "_post")) (t strcat(corner "_" lowerCase(view))))
     openResults(psf)  selectResult('tran)
     tbSummary(tb tag)))
+
+; bien the: chep schematic + symbol cua cell goc sang cell moi, doi master mot so instance (symbol cung vi tri chan)
+;   tbVariant("XORTAP8" "XORTAP8_6T" list(list("I2" "XOR2_TG6")))
+procedure(tbVariant(src dst swaps)
+  let((cv inst m new res)
+    ; bo ban cu dang mo trong bo nho (neu dung lai ten cell)
+    foreach(c dbGetOpenCellViews() when(c~>cellName == dst && c~>libName == tbLib dbPurge(c)))
+    foreach(v list("symbol" "schematic")
+      dbCopyCellView(dbOpenCellViewByType(tbLib src v) tbLib dst v nil nil t))
+    cv = dbOpenCellViewByType(tbLib dst "schematic" "schematic" "a")
+    foreach(sw swaps
+      inst = car(setof(i cv~>instances i~>name == car(sw)))
+      m = dbOpenCellViewByType(tbLib cadr(sw) "symbol")
+      let((xy ori) xy = inst~>xy  ori = inst~>orient
+        dbDeleteObject(inst)
+        new = dbCreateInst(cv m car(sw) xy ori)))
+    res = schCheck(cv)
+    dbSave(cv)
+    printf("TB_VARIANT %s: %L, schCheck loi=%L canh bao=%L
+" dst
+           mapcar(lambda((i) list(i~>name i~>cellName)) setof(i cv~>instances i~>libName == tbLib)) car(res) cadr(res))
+    cv))
+
+; cell quet kich thuoc: chep cell, dat W cua cac MOS theo bien thiet ke; as/ad/ps/pd viet theo cong thuc CDF gpdk090 (dai 0,28 um)
+;   tbSizeVar("XOR2_TG6" "XOR2_TG6_SW" list(list("MN1" "wn") list("MP1" "wp")))
+procedure(tbSizeVar(src dst sets)
+  let((cv inst)
+    foreach(v list("symbol" "schematic")
+      dbCopyCellView(dbOpenCellViewByType(tbLib src v) tbLib dst v nil nil t))
+    cv = dbOpenCellViewByType(tbLib dst "schematic" "schematic" "a")
+    foreach(st sets
+      inst = car(setof(i cv~>instances i~>name == car(st)))
+      foreach(kv list(list("w" "%s") list("fw" "%s") list("as" "%s*0.28u") list("ad" "%s*0.28u")
+                      list("ps" "2*(%s+0.28u)") list("pd" "2*(%s+0.28u)"))
+        dbReplaceProp(inst car(kv) "string" sprintf(nil cadr(kv) cadr(st)))))
+    schCheck(cv)  dbSave(cv)
+    printf("TB_SIZEVAR %s: %L
+" dst mapcar(lambda((st) let((i) i = car(setof(x cv~>instances x~>name == car(st))) list(i~>name i~>w i~>as))) sets))
+    cv))
