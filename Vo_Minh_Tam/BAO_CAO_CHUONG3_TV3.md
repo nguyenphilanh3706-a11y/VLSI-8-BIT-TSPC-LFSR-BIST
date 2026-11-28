@@ -166,6 +166,18 @@ Bảng 3.8. So sánh ba khối hồi tiếp đầy đủ (256 tổ hợp, sau la
 So với CFSR_FB, CFSR_FB_OPT giảm 25 % transistor, 29 % diện tích cell, 11 % trễ ở góc SS và 13 % năng lượng; tích
 diện tích × trễ × năng lượng giảm 46 % (so với bản CMOS: 63 %).
 
+Bảng 3.8b. Năm phương án khối hồi tiếp, gồm hai phương án dùng nhiều XOR 6T (256 tổ hợp, trước layout, ADE L)
+
+| Khối | Transistor | Trễ NN | Trễ SS | Trễ FF | Năng lượng NN |
+|---|---|---|---|---|---|
+| CFSR_FB_CMOS | 74 | 182,3 ps | 256,2 ps | 143,5 ps | 0,0271 pJ |
+| CFSR_FB | 56 | 174,2 ps | 244,1 ps | 138,4 ps | 0,0247 pJ |
+| CFSR_FB_6T3 (XOR 6T ở XORTAP8) | 50 | 175,8 ps | 247,4 ps | 138,2 ps | 0,0235 pJ |
+| CFSR_FB_6T4 (cả 4 XOR là 6T) | 44 | 192,2 ps | 274,7 ps | 150,0 ps | 0,0274 pJ |
+| CFSR_FB_OPT | 42 | 160,8 ps | 228,8 ps | 124,6 ps | 0,0223 pJ |
+
+Nhận xét: thay thêm XOR 6T không cải thiện khối. CFSR_FB_6T3 bớt 6 transistor, có trễ ngang CFSR_FB (+1 %) và ít hơn 5 % năng lượng; CFSR_FB_6T4 bớt 12 transistor nhưng chậm hơn 10 % và tốn thêm 11 % năng lượng vì XOR cuối là cổng truyền lái tải ngõ ra. Cả hai đều kém CFSR_FB_OPT (42 transistor, nhanh hơn CFSR_FB 8 %, ít hơn 10 % năng lượng), nên được giữ làm đối chứng.
+
 ![Hình 3.4](layout/hinh/XOR2_X1_OPT.png)
 Hình 3.4. Layout XOR2_X1 bản nén 15 cột (so với 17 cột ở Hình 3.2).
 
