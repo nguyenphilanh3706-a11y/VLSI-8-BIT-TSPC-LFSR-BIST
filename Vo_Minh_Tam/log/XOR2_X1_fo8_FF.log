@@ -1,0 +1,13 @@
+==== XOR2_X1_fo8 FF: 9 vector, T = 1 ns, lay mau (k+1)T - 20 ps, STRICT (<=10% / >=90% VDD) ====
+  k kq    Y(mong/thuc)   mo ta
+  0 PASS  Y=0/0   A=0 B=0
+  1 PASS  Y=1/1   A=0 B=1
+  2 PASS  Y=0/0   A=1 B=1
+  3 PASS  Y=1/1   A=1 B=0
+  4 PASS  Y=0/0   A=0 B=0
+  5 PASS  Y=1/1   A=1 B=0
+  6 PASS  Y=0/0   A=1 B=1
+  7 PASS  Y=1/1   A=0 B=1
+  8 PASS  Y=0/0   A=0 B=0
+==== XOR2_X1_fo8 FF: PASS 9/9 vector dung ====
+     tre lon nhat 79.5 ps, cong suat TB 20.91 uW, nang luong/phep 0.0209 pJ

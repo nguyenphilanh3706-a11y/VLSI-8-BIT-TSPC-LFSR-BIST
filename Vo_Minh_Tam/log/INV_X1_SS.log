@@ -1,0 +1,7 @@
+==== INV_X1 SS: 3 vector, T = 0.5 ns, lay mau (k+1)T - 10 ps, STRICT (<=10% / >=90% VDD) ====
+  k kq    Y(mong/thuc)   mo ta
+  0 PASS  Y=1/1   A=0
+  1 PASS  Y=0/0   A=1
+  2 PASS  Y=1/1   A=0
+==== INV_X1 SS: PASS 3/3 vector dung ====
+     tre lon nhat 34.6 ps, cong suat TB 7.05 uW, nang luong/phep 0.0035 pJ

@@ -1,0 +1,20 @@
+==== XORTAP8 NN: 16 vector, T = 2 ns, lay mau (k+1)T - 20 ps, nguong VDD/2 ====
+  k kq    FB(mong/thuc)   mo ta
+  0 PASS  FB=0/0   Q0=0 Q5=0 Q6=0 Q7=0 
+  1 PASS  FB=1/1   Q0=1 Q5=0 Q6=0 Q7=0 
+  2 PASS  FB=1/1   Q0=0 Q5=1 Q6=0 Q7=0 
+  3 PASS  FB=0/0   Q0=1 Q5=1 Q6=0 Q7=0 
+  4 PASS  FB=1/1   Q0=0 Q5=0 Q6=1 Q7=0 
+  5 PASS  FB=0/0   Q0=1 Q5=0 Q6=1 Q7=0 
+  6 PASS  FB=0/0   Q0=0 Q5=1 Q6=1 Q7=0 
+  7 PASS  FB=1/1   Q0=1 Q5=1 Q6=1 Q7=0 
+  8 PASS  FB=1/1   Q0=0 Q5=0 Q6=0 Q7=1 
+  9 PASS  FB=0/0   Q0=1 Q5=0 Q6=0 Q7=1 
+ 10 PASS  FB=0/0   Q0=0 Q5=1 Q6=0 Q7=1 
+ 11 PASS  FB=1/1   Q0=1 Q5=1 Q6=0 Q7=1 
+ 12 PASS  FB=0/0   Q0=0 Q5=0 Q6=1 Q7=1 
+ 13 PASS  FB=1/1   Q0=1 Q5=0 Q6=1 Q7=1 
+ 14 PASS  FB=1/1   Q0=0 Q5=1 Q6=1 Q7=1 
+ 15 PASS  FB=0/0   Q0=1 Q5=1 Q6=1 Q7=1 
+==== XORTAP8 NN: PASS 16/16 vector dung ====
+     tre lon nhat 120.0 ps, cong suat TB 6.86 uW, nang luong/phep 0.0137 pJ
