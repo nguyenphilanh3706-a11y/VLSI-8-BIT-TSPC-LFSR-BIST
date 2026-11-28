@@ -7,3 +7,4 @@ DEFINE avTech /home/buet/cadence/ASSURA41/tools/assura/etc/avtech/avTech
 DEFINE TV3_CELLS ./TV3_CELLS
 DEFINE TV3_BLK ./TV3_BLK
 DEFINE TV3_OPT ./TV3_OPT
+DEFINE TV3_BLK6 ./TV3_BLK6

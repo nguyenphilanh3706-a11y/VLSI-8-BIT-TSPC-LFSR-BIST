@@ -155,16 +155,18 @@ Bảng 3.7. Layout các cell và khối của bản tối ưu
 | XOR2_X1 (bản nén) | 12 | 4,32 × 2,76 µm | 11,92 µm² | 0 lỗi | Match |
 | CFSR_FB_OPT | 42 | 11,85 × 8,37 µm (cả vòng nguồn) | 44,7 µm² cell | 0 lỗi | Match |
 
-Bảng 3.8. So sánh ba khối hồi tiếp đầy đủ (256 tổ hợp, sau layout)
+Bảng 3.8. So sánh các khối hồi tiếp đầy đủ (256 tổ hợp, sau layout)
 
 | Khối | Transistor | Diện tích cell | Trễ NN | Trễ SS | Trễ FF | Năng lượng NN |
 |---|---|---|---|---|---|---|
 | CFSR_FB_CMOS | 74 | 83,5 µm² | 259,5 ps | 367,8 ps | 202,1 ps | 0,0367 pJ |
 | CFSR_FB | 56 | 62,6 µm² | 251,9 ps | 356,6 ps | 196,7 ps | 0,0334 pJ |
 | CFSR_FB_OPT | 42 | 44,7 µm² | 220,6 ps | 316,2 ps | 169,9 ps | 0,0292 pJ |
+| CFSR_FB_6T3 | 50 | 56,6 µm² | 261,7 ps | 371,1 ps | 203,9 ps | 0,0321 pJ |
+| CFSR_FB_6T4 | 44 | 50,7 µm² | 291,7 ps | 416,0 ps | 227,0 ps | 0,0391 pJ |
 
 So với CFSR_FB, CFSR_FB_OPT giảm 25 % transistor, 29 % diện tích cell, 11 % trễ ở góc SS và 13 % năng lượng; tích
-diện tích × trễ × năng lượng giảm 46 % (so với bản CMOS: 63 %).
+diện tích × trễ × năng lượng giảm 46 % (so với bản CMOS: 63 %). Hai phương án dùng nhiều XOR 6T đặt và đi dây cùng cấu hình với CFSR_FB (mật độ lõi 0,6, DRC 0 lỗi, LVS Match, khung 17,59 × 14,47 µm và 16,39 × 14,47 µm). Sau layout CFSR_FB_6T3 chậm hơn CFSR_FB 4 % và ít hơn 4 % năng lượng; CFSR_FB_6T4 chậm hơn 16 % và tốn thêm 17 % năng lượng.
 
 Bảng 3.8b. Năm phương án khối hồi tiếp, gồm hai phương án dùng nhiều XOR 6T (256 tổ hợp, trước layout, ADE L)
 

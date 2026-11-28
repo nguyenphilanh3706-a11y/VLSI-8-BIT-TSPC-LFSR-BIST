@@ -332,4 +332,14 @@ Testbench: `tb/tb_XOR2_TG6_SW_cmp` (schematic TB_XOR2_TG6_SW_CMP), `tb/tb_XORTAP
 | CFSR_FB_6T4 | 44 | 192,2 ps | 274,7 ps | 150,0 ps | 0,0274 pJ |
 | CFSR_FB_OPT | 42 | 160,8 ps | 228,8 ps | 124,6 ps | 0,0223 pJ |
 
+Sau layout (Encounter, mật độ lõi 0,6 như CFSR_FB; DRC 0 lỗi, LVS Match; view av_extracted, ADE L, 256/256 vector ở cả ba góc;
+log `log/bien_the_post.log`, layout trong `cadence/TV3_BLK6` và `layout/gds/`):
+
+| Khối | Diện tích cell | Khung layout | Trễ NN | Trễ SS | Trễ FF | Năng lượng NN |
+|---|---|---|---|---|---|---|
+| CFSR_FB | 62,6 µm² | 271,9 µm² | 251,9 ps | 356,6 ps | 196,7 ps | 0,0334 pJ |
+| CFSR_FB_6T3 | 56,6 µm² | 17,59 × 14,47 = 254,5 µm² | 261,7 ps | 371,1 ps | 203,9 ps | 0,0321 pJ |
+| CFSR_FB_6T4 | 50,7 µm² | 16,39 × 14,47 = 237,2 µm² | 291,7 ps | 416,0 ps | 227,0 ps | 0,0391 pJ |
+| CFSR_FB_OPT | 44,7 µm² | 99,2 µm² (cấu hình P&R mới) | 220,6 ps | 316,2 ps | 169,9 ps | 0,0292 pJ |
+
 Nhận xét: CFSR_FB_OPT vẫn tốt nhất cả về số transistor, trễ và năng lượng. CFSR_FB_6T4 chậm nhất vì XOR cuối là cổng truyền lái tải ngõ ra.

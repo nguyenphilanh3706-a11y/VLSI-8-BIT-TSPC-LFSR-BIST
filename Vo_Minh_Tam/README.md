@@ -46,7 +46,7 @@ Công nghệ gpdk090, VDD 1,2 V, Spectre, Assura 4.1, Encounter. Chân nguồn t
 So với CFSR_FB, CFSR_FB_OPT giảm 25 % transistor, 29 % diện tích cell, 12 % trễ, 13 % năng lượng;
 khung layout cả vòng nguồn 99,2 µm² (CFSR_FB: 271,9 µm²; cùng cấu hình P&R mới: 123,8 µm²).
 So sánh đầy đủ: `KET_QUA_TV3.md` mục 10.
-Hai phương án dùng nhiều XOR 6T được giữ làm đối chứng (đo trước layout, ADE L, NN): CFSR_FB_6T3 (50T) 175,8 ps, 0,0235 pJ; CFSR_FB_6T4 (44T) 192,2 ps, 0,0274 pJ; so với CFSR_FB 174,2 ps, 0,0247 pJ và CFSR_FB_OPT 160,8 ps, 0,0223 pJ (`KET_QUA_TV3.md` mục 15.3).
+Hai phương án dùng nhiều XOR 6T được giữ làm đối chứng (đo trước layout, ADE L, NN): CFSR_FB_6T3 (50T) 175,8 ps, 0,0235 pJ; CFSR_FB_6T4 (44T) 192,2 ps, 0,0274 pJ; so với CFSR_FB 174,2 ps, 0,0247 pJ và CFSR_FB_OPT 160,8 ps, 0,0223 pJ (`KET_QUA_TV3.md` mục 15.3). Sau layout (NN): CFSR_FB_6T3 261,7 ps, 0,0321 pJ; CFSR_FB_6T4 291,7 ps, 0,0391 pJ.
 
 ## Thư mục
 

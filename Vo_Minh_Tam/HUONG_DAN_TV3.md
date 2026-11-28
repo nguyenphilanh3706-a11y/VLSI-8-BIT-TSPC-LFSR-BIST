@@ -94,6 +94,7 @@ Kết quả: `KET_QUA_TV3.md` mục "Test bằng ADE L"; ảnh `anh/ade_l/`, `an
 |---|---|
 | Layout + av_extracted 9 cell lá, gồm AOI21_X1, XNOR2_X1 (và FILL1/2/4/8 lấp chỗ trống) | `cadence/TV3_CELLS` |
 | Layout + av_extracted 6 khối (XORTAP8, ZERO7, CFSR_FB, CFSR_FB_OPT, bản CMOS) | `cadence/TV3_CELLS` (cell con và via: `cadence/TV3_BLK`) |
+| Layout + av_extracted 2 phương án đối chứng (CFSR_FB_6T3, CFSR_FB_6T4) | `cadence/TV3_CELLS` (cell con và via: `cadence/TV3_BLK6`), GDS trong `layout/gds/` |
 | XOR2_X1 bản nén 15 cột (so sánh với XOR2_X1 17 cột) | `cadence/TV3_OPT` |
 | GDS từng cell và từng khối (khối đã gộp cell lá) | `layout/gds/` |
 | Báo cáo DRC/LVS | `layout/assura/`, `layout/assura/cell_view/`, ảnh `anh/drc_lvs/` |

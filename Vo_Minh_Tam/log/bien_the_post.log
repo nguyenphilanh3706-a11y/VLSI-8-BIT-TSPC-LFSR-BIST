@@ -1,0 +1,43 @@
+TB_CONFIG TB_CFSR_FB_6T3/post: (("CFSR_FB_6T3" "TV3_CELLS")) -> av_extracted
+SES sevSession1
+  SO VECTOR DUNG = 256
+  tre lon nhat (ps) = 261.7121
+  cong suat TB (uW) = 16.06808
+  nang luong / phep (pJ) = 0.03213616
+TB_VIEW CFSR_FB_6T3 NN_post: 2 strip, anh /home/buet/TSPC_TV3/tb_ade/img/CFSR_FB_6T3_NN_post.png
+TB_CONFIG TB_CFSR_FB_6T3/post: (("CFSR_FB_6T3" "TV3_CELLS")) -> av_extracted
+SES sevSession2
+  SO VECTOR DUNG = 256
+  tre lon nhat (ps) = 371.1358
+  cong suat TB (uW) = 14.98312
+  nang luong / phep (pJ) = 0.02996624
+TB_VIEW CFSR_FB_6T3 SS_post: 2 strip, anh /home/buet/TSPC_TV3/tb_ade/img/CFSR_FB_6T3_SS_post.png
+TB_CONFIG TB_CFSR_FB_6T3/post: (("CFSR_FB_6T3" "TV3_CELLS")) -> av_extracted
+SES sevSession3
+  SO VECTOR DUNG = 256
+  tre lon nhat (ps) = 203.8641
+  cong suat TB (uW) = 17.54639
+  nang luong / phep (pJ) = 0.03509277
+TB_VIEW CFSR_FB_6T3 FF_post: 2 strip, anh /home/buet/TSPC_TV3/tb_ade/img/CFSR_FB_6T3_FF_post.png
+TB_CONFIG TB_CFSR_FB_6T4/post: (("CFSR_FB_6T4" "TV3_CELLS")) -> av_extracted
+SES sevSession4
+  SO VECTOR DUNG = 256
+  tre lon nhat (ps) = 291.69
+  cong suat TB (uW) = 19.53554
+  nang luong / phep (pJ) = 0.03907108
+TB_VIEW CFSR_FB_6T4 NN_post: 2 strip, anh /home/buet/TSPC_TV3/tb_ade/img/CFSR_FB_6T4_NN_post.png
+TB_CONFIG TB_CFSR_FB_6T4/post: (("CFSR_FB_6T4" "TV3_CELLS")) -> av_extracted
+SES sevSession5
+  SO VECTOR DUNG = 256
+  tre lon nhat (ps) = 415.9738
+  cong suat TB (uW) = 18.19549
+  nang luong / phep (pJ) = 0.03639099
+TB_VIEW CFSR_FB_6T4 SS_post: 2 strip, anh /home/buet/TSPC_TV3/tb_ade/img/CFSR_FB_6T4_SS_post.png
+TB_CONFIG TB_CFSR_FB_6T4/post: (("CFSR_FB_6T4" "TV3_CELLS")) -> av_extracted
+SES sevSession6
+  SO VECTOR DUNG = 256
+  tre lon nhat (ps) = 226.9942
+  cong suat TB (uW) = 21.23401
+  nang luong / phep (pJ) = 0.04246801
+TB_VIEW CFSR_FB_6T4 FF_post: 2 strip, anh /home/buet/TSPC_TV3/tb_ade/img/CFSR_FB_6T4_FF_post.png
+ALL_DONE
