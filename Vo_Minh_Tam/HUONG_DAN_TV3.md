@@ -73,33 +73,22 @@ OUT Y
 V <k> <đo trễ 0|1> <Y mong đợi> ; <mô tả>
 ```
 
-## 4. Chạy mô phỏng (trong VM, tại thư mục Vo_Minh_Tam)
+## 4. Chạy test (Virtuoso ADE L + ViVA)
 
-Một testbench cell:
-```
-cd cells/NOR3_X1 && spectre tb_NOR3_X1.scs -raw ../../out/nor3 +log ../../out/nor3.log
-cd ../.. && viva -datadir out/nor3 &
-```
-Testbench khối, so sánh XOR (bản NN/SS/FF) chạy giống vậy trong thư mục `tb`:
-```
-cd tb && spectre tb_CFSR_FB_NN.scs -raw ../out/cfsr_nn +log ../out/cfsr_nn.log
-```
-So Y ở cuối mỗi vector với bảng `.exp` cạnh testbench. Trễ: Calculator -> `delay`, ngưỡng 0,6 V;
-năng lượng mỗi phép = VDD x |dòng VVDD trung bình| x chu kỳ vector.
+Mọi test chạy trong Virtuoso, không dùng lệnh spectre ngoài: testbench là schematic `TB_<tên>` trong `TV3_CELLS`,
+mỗi testbench có state ADE L cho NN / SS / FF (trước layout) và view `post` + state `ade_<corner>_post` (sau layout).
 
-## 5. Mô phỏng bằng ADE L
+1. Chuẩn bị một lần: [HUONG_DAN_TEST.md](HUONG_DAN_TEST.md) mục 0 (chép `cadence/`, `tb/`, `cells/*/tb_*` vào `~/TSPC_TV3`).
+2. `cd ~/TSPC_TV3/cadence && virtuoso &`; CIW: `load("~/TSPC_TV3/tb_ade/tb_ade.il")`.
+3. Mở `TV3_CELLS / TB_<tên> / schematic` (hoặc view `post`), Launch > ADE L, Session > Load State > Cellview > `ade_NN`.
+4. Netlist and Run. Bảng Outputs: số vector đúng, trễ lớn nhất, công suất, năng lượng, từng vector (1 = đúng).
+   CIW in bảng từng vector (mong đợi / thực tế). ViVA: Results > Direct Plot.
 
-1. `cd cadence && virtuoso &`, thư viện `TV3_CELLS`.
-2. Mở `tb_<CELL>` view `schematic` có sẵn (so sánh XOR tải 8 cổng: `tb_XOR2_FO8`), bỏ qua phần còn lại của bước này.
-   Nếu tự tạo testbench mới: DUT, 4 INV_X1 tải trên Y, `analogLib/vdc` 1,2 V cho VDD, `vdc` 0 V cho GND,
-   `analogLib/vpulse` cho mỗi ngõ vào (v1 0, v2 1.2, tr = tf = 20p), `analogLib/gnd`. Check and Save.
-3. Launch -> ADE L. Setup -> Model Libraries: `/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs`, section `NN`.
-4. Analyses -> `tran`, `conservative`, stop: 1.5n (INV), 2n (cổng 2 ngõ vào), 4n (cổng 3 ngõ vào), 8n (tb_XOR2_FO8),
-   16n (XORTAP8), 128n (ZERO7), 256n (CFSR_FB).
-5. Outputs -> To Be Plotted -> chọn ngõ vào và Y trên schematic. Netlist and Run.
-6. Đo trễ: Calculator -> `delay`, ngưỡng 0,6 V cả hai tín hiệu. Session -> Save State để dùng lại.
+Cách đo và vì sao (tụ ký sinh, năng lượng, mức điện áp, dòng, trễ), từng bước ADE L: [HUONG_DAN_TEST.md](HUONG_DAN_TEST.md).
+Công thức vào/ra và cách test riêng từng cell / khối: thư mục [huong_dan/](huong_dan/).
+Kết quả: `KET_QUA_TV3.md` mục "Test bằng ADE L"; ảnh `anh/ade_l/`, `anh/viva_ade/`; log CIW `log/`.
 
-## 6. Layout, extracted và mô phỏng sau layout
+## 5. Layout, extracted và mô phỏng sau layout
 
 | Nội dung | Vị trí |
 |---|---|
@@ -115,15 +104,12 @@ Mở xem: `cd cadence && virtuoso &` (cần gpdk090 v4.6, sửa đường dẫn 
 Khuôn cell: cao 2,76 µm, bước cột 0,27 µm, ray GND (dưới) và VDD (trên) Metal1 rộng 0,24 µm, chân tín hiệu Metal1.
 Cell khác nhóm làm cùng khuôn này thì xếp liền hàng với cell TV3 được (dùng chung ray).
 
-Mô phỏng sau layout (trong VM, thư mục Vo_Minh_Tam):
-```
-cd layout/rcx && spectre tb_CFSR_FB_post_NN.scs -raw ../../out/cfsr_post +log ../../out/cfsr_post.log
-spectre tb_CFSR_FB_OPT_post_NN.scs -raw ../../out/cfsr_opt_post +log ../../out/cfsr_opt_post.log   # ban toi uu
-cd ../../tb && spectre tb_XOR2_TG6_fo8_NN.scs -raw ../out/tg6_fo8 +log ../out/tg6_fo8.log   # XOR tải 8 cổng, trước layout
-```
-Testbench sau layout dùng lại phần thân `tb/*.scs` và bảng `.exp` cũ, chỉ thay mạch DUT bằng `layout/rcx/<CELL>_rcx.scs`.
+Mô phỏng sau layout: trong ADE L mở view `post` của testbench (config: khối cần thử dùng view `av_extracted`,
+INV_X1 đệm/tải giữ schematic), Load State `ade_NN_post`, Run. Bản XOR2_X1 nén: `TB_XOR2_X1_OPT_CMP`, `TB_XOR2_X1_OPT_FO8`, view `post`.
+Vòng kín CFSR (khối sau layout + flip-flop mẫu): `TB_CFSR_LOOP`, view `post`, xem [huong_dan/CFSR_LOOP.md](huong_dan/CFSR_LOOP.md).
+Netlist RCX dạng Spectre trong `layout/rcx/` giữ để đối chiếu với view `av_extracted`.
 
-## 7. Thành viên khác dùng thư viện TV3
+## 6. Thành viên khác dùng thư viện TV3
 
 Thêm vào `cds.lib` của mình (thay `<repo>` bằng đường dẫn đã clone), cần cả ba dòng:
 ```
@@ -143,4 +129,4 @@ Schematic: Create -> Instance -> `TV3_CELLS`, view `symbol`. Layout: cùng thư 
 | Mạng XOR hồi tiếp | XORTAP8 | Q0, Q5, Q6, Q7, FB, VDD, GND |
 | CFSR | CFSR_FB_OPT (bản cũ: CFSR_FB) | Q0..Q7, FB, VDD, GND |
 
-Nối FB vào ngõ D của flip-flop Q0. Mô phỏng vòng kín mẫu: `cd tb && spectre tb_CFSR_loop_NN.scs -raw ../out/loop +log ../out/loop.log`.
+Nối FB vào ngõ D của flip-flop Q0. Mô phỏng vòng kín mẫu: testbench `TB_CFSR_LOOP` (view `post`) trong ADE L, xem [huong_dan/CFSR_LOOP.md](huong_dan/CFSR_LOOP.md).

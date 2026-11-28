@@ -225,5 +225,67 @@ không phải f_max.
 ## 13. Testbench schematic trong Virtuoso
 
 TV3_CELLS có `tb_<CELL>` cho 15 cell, khối và `tb_XOR2_FO8`. Mô phỏng NN từ schematic: mọi tổ hợp ngõ vào đều đúng
-(tới 256/256 với các khối CFSR). Schematic không chạy callback CDF nên mọi transistor giữ ad, as mặc định 0,0696 µm²;
-trễ đo từ các testbench này khác bảng trước layout và chỉ dùng để xem chức năng. Số liệu chính thức là bảng sau layout.
+(tới 256/256 với các khối CFSR). Các testbench `tb_<CELL>` này dùng nguồn vpulse, chỉ để xem chức năng.
+Bộ testbench ADE L đầy đủ (`TB_<tên>`, đúng kích thích và bảng mong đợi của `tb/`, `cells/`) và kết quả ở mục 14.
+Các MOS trong schematic đã chạy callback CDF (as/ad/ps/pd theo W) trước khi đo ở mục 14.
+
+## 14. Test bằng ADE L trong Virtuoso (114 lần chạy, đều PASS)
+
+Mỗi testbench là schematic `TB_<tên>` trong `TV3_CELLS`, chạy bằng ADE L (state `ade_<corner>`, sau layout `ade_<corner>_post` trên config view `post`
+dùng `av_extracted`). Số vector đúng, trễ, công suất, năng lượng là bảng Outputs của ADE; bảng từng vector trong log CIW (`log/<tên>_<corner>.log`).
+Ảnh ADE + ViVA: `anh/ade_l/`, ảnh ViVA: `anh/viva_ade/`. Cách test: `HUONG_DAN_TEST.md`, từng cell: `huong_dan/`.
+Trước khi chạy, MOS trong schematic đã chạy callback CDF gpdk090 (as/ad/ps/pd theo W), nên số ở đây khác số đo bằng netlist viết tay (mục 1 đến 13).
+Năng lượng = công suất trung bình nguồn VDD × chu kỳ vector, gồm cả tầng đệm và tải (giống nhau giữa các bản so sánh).
+
+### 14.1 Cell lá (tải FO4, 500 ps/vector, STRICT, trước layout)
+
+| Mạch | Vector đúng | Trễ NN | Trễ SS | Trễ FF | Năng lượng NN |
+|---|---|---|---|---|---|
+| INV_X1 | 3/3 | 26,4 ps | 34,6 ps | 22,1 ps | 0,0038 pJ |
+| NAND2_X1 | 9/9 | 33,3 ps | 44,1 ps | 27,7 ps | 0,0028 pJ |
+| NOR2_X1 | 9/9 | 32,8 ps | 43,5 ps | 26,8 ps | 0,0031 pJ |
+| NOR3_X1 | 9/9 | 39,1 ps | 51,8 ps | 31,9 ps | 0,0021 pJ |
+| AOI21_X1 | 9/9 | 31,9 ps | 43,6 ps | 25,7 ps | 0,0030 pJ |
+| XNOR2_X1 | 9/9 | 53,4 ps | 73,4 ps | 42,6 ps | 0,0079 pJ |
+| XOR2_X1 | 9/9 | 47,3 ps | 65,6 ps | 37,7 ps | 0,0078 pJ |
+| XOR2_TG | 9/9 | 46,5 ps | 63,2 ps | 37,8 ps | 0,0058 pJ |
+| XOR2_TG6 | 9/9 | 39,9 ps | 55,4 ps | 31,5 ps | 0,0033 pJ |
+
+### 14.2 So sánh XOR2 / XNOR2 (ngõ vào qua 2 INV đệm, 1 ns/vector)
+
+| Mạch | Tải | Trễ NN trước / sau layout | Trễ SS trước / sau | Trễ FF trước / sau | Năng lượng NN trước / sau |
+|---|---|---|---|---|---|
+| XOR2_X1 (CMOS 12T) | FO4 | 81,9 / 100,1 ps | 114,0 / 139,9 ps | 64,9 / 78,9 ps | 0,0108 / 0,0125 pJ |
+| XOR2_X1 (CMOS 12T) | FO8 | 100,2 / 118,3 ps | 139,5 / 165,4 ps | 79,5 / 93,5 ps | 0,0194 / 0,0213 pJ |
+| XOR2_TG (8T) | FO4 | 75,1 / 91,6 ps | 103,6 / 127,2 ps | 60,1 / 72,8 ps | 0,0113 / 0,0134 pJ |
+| XOR2_TG (8T) | FO8 | 99,4 / 116,0 ps | 137,0 / 160,7 ps | 79,7 / 92,5 ps | 0,0230 / 0,0253 pJ |
+| XOR2_TG6 (6T) | FO4 | 72,3 / 90,8 ps | 101,0 / 127,7 ps | 57,1 / 70,9 ps | 0,0099 / 0,0117 pJ |
+| XOR2_TG6 (6T) | FO8 | 101,8 / 115,2 ps | 141,5 / 159,9 ps | 81,1 / 91,9 ps | 0,0216 / 0,0241 pJ |
+| XNOR2_X1 (CMOS 12T) | FO4 | 84,0 / 100,8 ps | 116,7 / 140,9 ps | 66,6 / 79,4 ps | 0,0109 / 0,0124 pJ |
+| XNOR2_X1 (CMOS 12T) | FO8 | 101,8 / 119,0 ps | 141,6 / 166,4 ps | 80,9 / 94,0 ps | 0,0194 / 0,0211 pJ |
+| XOR2_X1_OPT (layout nén) | FO4 | - / 100,1 ps | - / 139,9 ps | - / 78,9 ps | - / 0,0123 pJ |
+| XOR2_X1_OPT (layout nén) | FO8 | - / 118,3 ps | - / 165,5 ps | - / 93,5 ps | - / 0,0210 pJ |
+
+Mọi lần chạy: 9/9 vector đúng. XOR2_X1_OPT chỉ có bản sau layout (schematic giống XOR2_X1).
+
+### 14.3 Khối hồi tiếp (trước / sau layout)
+
+| Khối | Vector | Trễ NN trước / sau | Trễ SS trước / sau | Trễ FF trước / sau | Năng lượng NN trước / sau |
+|---|---|---|---|---|---|
+| XORTAP8_CMOS | 16/16 | 128,6 / 174,8 ps | 180,5 / 247,1 ps | 101,1 / 136,5 ps | 0,0161 / 0,0213 pJ |
+| XORTAP8 | 16/16 | 120,0 / 171,4 ps | 169,5 / 244,1 ps | 93,5 / 132,6 ps | 0,0137 / 0,0186 pJ |
+| CFSR_FB_CMOS | 256/256 | 182,3 / 259,5 ps | 256,2 / 367,8 ps | 143,5 / 202,1 ps | 0,0271 / 0,0367 pJ |
+| CFSR_FB | 256/256 | 174,2 / 251,9 ps | 244,1 / 356,6 ps | 138,4 / 196,7 ps | 0,0247 / 0,0334 pJ |
+| CFSR_FB_OPT | 256/256 | 160,8 / 220,6 ps | 228,8 / 316,2 ps | 124,6 / 169,9 ps | 0,0223 / 0,0292 pJ |
+
+Sau layout, CFSR_FB_OPT nhanh nhất ở mọi corner (SS: 316,2 ps so với 356,6 ps của CFSR_FB và 367,8 ps của bản CMOS) và tốn ít năng lượng nhất.
+
+### 14.4 Vòng kín CFSR_loop (khối sau layout + flip-flop mẫu, 1 GHz, 258 chu kỳ)
+
+| Corner | Trạng thái đúng | Công suất TB (5 thanh ghi) |
+|---|---|---|
+| NN | 258/258 | 49,52 µW |
+| SS | 258/258 | 47,23 µW |
+| FF | 258/258 | 52,58 µW |
+
+L (LFSR thuần, bắt đầu 00) nằm yên ở 00; S (LFSR, bắt đầu 01) đi 255 trạng thái; C, B, P (ba bản CFSR) rời 00 ngay chu kỳ đầu và đi đủ 256 trạng thái.

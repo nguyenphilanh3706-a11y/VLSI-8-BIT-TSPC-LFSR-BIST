@@ -29,7 +29,7 @@ Công nghệ gpdk090, VDD 1,2 V, Spectre, Assura 4.1, Encounter. Chân nguồn t
 | Tuần 3: stick diagram | `anh/stick/` (vẽ từ layout) |
 | Tuần 3: layout, ảnh DRC 0 lỗi và LVS Match, diện tích | `anh/drc_lvs/`, `layout/assura/cell_view/`, `KET_QUA_TV3.md` mục 7 |
 | Tuần 4: phần Chương 3 | `BAO_CAO_CHUONG3_TV3.docx`, `BAO_CAO_CHUONG3_TV3.md` |
-| Cung cấp thư viện cổng cho nhóm | `cadence/`, cách dùng ở `HUONG_DAN_TV3.md` mục 7 |
+| Cung cấp thư viện cổng cho nhóm | `cadence/`, cách dùng ở `HUONG_DAN_TV3.md` mục 6 |
 
 ## Số liệu chính (sau layout, corner NN)
 
@@ -51,18 +51,24 @@ So sánh đầy đủ: `KET_QUA_TV3.md` mục 10.
 
 | Thư mục / file | Nội dung |
 |---|---|
-| `cells/` | netlist và testbench 9 cell lá |
+| `cells/` | netlist và testbench 9 cell lá (testbench chạy trong ADE L qua `TB_<CELL>`) |
 | `blocks/` | XORTAP8, ZERO7, CFSR_FB, CFSR_FB_OPT và bản đối chứng CMOS |
-| `tb/` | testbench khối, so sánh XOR/XNOR (FO4, FO8), bản NN/SS/FF |
+| `tb/` | testbench khối, so sánh XOR/XNOR (FO4, FO8), vòng kín; corner chọn trong ADE L |
 | `cadence/` | thư viện Virtuoso TV3_CELLS, TV3_BLK, TV3_OPT và `cds.lib` |
 | `layout/gds/` | GDS cell lá, cell lấp (FILL), khối; `*_OPT.gds` là bản tối ưu |
 | `layout/assura/` | báo cáo DRC/LVS khối; `cell_view/` là báo cáo của từng cellview trong thư viện |
 | `layout/cdl/` | netlist xuất từ schematic Virtuoso, dùng cho LVS |
-| `layout/rcx/` | netlist trích ký sinh và testbench sau layout |
+| `layout/rcx/` | netlist trích ký sinh (đối chiếu với view `av_extracted` dùng khi test sau layout) |
 | `layout/hinh/` | ảnh layout vẽ từ GDS |
 | `anh/` | ảnh chụp Virtuoso (schematic, dạng sóng, DRC/LVS) và stick diagram |
 | `KET_QUA_TV3.md` | bảng kết quả đầy đủ |
 | `HUONG_DAN_TV3.md` | mô tả cell, cách chạy testbench, ADE L, layout |
+| `HUONG_DAN_TEST.md` | cách test bằng ADE L + ViVA: chuẩn bị từ repo, tụ ký sinh, năng lượng, mức ra, dòng, trễ, từng bước ADE L |
+| `huong_dan/` | từng cell / khối: công thức vào-ra, bảng sự thật, cấu trúc, cách test (CELL_CO_BAN, XOR2, XORTAP8, ZERO7, CFSR_FB, CFSR_FB_OPT, CFSR_LOOP) |
+| `cadence/tb_ade.il` | hàm Virtuoso dựng testbench `TB_*`, phiên ADE L, chấm từng vector, vẽ ViVA |
+| `tb/pwl/` | dạng sóng vào (nguồn vpwlf) của các testbench `TB_*` |
+| `log/` | bảng từng vector (log CIW) của 114 lần chạy ADE L |
+| `anh/ade_l/`, `anh/viva_ade/` | ảnh ADE L (bảng Outputs) + ViVA, ảnh dạng sóng ViVA của từng lần chạy |
 | `BAO_CAO_CHUONG3_TV3.md`, `.docx` | phần Chương 3 của báo cáo |
 
 Thư viện Virtuoso trong `cadence/`: `TV3_CELLS` (cell lá và khối, đủ 4 view), `TV3_BLK` (layout cell con và via của khối, phải giữ kèm),
