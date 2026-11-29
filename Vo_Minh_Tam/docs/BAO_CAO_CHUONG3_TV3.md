@@ -74,7 +74,7 @@ Bảng 3.4. Mạng hồi tiếp XORTAP8 (16 tổ hợp, sau layout)
 ## 3.x.3 Cơ chế chống kẹt trạng thái 0 (CFSR)
 
 LFSR thuần không bao giờ đi vào trạng thái 00000000; nếu vì nhiễu hoặc khởi tạo sai mà rơi vào trạng thái này,
-FB = 0 và thanh ghi kẹt mãi. Theo Hình 15.19b [1], hồi tiếp được bổ sung một nhánh NOR của các bit Q0…Q6:
+FB = 0 và thanh ghi kẹt mãi. Theo Hình 15.19b (Weste & Harris, 2011), hồi tiếp được bổ sung một nhánh NOR của các bit Q0…Q6:
 
   FB = Q0 ⊕ Q5 ⊕ Q6 ⊕ Q7 ⊕ NOR(Q0, Q1, …, Q6).
 
@@ -118,13 +118,13 @@ Bảng 3.6. Kết quả layout
 | ZERO7 | 12,49 × 11,71 µm | 20,9 µm² cell | 0 lỗi | Match |
 | CFSR_FB | 18,79 × 14,47 µm | 62,6 µm² cell | 0 lỗi | Match |
 
-![Hình 3.1](layout/hinh/XOR2_TG6.png)
+![Hình 3.1](../layout/hinh/XOR2_TG6.png)
 Hình 3.1. Layout XOR2_TG6 (6 transistor).
 
-![Hình 3.2](layout/hinh/XOR2_X1.png)
+![Hình 3.2](../layout/hinh/XOR2_X1.png)
 Hình 3.2. Layout XOR2_X1 (CMOS 12 transistor).
 
-![Hình 3.3](layout/hinh/CFSR_FB.png)
+![Hình 3.3](../layout/hinh/CFSR_FB.png)
 Hình 3.3. Layout khối CFSR_FB sau đặt và đi dây.
 
 ## 3.x.5 Tối ưu khối hồi tiếp (CFSR_FB_OPT)
@@ -180,10 +180,10 @@ Bảng 3.8b. Năm phương án khối hồi tiếp, gồm hai phương án dùng
 
 Nhận xét: thay thêm XOR 6T không cải thiện khối. CFSR_FB_6T3 bớt 6 transistor, có trễ ngang CFSR_FB (+1 %) và ít hơn 5 % năng lượng; CFSR_FB_6T4 bớt 12 transistor nhưng chậm hơn 10 % và tốn thêm 11 % năng lượng vì XOR cuối là cổng truyền lái tải ngõ ra. Cả hai đều kém CFSR_FB_OPT (42 transistor, nhanh hơn CFSR_FB 8 %, ít hơn 10 % năng lượng), nên được giữ làm đối chứng.
 
-![Hình 3.4](layout/hinh/XOR2_X1_OPT.png)
+![Hình 3.4](../layout/hinh/XOR2_X1_OPT.png)
 Hình 3.4. Layout XOR2_X1 bản nén 15 cột (so với 17 cột ở Hình 3.2).
 
-![Hình 3.5](layout/hinh/CFSR_FB_OPT.png)
+![Hình 3.5](../layout/hinh/CFSR_FB_OPT.png)
 Hình 3.5. Layout khối CFSR_FB_OPT sau đặt và đi dây.
 
 ## 3.x.6 Kiểm chứng chức năng và công suất
@@ -206,16 +206,16 @@ Bảng 3.9. Trễ và công suất trung bình của cổng XOR2 sau layout
 Công suất là công suất trung bình lấy từ nguồn VDD của cả testbench (cổng, inverter đệm và tải) khi mỗi vector kéo dài
 1 ns. Tính cả bộ đệm vì cổng truyền lấy một phần dòng từ ngõ vào.
 
-![Hình 3.6](anh/schematic/XOR2_X1.png)
+![Hình 3.6](../anh/schematic/XOR2_X1.png)
 Hình 3.6. Sơ đồ nguyên lý XOR2_X1 (CMOS 12 transistor).
 
-![Hình 3.7](anh/schematic/XOR2_TG6.png)
+![Hình 3.7](../anh/schematic/XOR2_TG6.png)
 Hình 3.7. Sơ đồ nguyên lý XOR2_TG6 (cổng truyền 6 transistor).
 
-![Hình 3.8](anh/schematic/CFSR_FB_OPT.png)
+![Hình 3.8](../anh/schematic/CFSR_FB_OPT.png)
 Hình 3.8. Sơ đồ nguyên lý khối CFSR_FB_OPT.
 
-![Hình 3.9](anh/dang_song/XOR2_FO8.png)
+![Hình 3.9](../anh/dang_song/XOR2_FO8.png)
 Hình 3.9. Dạng sóng ba cổng XOR2 với tải 8 cổng.
 
 Cơ chế chống kẹt được kiểm trong vòng kín: khối hồi tiếp sau layout nối với tám flip-flop mẫu lý tưởng, xung nhịp 1 GHz
@@ -231,22 +231,22 @@ Bảng 3.10. Kết quả mô phỏng vòng kín
 | CFSR_FB | 00000000 | tự thoát, 256 trạng thái, về 00000000 ở chu kỳ 256 |
 | CFSR_FB_OPT | 00000000 | tự thoát, 256 trạng thái, về 00000000 ở chu kỳ 256 |
 
-![Hình 3.10](anh/dang_song/CFSR_loop.png)
+![Hình 3.10](../anh/dang_song/CFSR_loop.png)
 Hình 3.10. CFSR_FB_OPT tự thoát trạng thái toàn 0 (P0 đến P7); LFSR thuần vẫn ở mức 0 (L0, trục tính bằng µV).
 
 Hình 3.11 và Hình 3.12 là stick diagram của hai cổng XOR2, rút ra từ layout. Hình 3.13 và Hình 3.14 là ảnh chụp layout
 trong Virtuoso cùng kết quả Assura: số luật DRC vi phạm bằng 0 và LVS khớp với netlist xuất từ schematic.
 
-![Hình 3.11](anh/stick/XOR2_X1.png)
+![Hình 3.11](../anh/stick/XOR2_X1.png)
 Hình 3.11. Stick diagram XOR2_X1.
 
-![Hình 3.12](anh/stick/XOR2_TG6.png)
+![Hình 3.12](../anh/stick/XOR2_TG6.png)
 Hình 3.12. Stick diagram XOR2_TG6.
 
-![Hình 3.13](anh/drc_lvs/XOR2_TG6.png)
+![Hình 3.13](../anh/drc_lvs/XOR2_TG6.png)
 Hình 3.13. Kết quả DRC và LVS của XOR2_TG6.
 
-![Hình 3.14](anh/drc_lvs/CFSR_FB_OPT.png)
+![Hình 3.14](../anh/drc_lvs/CFSR_FB_OPT.png)
 Hình 3.14. Kết quả DRC và LVS của CFSR_FB_OPT.
 
 ## 3.x.7 Kết luận phần
@@ -260,5 +260,26 @@ Hướng tiếp theo: ghép CFSR_FB_OPT với flip-flop TSPC của TV2 thành TS
 
 ## Tài liệu tham khảo
 
-[1] N. H. E. Weste and D. M. Harris, *CMOS VLSI Design: A Circuits and Systems Perspective*, 4th ed. Boston, MA, USA:
-Addison-Wesley, 2011.
+Chang, Z., Ezerman, M. F., Ling, S., & Wang, H. (2016). *On binary de Bruijn sequences from LFSRs with arbitrary characteristic polynomials* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.1611.10088
+
+Li, N., & Dubrova, E. (2013). *Embedding of deterministic test data for in-field testing* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.1302.6454
+
+Nobach, H. (2024). *Pseudo-random generators using linear feedback shift registers with output extraction* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2404.12011
+
+Weste, N. H. E., & Harris, D. M. (2011). *CMOS VLSI design: A circuits and systems perspective* (4th ed.). Addison-Wesley.
+
+Zhu, Y., Chang, Z., Ezerman, M. F., & Wang, Q. (2020). *An efficiently generated family of binary de Bruijn sequences* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2003.09095
+
+Bảng dưới ghi đoạn lấy từ mỗi tài liệu và lý do lấy. Danh sách và giải thích chi tiết hơn ở docs/TAI_LIEU_THAM_KHAO.md.
+
+| Tài liệu, vị trí | Nội dung lấy | Vì sao lấy |
+|---|---|---|
+| Weste & Harris (2011), mục 15.6, Hình 15.19b, tr. 685 | LFSR n bit thành CFSR bằng cổng NOR n - 1 ngõ vào nối mọi bit trừ bit cuối; 0...01 sang 0...00, 0...00 sang 10...0. | Sơ đồ gốc của đề bài; ZERO7 và XOR cuối của CFSR_FB làm đúng việc này, vòng kín đi đủ 256 trạng thái. |
+| Weste & Harris (2011), mục 11.5.4, tr. 466 | LFSR n bit đi qua 2^n - 1 trạng thái rồi lặp lại. | Giải thích vì sao LFSR 8 bit thuần thiếu trạng thái 00000000. |
+| Weste & Harris (2011), mục 9.2.5, tr. 349-350 | Mạch nhiều XOR làm gọn được bằng cổng truyền; với logic chung, CMOS tĩnh thường tốt hơn. | Cơ sở so sánh XOR2_X1, XOR2_TG, XOR2_TG6 và chỉ dùng XOR 6T ở tầng đầu XORTAP8. |
+| Weste & Harris (2011), mục 2.5, tr. 87 | Transistor truyền bị sụt một ngưỡng khi truyền mức không thuận. | Lý do XOR cổng truyền không phục hồi mức về ray, nên tầng cuối giữ XOR CMOS. |
+| Weste & Harris (2011), mục 4.3, Hình 4.14, tr. 151; mục 5.2, Pt. 5.10, tr. 185 | Định nghĩa trễ FO4; công suất chuyển mạch P = α·C·VDD²·f. | Tải FO4 của testbench so sánh XOR; công thức năng lượng mỗi phép tính. |
+| Nobach (2024), mục 4, Hình 3 | Thêm một XOR và một NAND n - 1 ngõ vào thì LFSR có chu kỳ 2^n; trạng thái toàn 0 chèn giữa trạng thái chỉ có bit cuối bằng 1 và trạng thái chỉ có bit đầu bằng 1. | Xác nhận thứ tự trạng thái mà testbench vòng kín kiểm; tương ứng ZERO7 ghép từ NOR3, NAND2, NOR2. |
+| Chang và cộng sự (2016), mục I và III | Dãy de Bruijn bậc n có chu kỳ 2^n, mỗi bộ n bit xuất hiện đúng một lần; LFSR đa thức nguyên thủy chỉ có chu trình toàn 0 và một dãy m. | Dãy ra của CFSR 8 bit là dãy de Bruijn bậc 8, là tiêu chí kiểm của tb_CFSR_loop (258/258). |
+| Zhu và cộng sự (2020), mục 2 | Đổi trạng thái kế tiếp của hai trạng thái liên hợp thì hai chu trình nối thành một. | CFSR nối chu trình toàn 0 với dãy m tại cặp 00000001 và 00000000; lý do chỉ cần đảo FB ở hai trạng thái đó. |
+| Li & Dubrova (2013), mục I | Độ phủ lỗi chỉ bằng mẫu giả ngẫu nhiên có thể chỉ khoảng 65 %; hàm hồi tiếp nông hơn thì trễ nhỏ hơn. | Bối cảnh BIST của đề tài; cùng hướng với rút gọn CFSR_FB thành CFSR_FB_OPT. |

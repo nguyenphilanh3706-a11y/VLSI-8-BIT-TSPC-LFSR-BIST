@@ -22,14 +22,14 @@ Công nghệ gpdk090, VDD 1,2 V, Spectre, Assura 4.1, Encounter. Chân nguồn t
 | Việc trong kế hoạch | File bàn giao |
 |---|---|
 | Schematic, Symbol, Layout, Extracted của INV, NAND2, NOR2, XOR2 | `cadence/TV3_CELLS`: INV_X1, NAND2_X1, NOR2_X1, XOR2_X1, XOR2_TG, XOR2_TG6 |
-| XOR2 CMOS 12T và cổng truyền 6T/8T, chọn bản tối ưu | `KET_QUA_TV3.md` mục 1, 9, 11; chọn XOR2_TG6 cho tầng đầu, XOR CMOS/XNOR CMOS cho tầng lái ngõ D |
+| XOR2 CMOS 12T và cổng truyền 6T/8T, chọn bản tối ưu | `docs/KET_QUA_TV3.md` mục 1, 9, 11; chọn XOR2_TG6 cho tầng đầu, XOR CMOS/XNOR CMOS cho tầng lái ngõ D |
 | Mạch CFSR theo Hình 15.19b, hoạt động đúng | `cadence/TV3_CELLS`: CFSR_FB, CFSR_FB_OPT; `tb/tb_CFSR_loop_*.scs` |
 | Tuần 1: dạng sóng chứng minh bảng chân trị | `anh/dang_song/`; testbench schematic `tb_<CELL>` trong TV3_CELLS |
-| Tuần 2: trễ và công suất XOR2 tải 8 bit | `KET_QUA_TV3.md` mục 9, 11; `tb_XOR2_FO8` |
+| Tuần 2: trễ và công suất XOR2 tải 8 bit | `docs/KET_QUA_TV3.md` mục 9, 11; `tb_XOR2_FO8` |
 | Tuần 3: stick diagram | `anh/stick/` (vẽ từ layout) |
-| Tuần 3: layout, ảnh DRC 0 lỗi và LVS Match, diện tích | `anh/drc_lvs/`, `layout/assura/cell_view/`, `KET_QUA_TV3.md` mục 7 |
-| Tuần 4: phần Chương 3 | `BAO_CAO_CHUONG3_TV3.docx`, `BAO_CAO_CHUONG3_TV3.md` |
-| Cung cấp thư viện cổng cho nhóm | `cadence/`, cách dùng ở `HUONG_DAN_TV3.md` mục 6 |
+| Tuần 3: layout, ảnh DRC 0 lỗi và LVS Match, diện tích | `anh/drc_lvs/`, `layout/assura/cell_view/`, `docs/KET_QUA_TV3.md` mục 7 |
+| Tuần 4: phần Chương 3 | `docs/BAO_CAO_CHUONG3_TV3.docx`, `docs/BAO_CAO_CHUONG3_TV3.md` |
+| Cung cấp thư viện cổng cho nhóm | `cadence/`, cách dùng ở `docs/HUONG_DAN_TV3.md` mục 6 |
 
 ## Số liệu chính (sau layout, corner NN, đo bằng ADE L, khối cần thử dùng view av_extracted)
 
@@ -45,8 +45,8 @@ Công nghệ gpdk090, VDD 1,2 V, Spectre, Assura 4.1, Encounter. Chân nguồn t
 
 So với CFSR_FB, CFSR_FB_OPT giảm 25 % transistor, 29 % diện tích cell, 12 % trễ, 13 % năng lượng;
 khung layout cả vòng nguồn 99,2 µm² (CFSR_FB: 271,9 µm²; cùng cấu hình P&R mới: 123,8 µm²).
-So sánh đầy đủ: `KET_QUA_TV3.md` mục 10.
-Hai phương án dùng nhiều XOR 6T được giữ làm đối chứng (đo trước layout, ADE L, NN): CFSR_FB_6T3 (50T) 175,8 ps, 0,0235 pJ; CFSR_FB_6T4 (44T) 192,2 ps, 0,0274 pJ; so với CFSR_FB 174,2 ps, 0,0247 pJ và CFSR_FB_OPT 160,8 ps, 0,0223 pJ (`KET_QUA_TV3.md` mục 15.3). Sau layout (NN): CFSR_FB_6T3 261,7 ps, 0,0321 pJ; CFSR_FB_6T4 291,7 ps, 0,0391 pJ.
+So sánh đầy đủ: `docs/KET_QUA_TV3.md` mục 10.
+Hai phương án dùng nhiều XOR 6T được giữ làm đối chứng (đo trước layout, ADE L, NN): CFSR_FB_6T3 (50T) 175,8 ps, 0,0235 pJ; CFSR_FB_6T4 (44T) 192,2 ps, 0,0274 pJ; so với CFSR_FB 174,2 ps, 0,0247 pJ và CFSR_FB_OPT 160,8 ps, 0,0223 pJ (`docs/KET_QUA_TV3.md` mục 15.3). Sau layout (NN): CFSR_FB_6T3 261,7 ps, 0,0321 pJ; CFSR_FB_6T4 291,7 ps, 0,0391 pJ.
 
 ## Thư mục
 
@@ -62,15 +62,16 @@ Hai phương án dùng nhiều XOR 6T được giữ làm đối chứng (đo tr
 | `layout/rcx/` | netlist trích ký sinh (đối chiếu với view `av_extracted` dùng khi test sau layout) |
 | `layout/hinh/` | ảnh layout vẽ từ GDS |
 | `anh/` | ảnh chụp Virtuoso (schematic, dạng sóng, DRC/LVS) và stick diagram |
-| `KET_QUA_TV3.md` | bảng kết quả đầy đủ |
-| `HUONG_DAN_TV3.md` | mô tả cell, cách chạy testbench, ADE L, layout |
-| `HUONG_DAN_TEST.md` | cách test bằng ADE L + ViVA: chuẩn bị từ repo, tụ ký sinh, năng lượng, mức ra, dòng, trễ, từng bước ADE L |
-| `huong_dan/` | từng cell / khối: công thức vào-ra, bảng sự thật, cấu trúc, cách test (CELL_CO_BAN, XOR2, XORTAP8, ZERO7, CFSR_FB, CFSR_FB_OPT, CFSR_LOOP) |
+| `docs/KET_QUA_TV3.md` | bảng kết quả đầy đủ |
+| `docs/HUONG_DAN_TV3.md` | mô tả cell, cách chạy testbench, ADE L, layout |
+| `docs/HUONG_DAN_TEST.md` | cách test bằng ADE L + ViVA: chuẩn bị từ repo, tụ ký sinh, năng lượng, mức ra, dòng, trễ, từng bước ADE L |
+| `docs/huong_dan/` | từng cell / khối: công thức vào-ra, bảng sự thật, cấu trúc, cách test (CELL_CO_BAN, XOR2, XORTAP8, ZERO7, CFSR_FB, CFSR_FB_OPT, CFSR_LOOP) |
 | `cadence/tb_ade.il` | hàm Virtuoso dựng testbench `TB_*`, phiên ADE L, chấm từng vector, vẽ ViVA |
 | `tb/pwl/` | dạng sóng vào (nguồn vpwlf) của các testbench `TB_*` |
 | `log/` | bảng từng vector (log CIW) của 114 lần chạy ADE L |
 | `anh/ade_l/`, `anh/viva_ade/` | ảnh ADE L (bảng Outputs) + ViVA, ảnh dạng sóng ViVA của từng lần chạy |
-| `BAO_CAO_CHUONG3_TV3.md`, `.docx` | phần Chương 3 của báo cáo |
+| `docs/BAO_CAO_CHUONG3_TV3.md`, `.docx` | phần Chương 3 của báo cáo |
+| `docs/TAI_LIEU_THAM_KHAO.md` | sách và bài báo tham khảo (chuẩn APA), đoạn lấy từ mỗi tài liệu và lý do |
 
 Thư viện Virtuoso trong `cadence/`: `TV3_CELLS` (cell lá và khối, đủ 4 view), `TV3_BLK` (layout cell con và via của khối, phải giữ kèm),
 `TV3_OPT` (XOR2_X1 bản nén). Mở: `cd cadence && virtuoso &` (cần cài sẵn gpdk090 v4.6).

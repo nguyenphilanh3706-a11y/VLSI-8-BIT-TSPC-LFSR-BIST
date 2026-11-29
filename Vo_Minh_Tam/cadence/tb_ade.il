@@ -1,6 +1,6 @@
 ;; tb_ade.il -- testbench TV3 trong Virtuoso: schematic TB_<TEN> (lib TV3_CELLS) dung tu tb_<ten>.scs,
 ;; nguon vpwlf / vpulse / vdc (analogLib); phien ADE L chay va do; ViVA ve dang song.
-;; Nap trong CIW: load("<thu muc tb_ade>/tb_ade.il")  (huong dan: Vo_Minh_Tam/HUONG_DAN_TEST.md)
+;; Nap trong CIW: load("<thu muc tb_ade>/tb_ade.il")  (huong dan: Vo_Minh_Tam/docs/HUONG_DAN_TEST.md)
 ;;   tbBuild("CFSR_FB")                  -> schematic TV3_CELLS/TB_CFSR_FB
 ;;   tbAde("CFSR_FB" "NN")               -> phien ADE L truoc layout, state ade_NN
 ;;   tbAde("CFSR_FB" "NN" ?post t)       -> sau layout: config view "post", khoi can thu dung view av_extracted
