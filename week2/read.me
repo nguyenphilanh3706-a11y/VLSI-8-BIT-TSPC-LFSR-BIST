@@ -1,0 +1,72 @@
+# 8-Bit TSPC LFSR-Based BIST System (90nm CMOS)
+
+Thiết kế, tích hợp và kiểm chứng hệ thống **Built-In Self-Test (BIST) 8-bit** sử dụng mạch tuần tự tốc độ cao **TSPC (True Single-Phase Clock)** trên công nghệ **gpdk090 (90nm CMOS)** bằng phần mềm **Cadence Virtuoso (Spectre)**.
+
+---
+
+## 1. Kiến trúc hệ thống (Top-Level BIST)
+
+Hệ thống `TOP_Level_BIST` tích hợp 3 khối chính:
+- **TPG (`TSPC_LFSR_8bit`):** Bộ tạo mẫu kiểm tra giả ngẫu nhiên 8-bit sử dụng TSPC Flip-Flop.
+- **CUT (`CUT_RCA_4bit`):** Mạch cần kiểm tra (4-bit Ripple Carry Adder) có tích hợp chân bơm lỗi phần cứng `FAULT_SA0` và `FAULT_SA1_b`.
+- **ORA (`BILBO_8BIT`):** Bộ nén chữ ký 8-bit (MISR/BILBO) xuất ra mã chữ ký `SIG0`–`SIG7` để đối chiếu với Golden Signature.
+
+| Symbol `TOP_Level_BIST` | Schematic `TOP_Level_BIST` |
+| :---: | :---: |
+| ![Top-Level Symbol](results/01_top_level_symbol.jpg) | ![Top-Level Schematic](results/02_top_level_schematic.jpg) |
+
+### Mạch kiểm thử (`TB_TOP_Level_BIST`)
+![Testbench Schematic](results/03_testbench_schematic.jpg)
+
+---
+
+## 2. Kết quả mô phỏng & Kiểm chứng
+
+### 2.1. Kiểm chứng chức năng (PASS) & Bơm lỗi (FAIL - SA0)
+- **Điều kiện chuẩn (TT):** $V_{DD} = 1.2\ \text{V}$, $T = 27^\circ\text{C}$, $f_{CLK} = 500\ \text{MHz}$ ($T_{clk} = 2\ \text{ns}$).
+- **Trạng thái PASS (Không lỗi):** Tại mốc $t \approx 200\ \text{ns}$, hệ thống tạo ra **Golden Signature** (`SIG7..SIG0`) = **`00100011` (`0x23`)**.
+- **Trạng thái FAIL (Bơm lỗi `FAULT_SA0 = 1`):** Chữ ký đầu ra thay đổi thành **`01100001` (`0x61`)**, khác biệt rõ rệt so với Golden Signature $\rightarrow$ Hệ thống BIST phát hiện lỗi thành công.
+
+| Trạng thái PASS (`0x23`) | Trạng thái FAIL - SA0 (`0x61`) |
+| :---: | :---: |
+| ![Waveform PASS](results/04_waveform_PASS_TT.jpg) | ![Waveform FAIL SA0](results/05_waveform_FAIL_SA0.jpg) |
+
+---
+
+### 2.2. Khảo sát tần số hoạt động cực đại ($f_{max}$)
+Ở mức **Schematic (Pre-layout)** tại góc TT ($1.2\ \text{V}$, $27^\circ\text{C}$), hệ thống đạt giới hạn ổn định tại chu kỳ xung nhịp $T_{clk} = 150\ \text{ps}$ (**$f_{max} \approx 6.67\ \text{GHz}$**), vượt xa yêu cầu vận hành $500\ \text{MHz}$. Cả 8 đường `SIG0`–`SIG7` đều đạt đủ biên độ `0 V` – `1.2 V` không bị sụt áp hay nhiễu gai.
+
+![fmax 6.67GHz](results/07_fmax_150p_6.67GHz.jpg)
+
+---
+
+### 2.3. Mô phỏng các góc PVT (Process – Voltage – Temperature)
+Hệ thống được kiểm chứng ở tần số $500\ \text{MHz}$ trên cả 3 góc **TT**, **FF (Best-Case)** và **SS (Worst-Case)**:
+
+| Góc PVT | Process (`gpdk090`) | $V_{DD}$ | Nhiệt độ ($T$) | Golden Signature (`SIG7..0`) | Công suất $P_{avg}$ | Trạng thái |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **TT (Typical)** | `NN` | `1.20 V` | `27 °C` | `00100011` (`0x23`) | **146.2 µW** | **PASS** |
+| **FF (Best-Case)** | `FF` | `1.32 V` | `-27 °C` | `00100011` (`0x23`) | **136.4 µW** | **PASS** |
+| **SS (Worst-Case)** | `SS` | `1.08 V` | `120 °C` | `00100011` (`0x23`) | **84.4 µW** | **PASS** |
+
+**Nhận xét:**
+- Cả 3 góc PVT đều giữ nguyên mã chữ ký **Golden Signature `0x23`**, đảm bảo không xảy ra lỗi timing ngay cả tại góc chậm nhất (**SS**, $120^\circ\text{C}$, $1.08\ \text{V}$).
+- Công suất tiêu thụ góc **SS** giảm mạnh xuống $84.4\ \mu\text{W}$ do công suất động tỷ lệ với bình phương điện áp nguồn ($P_{dyn} \propto V_{DD}^2$).
+
+#### Chi tiết dạng sóng và công suất các góc PVT
+| Góc | Dạng sóng (`SIG0`–`SIG7`) | Công suất trung bình ($P_{avg}$) |
+| :---: | :---: | :---: |
+| **TT** | *(Xem mục 2.1)* | ![Power TT](results/06_power_TT_146.2uW.jpg) |
+| **FF** | ![PVT FF Waveform](results/08_pvt_FF_waveform.jpg) | ![Power FF](results/09_pvt_FF_power_136.4uW.jpg) |
+| **SS** | ![PVT SS Waveform](results/10_pvt_SS_waveform.jpg) | ![Power SS](results/11_pvt_SS_power_84.4uW.png) |
+
+---
+
+## 3. Hướng dẫn mở lại thư viện Cadence
+
+Thư viện thiết kế đã được nén sạch file khóa (`.cdslck`) và lưu tại `cadence/TSPC_BIST_Lib.tar.gz`.
+
+1. Chép file `TSPC_BIST_Lib.tar.gz` vào thư mục làm việc Cadence trên máy Linux.
+2. Giải nén bằng lệnh:
+   ```bash
+   tar -xzvf TSPC_BIST_Lib.tar.gz
