@@ -384,3 +384,14 @@ NOR3_LP và AOI21_LP đứng riêng chậm hơn bản 0,48 µm vì pMOS nhỏ h�
 gian, còn AOI21 nhỏ hơn thì tải lên hai NOR3 phía trước nhỏ hơn; quét kích thước (mục 16.1) cho thấy
 cỡ 0,36 µm cho tích năng lượng × trễ nhỏ nhất. Testbench: TB_NOR3_LP, TB_AOI21_LP, TB_XNOR2_TG,
 TB_XNOR2_TG_CMP (netlist `cells/<CELL>/tb_<CELL>.scs`, `tb/tb_XNOR2_TG_cmp.scs`).
+
+### 16.4 Thử tối ưu thêm (netlist Spectre cùng testbench, không đổi thiết kế)
+
+| Phép thử | Kết quả (NN) | Kết luận |
+|---|---|---|
+| Tách cỡ từng nhánh: nMOS/pMOS chân B của AOI21, nMOS/pMOS cổng truyền, cổng đảo dữ liệu và cổng đảo chọn của XNOR2_TG, pMOS NOR3 0,30 và 0,42 µm, pMOS AOI21 0,30 µm (15 biến thể) | 136,4 đến 147,0 ps so với 138,8 ps; tốt nhất (nMOS cổng truyền 0,24 µm) nhanh hơn 1,7 % | Mọi thay đổi nằm trong khoảng ±2 ps quanh bản đã chọn, trễ sườn lên và sườn xuống đã cân bằng (136 / 137 ps); không đáng làm lại layout |
+| Hình dạng khối khi đặt và đi dây: 3 hàng (tỷ lệ 1,0) và 1 hàng (tỷ lệ 0,5; 0,3; 0,15 đều ra 1 hàng) | 3 hàng 11,25 × 8,37 = 94,2 µm²: 204,0 ps (SS 290,8 ps); 1 hàng 19,65 × 5,61 = 110,2 µm²: 213,5 ps (SS 305,1 ps) | Giữ 3 hàng: nhỏ hơn và nhanh hơn; cả hai DRC 0 lỗi, LVS Match |
+
+Mức tăng trễ sau layout (138 lên 204 ps) gồm ký sinh bên trong cell (cell XNOR2_X1 riêng lẻ đã tăng khoảng 20 %) và dây giữa
+các cell và chân vào. Muốn giảm tiếp phải làm layout thủ công cả khối (dùng chung vùng khuếch tán, bỏ vòng nguồn của P&R)
+hoặc đổi kiến trúc vòng hồi tiếp (tính trước FB), việc này cần ghép với flip-flop của TV2.
