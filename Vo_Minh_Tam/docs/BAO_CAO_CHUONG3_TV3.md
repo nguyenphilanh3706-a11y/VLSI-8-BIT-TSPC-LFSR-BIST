@@ -186,6 +186,24 @@ Hình 3.4. Layout XOR2_X1 bản nén 15 cột (so với 17 cột ở Hình 3.2).
 ![Hình 3.5](../layout/hinh/CFSR_FB_OPT.png)
 Hình 3.5. Layout khối CFSR_FB_OPT sau đặt và đi dây.
 
+Bản CFSR_FB_OPT2 (38 transistor) tối ưu tiếp CFSR_FB_OPT ở mức schematic rồi mới làm layout. Tầng XNOR CMOS 12T ở ngõ
+ra được thay bằng XNOR cổng truyền 8T (XNOR2_TG), trong đó x2 = Q6 ⊕ Q7 đến sớm làm tín hiệu chọn, còn ngõ ra AOI21 đến
+muộn chỉ đi qua một cổng truyền; AOI21 và hai NOR3 dùng pMOS 0,36 µm. Kích thước được chọn bằng quét từng cổng ở NN và
+SS theo tích năng lượng × trễ (Bảng 3.8c, Hình 3.5b).
+
+Bảng 3.8c. CFSR_FB_OPT2 so với CFSR_FB_OPT (256 tổ hợp, ADE L, trước / sau layout)
+
+| Khối | Transistor | Diện tích cell | Khung layout | Trễ NN | Trễ SS | Trễ FF | Năng lượng NN |
+|---|---|---|---|---|---|---|---|
+| CFSR_FB_OPT | 42 | 44,7 µm² | 99,2 µm² | 160,8 / 220,6 ps | 228,8 / 316,2 ps | 124,6 / 169,9 ps | 0,0223 / 0,0292 pJ |
+| CFSR_FB_OPT2 | 38 | 41,7 µm² | 94,2 µm² | 138,0 / 203,8 ps | 195,3 / 290,5 ps | 107,8 / 157,5 ps | 0,0208 / 0,0285 pJ |
+
+Sau layout, CFSR_FB_OPT2 nhanh hơn CFSR_FB_OPT 8 % ở góc SS, ít hơn 2 % năng lượng, ít hơn 4 transistor và nhỏ hơn
+5 % diện tích khung; DRC 0 lỗi, LVS Match.
+
+![Hình 3.5b](../layout/hinh/CFSR_FB_OPT2.png)
+Hình 3.5b. Layout khối CFSR_FB_OPT2 sau đặt và đi dây.
+
 ## 3.x.6 Kiểm chứng chức năng và công suất
 
 Sơ đồ nguyên lý của hai cổng XOR được so sánh và của khối hồi tiếp tối ưu được cho ở Hình 3.6, Hình 3.7 và Hình 3.8.
@@ -255,8 +273,8 @@ Phần TV3 đã xây dựng thư viện cổng INV, NAND2, NOR2, NOR3, AOI21, XN
 với đủ schematic, symbol, layout và view trích ký sinh; mọi cell và khối đạt DRC 0 lỗi, LVS khớp. So với bản dùng toàn
 cổng CMOS, khối CFSR_FB giảm 24 % transistor và 25 % diện tích, nhanh hơn 3 % và tốn ít hơn 9 % năng lượng. Bản tối ưu
 CFSR_FB_OPT rút gọn hàm hồi tiếp bằng quan hệ loại trừ giữa các số hạng, giảm tiếp 25 % transistor, 29 % diện tích cell,
-12 % trễ và 13 % năng lượng so với CFSR_FB, đồng thời vẫn bảo đảm thanh ghi không kẹt ở trạng thái toàn 0.
-Hướng tiếp theo: ghép CFSR_FB_OPT với flip-flop TSPC của TV2 thành TSPC_LFSR_8bit và đo trễ trên đường hồi tiếp thực tế.
+12 % trễ và 13 % năng lượng so với CFSR_FB, đồng thời vẫn bảo đảm thanh ghi không kẹt ở trạng thái toàn 0. Bản CFSR_FB_OPT2 thay tầng XNOR CMOS ở ngõ ra bằng XNOR cổng truyền 8T, còn 38 transistor, nhanh hơn CFSR_FB_OPT 8 % ở góc SS sau layout, ít hơn 2 % năng lượng và nhỏ hơn 5 % diện tích khung.
+Hướng tiếp theo: ghép CFSR_FB_OPT2 với flip-flop TSPC của TV2 thành TSPC_LFSR_8bit và đo trễ trên đường hồi tiếp thực tế.
 
 ## Tài liệu tham khảo
 

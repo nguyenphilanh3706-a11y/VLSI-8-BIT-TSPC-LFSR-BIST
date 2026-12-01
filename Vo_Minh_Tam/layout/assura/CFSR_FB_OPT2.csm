@@ -1,0 +1,9 @@
+Schematic           | Layout                              | Status
+-------------------------------------------------------------------------------
+XOR2_TG6            | XOR2_TG6                            | matched         
+NOR3_LP             | NOR3_LP                             | matched         
+AOI21_LP            | AOI21_LP                            | matched         
+XNOR2_TG            | XNOR2_TG                            | matched         
+CFSR_FB_OPT2        | CFSR_FB_OPT2                        | matched         
+
+Schematic and Layout Match

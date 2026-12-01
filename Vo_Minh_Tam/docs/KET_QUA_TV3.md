@@ -343,3 +343,44 @@ log `log/bien_the_post.log`, layout trong `cadence/TV3_BLK6` và `layout/gds/`):
 | CFSR_FB_OPT | 44,7 µm² | 99,2 µm² (cấu hình P&R mới) | 220,6 ps | 316,2 ps | 169,9 ps | 0,0292 pJ |
 
 Nhận xét: CFSR_FB_OPT vẫn tốt nhất cả về số transistor, trễ và năng lượng. CFSR_FB_6T4 chậm nhất vì XOR cuối là cổng truyền lái tải ngõ ra.
+
+## 16. CFSR_FB_OPT2: tối ưu tiếp CFSR_FB_OPT (38T)
+
+Cùng hàm FB với CFSR_FB_OPT, kiểm đủ 256/256 tổ hợp ở NN, SS, FF, trước và sau layout (ADE L, cùng testbench và tải 4 INV_X1).
+
+### 16.1 Thay đổi so với CFSR_FB_OPT
+
+| Vị trí | CFSR_FB_OPT | CFSR_FB_OPT2 | Lý do |
+|---|---|---|---|
+| Tầng cuối | XNOR2_X1, CMOS 12T | XNOR2_TG, 8T: x2 = Q6 ^ Q7 (đến sớm) làm tín hiệu chọn, ngõ ra AOI21 (đến muộn) chỉ qua một cổng truyền | Tín hiệu muộn không còn đi qua cổng đảo và hai MOS nối tiếp của XNOR CMOS; ngõ ra AOI21 vẫn là cổng tĩnh nên mức logic được phục hồi trước cổng truyền |
+| AOI21 | AOI21_X1, pMOS 0,48 µm | AOI21_LP, pMOS 0,36 µm | Tải lên NOR3 nhỏ hơn, trễ khối nhỏ hơn bản 0,48 µm |
+| NOR3 (hai cổng) | NOR3_X1, pMOS 0,48 µm | NOR3_LP, pMOS 0,36 µm | Không nằm trên đường tới hạn; tải lên Q0..Q6 và năng lượng nhỏ hơn |
+| XOR 6T (hai cổng) | XOR2_TG6 | giữ nguyên | Tăng cỡ đều làm trễ tăng |
+
+Cách chọn: quét kích thước từng cổng và hai dạng tầng cuối bằng netlist Spectre (cùng testbench), giữ phương án có tích
+năng lượng × trễ nhỏ nhất ở NN và SS; bản 36T (XNOR 6T cho x2 và XOR 6T ở tầng cuối) tốn ít hơn khoảng 3 % năng lượng
+nhưng chậm hơn khoảng 4 % và có hai lớp cổng truyền nối tiếp ở ngõ ra nên không chọn. Số cuối cùng đo lại trong ADE L.
+
+### 16.2 Kết quả ADE L
+
+| Khối | Transistor | Tổng W | Diện tích cell | Khung layout | Trễ NN trước / sau | Trễ SS trước / sau | Trễ FF trước / sau | Năng lượng NN trước / sau |
+|---|---|---|---|---|---|---|---|---|
+| CFSR_FB_OPT | 42 | 12,12 µm | 44,7 µm² | 11,85 × 8,37 = 99,2 µm² | 160,8 / 220,6 ps | 228,8 / 316,2 ps | 124,6 / 169,9 ps | 0,0223 / 0,0292 pJ |
+| CFSR_FB_OPT2 | 38 | 8,88 µm | 41,7 µm² | 11,25 × 8,37 = 94,2 µm² | 138,0 / 203,8 ps | 195,3 / 290,5 ps | 107,8 / 157,5 ps | 0,0208 / 0,0285 pJ |
+
+Năng lượng SS trước layout 0,0190 pJ, FF 0,0234 pJ. Layout: Encounter (UTIL 0,9, MARG 1,4, vòng nguồn 0,3 µm như CFSR_FB_OPT),
+DRC 0 lỗi, LVS Match, view av_extracted 196 điện trở và 201 tụ. Ba cell mới XNOR2_TG, NOR3_LP, AOI21_LP: DRC 0 lỗi, LVS Match.
+
+### 16.3 Cell mới (ADE L, trước layout, đều 9/9 vector)
+
+| Cell | Trễ NN | Trễ SS | Trễ FF | Năng lượng NN | Cell cũ cùng chức năng (NN) |
+|---|---|---|---|---|---|
+| NOR3_LP (tải FO4) | 46,1 ps | 65,2 ps | 36,3 ps | 0,0020 pJ | NOR3_X1: 39,1 ps, 0,0021 pJ |
+| AOI21_LP (tải FO4) | 39,3 ps | 54,1 ps | 31,5 ps | 0,0030 pJ | AOI21_X1: 31,9 ps, 0,0030 pJ |
+| XNOR2_TG (tải FO4) | 43,7 ps | 59,7 ps | 35,3 ps | 0,0054 pJ | XNOR2_X1: 53,4 ps, 0,0079 pJ |
+| XNOR2_TG so sánh (ngõ vào qua 2 INV đệm) | 70,7 ps | 98,0 ps | 56,3 ps | 0,0102 pJ | XNOR2_X1: 84,0 ps, 0,0109 pJ |
+
+NOR3_LP và AOI21_LP đứng riêng chậm hơn bản 0,48 µm vì pMOS nhỏ hơn. Trong CFSR_FB_OPT2, NOR3 nằm ở nhánh còn dư thời
+gian, còn AOI21 nhỏ hơn thì tải lên hai NOR3 phía trước nhỏ hơn; quét kích thước (mục 16.1) cho thấy
+cỡ 0,36 µm cho tích năng lượng × trễ nhỏ nhất. Testbench: TB_NOR3_LP, TB_AOI21_LP, TB_XNOR2_TG,
+TB_XNOR2_TG_CMP (netlist `cells/<CELL>/tb_<CELL>.scs`, `tb/tb_XNOR2_TG_cmp.scs`).
