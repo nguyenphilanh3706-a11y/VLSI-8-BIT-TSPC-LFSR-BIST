@@ -12,6 +12,7 @@ Công nghệ gpdk090, VDD 1,2 V, Spectre, Assura 4.1, Encounter. Chân nguồn t
 | Chống kẹt trạng thái 0 | ZERO7 (phát hiện Q0..Q6 = 0) và CFSR_FB: LFSR 255 trạng thái thành 256 trạng thái, đúng 256/256 tổ hợp |
 | Bản tối ưu | CFSR_FB_OPT (42T): cùng hàm CFSR_FB, gộp nhánh phát hiện 0 vào cổng AOI21; XOR2_X1 layout nén 17 xuống 15 cột |
 | Bản tối ưu 2 | CFSR_FB_OPT2 (38T): tầng cuối XNOR cổng truyền 8T (XNOR2_TG), NOR3 và AOI21 pMOS 0,36 µm; so với CFSR_FB_OPT nhanh hơn 8 đến 15 %, ít năng lượng hơn, khung layout 94,2 µm² thay cho 99,2 µm² (`docs/KET_QUA_TV3.md` mục 16) |
+| Bản tối ưu 3 | CFSR_FB_OPT3 (36T): tối ưu theo tải thật (ngõ D của một flip-flop TSPC); x2 bằng XNOR 6T, tầng cuối XOR 6T có cổng đảo trong cỡ 2, NOR3 pMOS 0,30 µm; sau layout nhanh hơn OPT2 6,6 đến 7,7 % và ít hơn 6,7 % năng lượng ở tải thật, khung 91,7 µm² (`docs/KET_QUA_TV3.md` mục 17) |
 | Cellview | 9 cell lá và 6 khối có đủ schematic, symbol, layout, av_extracted trong cùng thư viện TV3_CELLS; 16 testbench schematic |
 | Kiểm tra vật lý | DRC 0 lỗi, LVS Match với netlist xuất từ schematic Virtuoso cho mọi cell và khối |
 | Chống kẹt trong vòng kín | khối sau layout + flip-flop mẫu, 1 GHz: LFSR thuần kẹt ở 00000000, CFSR tự thoát và đi đủ 256 trạng thái ở NN/SS/FF |

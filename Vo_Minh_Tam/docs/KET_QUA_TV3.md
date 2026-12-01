@@ -395,3 +395,45 @@ TB_XNOR2_TG_CMP (netlist `cells/<CELL>/tb_<CELL>.scs`, `tb/tb_XNOR2_TG_cmp.scs`)
 Mức tăng trễ sau layout (138 lên 204 ps) gồm ký sinh bên trong cell (cell XNOR2_X1 riêng lẻ đã tăng khoảng 20 %) và dây giữa
 các cell và chân vào. Muốn giảm tiếp phải làm layout thủ công cả khối (dùng chung vùng khuếch tán, bỏ vòng nguồn của P&R)
 hoặc đổi kiến trúc vòng hồi tiếp (tính trước FB), việc này cần ghép với flip-flop của TV2.
+
+## 17. CFSR_FB_OPT3: tối ưu theo tải thật (36T)
+
+Tải thật của FB (đọc từ netlist nhóm): TV4 nối FB vào ngõ D của một flip-flop TSPC_DFF_R (TV2) trong `TSPC_CFSR_8bit`;
+ngõ D chỉ vào cổng pMOS 0,48 µm và nMOS 0,24 µm, tương đương khoảng 2 cổng INV_X1. BILBO của TV5 có mạng hồi tiếp riêng.
+Testbench tải thật: `tb/tb_CFSR_FB_OPT2_tai.scs`, `tb/tb_CFSR_FB_OPT3_tai.scs` (2 INV_X1 ở FB); bản `tb_CFSR_FB_OPT3.scs` giữ tải 4 INV_X1 như các khối khác.
+
+### 17.1 Thay đổi so với CFSR_FB_OPT2
+
+| Vị trí | CFSR_FB_OPT2 | CFSR_FB_OPT3 |
+|---|---|---|
+| x2 = Q6 ^ Q7 | XOR2_TG6 | XNOR2_TG6 (6T, mới) cho ra !x2 |
+| Tầng cuối | XNOR2_TG (8T) | XOR2_TG6B (6T, mới): XOR 6T có cổng đảo trong cỡ 2 (0,24 / 0,48 µm) |
+| NOR3 (hai cổng) | NOR3_LP, pMOS 0,36 µm | NOR3_LP30 (mới), pMOS 0,30 µm |
+| AOI21, XOR x1 | AOI21_LP, XOR2_TG6 | giữ nguyên |
+| L | 100 nm | 100 nm (quét L = 0,12 và 0,15 µm ở từng cổng: trễ bằng hoặc tăng tới 28 %, năng lượng không giảm) |
+
+FB = !x2 ^ !W = x2 ^ W, giữ cùng hàm. Mức ngõ ra ở thời điểm lấy mẫu vẫn đủ 1,199 V / 0 V ở NN, SS, FF.
+
+### 17.2 Kết quả ADE L (256/256 tổ hợp ở mọi lần chạy)
+
+| Khối | Transistor | Diện tích cell | Khung layout | Tải | Trễ NN trước / sau | Trễ SS trước / sau | Trễ FF trước / sau | Năng lượng NN trước / sau |
+|---|---|---|---|---|---|---|---|---|
+| CFSR_FB_OPT2 | 38 | 41,7 µm² | 11,25 × 8,37 = 94,2 µm² | 4 INV | 138,0 / 203,8 ps | 195,3 / 290,5 ps | 107,8 / 157,5 ps | 0,0208 / 0,0285 pJ |
+| CFSR_FB_OPT3 | 36 | 40,2 µm² | 10,95 × 8,37 = 91,7 µm² | 4 INV | 138,9 / 193,8 ps | 196,1 / 277,1 ps | 108,9 / 151,6 ps | 0,0199 / 0,0267 pJ |
+| CFSR_FB_OPT2 | 38 | | | 2 INV (tải thật) | 125,1 / 192,3 ps | 176,1 / 274,5 ps | 97,8 / 148,5 ps | 0,0162 / 0,0232 pJ |
+| CFSR_FB_OPT3 | 36 | | | 2 INV (tải thật) | 119,1 / 177,6 ps | 170,8 / 256,5 ps | 93,7 / 138,3 ps | 0,0154 / 0,0217 pJ |
+
+Sau layout, với tải thật, CFSR_FB_OPT3 nhanh hơn CFSR_FB_OPT2 7,7 % (NN), 6,6 % (SS), 6,9 % (FF), ít hơn 6,7 % năng lượng,
+bớt 2 transistor và nhỏ hơn 2,7 % khung layout. Với tải 4 INV cũng nhanh hơn 3,7 đến 4,9 % sau layout.
+Layout: XNOR2_TG6 vẽ mới (9 cột, 2,70 µm; Y nối qua Metal3), XOR2_TG6B và NOR3_LP30 sửa từ XOR2_TG6 và NOR3_LP;
+ba cell và khối: DRC 0 lỗi, LVS Match; khối P&R cùng cấu hình (UTIL 0,9, vòng nguồn 0,3 µm), view av_extracted.
+
+### 17.3 Cell mới (ADE L, trước layout, tải FO4, đều 9/9 vector)
+
+| Cell | Trễ NN | Trễ SS | Trễ FF | Năng lượng NN |
+|---|---|---|---|---|
+| XNOR2_TG6 | 49,7 ps | 68,2 ps | 40,2 ps | 0,0046 pJ |
+| XOR2_TG6B | 27,6 ps | 38,2 ps | 21,9 ps | 0,0031 pJ |
+| NOR3_LP30 | 54,7 ps | 77,5 ps | 43,0 ps | 0,0021 pJ |
+
+Testbench: TB_XNOR2_TG6, TB_XOR2_TG6B, TB_NOR3_LP30 (netlist `cells/<CELL>/tb_<CELL>.scs`).
