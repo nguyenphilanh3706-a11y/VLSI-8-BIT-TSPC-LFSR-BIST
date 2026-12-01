@@ -1,0 +1,9 @@
+Schematic           | Layout                              | Status
+-------------------------------------------------------------------------------
+XOR2_TG6            | XOR2_TG6 layout TV3_BLK6            | matched         
+NOR3_X1             | NOR3_X1 layout TV3_BLK6             | matched         
+NAND2_X1            | NAND2_X1 layout TV3_BLK6            | matched         
+NOR2_X1             | NOR2_X1 layout TV3_BLK6             | matched         
+CFSR_FB_6T4         | CFSR_FB_6T4 layout TV3_CELLS        | matched         
+
+Schematic and Layout Match

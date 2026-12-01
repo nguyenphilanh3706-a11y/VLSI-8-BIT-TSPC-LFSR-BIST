@@ -13,7 +13,7 @@ Công nghệ gpdk090, VDD 1,2 V, Spectre, Assura 4.1, Encounter. Chân nguồn t
 | Bản tối ưu | CFSR_FB_OPT (42T): cùng hàm CFSR_FB, gộp nhánh phát hiện 0 vào cổng AOI21; XOR2_X1 layout nén 17 xuống 15 cột |
 | Bản tối ưu 2 | CFSR_FB_OPT2 (38T): tầng cuối XNOR cổng truyền 8T (XNOR2_TG), NOR3 và AOI21 pMOS 0,36 µm; so với CFSR_FB_OPT nhanh hơn 8 đến 15 %, ít năng lượng hơn, khung layout 94,2 µm² thay cho 99,2 µm² (`docs/KET_QUA_TV3.md` mục 16) |
 | Bản tối ưu 3 | CFSR_FB_OPT3 (36T): tối ưu theo tải thật (ngõ D của một flip-flop TSPC); x2 bằng XNOR 6T, tầng cuối XOR 6T có cổng đảo trong cỡ 2, NOR3 pMOS 0,30 µm; sau layout nhanh hơn OPT2 6,6 đến 7,7 % và ít hơn 6,7 % năng lượng ở tải thật, khung 91,7 µm² (`docs/KET_QUA_TV3.md` mục 17) |
-| Cellview | 9 cell lá và 6 khối có đủ schematic, symbol, layout, av_extracted trong cùng thư viện TV3_CELLS; 16 testbench schematic |
+| Cellview | 15 cell lá và 10 khối (giữ mọi bản tinh chỉnh) có đủ schematic, symbol, layout, av_extracted trong cùng thư viện TV3_CELLS; ảnh chụp Virtuoso schematic, symbol, DRC/LVS cho từng cell ở `anh/` |
 | Kiểm tra vật lý | DRC 0 lỗi, LVS Match với netlist xuất từ schematic Virtuoso cho mọi cell và khối |
 | Chống kẹt trong vòng kín | khối sau layout + flip-flop mẫu, 1 GHz: LFSR thuần kẹt ở 00000000, CFSR tự thoát và đi đủ 256 trạng thái ở NN/SS/FF |
 | Mô phỏng sau layout | Trích R + C bằng Assura RCX, mọi testbench PASS ở NN/SS/FF |
@@ -25,11 +25,11 @@ Công nghệ gpdk090, VDD 1,2 V, Spectre, Assura 4.1, Encounter. Chân nguồn t
 |---|---|
 | Schematic, Symbol, Layout, Extracted của INV, NAND2, NOR2, XOR2 | `cadence/TV3_CELLS`: INV_X1, NAND2_X1, NOR2_X1, XOR2_X1, XOR2_TG, XOR2_TG6 |
 | XOR2 CMOS 12T và cổng truyền 6T/8T, chọn bản tối ưu | `docs/KET_QUA_TV3.md` mục 1, 9, 11; chọn XOR2_TG6 cho tầng đầu, XOR CMOS/XNOR CMOS cho tầng lái ngõ D |
-| Mạch CFSR theo Hình 15.19b, hoạt động đúng | `cadence/TV3_CELLS`: CFSR_FB, CFSR_FB_OPT; `tb/tb_CFSR_loop_*.scs` |
+| Mạch CFSR theo Hình 15.19b, hoạt động đúng | `cadence/TV3_CELLS`: CFSR_FB, CFSR_FB_CMOS, CFSR_FB_6T3, CFSR_FB_6T4, CFSR_FB_OPT, CFSR_FB_OPT2, CFSR_FB_OPT3; `tb/tb_CFSR_loop_*.scs` |
 | Tuần 1: dạng sóng chứng minh bảng chân trị | `anh/dang_song/`; testbench schematic `tb_<CELL>` trong TV3_CELLS |
 | Tuần 2: trễ và công suất XOR2 tải 8 bit | `docs/KET_QUA_TV3.md` mục 9, 11; `tb_XOR2_FO8` |
 | Tuần 3: stick diagram | `anh/stick/` (vẽ từ layout) |
-| Tuần 3: layout, ảnh DRC 0 lỗi và LVS Match, diện tích | `anh/drc_lvs/`, `layout/assura/cell_view/`, `docs/KET_QUA_TV3.md` mục 7 |
+| Tuần 3: layout, ảnh DRC 0 lỗi và LVS Match, diện tích | `anh/drc_lvs/` (mọi cell có layout), `layout/assura/cell_view/`, `docs/KET_QUA_TV3.md` mục 7 |
 | Tuần 4: phần Chương 3 | `docs/BAO_CAO_CHUONG3_TV3.docx`, `docs/BAO_CAO_CHUONG3_TV3.md` |
 | Cung cấp thư viện cổng cho nhóm | `cadence/`, cách dùng ở `docs/HUONG_DAN_TV3.md` mục 6 |
 

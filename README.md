@@ -320,7 +320,7 @@ In **Virtuoso Visualization & Analysis (ViVA) / ADE L Calculator**, the followin
 
 | Member | Folder | Status |
 | :---: | :--- | :--- |
-| **Member 3** (Võ Minh Tâm) | [`Vo_Minh_Tam/`](Vo_Minh_Tam/README.md) | Done: XOR2 CMOS 12T / TG 8T / TG 6T, INV, NAND2, NOR2, NOR3, AOI21, XNOR2, XORTAP8, ZERO7, CFSR_FB and optimized CFSR_FB_OPT (256 states). Schematic, symbol, layout, extracted; DRC clean, LVS match; post-layout PASS at NN/SS/FF. CFSR_FB_OPT: 42T, 44.7 µm², 244.8 ps (NN), vs CFSR_FB 56T, 62.6 µm², 275.5 ps. |
+| **Member 3** (Võ Minh Tâm) | [`Vo_Minh_Tam/`](Vo_Minh_Tam/README.md) | Done: XOR2 CMOS 12T / TG 8T / TG 6T, INV, NAND2, NOR2, NOR3, AOI21, XNOR2, XORTAP8, ZERO7, CFSR_FB and optimized CFSR_FB_OPT / OPT2 / OPT3 (256 states; every version kept). Schematic, symbol, layout, extracted; DRC clean, LVS match; post-layout PASS at NN/SS/FF (ADE L). Post-layout NN, FO4: CFSR_FB_OPT3 36T, 40.2 µm², 193.8 ps, 0.0267 pJ vs CFSR_FB_CMOS 74T, 83.5 µm², 259.5 ps, 0.0367 pJ. |
 
 ---
 
