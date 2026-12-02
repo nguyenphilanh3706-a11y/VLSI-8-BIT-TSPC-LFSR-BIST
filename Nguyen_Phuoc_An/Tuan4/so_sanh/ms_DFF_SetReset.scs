@@ -31,3 +31,8 @@ subckt MS_DFF_SetReset D CLK CLKB SET RESET Q Q_bar VDD GND
     I2  (m1 D CLKB CLK VDD GND) MSTG
     I16 (Q Q_bar VDD GND) MSINVQB
 ends MS_DFF_SetReset
+// INV_QB (TV1, thu vien VLSI_TV1): cung kich thuoc MSINVQB, dung lam inverter clock trong tb/tb_SO_SANH_TV1.scs
+subckt INV_QB Q Q_bar VDD GND
+    PM0 (Q_bar Q VDD VDD) gpdk090_pmos1v w=480n l=100n
+    NM0 (Q_bar Q GND GND) gpdk090_nmos1v w=240n l=100n
+ends INV_QB

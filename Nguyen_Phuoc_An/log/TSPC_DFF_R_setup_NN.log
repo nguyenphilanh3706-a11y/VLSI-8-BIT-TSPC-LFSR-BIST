@@ -1,0 +1,174 @@
+==== NN setup: t_DC = D doi truoc canh ====
+huong    t_DC(ps)   t_CQ(ps)
+len         310.0       67.6
+xuong       310.0       64.2
+len         300.0       67.6
+xuong       300.0       64.2
+len         290.0       67.6
+xuong       290.0       64.2
+len         280.0       67.6
+xuong       280.0       64.2
+len         270.0       67.6
+xuong       270.0       64.2
+len         260.0       67.6
+xuong       260.0       64.2
+len         250.0       67.6
+xuong       250.0       64.2
+len         240.0       67.6
+xuong       240.0       64.2
+len         230.0       67.6
+xuong       230.0       64.2
+len         220.0       67.6
+xuong       220.0       64.2
+len         210.0       67.6
+xuong       210.0       64.2
+len         200.0       67.6
+xuong       200.0       64.2
+len         190.0       67.6
+xuong       190.0       64.2
+len         180.0       67.6
+xuong       180.0       64.2
+len         170.0       67.6
+xuong       170.0       64.1
+len         160.0       67.6
+xuong       160.0       64.1
+len         150.0       67.6
+xuong       150.0       64.1
+len         140.0       67.6
+xuong       140.0       64.1
+len         130.0       67.6
+xuong       130.0       64.1
+len         120.0       67.6
+xuong       120.0       64.1
+len         110.0       67.6
+xuong       110.0       64.1
+len         100.0       67.6
+xuong       100.0       64.0
+len          90.0       67.6
+xuong        90.0       64.0
+len          80.0       67.6
+xuong        80.0       64.0
+len          70.0       67.6
+xuong        70.0       63.9
+len          60.0       67.6
+xuong        60.0       63.8
+len          50.0       67.6
+xuong        50.0       63.8
+len          40.0       67.7
+xuong        40.0       63.9
+len          30.0       67.8
+xuong        30.0       65.7
+len          20.0       67.9
+xuong        20.0      102.5
+len          10.0       68.5
+xuong        10.0 khong chot
+len           0.0 khong chot
+xuong         0.0 khong chot
+len         -10.0 khong chot
+xuong       -10.0 khong chot
+len         -20.0 khong chot
+xuong       -20.0 khong chot
+len         -30.0 khong chot
+xuong       -30.0 khong chot
+len         -40.0 khong chot
+xuong       -40.0 khong chot
+len         -50.0 khong chot
+xuong       -50.0 khong chot
+len         -60.0 khong chot
+xuong       -60.0 khong chot
+len         -70.0 khong chot
+xuong       -70.0 khong chot
+len         -80.0 khong chot
+xuong       -80.0 khong chot
+len         -90.0 khong chot
+xuong       -90.0 khong chot
+  setup len: t_CQ chuan 67.6 ps, setup = 10.0 ps
+  setup xuong: t_CQ chuan 64.2 ps, setup = 30.0 ps
+
+==== TSPC_DFF_R_setup NN: 83 vector, T = 2 ns, lay mau (k+1)T - 10 ps, STRICT (<=10% / >=90% VDD) ====
+  k kq    Q(mong/thuc)  QB(mong/thuc)   mo ta
+  0 PASS  Q=0/0  QB=1/1   on dinh, D = 0
+  1 PASS  Q=nil/1  QB=nil/0   t_DC = 300 ps
+  2 PASS  Q=nil/0  QB=nil/1   t_DC = 300 ps
+  3 PASS  Q=nil/1  QB=nil/0   t_DC = 290 ps
+  4 PASS  Q=nil/0  QB=nil/1   t_DC = 290 ps
+  5 PASS  Q=nil/1  QB=nil/0   t_DC = 280 ps
+  6 PASS  Q=nil/0  QB=nil/1   t_DC = 280 ps
+  7 PASS  Q=nil/1  QB=nil/0   t_DC = 270 ps
+  8 PASS  Q=nil/0  QB=nil/1   t_DC = 270 ps
+  9 PASS  Q=nil/1  QB=nil/0   t_DC = 260 ps
+ 10 PASS  Q=nil/0  QB=nil/1   t_DC = 260 ps
+ 11 PASS  Q=nil/1  QB=nil/0   t_DC = 250 ps
+ 12 PASS  Q=nil/0  QB=nil/1   t_DC = 250 ps
+ 13 PASS  Q=nil/1  QB=nil/0   t_DC = 240 ps
+ 14 PASS  Q=nil/0  QB=nil/1   t_DC = 240 ps
+ 15 PASS  Q=nil/1  QB=nil/0   t_DC = 230 ps
+ 16 PASS  Q=nil/0  QB=nil/1   t_DC = 230 ps
+ 17 PASS  Q=nil/1  QB=nil/0   t_DC = 220 ps
+ 18 PASS  Q=nil/0  QB=nil/1   t_DC = 220 ps
+ 19 PASS  Q=nil/1  QB=nil/0   t_DC = 210 ps
+ 20 PASS  Q=nil/0  QB=nil/1   t_DC = 210 ps
+ 21 PASS  Q=nil/1  QB=nil/0   t_DC = 200 ps
+ 22 PASS  Q=nil/0  QB=nil/1   t_DC = 200 ps
+ 23 PASS  Q=nil/1  QB=nil/0   t_DC = 190 ps
+ 24 PASS  Q=nil/0  QB=nil/1   t_DC = 190 ps
+ 25 PASS  Q=nil/1  QB=nil/0   t_DC = 180 ps
+ 26 PASS  Q=nil/0  QB=nil/1   t_DC = 180 ps
+ 27 PASS  Q=nil/1  QB=nil/0   t_DC = 170 ps
+ 28 PASS  Q=nil/0  QB=nil/1   t_DC = 170 ps
+ 29 PASS  Q=nil/1  QB=nil/0   t_DC = 160 ps
+ 30 PASS  Q=nil/0  QB=nil/1   t_DC = 160 ps
+ 31 PASS  Q=nil/1  QB=nil/0   t_DC = 150 ps
+ 32 PASS  Q=nil/0  QB=nil/1   t_DC = 150 ps
+ 33 PASS  Q=nil/1  QB=nil/0   t_DC = 140 ps
+ 34 PASS  Q=nil/0  QB=nil/1   t_DC = 140 ps
+ 35 PASS  Q=nil/1  QB=nil/0   t_DC = 130 ps
+ 36 PASS  Q=nil/0  QB=nil/1   t_DC = 130 ps
+ 37 PASS  Q=nil/1  QB=nil/0   t_DC = 120 ps
+ 38 PASS  Q=nil/0  QB=nil/1   t_DC = 120 ps
+ 39 PASS  Q=nil/1  QB=nil/0   t_DC = 110 ps
+ 40 PASS  Q=nil/0  QB=nil/1   t_DC = 110 ps
+ 41 PASS  Q=nil/1  QB=nil/0   t_DC = 100 ps
+ 42 PASS  Q=nil/0  QB=nil/1   t_DC = 100 ps
+ 43 PASS  Q=nil/1  QB=nil/0   t_DC = 90 ps
+ 44 PASS  Q=nil/0  QB=nil/1   t_DC = 90 ps
+ 45 PASS  Q=nil/1  QB=nil/0   t_DC = 80 ps
+ 46 PASS  Q=nil/0  QB=nil/1   t_DC = 80 ps
+ 47 PASS  Q=nil/1  QB=nil/0   t_DC = 70 ps
+ 48 PASS  Q=nil/0  QB=nil/1   t_DC = 70 ps
+ 49 PASS  Q=nil/1  QB=nil/0   t_DC = 60 ps
+ 50 PASS  Q=nil/0  QB=nil/1   t_DC = 60 ps
+ 51 PASS  Q=nil/1  QB=nil/0   t_DC = 50 ps
+ 52 PASS  Q=nil/0  QB=nil/1   t_DC = 50 ps
+ 53 PASS  Q=nil/1  QB=nil/0   t_DC = 40 ps
+ 54 PASS  Q=nil/0  QB=nil/1   t_DC = 40 ps
+ 55 PASS  Q=nil/1  QB=nil/0   t_DC = 30 ps
+ 56 PASS  Q=nil/0  QB=nil/1   t_DC = 30 ps
+ 57 PASS  Q=nil/1  QB=nil/0   t_DC = 20 ps
+ 58 PASS  Q=nil/0  QB=nil/1   t_DC = 20 ps
+ 59 PASS  Q=nil/1  QB=nil/0   t_DC = 10 ps
+ 60 PASS  Q=nil/0  QB=nil/1   t_DC = 10 ps
+ 61 PASS  Q=nil/1  QB=nil/0   t_DC = 0 ps
+ 62 PASS  Q=nil/1  QB=nil/0   t_DC = 0 ps
+ 63 PASS  Q=nil/1  QB=nil/0   t_DC = -10 ps
+ 64 PASS  Q=nil/1  QB=nil/0   t_DC = -10 ps
+ 65 PASS  Q=nil/1  QB=nil/0   t_DC = -20 ps
+ 66 PASS  Q=nil/1  QB=nil/0   t_DC = -20 ps
+ 67 PASS  Q=nil/0  QB=nil/1   t_DC = -30 ps
+ 68 PASS  Q=nil/1  QB=nil/0   t_DC = -30 ps
+ 69 PASS  Q=nil/0  QB=nil/1   t_DC = -40 ps
+ 70 PASS  Q=nil/1  QB=nil/0   t_DC = -40 ps
+ 71 PASS  Q=nil/0  QB=nil/1   t_DC = -50 ps
+ 72 PASS  Q=nil/1  QB=nil/0   t_DC = -50 ps
+ 73 PASS  Q=nil/0  QB=nil/1   t_DC = -60 ps
+ 74 PASS  Q=nil/1  QB=nil/0   t_DC = -60 ps
+ 75 PASS  Q=nil/0  QB=nil/1   t_DC = -70 ps
+ 76 PASS  Q=nil/1  QB=nil/0   t_DC = -70 ps
+ 77 PASS  Q=nil/0  QB=nil/1   t_DC = -80 ps
+ 78 PASS  Q=nil/1  QB=nil/0   t_DC = -80 ps
+ 79 PASS  Q=nil/0  QB=nil/1   t_DC = -90 ps
+ 80 PASS  Q=nil/1  QB=nil/0   t_DC = -90 ps
+ 81 PASS  Q=nil/0  QB=nil/1   t_DC = -100 ps
+ 82 PASS  Q=nil/1  QB=nil/0   t_DC = -100 ps
+==== TSPC_DFF_R_setup NN: PASS 83/83 vector dung ====
+     tre lon nhat 0.0 ps, cong suat TB 10.23 uW, nang luong/phep 0.0205 pJ

@@ -1,0 +1,20 @@
+==== TSPC_DFF_S_f1250M NN_post: 16 vector, T = 0.8 ns, lay mau (k+1)T - 10 ps, STRICT (<=10% / >=90% VDD) ====
+  k kq    Q(mong/thuc)  QB(mong/thuc)   mo ta
+  0 PASS  Q=0/0  QB=1/1   D=0 chot o canh 0.4n
+  1 PASS  Q=1/1  QB=0/0   D=1 chot o canh 1.2n
+  2 PASS  Q=1/1  QB=0/0   D=1 chot o canh 2n
+  3 PASS  Q=0/0  QB=1/1   D=0 chot o canh 2.8n
+  4 PASS  Q=1/1  QB=0/0   D=1 chot o canh 3.6n
+  5 PASS  Q=0/0  QB=1/1   D=0 chot o canh 4.4n
+  6 PASS  Q=0/0  QB=1/1   D=0 chot o canh 5.2n
+  7 PASS  Q=1/1  QB=0/0   D=1 chot o canh 6n
+  8 PASS  Q=1/1  QB=0/0   D=1 chot o canh 6.8n
+  9 PASS  Q=1/1  QB=0/0   D=1 chot o canh 7.6n
+ 10 PASS  Q=0/0  QB=1/1   D=0 chot o canh 8.4n
+ 11 PASS  Q=0/0  QB=1/1   D=0 chot o canh 9.2n
+ 12 PASS  Q=1/1  QB=0/0   D=1 chot o canh 10n
+ 13 PASS  Q=0/0  QB=1/1   D=0 chot o canh 10.8n
+ 14 PASS  Q=1/1  QB=0/0   D=1 chot o canh 11.6n
+ 15 PASS  Q=0/0  QB=1/1   D=0 chot o canh 12.4n
+==== TSPC_DFF_S_f1250M NN_post: PASS 16/16 vector dung ====
+     tre lon nhat 0.0 ps, cong suat TB 23.77 uW, nang luong/phep 0.0190 pJ

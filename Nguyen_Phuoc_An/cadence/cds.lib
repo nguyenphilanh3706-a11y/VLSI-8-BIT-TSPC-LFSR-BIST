@@ -5,3 +5,6 @@ DEFINE basic $CDSHOME/tools/dfII/etc/cdslib/basic
 DEFINE analogLib $CDSHOME/tools/dfII/etc/cdslib/artist/analogLib
 DEFINE avTech /home/buet/cadence/ASSURA41/tools/assura/etc/avtech/avTech
 DEFINE TV2_TSPC ./TV2_TSPC
+-- Testbench TB_SO_SANH_TV1 can them thu vien cua TV1 (nhanh cell/MS_DFF(1)); schematic TV1 goi cell con trong lib ten 24119080:
+-- DEFINE VLSI_TV1 <duong dan>/VLSI_TV1
+-- DEFINE 24119080 <duong dan>/24119080   (ban sao cua VLSI_TV1)

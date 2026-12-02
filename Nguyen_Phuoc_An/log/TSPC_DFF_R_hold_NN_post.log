@@ -1,0 +1,155 @@
+==== TSPC_DFF_R_hold NN_post: 74 vector, T = 2 ns, lay mau (k+1)T - 10 ps, STRICT (<=10% / >=90% VDD) ====
+  k kq    Q(mong/thuc)  QB(mong/thuc)   mo ta
+  0 PASS  Q=0/0  QB=1/1   on dinh, D = 0
+  1 PASS  Q=1/1  QB=0/0   D = 1 chot o canh 3n
+  2 PASS  Q=nil/0  QB=nil/1   t_CD = 200 ps
+  3 PASS  Q=nil/1  QB=nil/0   t_CD = 190 ps
+  4 PASS  Q=nil/0  QB=nil/1   t_CD = 190 ps
+  5 PASS  Q=nil/1  QB=nil/0   t_CD = 180 ps
+  6 PASS  Q=nil/0  QB=nil/1   t_CD = 180 ps
+  7 PASS  Q=nil/1  QB=nil/0   t_CD = 170 ps
+  8 PASS  Q=nil/0  QB=nil/1   t_CD = 170 ps
+  9 PASS  Q=nil/1  QB=nil/0   t_CD = 160 ps
+ 10 PASS  Q=nil/0  QB=nil/1   t_CD = 160 ps
+ 11 PASS  Q=nil/1  QB=nil/0   t_CD = 150 ps
+ 12 PASS  Q=nil/0  QB=nil/1   t_CD = 150 ps
+ 13 PASS  Q=nil/1  QB=nil/0   t_CD = 140 ps
+ 14 PASS  Q=nil/0  QB=nil/1   t_CD = 140 ps
+ 15 PASS  Q=nil/1  QB=nil/0   t_CD = 130 ps
+ 16 PASS  Q=nil/0  QB=nil/1   t_CD = 130 ps
+ 17 PASS  Q=nil/1  QB=nil/0   t_CD = 120 ps
+ 18 PASS  Q=nil/0  QB=nil/1   t_CD = 120 ps
+ 19 PASS  Q=nil/1  QB=nil/0   t_CD = 110 ps
+ 20 PASS  Q=nil/0  QB=nil/1   t_CD = 110 ps
+ 21 PASS  Q=nil/1  QB=nil/0   t_CD = 100 ps
+ 22 PASS  Q=nil/0  QB=nil/1   t_CD = 100 ps
+ 23 PASS  Q=nil/1  QB=nil/0   t_CD = 90 ps
+ 24 PASS  Q=nil/0  QB=nil/1   t_CD = 90 ps
+ 25 PASS  Q=nil/1  QB=nil/0   t_CD = 80 ps
+ 26 PASS  Q=nil/0  QB=nil/1   t_CD = 80 ps
+ 27 PASS  Q=nil/1  QB=nil/0   t_CD = 70 ps
+ 28 PASS  Q=nil/0  QB=nil/1   t_CD = 70 ps
+ 29 PASS  Q=nil/1  QB=nil/0   t_CD = 60 ps
+ 30 PASS  Q=nil/0  QB=nil/1   t_CD = 60 ps
+ 31 PASS  Q=nil/1  QB=nil/0   t_CD = 50 ps
+ 32 PASS  Q=nil/0  QB=nil/1   t_CD = 50 ps
+ 33 PASS  Q=nil/1  QB=nil/0   t_CD = 40 ps
+ 34 PASS  Q=nil/0  QB=nil/1   t_CD = 40 ps
+ 35 PASS  Q=nil/1  QB=nil/0   t_CD = 30 ps
+ 36 PASS  Q=nil/0  QB=nil/1   t_CD = 30 ps
+ 37 PASS  Q=nil/1  QB=nil/0   t_CD = 20 ps
+ 38 PASS  Q=nil/1  QB=nil/0   t_CD = 20 ps
+ 39 PASS  Q=nil/1  QB=nil/0   t_CD = 10 ps
+ 40 PASS  Q=nil/1  QB=nil/0   t_CD = 10 ps
+ 41 PASS  Q=nil/1  QB=nil/0   t_CD = 0 ps
+ 42 PASS  Q=nil/1  QB=nil/0   t_CD = 0 ps
+ 43 PASS  Q=nil/0  QB=nil/1   t_CD = -10 ps
+ 44 PASS  Q=nil/1  QB=nil/0   t_CD = -10 ps
+ 45 PASS  Q=nil/0  QB=nil/1   t_CD = -20 ps
+ 46 PASS  Q=nil/1  QB=nil/0   t_CD = -20 ps
+ 47 PASS  Q=nil/0  QB=nil/1   t_CD = -30 ps
+ 48 PASS  Q=nil/1  QB=nil/0   t_CD = -30 ps
+ 49 PASS  Q=nil/0  QB=nil/1   t_CD = -40 ps
+ 50 PASS  Q=nil/1  QB=nil/0   t_CD = -40 ps
+ 51 PASS  Q=nil/0  QB=nil/1   t_CD = -50 ps
+ 52 PASS  Q=nil/1  QB=nil/0   t_CD = -50 ps
+ 53 PASS  Q=nil/0  QB=nil/1   t_CD = -60 ps
+ 54 PASS  Q=nil/1  QB=nil/0   t_CD = -60 ps
+ 55 PASS  Q=nil/0  QB=nil/1   t_CD = -70 ps
+ 56 PASS  Q=nil/1  QB=nil/0   t_CD = -70 ps
+ 57 PASS  Q=nil/0  QB=nil/1   t_CD = -80 ps
+ 58 PASS  Q=nil/1  QB=nil/0   t_CD = -80 ps
+ 59 PASS  Q=nil/0  QB=nil/1   t_CD = -90 ps
+ 60 PASS  Q=nil/1  QB=nil/0   t_CD = -90 ps
+ 61 PASS  Q=nil/0  QB=nil/1   t_CD = -100 ps
+ 62 PASS  Q=nil/1  QB=nil/0   t_CD = -100 ps
+ 63 PASS  Q=nil/0  QB=nil/1   t_CD = -110 ps
+ 64 PASS  Q=nil/1  QB=nil/0   t_CD = -110 ps
+ 65 PASS  Q=nil/0  QB=nil/1   t_CD = -120 ps
+ 66 PASS  Q=nil/1  QB=nil/0   t_CD = -120 ps
+ 67 PASS  Q=nil/0  QB=nil/1   t_CD = -130 ps
+ 68 PASS  Q=nil/1  QB=nil/0   t_CD = -130 ps
+ 69 PASS  Q=nil/0  QB=nil/1   t_CD = -140 ps
+ 70 PASS  Q=nil/1  QB=nil/0   t_CD = -140 ps
+ 71 PASS  Q=nil/0  QB=nil/1   t_CD = -150 ps
+ 72 PASS  Q=nil/1  QB=nil/0   t_CD = -150 ps
+ 73 PASS  Q=nil/1  QB=nil/0   chu ky cuoi
+==== TSPC_DFF_R_hold NN_post: PASS 74/74 vector dung ====
+     tre lon nhat 0.0 ps, cong suat TB 11.86 uW, nang luong/phep 0.0237 pJ
+
+==== NN_post hold: t_CD = D doi sau canh ====
+huong    t_CD(ps)   t_CQ(ps)
+len         190.0       78.8
+xuong       190.0       76.4
+len         180.0       78.8
+xuong       180.0       76.4
+len         170.0       78.8
+xuong       170.0       76.4
+len         160.0       78.8
+xuong       160.0       76.4
+len         150.0       78.8
+xuong       150.0       76.4
+len         140.0       78.8
+xuong       140.0       76.4
+len         130.0       78.8
+xuong       130.0       76.4
+len         120.0       78.8
+xuong       120.0       76.4
+len         110.0       78.8
+xuong       110.0       76.4
+len         100.0       78.8
+xuong       100.0       76.4
+len          90.0       78.8
+xuong        90.0       76.4
+len          80.0       78.8
+xuong        80.0       76.4
+len          70.0       78.8
+xuong        70.0       76.4
+len          60.0       78.8
+xuong        60.0       76.3
+len          50.0       78.8
+xuong        50.0       76.1
+len          40.0       78.8
+xuong        40.0       75.7
+len          30.0       78.8
+xuong        30.0       76.2
+len          20.0       78.8
+xuong        20.0       87.6
+len          10.0       78.8
+xuong        10.0 khong chot
+len           0.0 khong chot
+xuong         0.0 khong chot
+len         -10.0 khong chot
+xuong       -10.0 khong chot
+len         -20.0 khong chot
+xuong       -20.0 khong chot
+len         -30.0 khong chot
+xuong       -30.0 khong chot
+len         -40.0 khong chot
+xuong       -40.0 khong chot
+len         -50.0 khong chot
+xuong       -50.0 khong chot
+len         -60.0 khong chot
+xuong       -60.0 khong chot
+len         -70.0 khong chot
+xuong       -70.0 khong chot
+len         -80.0 khong chot
+xuong       -80.0 khong chot
+len         -90.0 khong chot
+xuong       -90.0 khong chot
+len        -100.0 khong chot
+xuong      -100.0 khong chot
+len        -110.0 khong chot
+xuong      -110.0 khong chot
+len        -120.0 khong chot
+xuong      -120.0 khong chot
+len        -130.0 khong chot
+xuong      -130.0 khong chot
+len        -140.0 khong chot
+xuong      -140.0 khong chot
+len        -150.0 khong chot
+xuong      -150.0 khong chot
+len        -160.0 khong chot
+xuong      -160.0 khong chot
+  hold len: t_CQ chuan 78.8 ps, hold = 10.0 ps
+  hold xuong: t_CQ chuan 76.4 ps, hold = 30.0 ps

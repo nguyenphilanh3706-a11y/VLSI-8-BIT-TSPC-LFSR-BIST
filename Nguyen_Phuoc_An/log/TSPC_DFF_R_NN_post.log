@@ -1,0 +1,15 @@
+==== TSPC_DFF_R NN_post: 11 vector, T = 2 ns, lay mau (k+1)T - 10 ps, STRICT (<=10% / >=90% VDD) ====
+  k kq    Q(mong/thuc)  QB(mong/thuc)   mo ta
+  0 PASS  Q=0/0  QB=1/1   power-on: RST=1 -> Q=0
+  1 PASS  Q=1/1  QB=0/0   D=1 chot o canh 3n
+  2 PASS  Q=1/1  QB=0/0   D=1 giu
+  3 PASS  Q=0/0  QB=1/1   D=0 chot o canh 7n
+  4 PASS  Q=0/0  QB=1/1   D=0 nhieu chu ky (kiem glitch)
+  5 PASS  Q=1/1  QB=0/0   D=1 chot o canh 11n
+  6 PASS  Q=0/0  QB=1/1   D=0 chot o canh 13n
+  7 PASS  Q=0/0  QB=1/1   RST=1 luc CLK=1 (15.5-15.8n) -> Q=0 du D=1
+  8 PASS  Q=1/1  QB=0/0   D=1 chot o canh 17n
+  9 PASS  Q=0/0  QB=1/1   RST=1 luc CLK=0, giu qua canh 19n -> Q=0
+ 10 PASS  Q=1/1  QB=0/0   nha RST, D=1 chot o canh 21n
+==== TSPC_DFF_R NN_post: PASS 11/11 vector dung ====
+     tre lon nhat 0.0 ps, cong suat TB 10.23 uW, nang luong/phep 0.0205 pJ

@@ -1,0 +1,28 @@
+==== SS SO SANH TV1: 1 GHz, D mau 16 chu ky, Q tai FO4, QB de ho; % = so voi MS ====
+cell  MOS  WxL um2   tpcq len tpcq xuong    P cell uW    P clock uW    tong uW
+R      15    0.600       63.3       71.3         8.13          4.16      12.29
+  R  so voi MS: MOS -42%, WxL -47%, tpcq -25% / -36%, P cell -43%, P clock -26%, tong -38%
+S      15    0.600       65.5       88.4         8.12          4.20      12.32
+  S  so voi MS: MOS -42%, WxL -47%, tpcq -23% / -21%, P cell -43%, P clock -25%, tong -38%
+MS     26    1.128       84.9      111.5        14.34          5.59      19.93
+
+==== SO_SANH_TV1 SS: 16 vector, T = 1 ns, lay mau (k+1)T - 10 ps, STRICT (<=10% / >=90% VDD) ====
+  k kq    QR(mong/thuc)  QS(mong/thuc)  QM(mong/thuc)   mo ta
+  0 PASS  QR=0/0  QS=0/0  QM=0/0   D=0 chot o canh 0.5n
+  1 PASS  QR=1/1  QS=1/1  QM=1/1   D=1 chot o canh 1.5n
+  2 PASS  QR=1/1  QS=1/1  QM=1/1   D=1 chot o canh 2.5n
+  3 PASS  QR=0/0  QS=0/0  QM=0/0   D=0 chot o canh 3.5n
+  4 PASS  QR=1/1  QS=1/1  QM=1/1   D=1 chot o canh 4.5n
+  5 PASS  QR=0/0  QS=0/0  QM=0/0   D=0 chot o canh 5.5n
+  6 PASS  QR=0/0  QS=0/0  QM=0/0   D=0 chot o canh 6.5n
+  7 PASS  QR=1/1  QS=1/1  QM=1/1   D=1 chot o canh 7.5n
+  8 PASS  QR=1/1  QS=1/1  QM=1/1   D=1 chot o canh 8.5n
+  9 PASS  QR=1/1  QS=1/1  QM=1/1   D=1 chot o canh 9.5n
+ 10 PASS  QR=0/0  QS=0/0  QM=0/0   D=0 chot o canh 10.5n
+ 11 PASS  QR=0/0  QS=0/0  QM=0/0   D=0 chot o canh 11.5n
+ 12 PASS  QR=1/1  QS=1/1  QM=1/1   D=1 chot o canh 12.5n
+ 13 PASS  QR=0/0  QS=0/0  QM=0/0   D=0 chot o canh 13.5n
+ 14 PASS  QR=1/1  QS=1/1  QM=1/1   D=1 chot o canh 14.5n
+ 15 PASS  QR=0/0  QS=0/0  QM=0/0   D=0 chot o canh 15.5n
+==== SO_SANH_TV1 SS: PASS 16/16 vector dung ====
+     tre lon nhat 0.0 ps, cong suat TB 5.50 uW, nang luong/phep 0.0055 pJ

@@ -1,0 +1,20 @@
+==== TSPC_DFF_S_f1000M NN: 16 vector, T = 1 ns, lay mau (k+1)T - 10 ps, STRICT (<=10% / >=90% VDD) ====
+  k kq    Q(mong/thuc)  QB(mong/thuc)   mo ta
+  0 PASS  Q=0/0  QB=1/1   D=0 chot o canh 0.5n
+  1 PASS  Q=1/1  QB=0/0   D=1 chot o canh 1.5n
+  2 PASS  Q=1/1  QB=0/0   D=1 chot o canh 2.5n
+  3 PASS  Q=0/0  QB=1/1   D=0 chot o canh 3.5n
+  4 PASS  Q=1/1  QB=0/0   D=1 chot o canh 4.5n
+  5 PASS  Q=0/0  QB=1/1   D=0 chot o canh 5.5n
+  6 PASS  Q=0/0  QB=1/1   D=0 chot o canh 6.5n
+  7 PASS  Q=1/1  QB=0/0   D=1 chot o canh 7.5n
+  8 PASS  Q=1/1  QB=0/0   D=1 chot o canh 8.5n
+  9 PASS  Q=1/1  QB=0/0   D=1 chot o canh 9.5n
+ 10 PASS  Q=0/0  QB=1/1   D=0 chot o canh 10.5n
+ 11 PASS  Q=0/0  QB=1/1   D=0 chot o canh 11.5n
+ 12 PASS  Q=1/1  QB=0/0   D=1 chot o canh 12.5n
+ 13 PASS  Q=0/0  QB=1/1   D=0 chot o canh 13.5n
+ 14 PASS  Q=1/1  QB=0/0   D=1 chot o canh 14.5n
+ 15 PASS  Q=0/0  QB=1/1   D=0 chot o canh 15.5n
+==== TSPC_DFF_S_f1000M NN: PASS 16/16 vector dung ====
+     tre lon nhat 0.0 ps, cong suat TB 16.05 uW, nang luong/phep 0.0161 pJ

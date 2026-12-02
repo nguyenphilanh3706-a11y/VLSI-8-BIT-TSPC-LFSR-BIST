@@ -1,19 +1,21 @@
 # BÁO CÁO TIẾN ĐỘ: THIẾT KẾ TSPC D FLIP-FLOP CÓ RESET / SET (TV2)
 
-Nguyễn Phước An (TV2) · Nhánh Git: `cell/TSPC_DFF(2)` · gpdk090, VDD = 1,2 V · Cadence Virtuoso IC6.1.5, Spectre, Assura 4.1 · Thư viện: `cadence/TV2_TSPC` · Trạng thái: **đã có schematic, symbol, layout; DRC 0, LVS Match; mô phỏng sau layout; PVT 45 điểm**
+Nguyễn Phước An (TV2) · Nhánh Git: `cell/TSPC_DFF(2)` · gpdk090, VDD = 1,2 V · Cadence Virtuoso IC6.1.5, Spectre, Assura 4.1 · Thư viện: `cadence/TV2_TSPC` · Trạng thái: **đã có schematic, symbol, layout, av_extracted; DRC 0, LVS Match; test ADE L trước và sau layout; PVT 45 điểm**
 
 ## 1. Tóm tắt việc đã làm
 
 | Hạng mục | Kết quả | Minh chứng |
 |---|---|---|
-| Schematic và Symbol `TSPC_DFF_R` (Reset bất đồng bộ) và `TSPC_DFF_S` (Set bất đồng bộ) | 15 transistor mỗi cell (gồm 2 keeper), một pha clock | Hình 2.1 đến 2.4; `cadence/TV2_TSPC` |
-| Chức năng | 11/11 vector ở NN, SS, FF, trước và sau layout | Bảng 3.1; `Tuan1/`, `Tuan3/KET_QUA_TUAN3.md` |
+| Schematic và Symbol `TSPC_DFF_R` (Reset bất đồng bộ) và `TSPC_DFF_S` (Set bất đồng bộ) | 15 transistor mỗi cell (gồm 2 keeper), một pha clock; schematic nối dây thật, schCheck 0 lỗi | Hình 2.1 đến 2.4; `cadence/TV2_TSPC` |
+| Chức năng | 11/11 vector ở NN, SS, FF, trước và sau layout (ADE L) | Bảng 3.1, Hình 3.2; `KET_QUA_ADE_L.md` |
 | Đặc tính định thời, công suất, f_max | t_pcq, setup/hold, PDP/EDP, bộ chia 2, chuỗi 2 FF | Bảng 3.2, Hình 3.1; `Tuan2/` |
 | Layout | R 8,68 × 2,76 µm = 23,96 µm²; S 8,00 × 2,76 µm = 22,08 µm² | Hình 4.1, 4.2 |
 | DRC / LVS | DRC 0 luật vi phạm; LVS Schematic and Layout Match, cả hai cell | Hình 4.3, 4.4 |
-| Trích ký sinh và mô phỏng sau layout | 55 tụ (R), 54 tụ (S); 11/11 vector; chuỗi 8 FF | Bảng 5.1; `Tuan3/layout/*_rcx.scs` |
+| Trích ký sinh và mô phỏng sau layout | view av_extracted: 55 tụ, 51 điện trở (R), 54 tụ, 51 điện trở (S); 11/11 vector; chuỗi 8 FF | Bảng 5.1; `assura/`, `Tuan3/layout/*_rcx.scs` |
 | PVT | 45 điểm, đúng ở 45/45 | Bảng 5.2; `Tuan4/data/` |
-| So sánh với MS-DFF của TV1 | Bảng A, trước layout | Bảng 6.1; `Tuan4/SO_SANH_TV1.md` |
+| Quét tần số 100 MHz đến 1,5 GHz, setup / hold (ADE L) | 16/16 chu kỳ đúng đến 1,5 GHz; setup / hold 40 / 30 ps sau layout | Bảng 3.3, 3.4, Hình 3.3; `KET_QUA_ADE_L.md` |
+| Stick diagram | vẽ từ GDS | Hình 4.5, 4.6 |
+| So sánh với MS-DFF của TV1 | ADE L cùng testbench, trước layout: transistor −42 %, công suất clock −25 đến −37 %, tổng công suất −38 đến −41 % | Bảng 6.1, 6.2; `Tuan4/SO_SANH_TV1.md`, `KET_QUA_ADE_L.md` |
 
 ## 2. Thiết kế cell và Schematic
 
@@ -21,15 +23,17 @@ Cell gồm bốn tầng nối tiếp, ba nút động X, Y, QB và hai keeper PM
 
 Chân: R gồm D, CLK, RST, Q, QB, VDD, GND; S gồm D, CLK, SET, Q, QB, VDD, GND.
 
-![Hình 2.1: Schematic TSPC_DFF_R, nửa trái (ảnh chụp Virtuoso)](anh/schematic/TSPC_DFF_R_1.png)
+Schematic vẽ theo cột: mỗi tầng một cột, pMOS phía trên, nMOS phía dưới, ray VDD trên và GND dưới; CLK và RST/SET đi theo hai đường bên dưới ray GND rồi lên cổng. Mọi nối bằng dây (nhãn chỉ để đọc tên net), schCheck 0 lỗi 0 cảnh báo; chân của 15 MOS khớp netlist `cells/`.
 
-![Hình 2.2: Schematic TSPC_DFF_R, nửa phải](anh/schematic/TSPC_DFF_R_2.png)
+![Hình 2.1: Schematic TSPC_DFF_R (ảnh chụp Virtuoso)](anh/schematic/TSPC_DFF_R.png)
 
-![Hình 2.3: Schematic TSPC_DFF_S, nửa trái](anh/schematic/TSPC_DFF_S_1.png)
+![Hình 2.2: Symbol TSPC_DFF_R](anh/symbol/TSPC_DFF_R.png)
 
-![Hình 2.4: Schematic TSPC_DFF_S, nửa phải](anh/schematic/TSPC_DFF_S_2.png)
+![Hình 2.3: Schematic TSPC_DFF_S](anh/schematic/TSPC_DFF_S.png)
 
-## 3. Mô phỏng chức năng và đặc tính (trước layout)
+![Hình 2.4: Symbol TSPC_DFF_S](anh/symbol/TSPC_DFF_S.png)
+
+## 3. Mô phỏng chức năng và đặc tính
 
 ### 3.1 Chức năng
 
@@ -51,6 +55,34 @@ Chuỗi 2 FF nối thẳng: T nhỏ nhất vẫn đúng là 138 ps (NN), 200 ps 
 
 ![Hình 3.1: t_CQ (nét liền) và t_DQ (nét đứt) theo t_DC; t_CQ phẳng rồi tăng vọt gần setup](Tuan2/img/tcq_tdq_tdc.png)
 
+### 3.3 Test lại trong Virtuoso ADE L (trước và sau layout)
+
+Mọi testbench dựng thành schematic `TB_*` trong `TV2_TSPC`, chạy trong ADE L; số đọc ở bảng Outputs, bảng từng vector in ra CIW (`log/`). Sau layout dùng view `av_extracted`. MOS có as/ad tính theo W (callback CDF), Q và QB tải FO4. Chi tiết: `KET_QUA_ADE_L.md`, cách chạy: `HUONG_DAN_TEST.md`.
+
+![Hình 3.2: ADE L và ViVA, TB_TSPC_DFF_R ở NN: 11/11 vector đúng với một pha CLK](anh/ade_l/TSPC_DFF_R_NN.png)
+
+Bảng 3.3: quét tần số, NN (D theo mẫu 16 chu kỳ; P clock = VDD × điện tích nạp vào chân CLK).
+
+| Cell | f | Đúng | t_pcq lên / xuống trước / sau layout (ps) | P_avg trước / sau layout (µW) | P clock trước / sau layout (µW) |
+|---|---|---|---|---|---|
+| R | 100 MHz | 16/16 | 67,6 / 64,2 ; 78,8 / 76,4 | 1,76 / 2,04 | 0,44 / 0,64 |
+| R | 500 MHz | 16/16 | 67,6 / 64,3 ; 78,8 / 76,4 | 7,37 / 8,74 | 2,17 / 3,19 |
+| R | 1 GHz | 16/16 | 67,7 / 64,3 ; 79,1 / 76,4 | 14,37 / 17,11 | 4,32 / 6,38 |
+| R | 1,5 GHz | 16/16 | 68,0 / 64,2 ; 79,4 / 76,4 | 21,36 / 25,47 | 6,49 / 9,56 |
+| S | 100 MHz | 16/16 | 69,1 / 83,8 ; 82,1 / 100,0 | 1,92 / 2,22 | 0,44 / 0,62 |
+| S | 500 MHz | 16/16 | 69,1 / 83,9 ; 82,1 / 100,1 | 8,20 / 9,71 | 2,19 / 3,06 |
+| S | 1 GHz | 16/16 | 69,3 / 83,9 ; 82,5 / 100,1 | 16,05 / 19,08 | 4,37 / 6,12 |
+| S | 1,5 GHz | 16/16 | 69,6 / 83,8 ; 82,9 / 100,1 | 23,90 / 28,43 | 6,56 / 9,17 |
+
+Bảng 3.4: setup và hold, NN (t_CQ không quá 1,1 lần giá trị chuẩn, bước 10 ps, hướng xấu là D xuống).
+
+| Cell | Setup trước / sau layout (ps) | Hold trước / sau layout (ps) |
+|---|---|---|
+| R | 30 / 40 | 20 / 30 |
+| S | 30 / 40 | 20 / 30 |
+
+![Hình 3.3: t_CQ theo t_DC trong ViVA, TSPC_DFF_R sau layout (đường đỏ D lên, vàng D xuống)](anh/ade_l/TSPC_DFF_R_setup_NN_post_curve.png)
+
 ## 4. Layout, DRC và LVS
 
 Mỗi cell cao 2,76 µm: hàng pMOS ở trên, hàng nMOS ở dưới; GND Metal1 ở mép dưới, VDD Metal1 ở mép trên (rộng 0,24 µm); chân tín hiệu Metal1; dây Metal1 và Metal2.
@@ -64,11 +96,15 @@ Mỗi cell cao 2,76 µm: hàng pMOS ở trên, hàng nMOS ở dưới; GND Metal
 | R | 8,68 × 2,76 | 23,96 | 11 | 0 luật vi phạm | Match |
 | S | 8,00 × 2,76 | 22,08 | 10 | 0 luật vi phạm | Match |
 
-![Hình 4.3: Kết quả Assura DRC và LVS, TSPC_DFF_R (cửa sổ dòng lệnh, 0 / 6800 luật vi phạm, LVS matched)](anh/drc_lvs/TSPC_DFF_R.png)
+![Hình 4.3: Layout và kết quả Assura DRC, LVS, TSPC_DFF_R (0 / 6800 luật vi phạm, LVS matched)](anh/drc_lvs/TSPC_DFF_R.png)
 
-![Hình 4.4: Kết quả Assura DRC và LVS, TSPC_DFF_S](anh/drc_lvs/TSPC_DFF_S.png)
+![Hình 4.4: Layout và kết quả Assura DRC, LVS, TSPC_DFF_S](anh/drc_lvs/TSPC_DFF_S.png)
 
-Hai hình 4.3 và 4.4 chụp cửa sổ dòng lệnh chạy Assura, không phải cửa sổ Virtuoso. DRC và LVS được chạy lại ngày 24/11/2026 trên chính thư viện đã xuất trong `cadence/`.
+DRC và LVS chạy lại ngày 02/12/2026 trên thư viện trong `cadence/`, LVS so với CDL xuất từ schematic mới vẽ (`Tuan3/layout/*.cdl`). Báo cáo Assura: `assura/`.
+
+![Hình 4.5: Stick diagram TSPC_DFF_R (vẽ từ GDS)](anh/stick/TSPC_DFF_R.png)
+
+![Hình 4.6: Stick diagram TSPC_DFF_S](anh/stick/TSPC_DFF_S.png)
 
 ## 5. Sau layout và PVT
 
@@ -109,17 +145,32 @@ Cùng điều kiện: NN, 27 °C, có `as/ad`, Q tải FO4, QB hở. MS-DFF tín
 
 Công suất phụ thuộc mạnh vào mẫu D nên không kết luận một con số chung. Số đo thô và netlist MS-DFF dùng để so sánh nằm trong `Tuan4/so_sanh/`. Số trong mục 3.2 và 5 đo trong điều kiện khác (tải FO4 cả trên QB, chưa có `as/ad` ở Tuần 1 và 2), nên chậm hơn số trong mục này; không so trực tiếp hai bảng.
 
+Bảng 6.2: đo lại trong ADE L (`TB_SO_SANH_TV1`): R, S và schematic `MS_DFF_SetReset` của TV1 trong một testbench, 1 GHz, D theo mẫu 16 chu kỳ, mỗi cell một nguồn VDD và một nguồn CLK riêng; công suất clock của MS-DFF gồm inverter tạo CLKB.
+
+| Góc | Cell | t_pcq lên / xuống (ps) | P cell (µW) | P clock (µW) | Tổng (µW) |
+|---|---|---|---|---|---|
+| NN | R | 46,1 / 50,7 | 8,58 | 4,30 | 12,88 |
+| NN | S | 47,6 / 61,9 | 8,60 | 4,34 | 12,94 |
+| NN | MS-DFF | 61,3 / 80,7 | 15,22 | 6,20 | 21,41 |
+| SS | R / S / MS-DFF | 63,3 / 71,3; 65,5 / 88,4; 84,9 / 111,5 | 8,13; 8,12; 14,34 | 4,16; 4,20; 5,59 | 12,29; 12,32; 19,93 |
+| FF | R / S / MS-DFF | 36,6 / 39,3; 37,7 / 47,6; 48,6 / 64,1 | 9,26; 9,32; 16,30 | 4,44; 4,50; 7,01 | 13,70; 13,82; 23,31 |
+
+So với MS-DFF: công suất clock thấp hơn 25 đến 37 % (R ở NN: 31 %), tổng công suất thấp hơn 38 đến 41 %, t_pcq thấp hơn 21 đến 39 %. Mức giảm công suất clock ở NN và SS thấp hơn mục tiêu 35 đến 50 % của kế hoạch, vì chân CLK của TSPC nối vào 4 cổng MOS rộng (480 nm), còn cổng truyền của MS-DFF chỉ rộng 120 nm. t_pcq khớp Bảng A trong khoảng 0,5 ps.
+
+![Hình 6.1: ADE L và ViVA, TB_SO_SANH_TV1 ở NN: QR, QS, QM đúng 16/16 chu kỳ](anh/ade_l/SO_SANH_TV1_NN.png)
+
 ## 7. Đối chiếu việc được giao và chuẩn TV3
 
 | Việc trong kế hoạch | Trạng thái | Tệp |
 |---|---|---|
-| Schematic và Symbol cell TSPC | Hoàn thành | `cadence/TV2_TSPC`, `anh/schematic/` |
+| Schematic và Symbol cell TSPC | Hoàn thành (schematic vẽ lại bằng dây thật) | `cadence/TV2_TSPC`, `anh/schematic/`, `anh/symbol/` |
 | Tuần 1: chức năng, W/L chống chia sẻ điện tích | Hoàn thành | `Tuan1/` |
 | Tuần 2: t_pcq, setup, hold, công suất, f_max; bảng so với TV1 | Hoàn thành | `Tuan2/`, `Tuan4/SO_SANH_TV1.md` |
+| Testbench ADE L: t_setup, t_hold, t_pcq, P_avg quét 100 MHz đến 1,5 GHz; công suất clock so với TV1 | Hoàn thành | `KET_QUA_ADE_L.md`, `anh/ade_l/`, `log/` |
 | Tuần 3: layout, DRC 0, LVS Match, diện tích | Hoàn thành | `Tuan3/`, `anh/` |
 | Tuần 4: PVT, bản nháp Chương 3 | Hoàn thành | `Tuan4/` |
-| Stick diagram | Chưa làm | |
-| View `av_extracted` trong thư viện; ảnh dạng sóng chụp từ ViVA | Chưa làm | |
+| Stick diagram | Hoàn thành | `anh/stick/` |
+| View `av_extracted` trong thư viện; ảnh dạng sóng chụp từ ViVA | Hoàn thành | `cadence/TV2_TSPC`, `anh/ade_l/`, `anh/viva_ade/` |
 | Slide phần TV2 | Chưa làm | |
 
 Đối chiếu với TV3: chiều cao cell 2,76 µm, ray Metal1 0,24 µm, chân Metal1, tên chân VDD/GND trùng. Chưa trùng: chiều rộng cell không phải bội của bước cột 0,27 µm; chân Reset tên `RST` (kế hoạch ghi `RESET`). Hai điểm này cần nhóm thống nhất trước khi ghép dải 8 bit với TV4.
@@ -130,4 +181,4 @@ Công suất phụ thuộc mạnh vào mẫu D nên không kết luận một co
 cd Nguyen_Phuoc_An/cadence && virtuoso &
 ```
 
-Library Manager → `TV2_TSPC` → `TSPC_DFF_R` hoặc `TSPC_DFF_S` → các view `schematic`, `symbol`, `layout`. Cần gpdk090 v4.6; sửa đường dẫn trong `cadence/cds.lib` nếu cài ở nơi khác. Số liệu chi tiết nằm trong `Tuan1/` đến `Tuan4/` (mỗi báo cáo có bản `.md` và `.pdf`); bản tổng hợp cấu trúc thư mục ở `README.md`.
+Library Manager → `TV2_TSPC` → `TSPC_DFF_R` hoặc `TSPC_DFF_S` → các view `schematic`, `symbol`, `layout`, `av_extracted`; testbench `TB_*` mở bằng ADE L theo `HUONG_DAN_TEST.md`. Cần gpdk090 v4.6; sửa đường dẫn trong `cadence/cds.lib` nếu cài ở nơi khác. Số liệu chi tiết nằm trong `Tuan1/` đến `Tuan4/` (mỗi báo cáo có bản `.md` và `.pdf`); bản tổng hợp cấu trúc thư mục ở `README.md`.

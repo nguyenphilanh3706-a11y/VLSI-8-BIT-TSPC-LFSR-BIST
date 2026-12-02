@@ -1,0 +1,15 @@
+==== TSPC_DFF_S SS: 11 vector, T = 2 ns, lay mau (k+1)T - 10 ps, STRICT (<=10% / >=90% VDD) ====
+  k kq    Q(mong/thuc)  QB(mong/thuc)   mo ta
+  0 PASS  Q=1/1  QB=0/0   power-on: SET=1 -> Q=1
+  1 PASS  Q=0/0  QB=1/1   nha SET luc CLK=0, D=0 chot o canh 3n
+  2 PASS  Q=1/1  QB=0/0   D=1 chot o canh 5n
+  3 PASS  Q=0/0  QB=1/1   D=0 chot o canh 7n
+  4 PASS  Q=0/0  QB=1/1   D=0 giu
+  5 PASS  Q=1/1  QB=0/0   D=1 chot o canh 11n
+  6 PASS  Q=1/1  QB=0/0   SET=1 luc CLK=1 (13.5n) -> Q=1 du D=0
+  7 PASS  Q=0/0  QB=1/1   nha SET luc CLK=0 (14.5n), D=0 chot o canh 15n
+  8 PASS  Q=1/1  QB=0/0   SET=1 tu CLK=0 (16.3n), giu qua canh 17n
+  9 PASS  Q=0/0  QB=1/1   nha SET luc CLK=0 (18.5n), D=0 chot o canh 19n
+ 10 PASS  Q=0/0  QB=1/1   D=0 chot o canh 21n
+==== TSPC_DFF_S SS: PASS 11/11 vector dung ====
+     tre lon nhat 0.0 ps, cong suat TB 10.44 uW, nang luong/phep 0.0209 pJ

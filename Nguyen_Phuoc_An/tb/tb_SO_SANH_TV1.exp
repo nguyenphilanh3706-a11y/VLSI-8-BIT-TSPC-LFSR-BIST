@@ -1,0 +1,21 @@
+# tb_SO_SANH_TV1: ca ba flip-flop chot cung D o canh len (k+0.5)T
+T 1e-9
+MARGIN 1e-11
+STRICT 1
+OUT QR QS QM
+V 0 0 000 ; D=0 chot o canh 0.5n
+V 1 0 111 ; D=1 chot o canh 1.5n
+V 2 0 111 ; D=1 chot o canh 2.5n
+V 3 0 000 ; D=0 chot o canh 3.5n
+V 4 0 111 ; D=1 chot o canh 4.5n
+V 5 0 000 ; D=0 chot o canh 5.5n
+V 6 0 000 ; D=0 chot o canh 6.5n
+V 7 0 111 ; D=1 chot o canh 7.5n
+V 8 0 111 ; D=1 chot o canh 8.5n
+V 9 0 111 ; D=1 chot o canh 9.5n
+V 10 0 000 ; D=0 chot o canh 10.5n
+V 11 0 000 ; D=0 chot o canh 11.5n
+V 12 0 111 ; D=1 chot o canh 12.5n
+V 13 0 000 ; D=0 chot o canh 13.5n
+V 14 0 111 ; D=1 chot o canh 14.5n
+V 15 0 000 ; D=0 chot o canh 15.5n
