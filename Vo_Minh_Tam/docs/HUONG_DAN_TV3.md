@@ -9,7 +9,7 @@ Công nghệ gpdk090, VDD 1,2 V, L = 0,1 µm cho mọi transistor. Chân nguồn
 | `cells/<CELL>/<CELL>.scs` | netlist cell (subckt) |
 | `cells/<CELL>/tb_<CELL>.scs`, `.exp` | testbench cell và bảng giá trị mong đợi |
 | `cells/cells.scs` | include chung các cell cơ bản |
-| `blocks/` | khối ghép: XORTAP8, ZERO7, CFSR_FB và bản đối chứng |
+| `blocks/` | khối ghép: XORTAP8, ZERO7, CFSR_FB, CFSR_FB_OPT, CFSR_FB_OPT2, CFSR_FB_OPT3 và bản đối chứng |
 | `tb/` | testbench khối và testbench so sánh XOR (`*_cmp`), mỗi cái có bản NN/SS/FF |
 
 ## 2. Giới thiệu cell
@@ -22,6 +22,9 @@ Công nghệ gpdk090, VDD 1,2 V, L = 0,1 µm cho mọi transistor. Chân nguồn
 | NOR2_X1 | Y = !(A+B) | 4 | N 0,12 song song / P 0,48 nối tiếp | P nối tiếp (p1) rộng gấp 4 lần N |
 | NOR3_X1 | Y = !(A+B+C) | 6 | N 0,12 song song / P 0,48 nối tiếp 3 tầng | dùng trong ZERO7, CFSR_FB_OPT |
 | AOI21_X1 | Y = !(A1.A2 + B) | 6 | N A1-A2 0,24 nối tiếp, B 0,12 / P 0,48 | dùng trong CFSR_FB_OPT |
+| NOR3_LP | Y = !(A+B+C) | 6 | N 0,12 / P 0,36 nối tiếp | dùng trong CFSR_FB_OPT2 |
+| NOR3_LP30 | Y = !(A+B+C) | 6 | N 0,12 / P 0,30 nối tiếp | dùng trong CFSR_FB_OPT3 |
+| AOI21_LP | Y = !(A1.A2 + B) | 6 | như AOI21_X1, P 0,36 | dùng trong CFSR_FB_OPT2, CFSR_FB_OPT3 |
 
 ### Cổng XOR2 (Y = A ^ B)
 | Cell | Kiểu | T | Tổng W | Nguyên lý |
@@ -30,6 +33,10 @@ Công nghệ gpdk090, VDD 1,2 V, L = 0,1 µm cho mọi transistor. Chân nguồn
 | XOR2_TG | cổng truyền 8T | 8 | 2,16 µm | 2 inverter + 2 cổng truyền: A=0 cho B qua, A=1 cho Bn qua |
 | XOR2_TG6 | cổng truyền 6T | 6 | 1,44 µm | 1 inverter (An) + 1 cổng truyền + cặp MP1/MN1 lấy nguồn từ A/An đảo B; cặp này rộng gấp đôi để kéo Y nhanh |
 | XNOR2_X1 | CMOS tĩnh (Y = !(A ^ B)) | 12 | 3,60 µm | như XOR2_X1, cổng phức Y = !(A.Bn + An.B); tầng cuối của CFSR_FB_OPT |
+| XNOR2_TG | cổng truyền 8T (Y = !(A ^ B)) | 8 | 1,44 µm | A chọn giữa B và Bn qua 2 cổng truyền 0,12/0,24 µm; tầng cuối của CFSR_FB_OPT2 |
+| XNOR2_TG6 | cổng truyền 6T (Y = !(A ^ B)) | 6 | 1,44 µm | như XOR2_TG6, đổi vai A/An ở cổng truyền và cặp đảo; tạo !(Q6 ^ Q7) trong CFSR_FB_OPT3 |
+| XOR2_TG6B | cổng truyền 6T | 6 | 1,80 µm | XOR2_TG6 có inverter An cỡ 2 (0,24/0,48 µm); tầng cuối của CFSR_FB_OPT3 |
+| XOR2_TG6_SW | cổng truyền 6T | 6 | theo wn, wp | XOR2_TG6 với cặp đảo B là biến thiết kế, dùng để quét kích thước |
 
 XOR2_TG6 ít transistor nhất nhưng ngõ ra không phục hồi mức logic, nên không đặt hai tầng 6T nối tiếp.
 
@@ -42,6 +49,11 @@ XOR2_TG6 ít transistor nhất nhưng ngõ ra không phục hồi mức logic, n
 | CFSR_FB | FB = XORTAP8 ^ ZERO7: đưa trạng thái 00000000 vào chuỗi, LFSR 255 -> 256 trạng thái | 56 |
 | CFSR_FB_CMOS | bản đối chứng: XOR CMOS + cây NOR2/NAND2/INV | 74 |
 | CFSR_FB_OPT | bản tối ưu, cùng hàm CFSR_FB: FB = (Q6 ^ Q7) ^ [(Q0 ^ Q5) + NOR3(Q0,Q1,Q2).NOR3(Q3,Q4,Q6)] | 42 |
+| XORTAP8_6T | đối chứng: XORTAP8 với cả 3 XOR là XOR2_TG6 | 18 |
+| CFSR_FB_6T3 | đối chứng: CFSR_FB dùng XORTAP8_6T | 50 |
+| CFSR_FB_6T4 | đối chứng: CFSR_FB với cả 4 XOR là XOR2_TG6 | 44 |
+| CFSR_FB_OPT2 | cùng hàm CFSR_FB_OPT; tầng cuối XNOR2_TG, NOR3_LP, AOI21_LP | 38 |
+| CFSR_FB_OPT3 | bản chọn, tối ưu theo tải thật (ngõ D flip-flop TSPC): XNOR2_TG6 cho !(Q6 ^ Q7), tầng cuối XOR2_TG6B, NOR3_LP30, AOI21_LP | 36 |
 
 Số liệu trễ, năng lượng và so sánh: `KET_QUA_TV3.md`.
 
@@ -62,7 +74,7 @@ Mỗi testbench cell có cùng cấu trúc:
 | tb_AOI21_X1 | A1 A2 B: 000 100 110 010 011 111 101 001 000 |
 | tb_XNOR2_X1 | AB: như tb_XOR2_X1, Y mong đợi đảo lại |
 | tb/tb_XOR2_*_cmp | 9 vector, ngõ vào qua 2 INV đệm, có đo năng lượng |
-| tb/tb_XORTAP8*, tb/tb_CFSR_FB* | 16 / 256 tổ hợp, ngõ vào qua 2 INV đệm |
+| tb/tb_XORTAP8*, tb/tb_CFSR_FB* | 16 / 256 tổ hợp, ngõ vào qua 2 INV đệm; `*_tai` dùng tải thật 2 INV_X1 ở FB |
 
 File `.exp` cạnh testbench ghi giá trị mong đợi của Y ở cuối mỗi vector:
 ```
@@ -116,11 +128,14 @@ Netlist RCX dạng Spectre trong `layout/rcx/` giữ để đối chiếu với 
 
 ## 6. Thành viên khác dùng thư viện TV3
 
-Thêm vào `cds.lib` của mình (thay `<repo>` bằng đường dẫn đã clone), cần cả ba dòng:
+Thêm vào `cds.lib` của mình (thay `<repo>` bằng đường dẫn đã clone). Ba dòng đầu đủ cho cell lá và các khối cũ; layout của CFSR_FB_6T3/6T4, CFSR_FB_OPT2, CFSR_FB_OPT3 cần thêm TV3_BLK6, TV3_BLKO2, TV3_BLKO3:
 ```
 DEFINE TV3_CELLS <repo>/Vo_Minh_Tam/cadence/TV3_CELLS
 DEFINE TV3_BLK <repo>/Vo_Minh_Tam/cadence/TV3_BLK
 DEFINE TV3_OPT <repo>/Vo_Minh_Tam/cadence/TV3_OPT
+DEFINE TV3_BLK6 <repo>/Vo_Minh_Tam/cadence/TV3_BLK6
+DEFINE TV3_BLKO2 <repo>/Vo_Minh_Tam/cadence/TV3_BLKO2
+DEFINE TV3_BLKO3 <repo>/Vo_Minh_Tam/cadence/TV3_BLKO3
 ```
 Schematic: Create -> Instance -> `TV3_CELLS`, view `symbol`. Layout: cùng thư viện, view `layout`.
 
@@ -132,6 +147,6 @@ Schematic: Create -> Instance -> `TV3_CELLS`, view `symbol`. Layout: cùng thư 
 | XOR2 CMOS 12T | XOR2_X1 | A, B, Y, VDD, GND |
 | XOR2 TG 8T / 6T | XOR2_TG / XOR2_TG6 | A, B, Y, VDD, GND |
 | Mạng XOR hồi tiếp | XORTAP8 | Q0, Q5, Q6, Q7, FB, VDD, GND |
-| CFSR | CFSR_FB_OPT (bản cũ: CFSR_FB) | Q0..Q7, FB, VDD, GND |
+| CFSR | CFSR_FB_OPT3 (TV4 đang dùng; các bản cũ CFSR_FB, CFSR_FB_OPT, CFSR_FB_OPT2 cùng chân) | Q0..Q7, FB, VDD, GND |
 
 Nối FB vào ngõ D của flip-flop Q0. Mô phỏng vòng kín mẫu: testbench `TB_CFSR_LOOP` (view `post`) trong ADE L, xem [huong_dan/CFSR_LOOP.md](huong_dan/CFSR_LOOP.md).

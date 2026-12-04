@@ -51,3 +51,19 @@ Giống `TB_CFSR_FB`: 8 nguồn PWL `Q0_s..Q7_s` qua 2 INV_X1 đệm, FB tải 4
 ## 5. Kết quả
 
 Xem bảng trong `KET_QUA_TV3.md` mục "Test bằng ADE L" (trước và sau layout, 3 corner); log `log/CFSR_FB_OPT_<tag>.log`.
+
+## 6. Hai bản tối ưu tiếp: CFSR_FB_OPT2, CFSR_FB_OPT3
+
+Cùng hàm FB, cùng chân, cùng testbench 256 vector. Bản CFSR_FB_OPT giữ nguyên để so sánh.
+
+| Tín hiệu | CFSR_FB_OPT2 (38T) | CFSR_FB_OPT3 (36T) |
+|---|---|---|
+| t05 | XOR2_TG6 (Q0, Q5) | XOR2_TG6 (Q0, Q5) |
+| t67 | XOR2_TG6 (Q6, Q7) | XNOR2_TG6 (Q6, Q7) cho ra ¬t67 |
+| n012, n346 | NOR3_LP (pMOS 0,36 µm) | NOR3_LP30 (pMOS 0,30 µm) |
+| wn = ¬W | AOI21_LP (pMOS 0,36 µm) | AOI21_LP |
+| FB | XNOR2_TG (t67, wn): t67 làm tín hiệu chọn, wn qua một cổng truyền | XOR2_TG6B (¬t67, wn) = t67 ⊕ W |
+
+Netlist: `blocks/CFSR_FB_OPT2.scs`, `blocks/CFSR_FB_OPT3.scs`. Testbench: `TB_CFSR_FB_OPT2`, `TB_CFSR_FB_OPT3` (FB tải 4 INV_X1),
+`TB_CFSR_FB_OPT2_TAI`, `TB_CFSR_FB_OPT3_TAI` (FB tải 2 INV_X1, tương đương ngõ D của flip-flop TSPC_DFF_R); sau layout dùng view `post`.
+Kết quả: `KET_QUA_TV3.md` mục 16, 17, 18; ảnh ADE L `anh/ade_l/CFSR_FB_OPT2*`, `anh/ade_l/CFSR_FB_OPT3*` (các lần chạy này không lưu log CIW).

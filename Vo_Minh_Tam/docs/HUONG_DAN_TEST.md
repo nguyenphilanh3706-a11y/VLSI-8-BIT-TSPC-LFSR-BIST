@@ -1,6 +1,6 @@
 # Hướng dẫn test chi tiết trong Virtuoso (ADE L + ViVA)
 
-Áp dụng cho TV3 (thư mục `Vo_Minh_Tam`): cell lá, cổng XOR2, XORTAP8, ZERO7, CFSR_FB, CFSR_FB_OPT, vòng kín CFSR_loop,
+Áp dụng cho TV3 (thư mục `Vo_Minh_Tam`): cell lá, cổng XOR2, XORTAP8, ZERO7, CFSR_FB, CFSR_FB_OPT, CFSR_FB_OPT2, CFSR_FB_OPT3, vòng kín CFSR_loop,
 trước và sau layout. Lib Virtuoso `TV3_CELLS` (`cadence/TV3_CELLS`), thư mục chạy trong VM `~/TSPC_TV3`.
 Công nghệ gpdk090: VDD = 1,2 V, L = 0,1 µm, 27 °C, corner NN / SS / FF.
 
@@ -13,7 +13,7 @@ Hướng dẫn riêng từng cell và khối (công thức vào/ra, bảng sự 
 | [huong_dan/XORTAP8.md](huong_dan/XORTAP8.md) | XORTAP8, XORTAP8_CMOS |
 | [huong_dan/ZERO7.md](huong_dan/ZERO7.md) | ZERO7 |
 | [huong_dan/CFSR_FB.md](huong_dan/CFSR_FB.md) | CFSR_FB, CFSR_FB_CMOS |
-| [huong_dan/CFSR_FB_OPT.md](huong_dan/CFSR_FB_OPT.md) | CFSR_FB_OPT (42T) |
+| [huong_dan/CFSR_FB_OPT.md](huong_dan/CFSR_FB_OPT.md) | CFSR_FB_OPT (42T); mục 6: CFSR_FB_OPT2 (38T), CFSR_FB_OPT3 (36T) |
 | [huong_dan/CFSR_LOOP.md](huong_dan/CFSR_LOOP.md) | vòng kín 8 bit: LFSR kẹt, CFSR tự thoát |
 
 ---
@@ -65,6 +65,10 @@ Danh sách testbench (tên dùng trong `tbBuild`, `tbAde`):
 | So sánh XOR tải FO8 | XOR2_X1_fo8, XOR2_TG_fo8, XOR2_TG6_fo8, XNOR2_X1_fo8, XOR2_X1_OPT_fo8 | có |
 | Khối | XORTAP8, XORTAP8_CMOS, CFSR_FB, CFSR_FB_CMOS, CFSR_FB_OPT | có |
 | Vòng kín | CFSR_loop | luôn chạy sau layout (`?post t`) |
+| Cell thêm sau (500 ps/vector, STRICT) | NOR3_LP, AOI21_LP, XNOR2_TG, XNOR2_TG6, XOR2_TG6B, NOR3_LP30 | không |
+| So sánh XNOR cổng truyền | XNOR2_TG_cmp | không |
+| Phương án đối chứng | XOR2_TG6_SW_cmp (quét wn, wp), XORTAP8_6T, CFSR_FB_6T3, CFSR_FB_6T4 | có (CFSR_FB_6T3, CFSR_FB_6T4) |
+| Bản tối ưu sau | CFSR_FB_OPT2, CFSR_FB_OPT3 (tải 4 INV), CFSR_FB_OPT2_tai, CFSR_FB_OPT3_tai (tải thật 2 INV) | có |
 
 ---
 
@@ -343,6 +347,18 @@ foreach(c list("NN" "SS" "FF") tbAde("CFSR_loop" c ?post t))
 foreach(tb list("XOR2_X1_OPT_cmp" "XOR2_X1_OPT_fo8")
   tbBuild(tb) foreach(c list("NN" "SS" "FF") tbAde(tb c ?post t)))
 ```
+
+Các testbench thêm sau (cell mới, CFSR_FB_6T3/6T4, CFSR_FB_OPT2/OPT3) dựng và chạy cùng cách; chép thêm `tb/*.scs`, `tb/*.exp`
+và `cells/<CELL>/tb_<CELL>.*` của chúng vào `~/TSPC_TV3/tb_ade` trước:
+
+```
+pre2  = list("NOR3_LP" "AOI21_LP" "XNOR2_TG" "XNOR2_TG6" "XOR2_TG6B" "NOR3_LP30" "XNOR2_TG_cmp" "XORTAP8_6T"
+             "CFSR_FB_6T3" "CFSR_FB_6T4" "CFSR_FB_OPT2" "CFSR_FB_OPT3" "CFSR_FB_OPT2_tai" "CFSR_FB_OPT3_tai")
+post2 = list("CFSR_FB_6T3" "CFSR_FB_6T4" "CFSR_FB_OPT2" "CFSR_FB_OPT3" "CFSR_FB_OPT2_tai" "CFSR_FB_OPT3_tai")
+foreach(tb pre2 tbBuild(tb) foreach(c list("NN" "SS" "FF") tbAde(tb c)))
+foreach(tb post2 foreach(c list("NN" "SS" "FF") tbAde(tb c ?post t)))
+```
+Ảnh ADE L của các lần chạy này: `anh/ade_l/<tên>_<góc>[_post].png`; log CIW chỉ có cho XORTAP8_6T, CFSR_FB_6T3, CFSR_FB_6T4 (`log/bien_the*.log`).
 
 Mỗi `tbAde` mở một cửa sổ ADE L. Bấm Run trên từng cửa sổ, hoặc gõ `sevNetlistAndRun(<session>)` trong CIW, với session là giá trị `tbAde` trả về.
 

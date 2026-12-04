@@ -1,6 +1,6 @@
 # Kết quả TV3: cổng XOR, mạng hồi tiếp LFSR, CFSR
 
-Virtuoso ADE L (Spectre), 27 °C, VDD 1,2 V. Số trễ và năng lượng ở mọi mục là bảng Outputs của ADE L (chi tiết, ảnh, log: mục 14). Mỗi ngõ vào qua 2 INV_X1 đệm (giống ngõ ra flip-flop), mỗi ngõ ra tải 4 INV_X1.
+Virtuoso ADE L (Spectre), 27 °C, VDD 1,2 V. Số trễ và năng lượng ở mọi mục là bảng Outputs của ADE L (chi tiết, ảnh, log: mục 14 đến 17; tổng hợp mọi phiên bản: mục 18). Mỗi ngõ vào qua 2 INV_X1 đệm (giống ngõ ra flip-flop), mỗi ngõ ra tải 4 INV_X1.
 Trễ = lần cắt 0,6 V cuối cùng của ngõ ra, tính từ giữa sườn vào, lấy lớn nhất trên mọi vector.
 Tổng W = tổng bề rộng kênh của các transistor (đại diện diện tích trước khi vẽ layout).
 
@@ -66,6 +66,8 @@ XORTAP8, XORTAP8_CMOS, ZERO7, CFSR_FB, CFSR_FB_CMOS.
 Dây nối thật: PMOS trên, NMOS dưới, MOS nối tiếp chồng dọc, ray VDD/GND.
 Kết quả: 12 cell, schCheck 0 lỗi 0 cảnh báo; 288 chân khớp netlist.
 Bản tối ưu thêm AOI21_X1, XNOR2_X1, CFSR_FB_OPT: schCheck 0 lỗi 0 cảnh báo; 153 chân khớp netlist.
+Các cell và khối thêm sau (XOR2_TG6_SW, XORTAP8_6T, CFSR_FB_6T3, CFSR_FB_6T4, NOR3_LP, AOI21_LP, XNOR2_TG, CFSR_FB_OPT2,
+XNOR2_TG6, XOR2_TG6B, NOR3_LP30, CFSR_FB_OPT3) có schematic và symbol trong TV3_CELLS; ảnh `anh/schematic/`, `anh/symbol/`.
 
 ## 7. Layout và kiểm tra DRC/LVS (Assura 4.1, luật gpdk090)
 Cell lá cao 2,76 µm, bước cột 0,27 µm, ray VDD/GND Metal1 dùng chung khi xếp liền hàng; chân Metal1.
@@ -80,6 +82,10 @@ Khối ghép đặt và đi dây bằng Encounter từ các cell lá (mật đ�
 | XOR2_X1 (CMOS 12T) | 4,86 x 2,76 | 13,41 | 0 lỗi | Match |
 | XOR2_TG (8T) | 3,24 x 2,76 | 8,94 | 0 lỗi | Match |
 | XOR2_TG6 (6T) | 2,70 x 2,76 | 7,45 | 0 lỗi | Match |
+| NOR3_LP, NOR3_LP30 | 2,16 x 2,76 | 5,96 | 0 lỗi | Match |
+| AOI21_LP | 2,16 x 2,76 | 5,96 | 0 lỗi | Match |
+| XNOR2_TG (8T) | 3,24 x 2,76 | 8,94 | 0 lỗi | Match |
+| XNOR2_TG6, XOR2_TG6B (6T) | 2,70 x 2,76 | 7,45 | 0 lỗi | Match |
 
 | Khối | Diện tích cell (µm²) | Lõi (µm²) | Cả vòng nguồn (µm) | DRC | LVS |
 |---|---|---|---|---|---|
@@ -225,7 +231,7 @@ Bảng `tb/tb_CFSR_loop.exp` so cả 40 bit ở từng chu kỳ: 258/258 đúng 
 | CFSR_FB_OPT | 00000000 | tự thoát, 256 trạng thái, về 00000000 ở chu kỳ 256 |
 
 Dạng sóng: `anh/dang_song/CFSR_loop.png`. Flip-flop mẫu không có trễ và tải của TSPC, vì vậy kết quả này kiểm chức năng,
-không phải f_max.
+không phải f_max. CFSR_FB_OPT2 và CFSR_FB_OPT3 chưa đưa vào vòng kín; hai khối có cùng hàm FB với CFSR_FB_OPT và đúng 256/256 tổ hợp ở testbench khối (mục 16, 17).
 
 ## 13. Testbench schematic trong Virtuoso
 
@@ -238,7 +244,7 @@ Các MOS trong schematic đã chạy callback CDF (as/ad/ps/pd theo W) trước 
 
 Mỗi testbench là schematic `TB_<tên>` trong `TV3_CELLS`, chạy bằng ADE L (state `ade_<corner>`, sau layout `ade_<corner>_post` trên config view `post`
 dùng `av_extracted`). Số vector đúng, trễ, công suất, năng lượng là bảng Outputs của ADE; bảng từng vector trong log CIW (`log/<tên>_<corner>.log`).
-Ảnh ADE + ViVA: `anh/ade_l/`, ảnh ViVA: `anh/viva_ade/`. Cách test: `HUONG_DAN_TEST.md`, từng cell: `huong_dan/`.
+Ảnh ADE + ViVA: `anh/ade_l/`, ảnh ViVA: `anh/viva_ade/`. Các lần chạy ở mục 15 đến 17 nằm ngoài 114 lần này (tổng số: mục 18.3). Cách test: `HUONG_DAN_TEST.md`, từng cell: `huong_dan/`.
 Trước khi chạy, MOS trong schematic đã chạy callback CDF gpdk090 (as/ad/ps/pd theo W), nên số ở đây khác số đo bằng netlist viết tay (mục 1 đến 13).
 Năng lượng = công suất trung bình nguồn VDD × chu kỳ vector, gồm cả tầng đệm và tải (giống nhau giữa các bản so sánh).
 
@@ -437,3 +443,37 @@ ba cell và khối: DRC 0 lỗi, LVS Match; khối P&R cùng cấu hình (UTIL 0
 | NOR3_LP30 | 54,7 ps | 77,5 ps | 43,0 ps | 0,0021 pJ |
 
 Testbench: TB_XNOR2_TG6, TB_XOR2_TG6B, TB_NOR3_LP30 (netlist `cells/<CELL>/tb_<CELL>.scs`).
+
+## 18. Tổng hợp mọi phiên bản khối hồi tiếp
+
+### 18.1 Số liệu sau layout (tải 4 INV_X1, ADE L, 256/256 vector ở NN, SS, FF)
+
+| Phiên bản | Hướng tối ưu | Transistor | Tổng W | Diện tích cell | Khung layout | Trễ NN | Trễ SS | Trễ FF | Năng lượng NN |
+|---|---|---|---|---|---|---|---|---|---|
+| CFSR_FB_CMOS | đối chứng | 74 | 21,48 µm | 83,5 µm² | 323,8 µm² | 259,5 ps | 367,8 ps | 202,1 ps | 0,0367 pJ |
+| CFSR_FB | kiến trúc (ZERO7, XOR 6T tầng đầu) | 56 | 15,84 µm | 62,6 µm² | 271,9 µm² | 251,9 ps | 356,6 ps | 196,7 ps | 0,0334 pJ |
+| CFSR_FB_6T3 | cấu trúc cổng (3 XOR 6T) | 50 | 13,68 µm | 56,6 µm² | 254,5 µm² | 261,7 ps | 371,1 ps | 203,9 ps | 0,0321 pJ |
+| CFSR_FB_6T4 | cấu trúc cổng (4 XOR 6T) | 44 | 11,52 µm | 50,7 µm² | 237,2 µm² | 291,7 ps | 416,0 ps | 227,0 ps | 0,0391 pJ |
+| CFSR_FB_OPT | logic (AOI21, bỏ Q5) | 42 | 12,12 µm | 44,7 µm² | 99,2 µm² | 220,6 ps | 316,2 ps | 169,9 ps | 0,0292 pJ |
+| CFSR_FB_OPT2 | kiến trúc tầng cuối, kích thước | 38 | 8,88 µm | 41,7 µm² | 94,2 µm² | 203,8 ps | 290,5 ps | 157,5 ps | 0,0285 pJ |
+| CFSR_FB_OPT3 | theo tải thật, kích thước | 36 | 8,88 µm | 40,2 µm² | 91,7 µm² | 193,8 ps | 277,1 ps | 151,6 ps | 0,0267 pJ |
+
+Khung layout của bốn bản đầu đặt và đi dây với mật độ lõi 0,6, vòng nguồn 0,6 µm; các bản OPT với mật độ 0,9, vòng nguồn 0,3 µm
+(cùng cấu hình này CFSR_FB chiếm 123,8 µm²). Tổng W của CFSR_FB_6T3, CFSR_FB_6T4, CFSR_FB_OPT3 cộng từ kích thước trong netlist.
+So với CFSR_FB_CMOS, CFSR_FB_OPT3 ít hơn 51 % transistor, 52 % diện tích cell, 25 % trễ (NN và SS), 27 % năng lượng.
+Bản chọn là CFSR_FB_OPT3; TV4 đã dùng bản này trong LFSR 8 bit (nhánh `module/LFSR-8BIT-PRPG(4)`).
+
+### 18.2 Bằng chứng của từng phiên bản
+
+| Phiên bản | Schematic, symbol | Ảnh ADE L | Log CIW | Layout, DRC/LVS |
+|---|---|---|---|---|
+| CFSR_FB_CMOS, CFSR_FB, CFSR_FB_OPT | `anh/schematic/`, `anh/symbol/` | `anh/ade_l/<tên>_<góc>[_post].png` | `log/<tên>_<góc>[_post].log` | `layout/hinh/`, `anh/drc_lvs/`, `layout/assura/` |
+| CFSR_FB_6T3, CFSR_FB_6T4 | `anh/schematic/`, `anh/symbol/` | `anh/ade_l/<tên>_<góc>[_post].png` | `log/bien_the.log`, `log/bien_the_post.log` | `anh/drc_lvs/`, `layout/gds/` |
+| CFSR_FB_OPT2, CFSR_FB_OPT3 | `anh/schematic/`, `anh/symbol/` | `anh/ade_l/<tên>[_tai]_<góc>[_post].png` | chỉ ảnh ADE L | `layout/hinh/`, `anh/drc_lvs/`, `layout/gds/` |
+
+### 18.3 Số lần chạy ADE L
+
+190 lần, đều PASS, mỗi lần có ảnh trong `anh/ade_l/`: 114 lần bộ testbench chính (mục 14), 31 lần ở mục 15 (log `bien_the*.log`),
+45 lần cho 6 cell mới và CFSR_FB_OPT2, CFSR_FB_OPT3 (mục 16, 17; chỉ có ảnh ADE L, không có log CIW).
+
+Báo cáo Word đầy đủ (schematic, cách tối ưu, mọi phiên bản kèm ảnh): `docs/BAO_CAO_TV3.docx`.
