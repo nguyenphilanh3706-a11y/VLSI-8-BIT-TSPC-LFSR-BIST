@@ -1,0 +1,9 @@
+Schematic          | Layout                                   | Status
+-------------------------------------------------------------------------------
+NAND2_X1           | NAND2_X1 layout QUOC_ANH_BILBO           | matched     
+INV_X1             | INV_X1 layout QUOC_ANH_BILBO             | matched     
+XOR2_X1            | XOR2_X1 layout QUOC_ANH_BILBO            | matched     
+NOR2_X1            | NOR2_X1 layout QUOC_ANH_BILBO            | matched     
+BILBO_Mux_Logic    | BILBO_Mux_Logic layout QUOC_ANH_BILBO    | matched     
+
+Schematic and Layout Match

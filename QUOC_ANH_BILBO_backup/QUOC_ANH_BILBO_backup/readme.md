@@ -1,16 +1,19 @@
-# BÁO CÁO TỔNG HỢP TIẾN ĐỘ & KẾT QUẢ KỸ THUẬT (TUẦN 1 & TUẦN 2)
+# BÁO CÁO TỔNG HỢP TIẾN ĐỘ & KẾT QUẢ KỸ THUẬT (TUẦN 1, 2 & 3)
 **Phân hệ:** Điều khiển Đa chế độ BILBO & Nén chữ ký MISR (`QUOC_ANH_BILBO`)  
 **Người thực hiện:** Thành viên 5 — Lê Công Quốc Anh  
 **Công nghệ & Công cụ:** CMOS 90nm (`gpdk090`, $V_{\text{DD}} = 1.2\text{ V}$) — Cadence Virtuoso IC 6.1.5 (Schematic, ADE L / Spectre)
 
 ---
 
-## PHẦN I. TỔNG QUAN CÁC ĐẦU VIỆC ĐÃ HOÀN THÀNH TRONG 2 TUẦN
+## PHẦN I. TỔNG QUAN CÁC ĐẦU VIỆC ĐÃ HOÀN THÀNH
 
 | Tuần | Mục tiêu kỹ thuật | Các cellview đã xây dựng trong `QUOC_ANH_BILBO` | Trạng thái nghiệm thu |
 | :---: | :--- | :--- | :---: |
 | **Tuần 1** | Thiết kế và kiểm chứng mạch tổ hợp điều khiển đa chế độ BILBO đơn bit. | • `BILBO_Mux_Logic` (`schematic`, `symbol`)<br>• `tb_BILBO_Mux_Logic` (`schematic`) | **Đạt 100%** (`0 errors`) |
 | **Tuần 2** | Tích hợp thanh ghi đa năng 8-bit `BILBO_8BIT` hoàn chỉnh và chạy mô phỏng chuyển đổi tuần tự 4 chế độ. | • `BILBO_CELL` (`schematic`, `symbol`)<br>• `BILBO_8BIT` (`schematic`, `symbol`)<br>• `tb_BILBO_8BIT` (`schematic`) | **Đạt 100%** (`0 errors`) |
+| **Tuần 3** | Layout các khối BILBO (đặt và đi dây bằng Encounter từ cell lá), kiểm tra DRC / LVS bằng Assura, trích ký sinh RCX. | • `BILBO_Mux_Logic`, `BILBO_CELL`, `BILBO_8BIT` (`layout`, `av_extracted`)<br>• `TSPC_DFF_R` (`layout` canh lưới 0,27 µm, `av_extracted`) | DRC 0 lỗi, LVS Match (cả 4 cell) |
+
+Kết quả Tuần 3 (bảng số liệu, hình chụp Virtuoso, báo cáo Assura): `THUC_HANH_week3_layout/KET_QUA_LAYOUT.md`. `BILBO_8BIT` có 332 transistor, khung layout 24,98 × 24,93 µm.
 
 ---
 
