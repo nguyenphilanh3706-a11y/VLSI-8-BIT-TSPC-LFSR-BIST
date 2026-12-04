@@ -135,7 +135,7 @@ vkTb("tb_TSPC_LFSR_8bit" "TSPC_LFSR_8bit")                ; tuong tu: tb_TSPC_CF
 vkSim("tb_TSPC_LFSR_8bit" "NN" '("CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7") nil "<thu muc ra>")
 vkExport("TSPC_LFSR_8bit" "schematic" "<ra>.png" 4800 2700)
 ```
-`vkSim` ghi giá trị các tín hiệu tại (k+1)T − 0,1 ns ra file `<tb>_<corner>_mau.txt`, so với bảng `.exp` như testbench netlist (22/11/2026: tb_TSPC_LFSR, tb_TSPC_CFSR, tb_LT_RTPG LP = 0 và 1 đều 301/301). Ảnh dạng sóng chụp từ ViVA rồi ghép dải giá trị bus bằng `scripts/hinh/ghep_dang_song.py`.
+`vkSim` ghi giá trị các tín hiệu tại (k+1)T − 0,1 ns ra file `<tb>_<corner>_mau.txt`, so với bảng `.exp` như testbench netlist (22/11/2026: tb_TSPC_LFSR, tb_TSPC_CFSR, tb_LT_RTPG LP = 0 và 1 đều 301/301; 04/12/2026: tb_TSPC_CFSR_8bit với CFSR_FB_OPT3, NN, 301/301). Ảnh dạng sóng chụp từ ViVA rồi ghép dải giá trị bus bằng `scripts/hinh/ghep_dang_song.py`.
 
 ## 3.6. Kiểm tra nhanh bằng ngspice (không cần Cadence)
 

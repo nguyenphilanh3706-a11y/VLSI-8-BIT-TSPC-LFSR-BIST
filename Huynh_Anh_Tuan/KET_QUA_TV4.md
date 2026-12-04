@@ -32,7 +32,7 @@ Huỳnh Anh Tuấn (TV4). Cập nhật 24/11/2026. Trang này tóm tắt kết q
 | MS_LFSR_8bit (cell TV1, 26T/FF) | 234 | 139,2 ps | 62,0 µW | 19,0 µW | 81,1 µW | 3,33 / 2,22 GHz |
 | **TSPC_LFSR_8bit (cell TV2, 15T/FF)** | **144** | **143,1 ps** | **42,0 µW** | **24,0 µW** | **66,0 µW** | **4,17 / 2,86 GHz** |
 | TSPC so với MS | **−38,5 %** | +2,8 % | **−32,3 %** | +26 % | **−18,5 %** | **×1,25 / ×1,29** |
-| TSPC_CFSR_8bit (CFSR_FB_OPT của TV3, netlist TV2 gốc) | 162 | 165,1 ps | 67,1 µW | 24,1 µW | 91,2 µW | 3,33 / 2,22 GHz |
+| TSPC_CFSR_8bit (CFSR_FB_OPT3 của TV3, netlist TV2 gốc) | 156 | 163,5 ps | 65,6 µW | 24,0 µW | 89,7 µW | 3,33 / 2,33 GHz |
 | LFSR + LT_RTPG, LP = 0 → 1 (netlist TV2 gốc) | 144 + 362 | 315,6 → 269,4 ps | 168,1 → 161,0 µW | 41,0 µW | – | – |
 
 Netlist gốc của TV2 không có `as/ad`; bảng trên thêm `as/ad` cho TV2 theo đúng quy ước TV2 dùng khi so với TV1, để hai bên cùng điều kiện. Với netlist TV2 gốc, TSPC_LFSR_8bit: 186,6 ps, 63,5 + 24,0 µW, f_max 3,45 / 2,38 GHz. P mạng clock của MS gồm cả inverter tạo CLKB nằm trong khối.
@@ -41,7 +41,7 @@ Netlist gốc của TV2 không có `as/ad`; bảng trên thêm `as/ad` cho TV2 t
 - **LT-RTPG bật:** công suất tải ngõ vào CUT 14,44 → 7,97 µW (**−44,8 %**).
 - **Tải clock:** 32 cổng MOS nối clock (TSPC) so với 66 (MS), không cần CLKB; nhưng công suất mạng clock của TSPC cao hơn 26 % vì MOS nối clock của cell TV2 rộng 240–480 nm (cổng truyền TV1 chỉ 120 nm).
 - **Sườn clock:** TSPC đúng tới 200 ps, sai từ 300 ps (netlist TV2 gốc: đúng tới 400 ps); MS của TV1 đúng tới 1000 ps.
-- **CFSR_FB_OPT so với CFSR_FB** trong thanh ghi TSPC: f_max +14–27 %, P_DUT chỉ −1,6–2 %.
+- **Khối hồi tiếp CFSR:** từ 04/12/2026 dùng CFSR_FB_OPT3 của TV3 (36T). So với CFSR_FB_OPT (42T) trong thanh ghi TSPC: −6 transistor, P_DUT −2,2 %, trễ ≈ −1 %, f_max SS +4,7 % (trước layout), f_max NN không đổi. Trước đó CFSR_FB_OPT so với CFSR_FB: f_max +14–27 %, P_DUT −1,6–2 %.
 
 ![So sánh trước layout](docs/images/so_sanh_MS_TSPC.png)
 

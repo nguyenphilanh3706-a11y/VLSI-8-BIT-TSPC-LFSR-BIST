@@ -1,4 +1,4 @@
-# cmp_CFSR_OPT corner SS, 22/11/2026 (chay trong thu muc thu nghiem, ten cu tb_TN_OPT)
+# cmp_CFSR_OPT corner SS  Fri Dec  4 14:11:54 BDT 2026
 T=550ps f=1818MHz  RESULT fx_cmp_CFSR_OPT_550ps_SS PASS 301/301 T=5.5e-10 tre_ps=227.3 P_dut_uW=227.372 P_clk_uW=84.027 P_tai_uW=10.956 E_dut_pJ=0.1251 E_clk_pJ=0.0462
 T=500ps f=2000MHz  RESULT fx_cmp_CFSR_OPT_500ps_SS PASS 301/301 T=5e-10 tre_ps=226.1 P_dut_uW=249.337 P_clk_uW=91.839 P_tai_uW=12.041 E_dut_pJ=0.1247 E_clk_pJ=0.0459
 T=470ps f=2128MHz  RESULT fx_cmp_CFSR_OPT_470ps_SS PASS 301/301 T=4.7e-10 tre_ps=224.9 P_dut_uW=264.444 P_clk_uW=97.117 P_tai_uW=12.801 E_dut_pJ=0.1243 E_clk_pJ=0.0456
@@ -9,3 +9,5 @@ T=400ps f=2500MHz  RESULT fx_cmp_CFSR_OPT_400ps_SS FAIL 10/301 T=4e-10 tre_ps=23
 T=390ps f=2564MHz  RESULT fx_cmp_CFSR_OPT_390ps_SS FAIL 8/301 T=3.9e-10 tre_ps=290.3 P_dut_uW=181.119 P_clk_uW=111.079 P_tai_uW=10.269 E_dut_pJ=0.0706 E_clk_pJ=0.0433
 T=380ps f=2632MHz  RESULT fx_cmp_CFSR_OPT_380ps_SS FAIL 7/301 T=3.8e-10 tre_ps=296.6 P_dut_uW=208.033 P_clk_uW=113.750 P_tai_uW=11.455 E_dut_pJ=0.0791 E_clk_pJ=0.0432
 T=360ps f=2778MHz  RESULT fx_cmp_CFSR_OPT_360ps_SS FAIL 10/301 T=3.6e-10 tre_ps=205.9 P_dut_uW=174.616 P_clk_uW=118.206 P_tai_uW=9.918 E_dut_pJ=0.0629 E_clk_pJ=0.0426
+T=350ps f=2857MHz  RESULT fx_cmp_CFSR_OPT_350ps_SS FAIL 9/301 T=3.5e-10 tre_ps=233.4 P_dut_uW=181.306 P_clk_uW=120.782 P_tai_uW=10.249 E_dut_pJ=0.0635 E_clk_pJ=0.0423
+T=340ps f=2941MHz  RESULT fx_cmp_CFSR_OPT_340ps_SS FAIL 9/301 T=3.4e-10 tre_ps=272.9 P_dut_uW=317.254 P_clk_uW=124.962 P_tai_uW=17.454 E_dut_pJ=0.1079 E_clk_pJ=0.0425

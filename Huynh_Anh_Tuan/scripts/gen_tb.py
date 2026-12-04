@@ -42,7 +42,7 @@ MODEL = "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs"
 INCLUDES = [
     "../depend/tv3/cells/cells.scs",          # cell TV3 (ban sao, xem depend/tv3/NGUON.md)
     "../depend/tv3/blocks/XORTAP8.scs",
-    "../depend/tv3/blocks/CFSR_FB_OPT.scs",    # CFSR_FB_OPT (TV3, 435f6f0) cho TSPC_CFSR_8bit
+    "../depend/tv3/blocks/CFSR_FB_OPT3.scs",   # CFSR_FB_OPT3 (TV3, 9e64f25) cho TSPC_CFSR_8bit
     "../depend/tv2/cells/cells.scs",          # flip-flop TSPC cua TV2 (TSPC_DFF_R, TSPC_DFF_S), xem depend/tv2/NGUON.md
     "../cells/cells.scs",                    # cell TV4 (INV_CLK, AND2_T, MUX2_N, DFF_*)
     "../blocks/LFSR_8bit.scs",

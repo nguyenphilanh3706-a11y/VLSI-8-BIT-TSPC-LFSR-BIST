@@ -2,7 +2,7 @@
 // Da thuc 1 + x + x^6 + x^7 + x^8 (W&H Bang 11.8): dich Q0 -> Q7, D0 = Q0 ^ Q5 ^ Q6 ^ Q7 (XORTAP8 cua TV3).
 // Nap seed 0x01 khi RST = 1: FF0 la TSPC_DFF_S (SET = RST), FF1..FF7 la TSPC_DFF_R (flip-flop TSPC cua TV2, depend/tv2).
 // Ban MS van dung flip-flop tam DFF_MS_TMP (qua DFF_MS) cho den khi TV1 nop cell. QB cua cell TV2 de ho (nut dong).
-// Can: cell TV3 commit 435f6f0 (INV_X1 NAND2_X1 NOR2_X1 NOR3_X1 XOR2_X1 XOR2_TG6 AOI21_X1 XNOR2_X1), XORTAP8/XORTAP8_CMOS, CFSR_FB_OPT, cells/cells.scs cua TV4 (INV_CLK, DFF_MS), depend/tv2 (TSPC_DFF_R, TSPC_DFF_S commit 25fc686).
+// Can: cell TV3 commit 435f6f0 (INV_X1 NAND2_X1 NOR2_X1 NOR3_X1 XOR2_X1 XOR2_TG6 AOI21_X1 XNOR2_X1), XORTAP8/XORTAP8_CMOS, CFSR_FB_OPT3 (9e64f25, them NOR3_LP30 AOI21_LP XNOR2_TG6 XOR2_TG6B), cells/cells.scs cua TV4 (INV_CLK, DFF_MS), depend/tv2 (TSPC_DFF_R, TSPC_DFF_S commit 25fc686).
 // Nguon: VDD, GND (quy uoc nhom, giong TV3).
 simulator lang=spectre
 
@@ -46,9 +46,9 @@ subckt TSPC_LFSR_8bit_CMOS CLK RST Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 VDD GND
     IF7 (Q6 CLK RST Q7 qb_F7 VDD GND) TSPC_DFF_R
 ends TSPC_LFSR_8bit_CMOS
 
-// CFSR 256 trang thai (CFSR_FB_OPT 42T cua TV3, ban toi uu cua CFSR_FB 56T): reset ve 00000000, khong can seed
+// CFSR 256 trang thai (CFSR_FB_OPT3 36T cua TV3, commit 9e64f25, toi uu theo tai that = ngo D cua TSPC_DFF_R): reset ve 00000000, khong can seed
 subckt TSPC_CFSR_8bit CLK RST Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 VDD GND
-    IFB (Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 D0 VDD GND) CFSR_FB_OPT
+    IFB (Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 D0 VDD GND) CFSR_FB_OPT3
     IF0 (D0 CLK RST Q0 qb_F0 VDD GND) TSPC_DFF_R
     IF1 (Q0 CLK RST Q1 qb_F1 VDD GND) TSPC_DFF_R
     IF2 (Q1 CLK RST Q2 qb_F2 VDD GND) TSPC_DFF_R

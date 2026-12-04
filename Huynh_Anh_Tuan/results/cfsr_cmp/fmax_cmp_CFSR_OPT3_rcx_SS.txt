@@ -1,0 +1,13 @@
+# cmp_CFSR_OPT3_rcx corner SS  Fri Dec  4 14:33:56 BDT 2026
+T=550ps f=1818MHz  RESULT fx_cmp_CFSR_OPT3_rcx_550ps_SS PASS 301/301 T=5.5e-10 tre_ps=228.3 P_dut_uW=216.250 P_clk_uW=84.023 P_tai_uW=11.092 E_dut_pJ=0.1189 E_clk_pJ=0.0462
+T=500ps f=2000MHz  RESULT fx_cmp_CFSR_OPT3_rcx_500ps_SS PASS 301/301 T=5e-10 tre_ps=226.8 P_dut_uW=237.322 P_clk_uW=91.881 P_tai_uW=12.190 E_dut_pJ=0.1187 E_clk_pJ=0.0459
+T=470ps f=2128MHz  RESULT fx_cmp_CFSR_OPT3_rcx_470ps_SS PASS 301/301 T=4.7e-10 tre_ps=225.3 P_dut_uW=251.841 P_clk_uW=97.151 P_tai_uW=12.958 E_dut_pJ=0.1184 E_clk_pJ=0.0457
+T=450ps f=2222MHz  RESULT fx_cmp_CFSR_OPT3_rcx_450ps_SS PASS 301/301 T=4.5e-10 tre_ps=224.4 P_dut_uW=262.402 P_clk_uW=100.919 P_tai_uW=13.528 E_dut_pJ=0.1181 E_clk_pJ=0.0454
+T=430ps f=2326MHz  RESULT fx_cmp_CFSR_OPT3_rcx_430ps_SS PASS 301/301 T=4.3e-10 tre_ps=223.3 P_dut_uW=273.722 P_clk_uW=104.912 P_tai_uW=14.153 E_dut_pJ=0.1177 E_clk_pJ=0.0451
+T=410ps f=2439MHz  RESULT fx_cmp_CFSR_OPT3_rcx_410ps_SS PASS 301/301 T=4.1e-10 tre_ps=222.1 P_dut_uW=285.849 P_clk_uW=109.097 P_tai_uW=14.831 E_dut_pJ=0.1172 E_clk_pJ=0.0447
+T=400ps f=2500MHz  RESULT fx_cmp_CFSR_OPT3_rcx_400ps_SS PASS 301/301 T=4e-10 tre_ps=221.3 P_dut_uW=292.221 P_clk_uW=111.267 P_tai_uW=15.197 E_dut_pJ=0.1169 E_clk_pJ=0.0445
+T=390ps f=2564MHz  RESULT fx_cmp_CFSR_OPT3_rcx_390ps_SS FAIL 299/301 T=3.9e-10 tre_ps=220.5 P_dut_uW=298.806 P_clk_uW=113.512 P_tai_uW=15.580 E_dut_pJ=0.1165 E_clk_pJ=0.0443
+T=380ps f=2632MHz  RESULT fx_cmp_CFSR_OPT3_rcx_380ps_SS FAIL 283/301 T=3.8e-10 tre_ps=219.5 P_dut_uW=305.610 P_clk_uW=115.816 P_tai_uW=15.978 E_dut_pJ=0.1161 E_clk_pJ=0.0440
+T=360ps f=2778MHz  RESULT fx_cmp_CFSR_OPT3_rcx_360ps_SS FAIL 266/301 T=3.6e-10 tre_ps=286.0 P_dut_uW=320.129 P_clk_uW=120.567 P_tai_uW=16.856 E_dut_pJ=0.1152 E_clk_pJ=0.0434
+T=350ps f=2857MHz  RESULT fx_cmp_CFSR_OPT3_rcx_350ps_SS FAIL 10/301 T=3.5e-10 tre_ps=211.7 P_dut_uW=183.741 P_clk_uW=120.952 P_tai_uW=11.498 E_dut_pJ=0.0643 E_clk_pJ=0.0423
+T=340ps f=2941MHz  RESULT fx_cmp_CFSR_OPT3_rcx_340ps_SS FAIL 9/301 T=3.4e-10 tre_ps=232.9 P_dut_uW=184.650 P_clk_uW=123.568 P_tai_uW=11.831 E_dut_pJ=0.0628 E_clk_pJ=0.0420

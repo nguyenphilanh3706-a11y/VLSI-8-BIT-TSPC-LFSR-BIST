@@ -29,9 +29,9 @@ Muốn dùng khối của TV4 trong mạch của mình (ví dụ TV5/TV6 ghép B
 | Cell của TV4 | `AND2_T`, `MUX2_N`, `INV_CLK`, `DFF_MS` (lớp chuyển đổi), `DFF_MS_TMP`, `DFF_TSPC_TMP` (flip-flop tạm) | `DFF_TSPC_TMP` không còn dùng |
 | Testbench | `tb_TSPC_LFSR_8bit`, `tb_TSPC_CFSR_8bit`, `tb_LT_RTPG_8bit` | mô phỏng từ schematic khớp golden model 301/301 |
 | **Bản sao** cell TV2 | `TSPC_DFF_S`, `TSPC_DFF_R` | vẽ lại từ netlist của TV2 để mở được schematic khối; **bản gốc là của TV2** |
-| **Bản sao** cell TV3 | `INV_X1`, `NAND2_X1`, `NOR2_X1`, `NOR3_X1`, `AOI21_X1`, `XNOR2_X1`, `XOR2_X1`, `XOR2_TG6`, `XORTAP8`, `XORTAP8_CMOS`, `ZERO7`, `CFSR_FB`, `CFSR_FB_OPT` | vẽ lại từ netlist của TV3; **bản gốc là thư viện `TV3_CELLS` của TV3** |
+| **Bản sao** cell TV3 | `INV_X1`, `NAND2_X1`, `NOR2_X1`, `NOR3_X1`, `AOI21_X1`, `XNOR2_X1`, `XOR2_X1`, `XOR2_TG6`, `XORTAP8`, `XORTAP8_CMOS`, `ZERO7`, `CFSR_FB`, `CFSR_FB_OPT`, `CFSR_FB_OPT3` (+ `NOR3_LP30`, `AOI21_LP`, `XNOR2_TG6`, `XOR2_TG6B`) | vẽ lại từ netlist của TV3; **bản gốc là thư viện `TV3_CELLS` của TV3** |
 
-Schematic và symbol được vẽ tự động từ netlist Spectre bằng SKILL (`scripts/cadence/gen_skill.py`, `scripts/cadence/ve_khoi_de_doc.il`), nên luôn khớp với netlist đã mô phỏng. Kiểm tra: 26/26 cell schCheck 0 lỗi 0 cảnh báo. Netlist mới là nguồn chính: khi sửa mạch thì sửa netlist rồi vẽ lại, không sửa tay trong thư viện này.
+Schematic và symbol được vẽ tự động từ netlist Spectre bằng SKILL (`scripts/cadence/gen_skill.py`, `scripts/cadence/ve_khoi_de_doc.il`), nên luôn khớp với netlist đã mô phỏng. Kiểm tra: 31/31 cell schCheck 0 lỗi 0 cảnh báo (04/12/2026 thêm CFSR_FB_OPT3 và 4 cell con, vẽ lại TSPC_CFSR_8bit). Netlist mới là nguồn chính: khi sửa mạch thì sửa netlist rồi vẽ lại, không sửa tay trong thư viện này.
 
 Ảnh của thư viện: [docs/2_thiet_ke_mach.md](../../docs/2_thiet_ke_mach.md) mục 2.6.
 

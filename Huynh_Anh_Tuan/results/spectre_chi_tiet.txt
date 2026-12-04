@@ -72,29 +72,26 @@ PASS: 301/301 vector dung, 0 sai
   tai(VVDDL)    cong suat TB     4.53 uW   nang luong/chu ky 0.0091 pJ
 RESULT tb_MS_LFSR_SS PASS 301/301 T=2e-09 tre_ps=336.5 P_dut_uW=89.921 P_clk_uW=20.706 P_tai_uW=4.534 E_dut_pJ=0.1798 E_clk_pJ=0.0414
 == tb_TSPC_CFSR_FF
-spectre completes with 0 errors, 5 warnings, and 2 notices.
 PASS: 301/301 vector dung, 0 sai
-  tre lon nhat  129.8 ps  (vector 100 [k=100 Q=02], truoc do [k=99 Q=81], ngo ra Q0)
-  DUT(VVDD)     cong suat TB    71.10 uW   nang luong/chu ky 0.1422 pJ
-  clock(VVDDCK) cong suat TB    25.09 uW   nang luong/chu ky 0.0502 pJ
-  tai(VVDDL)    cong suat TB     3.61 uW   nang luong/chu ky 0.0072 pJ
-RESULT tb_TSPC_CFSR_FF PASS 301/301 T=2e-09 tre_ps=129.8 P_dut_uW=71.099 P_clk_uW=25.086 P_tai_uW=3.608 E_dut_pJ=0.1422 E_clk_pJ=0.0502
+  tre lon nhat  128.5 ps  (vector 100 [k=100 Q=02], truoc do [k=99 Q=81], ngo ra Q0)
+  DUT(VVDD)     cong suat TB    69.60 uW   nang luong/chu ky 0.1392 pJ
+  clock(VVDDCK) cong suat TB    25.08 uW   nang luong/chu ky 0.0502 pJ
+  tai(VVDDL)    cong suat TB     3.62 uW   nang luong/chu ky 0.0072 pJ
+RESULT tb_TSPC_CFSR_FF PASS 301/301 T=2e-09 tre_ps=128.5 P_dut_uW=69.598 P_clk_uW=25.082 P_tai_uW=3.619 E_dut_pJ=0.1392 E_clk_pJ=0.0502
 == tb_TSPC_CFSR_NN
-spectre completes with 0 errors, 5 warnings, and 2 notices.
 PASS: 301/301 vector dung, 0 sai
-  tre lon nhat  165.1 ps  (vector 100 [k=100 Q=02], truoc do [k=99 Q=81], ngo ra Q0)
-  DUT(VVDD)     cong suat TB    67.10 uW   nang luong/chu ky 0.1342 pJ
-  clock(VVDDCK) cong suat TB    24.06 uW   nang luong/chu ky 0.0481 pJ
+  tre lon nhat  163.5 ps  (vector 100 [k=100 Q=02], truoc do [k=99 Q=81], ngo ra Q0)
+  DUT(VVDD)     cong suat TB    65.62 uW   nang luong/chu ky 0.1312 pJ
+  clock(VVDDCK) cong suat TB    24.05 uW   nang luong/chu ky 0.0481 pJ
   tai(VVDDL)    cong suat TB     3.32 uW   nang luong/chu ky 0.0066 pJ
-RESULT tb_TSPC_CFSR_NN PASS 301/301 T=2e-09 tre_ps=165.1 P_dut_uW=67.100 P_clk_uW=24.056 P_tai_uW=3.315 E_dut_pJ=0.1342 E_clk_pJ=0.0481
+RESULT tb_TSPC_CFSR_NN PASS 301/301 T=2e-09 tre_ps=163.5 P_dut_uW=65.623 P_clk_uW=24.047 P_tai_uW=3.323 E_dut_pJ=0.1312 E_clk_pJ=0.0481
 == tb_TSPC_CFSR_SS
-spectre completes with 0 errors, 7 warnings, and 2 notices.
 PASS: 301/301 vector dung, 0 sai
-  tre lon nhat  231.1 ps  (vector 100 [k=100 Q=02], truoc do [k=99 Q=81], ngo ra Q0)
-  DUT(VVDD)     cong suat TB    63.94 uW   nang luong/chu ky 0.1279 pJ
-  clock(VVDDCK) cong suat TB    23.27 uW   nang luong/chu ky 0.0465 pJ
+  tre lon nhat  229.0 ps  (vector 100 [k=100 Q=02], truoc do [k=99 Q=81], ngo ra Q0)
+  DUT(VVDD)     cong suat TB    62.48 uW   nang luong/chu ky 0.1250 pJ
+  clock(VVDDCK) cong suat TB    23.26 uW   nang luong/chu ky 0.0465 pJ
   tai(VVDDL)    cong suat TB     3.11 uW   nang luong/chu ky 0.0062 pJ
-RESULT tb_TSPC_CFSR_SS PASS 301/301 T=2e-09 tre_ps=231.1 P_dut_uW=63.940 P_clk_uW=23.269 P_tai_uW=3.105 E_dut_pJ=0.1279 E_clk_pJ=0.0465
+RESULT tb_TSPC_CFSR_SS PASS 301/301 T=2e-09 tre_ps=229.0 P_dut_uW=62.484 P_clk_uW=23.262 P_tai_uW=3.110 E_dut_pJ=0.1250 E_clk_pJ=0.0465
 == tb_TSPC_LFSR_CMOS_FF
 spectre completes with 0 errors, 5 warnings, and 2 notices.
 PASS: 301/301 vector dung, 0 sai

@@ -63,7 +63,7 @@ procedure(vkChain(cv a b net)
     vkLabel(cv w list(xCoord(p) + 0.1 yCoord(p)) net)
     w))
 
-;; LFSR / CFSR 8 bit voi flip-flop TSPC cua TV2. fb: "XORTAP8" | "XORTAP8_CMOS" | "CFSR_FB_OPT"
+;; LFSR / CFSR 8 bit voi flip-flop TSPC cua TV2. fb: "XORTAP8" | "XORTAP8_CMOS" | "CFSR_FB_OPT3" (CFSR: ca 8 FF la TSPC_DFF_R)
 procedure(vkLfsr(cell fb)
   let((cv ff prev inst y0 sx pins)
     cv = dbOpenCellViewByType(vkLib cell "schematic" "schematic" "w")
@@ -74,7 +74,7 @@ procedure(vkLfsr(cell fb)
     sx = 3.0
     prev = nil
     for(k 0 7
-      ff = if(k == 0 && fb != "CFSR_FB_OPT" "TSPC_DFF_S" "TSPC_DFF_R")
+      ff = if(k == 0 && !rexMatchp("^CFSR" fb) "TSPC_DFF_S" "TSPC_DFF_R")
       inst = vkInst(cv sprintf(nil "IF%d" k) ff sx * k 0.0)
       if(prev then vkChain(cv prev inst sprintf(nil "Q%d" k - 1)) else vkStub(cv inst "D" "D0"))
       vkStub(cv inst "CLK" "CLK")
@@ -199,7 +199,7 @@ procedure(vkSafe(fn @rest args)
 procedure(vkAll()
   vkSafe('vkLfsr "TSPC_LFSR_8bit" "XORTAP8")
   vkSafe('vkLfsr "TSPC_LFSR_8bit_CMOS" "XORTAP8_CMOS")
-  vkSafe('vkLfsr "TSPC_CFSR_8bit" "CFSR_FB_OPT")
+  vkSafe('vkLfsr "TSPC_CFSR_8bit" "CFSR_FB_OPT3")
   vkSafe('vkLt)
   t)
 

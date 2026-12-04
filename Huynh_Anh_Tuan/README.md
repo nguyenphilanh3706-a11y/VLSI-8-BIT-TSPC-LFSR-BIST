@@ -56,7 +56,7 @@ Diện tích chỉ còn nhỏ hơn 7,4 % vì cell flip-flop của TV2 (8,00–8,
 ![Layout TSPC_LFSR_8bit](docs/images/layout_TSPC_LFSR_8bit.png)
 
 - **Đúng chức năng:** cả 4 mạch LFSR/CFSR và LT-RTPG khớp golden model ở **301/301 trạng thái** (300 cạnh clock, qua trọn chu kỳ 255 và quay về seed 0x01) ở cả 3 corner.
-- **CFSR_FB_OPT của TV3 trong thanh ghi TSPC:** đúng 256 trạng thái ở cả 3 corner; so với CFSR_FB cũ, f_max tăng **14–27 %** (NN 2,63 → 3,33 GHz trước layout khối, 3,13 → 3,57 GHz với netlist RCX của khối), công suất chỉ giảm 1,6–2 % vì 8 flip-flop chiếm phần lớn ([4.3.1](docs/4_ket_qua.md#431-so-sánh-3-khối-hồi-tiếp-cfsr-của-tv3-trong-thanh-ghi-tspc-22112026)).
+- **TSPC_CFSR_8bit dùng CFSR_FB_OPT3 của TV3 (từ 04/12/2026):** đúng 256 trạng thái ở cả 3 corner; so với CFSR_FB_OPT dùng trước đó: 162 → **156** transistor, P_DUT **−2,2 %**, trễ ≈ −1 %, f_max SS trước layout 2,22 → **2,33 GHz**, f_max NN không đổi (3,33 GHz trước layout, 3,57 GHz với RCX của khối) vì giới hạn nằm ở flip-flop ([4.3.2](docs/4_ket_qua.md#432-cfsr_fb_opt3-của-tv3-trong-thanh-ghi-tspc-04122026)). So sánh các khối cũ: [4.3.1](docs/4_ket_qua.md#431-so-sánh-3-khối-hồi-tiếp-cfsr-của-tv3-trong-thanh-ghi-tspc-22112026).
 - **Tải clock:** 32 cổng MOS nối clock (TSPC) so với 66 (MS), không cần tạo CLKB; nhưng tổng độ rộng cổng nối clock của TSPC lớn hơn nên công suất mạng clock cao hơn MS 26 % (trước layout).
 - **LT-RTPG bật (LP = 1):** công suất tải ngõ vào CUT giảm **44,8 %**; golden model dự đoán giảm 50 % số bit lật.
 - **Giới hạn của TSPC:** với flip-flop TV2 (có `as/ad`), sai khi sườn clock ≥ 300 ps (netlist gốc không `as/ad`: ≥ 600 ps), trong khi MS của TV1 vẫn đúng tới 1000 ps, nên cây clock phải giữ sườn ≤ 200 ps (2 INV_CLK đệm hiện cho sườn khoảng 85–95 ps ở bản TSPC, 35–40 ps ở bản MS, đo 10–90 %); ngoài ra cần đủ lề hold khi Q của flip-flop trước nối thẳng vào D (lỗi race của flip-flop tạm ở hậu layout corner FF đã sửa; dải dùng layout flip-flop TV2 không bị, xem [5. Layout](docs/5_layout.md#lỗi-race-tìm-thấy-ở-hậu-layout-của-bản-flip-flop-tạm-2111-và-cách-sửa)).
@@ -86,7 +86,7 @@ flowchart LR
 | `MS_LFSR_8bit` | bản chuẩn: 8 DFF_MS (MS_DFF_SetReset của TV1) + XORTAP8 + INV_CLK tạo CLKB | 234 |
 | `TSPC_LFSR_8bit` | bản đề xuất: 8 flip-flop TSPC của TV2 + XORTAP8, một pha clock | 144 |
 | `TSPC_LFSR_8bit_CMOS` | đối chứng mạng hồi tiếp: XORTAP8_CMOS (3 XOR CMOS 12T) | 156 |
-| `TSPC_CFSR_8bit` | LFSR đầy đủ 256 trạng thái (thêm 0x00), dùng CFSR_FB_OPT của TV3 | 162 |
+| `TSPC_CFSR_8bit` | LFSR đầy đủ 256 trạng thái (thêm 0x00), dùng CFSR_FB_OPT3 của TV3 | 156 |
 | `LT_RTPG_8bit` | bộ sinh mẫu ít chuyển mạch (k = 2) | 362 |
 
 Schematic TSPC_LFSR_8bit trong Virtuoso (thêm ảnh khối, symbol, testbench ở [Thiết kế mạch, 2.6](docs/2_thiet_ke_mach.md#26-ảnh-schematic-trong-virtuoso)):
@@ -128,7 +128,7 @@ Huynh_Anh_Tuan/
 │   ├── do_suon.py            đo sườn clock 10–90 % tại chân CLK từ kết quả Spectre
 │   ├── run_pvt.sh            quét PVT (corner × VDD × nhiệt độ)
 │   ├── add_asad.py           thêm as/ad cho netlist TV2 (so sánh công bằng với TV1)
-│   ├── gen_tb_cfsr_cmp.py, run_cfsr_cmp.sh  so sánh 3 khối hồi tiếp CFSR của TV3 trong thanh ghi TSPC
+│   ├── gen_tb_cfsr_cmp.py, run_cfsr_cmp.sh  so sánh các khối hồi tiếp CFSR của TV3 trong thanh ghi TSPC
 │   ├── check_tv4.awk         so dạng sóng với .exp, đo trễ và công suất
 │   ├── count_tx.py           đếm transistor, cổng nối clock
 │   ├── ve_so_sanh.py         vẽ biểu đồ so sánh MS và TSPC (trước và sau layout)
@@ -142,7 +142,7 @@ Huynh_Anh_Tuan/
 └── depend/                  bản sao phần của thành viên khác mà mạch TV4 dùng (dependencies), chỉ đọc
     ├── tv1/                  bản sao flip-flop MS của TV1 (branch TV1, commit fa999e9): netlist MS_DFF_SetReset
     ├── tv2/                  bản sao flip-flop TSPC của TV2 (branch TV2): netlist TSPC_DFF_R/S (25fc686), bản thêm as/ad, layout GDS/CDL/RCX (ac228bf)
-    └── tv3/                  bản sao cell TV3 (branch TV3, commit 435f6f0, giống hệt 195bacb) mà khối LFSR dùng, kèm GDS và RCX khối CFSR
+    └── tv3/                  bản sao cell TV3 (branch TV3, commit 435f6f0; CFSR_FB_OPT3 và cell mới lấy từ 9e64f25) mà khối LFSR dùng, kèm GDS và RCX khối CFSR
 ```
 
 ## Chạy nhanh
@@ -183,7 +183,7 @@ bash scripts/layout/assura.sh lvs TSPC_LFSR_8bit
 |---|---|---|
 | TV1 | `MS_DFF_SetReset` (26T) thay cho DFF_MS_TMP | **đã dùng netlist** (commit `fa999e9`, 24/11); layout của TV1 chưa có hình vẽ → dải layout MS vẫn dùng flip-flop tạm. Ghi chú cho TV1: [depend/tv1/NGUON.md](depend/tv1/NGUON.md) |
 | TV2 | `TSPC_DFF_R`, `TSPC_DFF_S` (15T, có keeper) | **đã dùng**: netlist (commit `25fc686`) và layout (GDS, CDL, RCX, commit `ac228bf`), 22/11 |
-| TV3 | INV_X1, NAND2_X1, NOR2_X1, NOR3_X1, XOR2_X1, XOR2_TG6, AOI21_X1, XNOR2_X1, XORTAP8, CFSR_FB_OPT; khuôn cell và GDS XOR2_TG6, XOR2_X1 cho layout | đã dùng, branch TV3 commit `435f6f0` (kiểm lại với `195bacb` ngày 22/11: netlist không đổi); đã thử 3 khối CFSR trong thanh ghi TSPC |
+| TV3 | INV_X1, NAND2_X1, NOR2_X1, NOR3_X1, XOR2_X1, XOR2_TG6, AOI21_X1, XNOR2_X1, XORTAP8, CFSR_FB_OPT3 (NOR3_LP30, AOI21_LP, XNOR2_TG6, XOR2_TG6B); khuôn cell và GDS XOR2_TG6, XOR2_X1 cho layout | đã dùng, branch TV3 commit `435f6f0`; từ 04/12 TSPC_CFSR_8bit dùng CFSR_FB_OPT3 (commit `9e64f25`); đã thử 4 khối CFSR trong thanh ghi TSPC |
 | TV5, TV6 | nhận V[7:0] từ LT_RTPG_8bit cho CUT và MISR | gói bàn giao riêng cho từng người: [`For_TV5/`](For_TV5/README_TV5.md) (quy ước LFSR, chữ ký MISR chuẩn theo `BILBO_8BIT`), [`For_TV6/`](For_TV6/README_TV6.md) (thư viện Virtuoso, netlist, layout, golden, ảnh để ghép top BIST) |
 
 Quy ước chung của nhóm: chân nguồn `VDD`, `GND`; tín hiệu reset hiện đặt tên `RST`, tích cực mức cao.

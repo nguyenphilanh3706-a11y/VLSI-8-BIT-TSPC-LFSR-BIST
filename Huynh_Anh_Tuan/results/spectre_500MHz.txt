@@ -1,4 +1,4 @@
-# Spectre gpdk090, 27 C, VDD 1,2 V, T = 2 ns (500 MHz), 300 canh clock (301 vector). Cell TV3 commit 435f6f0. Ban TSPC (TSPC_LFSR, _CMOS, CFSR, LT_RTPG) dung flip-flop TSPC cua TV2 (commit 25fc686), chay 22/11/2026. Ban MS dung MS_DFF_SetReset cua TV1 (commit fa999e9), chay 24/11/2026. tb_TSPC_LFSR_asad: TSPC_LFSR voi netlist TV2 them as/ad (so cong bang voi TV1); tb_MS_LFSR_ck: MS voi inverter tao CLKB cap tu VVDDCK (P_clk = ca mang clock).
+# Spectre gpdk090, 27 C, VDD 1,2 V, T = 2 ns (500 MHz), 300 canh clock (301 vector). Cell TV3 commit 435f6f0. Ban TSPC (TSPC_LFSR, _CMOS, CFSR, LT_RTPG) dung flip-flop TSPC cua TV2 (commit 25fc686), chay 22/11/2026. Ban MS dung MS_DFF_SetReset cua TV1 (commit fa999e9), chay 24/11/2026. tb_TSPC_CFSR dung CFSR_FB_OPT3 cua TV3 (commit 9e64f25), chay lai 04/12/2026. tb_TSPC_LFSR_asad: TSPC_LFSR voi netlist TV2 them as/ad (so cong bang voi TV1); tb_MS_LFSR_ck: MS voi inverter tao CLKB cap tu VVDDCK (P_clk = ca mang clock).
 # Cot: thoi diem, RESULT <testbench_corner> <PASS|FAIL> <so vector dung>/<tong> T tre_ps P_dut_uW P_clk_uW P_tai_uW E_dut_pJ E_clk_pJ
 RESULT tb_LT_RTPG_LP0_FF PASS 301/301 T=2e-09 tre_ps=246.3 P_dut_uW=182.141 P_clk_uW=42.759 P_tai_uW=15.732 E_dut_pJ=0.3643 E_clk_pJ=0.0855
 RESULT tb_LT_RTPG_LP0_NN PASS 301/301 T=2e-09 tre_ps=315.6 P_dut_uW=168.149 P_clk_uW=41.039 P_tai_uW=14.442 E_dut_pJ=0.3363 E_clk_pJ=0.0821
@@ -6,9 +6,9 @@ RESULT tb_LT_RTPG_LP0_SS PASS 301/301 T=2e-09 tre_ps=446.1 P_dut_uW=157.104 P_cl
 RESULT tb_LT_RTPG_LP1_FF PASS 301/301 T=2e-09 tre_ps=210.3 P_dut_uW=174.526 P_clk_uW=42.759 P_tai_uW=9.081 E_dut_pJ=0.3491 E_clk_pJ=0.0855
 RESULT tb_LT_RTPG_LP1_NN PASS 301/301 T=2e-09 tre_ps=269.4 P_dut_uW=160.954 P_clk_uW=41.038 P_tai_uW=7.968 E_dut_pJ=0.3219 E_clk_pJ=0.0821
 RESULT tb_LT_RTPG_LP1_SS PASS 301/301 T=2e-09 tre_ps=380.2 P_dut_uW=150.245 P_clk_uW=39.668 P_tai_uW=7.177 E_dut_pJ=0.3005 E_clk_pJ=0.0793
-RESULT tb_TSPC_CFSR_FF PASS 301/301 T=2e-09 tre_ps=129.8 P_dut_uW=71.099 P_clk_uW=25.086 P_tai_uW=3.608 E_dut_pJ=0.1422 E_clk_pJ=0.0502
-RESULT tb_TSPC_CFSR_NN PASS 301/301 T=2e-09 tre_ps=165.1 P_dut_uW=67.100 P_clk_uW=24.056 P_tai_uW=3.315 E_dut_pJ=0.1342 E_clk_pJ=0.0481
-RESULT tb_TSPC_CFSR_SS PASS 301/301 T=2e-09 tre_ps=231.1 P_dut_uW=63.940 P_clk_uW=23.269 P_tai_uW=3.105 E_dut_pJ=0.1279 E_clk_pJ=0.0465
+RESULT tb_TSPC_CFSR_FF PASS 301/301 T=2e-09 tre_ps=128.5 P_dut_uW=69.598 P_clk_uW=25.082 P_tai_uW=3.619 E_dut_pJ=0.1392 E_clk_pJ=0.0502
+RESULT tb_TSPC_CFSR_NN PASS 301/301 T=2e-09 tre_ps=163.5 P_dut_uW=65.623 P_clk_uW=24.047 P_tai_uW=3.323 E_dut_pJ=0.1312 E_clk_pJ=0.0481
+RESULT tb_TSPC_CFSR_SS PASS 301/301 T=2e-09 tre_ps=229.0 P_dut_uW=62.484 P_clk_uW=23.262 P_tai_uW=3.110 E_dut_pJ=0.1250 E_clk_pJ=0.0465
 RESULT tb_TSPC_LFSR_CMOS_FF PASS 301/301 T=2e-09 tre_ps=134.2 P_dut_uW=69.803 P_clk_uW=25.079 P_tai_uW=3.519 E_dut_pJ=0.1396 E_clk_pJ=0.0502
 RESULT tb_TSPC_LFSR_CMOS_NN PASS 301/301 T=2e-09 tre_ps=172.2 P_dut_uW=65.822 P_clk_uW=24.045 P_tai_uW=3.245 E_dut_pJ=0.1316 E_clk_pJ=0.0481
 RESULT tb_TSPC_LFSR_CMOS_SS PASS 301/301 T=2e-09 tre_ps=243.7 P_dut_uW=62.674 P_clk_uW=23.257 P_tai_uW=3.052 E_dut_pJ=0.1253 E_clk_pJ=0.0465

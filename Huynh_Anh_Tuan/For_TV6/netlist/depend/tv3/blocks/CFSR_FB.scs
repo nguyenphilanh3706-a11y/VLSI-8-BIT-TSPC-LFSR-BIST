@@ -29,3 +29,18 @@ I6 (n45 q6n b VDD GND) NAND2_X1
 I7 (a b z VDD GND) NOR2_X1
 I8 (tap z FB VDD GND) XOR2_X1
 ends CFSR_FB_CMOS
+
+// Phuong an da thu va bo (so sanh trong KET_QUA_TV3)
+// 50 transistor: XORTAP8_6T + ZERO7 + XOR cuoi CMOS
+subckt CFSR_FB_6T3 Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 FB VDD GND
+I0 (Q0 Q5 Q6 Q7 tap VDD GND) XORTAP8_6T
+I1 (Q0 Q1 Q2 Q3 Q4 Q5 Q6 z VDD GND) ZERO7
+I2 (tap z FB VDD GND) XOR2_X1
+ends CFSR_FB_6T3
+
+// 44 transistor: ca 4 cong XOR la XOR 6T
+subckt CFSR_FB_6T4 Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 FB VDD GND
+I0 (Q0 Q5 Q6 Q7 tap VDD GND) XORTAP8_6T
+I1 (Q0 Q1 Q2 Q3 Q4 Q5 Q6 z VDD GND) ZERO7
+I2 (tap z FB VDD GND) XOR2_TG6
+ends CFSR_FB_6T4

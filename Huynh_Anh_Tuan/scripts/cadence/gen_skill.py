@@ -3,7 +3,7 @@
     python3 scripts/cadence/gen_skill.py  ->  scripts/cadence/tv4_build.il
 Moi subckt -> 1 cell (schematic + symbol). Linh kien MOS: gpdk090 nmos1v/pmos1v (chan D G S B).
 Noi day kieu "doan day ngan + nhan ten net" (cung ten = cung net), dat instance theo hang luoi.
-Cell cua TV3 (INV_X1, NAND2_X1, NOR2_X1, NOR3_X1, XOR2_X1, XOR2_TG6, AOI21_X1, XNOR2_X1, XORTAP8, CFSR_FB, CFSR_FB_OPT) duoc chep lai
+Cell cua TV3 (INV_X1, NAND2_X1, NOR2_X1, NOR3_X1, XOR2_X1, XOR2_TG6, AOI21_X1, XNOR2_X1, XORTAP8, CFSR_FB, CFSR_FB_OPT, CFSR_FB_OPT3 va cell con NOR3_LP30, AOI21_LP, XNOR2_TG6, XOR2_TG6B) duoc chep lai
 vao tv4 (BAN SAO de mo phong/ve layout duoc ngay); khi TV3 co thu vien rieng thi doi master sang thu vien do.
 """
 import os, re
@@ -14,7 +14,9 @@ FILES = [  # thu tu phu thuoc: cell con truoc
     "depend/tv3/cells/NOR2_X1/NOR2_X1.scs", "depend/tv3/cells/XOR2_X1/XOR2_X1.scs",
     "depend/tv3/cells/NOR3_X1/NOR3_X1.scs", "depend/tv3/cells/XOR2_TG6/XOR2_TG6.scs",
     "depend/tv3/cells/AOI21_X1/AOI21_X1.scs", "depend/tv3/cells/XNOR2_X1/XNOR2_X1.scs",
-    "depend/tv3/blocks/XORTAP8.scs", "depend/tv3/blocks/CFSR_FB.scs", "depend/tv3/blocks/CFSR_FB_OPT.scs",
+    "depend/tv3/cells/NOR3_LP30/NOR3_LP30.scs", "depend/tv3/cells/AOI21_LP/AOI21_LP.scs",
+    "depend/tv3/cells/XNOR2_TG6/XNOR2_TG6.scs", "depend/tv3/cells/XOR2_TG6B/XOR2_TG6B.scs",
+    "depend/tv3/blocks/XORTAP8.scs", "depend/tv3/blocks/CFSR_FB.scs", "depend/tv3/blocks/CFSR_FB_OPT.scs", "depend/tv3/blocks/CFSR_FB_OPT3.scs",
     "cells/INV_CLK/INV_CLK.scs", "cells/AND2_T/AND2_T.scs", "cells/MUX2_N/MUX2_N.scs",
     "cells/DFF_MS_TMP/DFF_MS_TMP.scs", "cells/DFF_TSPC_TMP/DFF_TSPC_TMP.scs",
     "depend/tv1/cells/MS_DFF_SetReset/MS_DFF_SetReset.scs", "cells/DFF_MS/DFF_MS.scs",
@@ -24,10 +26,11 @@ FILES = [  # thu tu phu thuoc: cell con truoc
 OUTPUTS = {"Y", "FB", "Z", "Q", "QB", "Q0", "Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7",
            "V0", "V1", "V2", "V3", "V4", "V5", "V6", "V7"}
 SUPPLY = {"VDD", "VSS", "GND"}
-SKIP_CELLS = {"CFSR_FB_CMOS"}   # ban doi chung cua TV3, TV4 khong dung
-Q_INPUT_CELLS = {"XORTAP8", "XORTAP8_CMOS", "ZERO7", "CFSR_FB", "CFSR_FB_OPT", "LT_RTPG_8bit"}   # o cac cell nay Q0..Q7 la NGO VAO
+SKIP_CELLS = {"CFSR_FB_CMOS", "XORTAP8_6T", "CFSR_FB_6T3", "CFSR_FB_6T4"}   # ban doi chung cua TV3, TV4 khong dung
+Q_INPUT_CELLS = {"XORTAP8", "XORTAP8_CMOS", "ZERO7", "CFSR_FB", "CFSR_FB_OPT", "CFSR_FB_OPT3", "LT_RTPG_8bit"}   # o cac cell nay Q0..Q7 la NGO VAO
 MOS = {"gpdk090_nmos1v": "nmos1v", "gpdk090_pmos1v": "pmos1v"}
-TV3_CELLS = {"INV_X1", "NAND2_X1", "NOR2_X1", "NOR3_X1", "XOR2_X1", "XOR2_TG6", "AOI21_X1", "XNOR2_X1", "XORTAP8", "XORTAP8_CMOS", "ZERO7", "CFSR_FB", "CFSR_FB_OPT"}
+TV3_CELLS = {"INV_X1", "NAND2_X1", "NOR2_X1", "NOR3_X1", "XOR2_X1", "XOR2_TG6", "AOI21_X1", "XNOR2_X1", "XORTAP8", "XORTAP8_CMOS", "ZERO7", "CFSR_FB", "CFSR_FB_OPT",
+             "NOR3_LP30", "AOI21_LP", "XNOR2_TG6", "XOR2_TG6B", "CFSR_FB_OPT3"}
 
 
 def parse(path):

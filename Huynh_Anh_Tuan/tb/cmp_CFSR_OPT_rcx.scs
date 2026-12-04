@@ -1,5 +1,5 @@
 // tb_TSPC_CFSR: TSPC_CFSR_8bit, 300 canh clock, seed 00 sau RST
-// So sanh khoi hoi tiep: CFSR_FB_OPT, netlist sau layout (RCX cua TV3). Sinh boi scripts/gen_tb_cfsr_cmp.py.
+// So sanh khoi hoi tiep: CFSR_FB_OPT, netlist sau layout (Assura RCX). Sinh boi scripts/gen_tb_cfsr_cmp.py.
 simulator lang=spectre
 global 0
 subckt CMP_CFSR_OPT_rcx CLK RST Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 VDD GND

@@ -1,0 +1,14 @@
+// XNOR2_TG.  Y = !(A ^ B) = A ? B : !B
+// Pins: A B Y VDD GND.  8 transistor: 2 cong dao (An, Bn) + 2 cong truyen. A la tin hieu chon (den som),
+// B la du lieu (den muon) di qua cong truyen nen chi qua 1 tang tren duong toi han.
+simulator lang=spectre
+subckt XNOR2_TG A B Y VDD GND
+    MN0 (An A GND GND) gpdk090_nmos1v w=0.12u l=0.1u
+    MP0 (An A VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u
+    MN1 (Bn B GND GND) gpdk090_nmos1v w=0.12u l=0.1u
+    MP1 (Bn B VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u
+    MN2 (Y An Bn GND) gpdk090_nmos1v w=0.12u l=0.1u
+    MP2 (Y A Bn VDD) gpdk090_pmos1v w=0.24u l=0.1u
+    MN3 (Y A B GND) gpdk090_nmos1v w=0.12u l=0.1u
+    MP3 (Y An B VDD) gpdk090_pmos1v w=0.24u l=0.1u
+ends XNOR2_TG

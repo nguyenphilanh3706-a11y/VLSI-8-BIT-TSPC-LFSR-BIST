@@ -1,0 +1,12 @@
+// XNOR2_TG6.  Y = !(A ^ B)
+// Pins: A B Y VDD GND.  6 transistor: cong dao A -> An; B = 1: nMOS dua A; B = 0: pMOS dua An; A = 1: cong truyen (A, An) dua B.
+// Dung trong CFSR_FB_OPT3 de tao !(Q6 ^ Q7) khong can cong dao rieng.
+simulator lang=spectre
+subckt XNOR2_TG6 A B Y VDD GND
+    MN0 (An A GND GND) gpdk090_nmos1v w=0.12u l=0.1u
+    MP0 (An A VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u
+    MN1 (Y B A GND) gpdk090_nmos1v w=0.24u l=0.1u
+    MP1 (Y B An VDD) gpdk090_pmos1v w=0.48u l=0.1u
+    MN2 (Y A B GND) gpdk090_nmos1v w=0.12u l=0.1u
+    MP2 (Y An B VDD) gpdk090_pmos1v w=0.24u l=0.1u
+ends XNOR2_TG6
