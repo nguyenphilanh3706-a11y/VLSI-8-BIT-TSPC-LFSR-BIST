@@ -1,0 +1,63 @@
+== tb_TSPC_CFSR_post_NN
+PASS: 301/301 vector dung, 0 sai
+  tre lon nhat  210.2 ps  (vector 104 [k=104 Q=20], truoc do [k=103 Q=10], ngo ra Q5)
+  DUT(VVDD)     cong suat TB    64.04 uW   nang luong/chu ky 0.1281 pJ
+  clock(VVDDCK) cong suat TB    39.54 uW   nang luong/chu ky 0.0791 pJ
+  tai(VVDDL)    cong suat TB     3.63 uW   nang luong/chu ky 0.0073 pJ
+RESULT tb_TSPC_CFSR_post_NN PASS 301/301 T=2e-09 tre_ps=210.2 P_dut_uW=64.037 P_clk_uW=39.541 P_tai_uW=3.632 E_dut_pJ=0.1281 E_clk_pJ=0.0791
+== tb_TSPC_CFSR_post_SS
+PASS: 301/301 vector dung, 0 sai
+  tre lon nhat  297.8 ps  (vector 104 [k=104 Q=20], truoc do [k=103 Q=10], ngo ra Q5)
+  DUT(VVDD)     cong suat TB    59.77 uW   nang luong/chu ky 0.1195 pJ
+  clock(VVDDCK) cong suat TB    38.75 uW   nang luong/chu ky 0.0775 pJ
+  tai(VVDDL)    cong suat TB     3.37 uW   nang luong/chu ky 0.0067 pJ
+RESULT tb_TSPC_CFSR_post_SS PASS 301/301 T=2e-09 tre_ps=297.8 P_dut_uW=59.775 P_clk_uW=38.746 P_tai_uW=3.365 E_dut_pJ=0.1195 E_clk_pJ=0.0775
+== tb_TSPC_CFSR_post_FF
+PASS: 301/301 vector dung, 0 sai
+  tre lon nhat  163.7 ps  (vector 104 [k=104 Q=20], truoc do [k=103 Q=10], ngo ra Q5)
+  DUT(VVDD)     cong suat TB    69.33 uW   nang luong/chu ky 0.1387 pJ
+  clock(VVDDCK) cong suat TB    40.57 uW   nang luong/chu ky 0.0811 pJ
+  tai(VVDDL)    cong suat TB     3.99 uW   nang luong/chu ky 0.0080 pJ
+RESULT tb_TSPC_CFSR_post_FF PASS 301/301 T=2e-09 tre_ps=163.7 P_dut_uW=69.330 P_clk_uW=40.565 P_tai_uW=3.986 E_dut_pJ=0.1387 E_clk_pJ=0.0811
+== tb_LT_RTPG_post_LP1_NN
+PASS: 301/301 vector dung, 0 sai
+  tre lon nhat  315.0 ps  (vector 198 [k=198 Q=06 V=FE], truoc do [k=197 Q=83 V=7F], ngo ra Q0)
+  DUT(VVDD)     cong suat TB   156.92 uW   nang luong/chu ky 0.3138 pJ
+  clock(VVDDCK) cong suat TB    89.52 uW   nang luong/chu ky 0.1790 pJ
+  tai(VVDDL)    cong suat TB     7.26 uW   nang luong/chu ky 0.0145 pJ
+RESULT tb_LT_RTPG_post_LP1_NN PASS 301/301 T=2e-09 tre_ps=315.0 P_dut_uW=156.922 P_clk_uW=89.523 P_tai_uW=7.256 E_dut_pJ=0.3138 E_clk_pJ=0.1790
+== tb_LT_RTPG_post_LP1_SS
+PASS: 301/301 vector dung, 0 sai
+  tre lon nhat  441.0 ps  (vector 198 [k=198 Q=06 V=FE], truoc do [k=197 Q=83 V=7F], ngo ra Q0)
+  DUT(VVDD)     cong suat TB   145.57 uW   nang luong/chu ky 0.2911 pJ
+  clock(VVDDCK) cong suat TB    87.99 uW   nang luong/chu ky 0.1760 pJ
+  tai(VVDDL)    cong suat TB     6.57 uW   nang luong/chu ky 0.0131 pJ
+RESULT tb_LT_RTPG_post_LP1_SS PASS 301/301 T=2e-09 tre_ps=441.0 P_dut_uW=145.574 P_clk_uW=87.994 P_tai_uW=6.567 E_dut_pJ=0.2911 E_clk_pJ=0.1760
+== tb_LT_RTPG_post_LP1_FF
+PASS: 301/301 vector dung, 0 sai
+  tre lon nhat  246.7 ps  (vector 198 [k=198 Q=06 V=FE], truoc do [k=197 Q=83 V=7F], ngo ra Q0)
+  DUT(VVDD)     cong suat TB   170.95 uW   nang luong/chu ky 0.3419 pJ
+  clock(VVDDCK) cong suat TB    91.41 uW   nang luong/chu ky 0.1828 pJ
+  tai(VVDDL)    cong suat TB     8.26 uW   nang luong/chu ky 0.0165 pJ
+RESULT tb_LT_RTPG_post_LP1_FF PASS 301/301 T=2e-09 tre_ps=246.7 P_dut_uW=170.945 P_clk_uW=91.411 P_tai_uW=8.263 E_dut_pJ=0.3419 E_clk_pJ=0.1828
+== tb_LT_RTPG_post_LP0_NN
+PASS: 301/301 vector dung, 0 sai
+  tre lon nhat  416.9 ps  (vector 198 [k=198 Q=06 V=06], truoc do [k=197 Q=83 V=83], ngo ra V0)
+  DUT(VVDD)     cong suat TB   164.97 uW   nang luong/chu ky 0.3299 pJ
+  clock(VVDDCK) cong suat TB    89.52 uW   nang luong/chu ky 0.1790 pJ
+  tai(VVDDL)    cong suat TB    13.67 uW   nang luong/chu ky 0.0273 pJ
+RESULT tb_LT_RTPG_post_LP0_NN PASS 301/301 T=2e-09 tre_ps=416.9 P_dut_uW=164.974 P_clk_uW=89.522 P_tai_uW=13.672 E_dut_pJ=0.3299 E_clk_pJ=0.1790
+== tb_LT_RTPG_post_LP0_SS
+PASS: 301/301 vector dung, 0 sai
+  tre lon nhat  584.9 ps  (vector 198 [k=198 Q=06 V=06], truoc do [k=197 Q=83 V=83], ngo ra V0)
+  DUT(VVDD)     cong suat TB   153.08 uW   nang luong/chu ky 0.3062 pJ
+  clock(VVDDCK) cong suat TB    87.99 uW   nang luong/chu ky 0.1760 pJ
+  tai(VVDDL)    cong suat TB    12.76 uW   nang luong/chu ky 0.0255 pJ
+RESULT tb_LT_RTPG_post_LP0_SS PASS 301/301 T=2e-09 tre_ps=584.9 P_dut_uW=153.082 P_clk_uW=87.993 P_tai_uW=12.763 E_dut_pJ=0.3062 E_clk_pJ=0.1760
+== tb_LT_RTPG_post_LP0_FF
+PASS: 301/301 vector dung, 0 sai
+  tre lon nhat  326.6 ps  (vector 198 [k=198 Q=06 V=06], truoc do [k=197 Q=83 V=83], ngo ra V0)
+  DUT(VVDD)     cong suat TB   179.62 uW   nang luong/chu ky 0.3592 pJ
+  clock(VVDDCK) cong suat TB    91.41 uW   nang luong/chu ky 0.1828 pJ
+  tai(VVDDL)    cong suat TB    14.88 uW   nang luong/chu ky 0.0298 pJ
+RESULT tb_LT_RTPG_post_LP0_FF PASS 301/301 T=2e-09 tre_ps=326.6 P_dut_uW=179.621 P_clk_uW=91.411 P_tai_uW=14.881 E_dut_pJ=0.3592 E_clk_pJ=0.1828

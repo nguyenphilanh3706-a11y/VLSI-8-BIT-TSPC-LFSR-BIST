@@ -15,7 +15,8 @@ Bộ sinh mẫu giả ngẫu nhiên 8 bit (PRPG) với đa thức nguyên thủy
 | Thay flip-flop TV2 (TSPC) | **Xong** (22/11): netlist (15/15 testbench TSPC PASS 301/301) và layout (commit TV2 `ac228bf`) |
 | Thay flip-flop TV1 (MS) | **Xong netlist** (24/11, `MS_DFF_SetReset` commit TV1 `fa999e9`). Layout của TV1 chưa có hình vẽ → chờ |
 | Layout dải TSPC_LFSR_8bit và MS_LFSR_8bit (khuôn cell TV3), DRC/LVS/RCX | Xong: DRC 0 lỗi, LVS khớp. TSPC dùng layout flip-flop TV2; dải MS dùng flip-flop tạm (TV1 chưa có layout) |
-| Mô phỏng hậu layout (RCX) NN/SS/FF | 6/6 testbench PASS 301/301 |
+| Layout dải TSPC_CFSR_8bit và LT_RTPG_8bit (04/12) | Xong: DRC 0 lỗi, LVS khớp ([5.6](docs/5_layout.md#56-dải-tspc_cfsr_8bit-và-lt_rtpg_8bit-04122026)) |
+| Mô phỏng hậu layout (RCX) NN/SS/FF | 6/6 testbench PASS 301/301; thêm 9/9 cho CFSR và LFSR + LT-RTPG (04/12) |
 
 > **Trạng thái phần TV4: Hoàn thành.** Bản MS chỉ dùng để so sánh. So sánh trước layout đã dùng cell thật của TV1 (24/11); phần duy nhất còn chờ là **so sánh sau layout MS/TSPC**, vì layout `MS_DFF_SetReset` của TV1 chưa có hình vẽ.
 
@@ -57,6 +58,7 @@ Diện tích chỉ còn nhỏ hơn 7,4 % vì cell flip-flop của TV2 (8,00–8,
 
 - **Đúng chức năng:** cả 4 mạch LFSR/CFSR và LT-RTPG khớp golden model ở **301/301 trạng thái** (300 cạnh clock, qua trọn chu kỳ 255 và quay về seed 0x01) ở cả 3 corner.
 - **TSPC_CFSR_8bit dùng CFSR_FB_OPT3 của TV3 (từ 04/12/2026):** đúng 256 trạng thái ở cả 3 corner; so với CFSR_FB_OPT dùng trước đó: 162 → **156** transistor, P_DUT **−2,2 %**, trễ ≈ −1 %, f_max SS trước layout 2,22 → **2,33 GHz**, f_max NN không đổi (3,33 GHz trước layout, 3,57 GHz với RCX của khối) vì giới hạn nằm ở flip-flop ([4.3.2](docs/4_ket_qua.md#432-cfsr_fb_opt3-của-tv3-trong-thanh-ghi-tspc-04122026)). So sánh các khối cũ: [4.3.1](docs/4_ket_qua.md#431-so-sánh-3-khối-hồi-tiếp-cfsr-của-tv3-trong-thanh-ghi-tspc-22112026).
+- **Layout CFSR và LT-RTPG (04/12/2026):** dải `TSPC_CFSR_8bit` 84,02 × 2,76 µm (231,9 µm²) và `LT_RTPG_8bit` 169,88 × 2,76 µm (468,9 µm²), DRC 0 lỗi, LVS khớp. Hậu layout PASS 301/301 ở NN/SS/FF; CFSR trễ NN 210,2 ps, f_max NN 2,22 GHz, SS 1,54 GHz (vẫn trên mục tiêu 1,2–1,5 GHz). LT-RTPG với LP = 1 giảm công suất tải CUT −46,9 % (NN). Mỗi dải TSPC cần nhánh đệm clock riêng: dùng chung một cặp INV_CLK cho 16 flip-flop thì sườn clock chậm, corner FF sai 7/301. Chi tiết: [5.6](docs/5_layout.md#56-dải-tspc_cfsr_8bit-và-lt_rtpg_8bit-04122026).
 - **Tải clock:** 32 cổng MOS nối clock (TSPC) so với 66 (MS), không cần tạo CLKB; nhưng tổng độ rộng cổng nối clock của TSPC lớn hơn nên công suất mạng clock cao hơn MS 26 % (trước layout).
 - **LT-RTPG bật (LP = 1):** công suất tải ngõ vào CUT giảm **44,8 %**; golden model dự đoán giảm 50 % số bit lật.
 - **Giới hạn của TSPC:** với flip-flop TV2 (có `as/ad`), sai khi sườn clock ≥ 300 ps (netlist gốc không `as/ad`: ≥ 600 ps), trong khi MS của TV1 vẫn đúng tới 1000 ps, nên cây clock phải giữ sườn ≤ 200 ps (2 INV_CLK đệm hiện cho sườn khoảng 85–95 ps ở bản TSPC, 35–40 ps ở bản MS, đo 10–90 %); ngoài ra cần đủ lề hold khi Q của flip-flop trước nối thẳng vào D (lỗi race của flip-flop tạm ở hậu layout corner FF đã sửa; dải dùng layout flip-flop TV2 không bị, xem [5. Layout](docs/5_layout.md#lỗi-race-tìm-thấy-ở-hậu-layout-của-bản-flip-flop-tạm-2111-và-cách-sửa)).
@@ -106,7 +108,7 @@ Huynh_Anh_Tuan/
 │   ├── 2_thiet_ke_mach.md    cell, khối, chân, cách thay flip-flop
 │   ├── 3_mo_phong.md         testbench, cách chạy Spectre / ngspice / Virtuoso
 │   ├── 4_ket_qua.md          toàn bộ bảng kết quả và dạng sóng
-│   ├── 5_layout.md           layout dải LFSR 8 bit, DRC/LVS/RCX, hậu layout
+│   ├── 5_layout.md           layout dải LFSR, CFSR, LT-RTPG 8 bit, DRC/LVS/RCX, hậu layout
 │   └── images/
 ├── golden_model/
 │   ├── lfsr_golden_tv4.m     golden model MATLAB (R2019b trở lên)
@@ -157,12 +159,13 @@ cd golden_model && matlab -batch lfsr_golden_tv4        # hoặc mở MATLAB và
 python3 scripts/gen_tb.py
 
 # 3. Mô phỏng Spectre (máy có Cadence MMSIM, model gpdk090)
-bash scripts/run_tv4.sh                                  # 30 testbench NN/SS/FF (24 trước layout + 6 hậu layout)
+bash scripts/run_tv4.sh                                  # tất cả testbench NN/SS/FF (trước layout + hậu layout)
 bash scripts/run_tv4.sh tb/tb_TSPC_LFSR_NN.scs           # chạy một testbench
 bash scripts/run_pvt.sh tb_TSPC_LFSR_post "NN SS FF" "0.8 1.0 1.2" "0 27 125"   # PVT 27 điểm
 
 # 4. Layout (Python 3 + gdstk) và Assura DRC/LVS/RCX (máy có Assura)
 python3 scripts/layout/build_layout.py
+python3 scripts/layout/build_layout_2.py                  # dải TSPC_CFSR_8bit và LT_RTPG_8bit
 bash scripts/layout/assura.sh drc TSPC_LFSR_8bit
 bash scripts/layout/assura.sh lvs TSPC_LFSR_8bit
 ```
@@ -175,7 +178,7 @@ bash scripts/layout/assura.sh lvs TSPC_LFSR_8bit
 2. [Thiết kế mạch: cell, khối, chân](docs/2_thiet_ke_mach.md)
 3. [Testbench và cách mô phỏng](docs/3_mo_phong.md)
 4. [Kết quả đầy đủ](docs/4_ket_qua.md)
-5. [Layout dải LFSR 8 bit, DRC/LVS/RCX, hậu layout](docs/5_layout.md)
+5. [Layout dải LFSR, CFSR, LT-RTPG 8 bit, DRC/LVS/RCX, hậu layout](docs/5_layout.md)
 
 ## Phụ thuộc vào thành viên khác
 

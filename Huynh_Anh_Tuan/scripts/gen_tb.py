@@ -126,16 +126,23 @@ def lfsr_tb(name, cell, mode="lfsr", direct=False, includes=None):
               note="%s, %d vector" % (mode.upper(), len(seq)))
 
 
-def lt_tb(name, lp):
+def lt_tb(name, lp, includes=None, clk2=False):
+    """clk2: (sau layout) moi dai co mot nhanh dem clock rieng: ckb -> INV_CLK -> CLK (LFSR) va ckb -> INV_CLK -> CLKT
+    (LT-RTPG). Hai dai sau layout co day CLK dai ~250 um tong cong; mot cap INV_CLK cho ca 16 flip-flop lam suon
+    clock qua cham (TSPC sai o corner FF), giong mot cay clock thuc te co nhanh cho tung khoi."""
     seq = golden("lfsr", NCYC + 1)
     out = golden_lt(NCYC + 1) if lp else seq
     L = common_head("%s: TSPC_LFSR_8bit + LT_RTPG_8bit, LP=%d, moi V_i co 4 INV tai (FO4)" % (name, lp))
+    ck = "CLK"
+    if clk2:
+        L += ["XCK3 (ckb CLKT VDDCK GND) INV_CLK      // nhanh clock rieng cho dai LT_RTPG_8bit"]
+        ck = "CLKT"
     L += ["VLP (LP 0) vsource dc=%s" % ("1.2" if lp else "0")]
     L += ["XLFSR (CLK RST %s VDD GND) TSPC_LFSR_8bit" % " ".join(QN),
-          "XLT (%s CLK RST LP %s VDD GND) LT_RTPG_8bit" % (" ".join(QN), " ".join(VN))]
+          "XLT (%s %s RST LP %s VDD GND) LT_RTPG_8bit" % (" ".join(QN), ck, " ".join(VN))]
     L += loads(VN, 4)
     L += tail(QN + VN, NCYC + 1)
-    write_tb(name, L)
+    write_tb(name, L, includes=includes)
     vecs = [(bits(q) + bits(v), "k=%d Q=%02X V=%02X" % (k, q, v)) for k, (q, v) in enumerate(zip(seq, out))]
     write_exp(name, QN + VN, vecs, note="LT-RTPG k=2, LP=%d" % lp)
 
@@ -155,6 +162,16 @@ if __name__ == "__main__":
         post = "../layout/rcx/%s_post.scs" % cell
         if os.path.isfile(os.path.join(TB, post)):
             lfsr_tb(tb, cell, includes=["../depend/tv3/cells/cells.scs", "../cells/cells.scs", post])
+    post = "../layout/rcx/TSPC_CFSR_8bit_post.scs"
+    if os.path.isfile(os.path.join(TB, post)):
+        lfsr_tb("tb_TSPC_CFSR_post", "TSPC_CFSR_8bit", mode="cfsr",
+                includes=["../depend/tv3/cells/cells.scs", "../cells/cells.scs", post])
+    # LT-RTPG sau layout: ca dai TSPC_LFSR_8bit va dai LT_RTPG_8bit deu dung netlist RCX
+    lt_post = ["../layout/rcx/TSPC_LFSR_8bit_post.scs", "../layout/rcx/LT_RTPG_8bit_post.scs"]
+    if all(os.path.isfile(os.path.join(TB, f)) for f in lt_post):
+        for lp in (1, 0):
+            lt_tb("tb_LT_RTPG_post_LP%d" % lp, lp, includes=["../depend/tv3/cells/cells.scs", "../cells/cells.scs"] + lt_post,
+                  clk2=True)
     print("Da sinh testbench trong", TB)
     for f in sorted(os.listdir(TB)):
         print("  ", f)

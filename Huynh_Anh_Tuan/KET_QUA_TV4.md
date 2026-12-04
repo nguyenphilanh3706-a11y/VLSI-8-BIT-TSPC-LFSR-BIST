@@ -1,6 +1,6 @@
 # Kết quả TV4 – Lõi PRNG/LFSR 8 bit và kiểm chứng toán học
 
-Huỳnh Anh Tuấn (TV4). Cập nhật 24/11/2026. Trang này tóm tắt kết quả; số liệu đầy đủ ở [docs/4_ket_qua.md](docs/4_ket_qua.md) và [docs/5_layout.md](docs/5_layout.md), cách dùng khối ở [HUONG_DAN_TV4.md](HUONG_DAN_TV4.md).
+Huỳnh Anh Tuấn (TV4). Cập nhật 04/12/2026. Trang này tóm tắt kết quả; số liệu đầy đủ ở [docs/4_ket_qua.md](docs/4_ket_qua.md) và [docs/5_layout.md](docs/5_layout.md), cách dùng khối ở [HUONG_DAN_TV4.md](HUONG_DAN_TV4.md).
 
 ## Tiến độ theo kế hoạch nhóm
 
@@ -60,6 +60,18 @@ Netlist gốc của TV2 không có `as/ad`; bảng trên thêm `as/ad` cho TV2 t
 - Sau layout, f_max giới hạn bởi đường hồi tiếp Q0 → XOR → D0 chạy dọc hàng (dây 62–75 µm).
 
 ![So sánh sau layout](docs/images/so_sanh_hau_layout.png)
+
+### Dải TSPC_CFSR_8bit và LT_RTPG_8bit (04/12/2026)
+
+| Dải | Kích thước | DRC / LVS | Hậu layout NN / SS / FF |
+|---|---|---|---|
+| TSPC_CFSR_8bit (CFSR_FB_OPT3 của TV3) | 84,02 × 2,76 µm = 231,9 µm² | 0 lỗi / khớp | PASS 301/301 cả 3 corner; trễ 210,2 / 297,8 / 163,7 ps; P_DUT NN 64,0 µW, P_clock 39,5 µW |
+| LT_RTPG_8bit (sau TSPC_LFSR_8bit) | 169,88 × 2,76 µm = 468,9 µm² | 0 lỗi / khớp | LP = 1: PASS, trễ 315,0 / 441,0 / 246,7 ps; LP = 0: PASS, trễ 416,9 / 584,9 / 326,6 ps |
+
+- f_max dải CFSR sau layout: **2,22 GHz** (NN), **1,54 GHz** (SS), vẫn trên mục tiêu 1,2–1,5 GHz.
+- LT-RTPG sau layout, LP = 1 so với LP = 0: công suất tải CUT 13,67 → 7,26 µW (**−46,9 %** ở NN; trước layout −44,8 %).
+- Mỗi dải TSPC cần nhánh đệm clock riêng. Dùng chung một cặp INV_CLK cho 16 flip-flop (LFSR + LT) thì sườn clock chậm và corner FF sai 7/301; thêm một INV_CLK riêng cho LT thì PASS cả 3 corner.
+- Chi tiết: [docs/5_layout.md, mục 5.6](docs/5_layout.md#56-dải-tspc_cfsr_8bit-và-lt_rtpg_8bit-04122026).
 
 ## Kết luận cho báo cáo
 

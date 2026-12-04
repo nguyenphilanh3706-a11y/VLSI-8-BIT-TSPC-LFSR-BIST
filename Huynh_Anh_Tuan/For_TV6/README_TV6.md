@@ -1,6 +1,6 @@
 # Gói bàn giao của TV4 cho TV6 (CUT, top BIST)
 
-Người gửi: TV4 – Huỳnh Anh Tuấn. Ngày 28/11/2026. Công nghệ gpdk090, VDD 1,2 V, Cadence Virtuoso IC6.1.5.
+Người gửi: TV4 – Huỳnh Anh Tuấn. Ngày 28/11/2026, cập nhật 04/12/2026 (thêm layout `TSPC_CFSR_8bit` và `LT_RTPG_8bit`). Công nghệ gpdk090, VDD 1,2 V, Cadence Virtuoso IC6.1.5.
 Nguồn gốc: branch `module/LFSR-8BIT-PRPG(4)`, commit `365c199`. Gói này gồm đủ những gì cần để ghép khối bộ sinh mẫu (TPG) của TV4 vào hệ BIST.
 
 Phần riêng cho TV5 (quy ước LFSR, chữ ký MISR theo `BILBO_8BIT`) nằm ở gói [`../For_TV5/`](../For_TV5/README_TV5.md); bảng chữ ký ở mục 5 dưới đây giống bên đó.
@@ -9,9 +9,9 @@ Phần riêng cho TV5 (quy ước LFSR, chữ ký MISR theo `BILBO_8BIT`) nằm 
 
 | Thư mục | Nội dung | Dùng khi |
 |---|---|---|
-| `cadence/` | Thư viện Virtuoso `tv4` (schematic + symbol của 26 cell, 3 testbench) và `tv4_lay` (layout dải `TSPC_LFSR_8bit`). Cách mở: [`cadence/README.md`](cadence/README.md) | Ghép bằng schematic: *Create → Instance → Library `tv4`*, view `symbol` |
+| `cadence/` | Thư viện Virtuoso `tv4` (schematic + symbol của 26 cell, 3 testbench) và `tv4_lay` (layout dải `TSPC_LFSR_8bit`, `TSPC_CFSR_8bit`, `LT_RTPG_8bit`). Cách mở: [`cadence/README.md`](cadence/README.md) | Ghép bằng schematic: *Create → Instance → Library `tv4`*, view `symbol` |
 | `netlist/` | Netlist Spectre: `blocks/` (khối của TV4), `cells/`, `depend/` (cell TV1/TV2/TV3), `tb/` (testbench mẫu), `layout/rcx/` (netlist sau layout), `scripts/` (chạy và so với golden model) | Mô phỏng bằng netlist, hoặc tham khảo cách dựng testbench |
-| `layout/` | `TSPC_LFSR_8bit.gds` (đã gồm các cell con), `.cdl` để chạy LVS, `_rcx.sp` (netlist RC trích ra), `dien_tich.json` | Ghép layout top BIST |
+| `layout/` | `TSPC_LFSR_8bit.gds`, `TSPC_CFSR_8bit.gds`, `LT_RTPG_8bit.gds` (đã gồm các cell con), `.cdl` để chạy LVS, `_rcx.sp` (netlist RC trích ra), `dien_tich.json` | Ghép layout top BIST |
 | `golden/` | Chuỗi giá trị chuẩn từ golden model, vector V[7:0] tới CUT và **chữ ký MISR chuẩn tính theo cấu trúc BILBO_8BIT của TV5** | So kết quả mô phỏng top BIST |
 | `hinh/` | Ảnh chụp trực tiếp trong Virtuoso: symbol, schematic, layout (cell lá và dải), kết quả Assura, dạng sóng ViVA; thêm biểu đồ trễ theo PVT (`pvt_tre.png`) | Đưa vào báo cáo hoặc slide |
 
@@ -37,6 +37,7 @@ CLK, RST ──┬────────────────────�
 |---|---|
 | `RST = 1` thì LFSR nạp seed **0x01**, T-flip-flop của LT_RTPG về 0. **Chỉ nhả RST (1 → 0) khi CLK = 0** | Quy tắc của cell TSPC (TV2). Testbench của TV4 nhả RST ở giữa chu kỳ đầu (0,5T) |
 | **Sườn clock ≤ 200 ps** | Với netlist TV2 có `as/ad`, TSPC sai từ sườn 300 ps. Testbench của TV4 cho clock qua 2 inverter `INV_CLK`; sườn đo tại chân CLK của `TSPC_LFSR_8bit` khoảng 85–95 ps (10–90 %). Cây clock của top BIST cần giữ sườn cỡ này hoặc nhanh hơn |
+| **Mỗi dải TSPC một nhánh đệm clock riêng** | Sau layout, một cặp `INV_CLK` kéo cả `TSPC_LFSR_8bit` lẫn `LT_RTPG_8bit` (16 flip-flop) làm sườn chậm, corner FF sai 7/301. Thêm một `INV_CLK` riêng cho `LT_RTPG_8bit` thì PASS cả 3 corner (xem `netlist/tb/tb_LT_RTPG_post_LP1.scs`, dòng `XCK3`) |
 | Không nối tải vào chân `QB` của `TSPC_DFF_R/S` | `QB` là nút động bên trong cell |
 | Tải đã kiểm tra: mỗi Q một INV_X1, mỗi V bốn INV_X1 | Tải CUT nặng hơn thì chạy lại để kiểm trễ |
 | Một nguồn clock chung cho LFSR, LT_RTPG và BILBO; `LP` chỉ đổi khi RST = 1 hoặc giữa hai lần chạy | Tránh làm lệch chuỗi vector so với golden model |
@@ -49,11 +50,16 @@ CLK, RST ──┬────────────────────�
 | `TSPC_LFSR_8bit` sau layout (RCX) | 301/301 ở NN, SS, FF; PVT 27/27 điểm | 238,8 / 335,7 / 186,8 ps | 61,5 + 40,7 µW |
 | `TSPC_LFSR_8bit` + `LT_RTPG_8bit`, LP = 0 | 301/301 ở NN, SS, FF | 315,6 / 446,1 / 246,3 ps | P_tải CUT 14,44 µW |
 | `TSPC_LFSR_8bit` + `LT_RTPG_8bit`, LP = 1 | 301/301 ở NN, SS, FF | 269,4 / 380,2 / 210,3 ps | P_tải CUT 7,97 µW (**−44,8 %**) |
+| `TSPC_CFSR_8bit` sau layout (RCX) | 301/301 ở NN, SS, FF | 210,2 / 297,8 / 163,7 ps | 64,0 + 39,5 µW |
+| `TSPC_LFSR_8bit` + `LT_RTPG_8bit` sau layout, LP = 0 | 301/301 ở NN, SS, FF | 416,9 / 584,9 / 326,6 ps | P_tải CUT 13,67 µW |
+| `TSPC_LFSR_8bit` + `LT_RTPG_8bit` sau layout, LP = 1 | 301/301 ở NN, SS, FF | 315,0 / 441,0 / 246,7 ps | P_tải CUT 7,26 µW (**−46,9 %**) |
 
 - Dải `TSPC_LFSR_8bit` sau layout đúng tới 2,63 GHz (NN) và 1,85 GHz (SS).
 - Layout: 79,02 × 2,76 µm = 218,10 µm², một hàng, ray VDD/GND Metal1 dùng khuôn cell của TV3. Assura cho DRC 0 lỗi và LVS khớp.
 - Chân ra ở Metal4: `CLK`, `RST`, `Q0..Q7`; nhãn nguồn `VDD`, `GND` ở Metal1.
-- **`LT_RTPG_8bit` chưa có layout.** Kế hoạch tuần 3 chỉ yêu cầu dải LFSR; nếu top BIST cần thì báo TV4.
+- **Layout `LT_RTPG_8bit`** (04/12/2026): 169,88 × 2,76 µm = 468,9 µm², một hàng cùng khuôn, DRC 0 lỗi, LVS khớp. Chân Metal4: `Q0..Q7`, `CLK`, `RST`, `LP`, `V0..V7`; thứ tự subckt như bảng mục 2. Đặt ngay sau `TSPC_LFSR_8bit` trong cùng hàng hoặc hàng kế tiếp, nối Q0..Q7 bằng Metal4.
+- **Layout `TSPC_CFSR_8bit`** (04/12/2026): 84,02 × 2,76 µm = 231,9 µm², DRC 0 lỗi, LVS khớp; sau layout đúng tới 2,22 GHz (NN) và 1,54 GHz (SS). Chân giống `TSPC_LFSR_8bit`. Chỉ cần khi top BIST dùng chuỗi 256 trạng thái.
+- Ảnh Virtuoso: `hinh/virtuoso_layout_TSPC_CFSR_8bit_hoi_tiep.png`, `hinh/virtuoso_layout_LT_RTPG_8bit_dau.png`; hình toàn dải `hinh/layout_*.png`.
 
 ## 5. Chuỗi vector và chữ ký MISR chuẩn (`golden/`)
 
@@ -90,6 +96,7 @@ bash scripts/run_tv4.sh tb/tb_LT_RTPG_LP1_NN.scs    # LFSR + LT-RTPG, LP = 1
 - Thứ tự `include` có sẵn trong `tb/tb_*_NN.scs`: model gpdk090 → cell TV3 → XORTAP8/CFSR → cell TV2 → cell TV4 → `blocks/`.
 - Đường dẫn model: `/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs`. Máy khác thì sửa dòng đầu của file corner.
 - Dùng netlist sau layout của dải LFSR: include `layout/rcx/TSPC_LFSR_8bit_post.scs`, cùng chân với `TSPC_LFSR_8bit`. Xem `tb/tb_TSPC_LFSR_post_NN.scs`.
+- Tương tự cho `layout/rcx/TSPC_CFSR_8bit_post.scs` và `layout/rcx/LT_RTPG_8bit_post.scs`; mẫu: `tb/tb_TSPC_CFSR_post_NN.scs`, `tb/tb_LT_RTPG_post_LP1_NN.scs`.
 
 ## 7. Liên hệ
 

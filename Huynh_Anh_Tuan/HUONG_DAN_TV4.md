@@ -38,7 +38,7 @@ Công nghệ gpdk090, VDD 1,2 V, L = 0,1 µm. Chân nguồn thống nhất của
 | Sườn clock ≤ 200 ps (testbench của TV4 dùng 2 tầng INV_CLK đệm: sườn tại chân CLK khoảng 85–95 ps (10–90 %) ở bản TSPC, 35–40 ps ở bản MS) | Với netlist TV2 có `as/ad`, TSPC sai từ sườn 300 ps (netlist gốc: từ 600 ps), do race qua các tầng cùng mở |
 | Không nối tải vào chân `QB` của TSPC_DFF_R/S | `QB` là nút động bên trong cell TV2 |
 | Tải đã kiểm: mỗi Q 1 INV_X1, mỗi V 4 INV_X1 | tải nặng hơn thì chạy lại để kiểm trễ |
-| Tần số: 500 MHz là điểm đo chính của mọi khối; riêng dải TSPC_LFSR_8bit sau layout đã kiểm đúng tới 2,63 GHz (NN) và 1,85 GHz (SS) | LT_RTPG_8bit chưa quét tần số; xem [docs/5_layout.md](docs/5_layout.md) |
+| Tần số: 500 MHz là điểm đo chính của mọi khối; riêng dải TSPC_LFSR_8bit sau layout đã kiểm đúng tới 2,63 GHz (NN) và 1,85 GHz (SS) | dải TSPC_CFSR_8bit sau layout đúng tới 2,22 GHz (NN) và 1,54 GHz (SS); LT_RTPG_8bit chưa quét tần số; xem [docs/5_layout.md](docs/5_layout.md) |
 
 ## 4. Mô phỏng bằng netlist Spectre
 
@@ -68,10 +68,11 @@ Mọi lệnh gõ trong **terminal**, đứng ở thư mục `Huynh_Anh_Tuan/`, k
 | Spectre 3 corner | `bash scripts/run_tv4.sh` (hoặc `bash scripts/run_tv4.sh tb/tb_TSPC_LFSR_NN.scs`) | máy ảo Cadence |
 | Tần số tối đa | `bash scripts/run_fmax.sh tb_TSPC_LFSR NN "500 400 350 320 300 290 280"` | máy ảo Cadence |
 | Layout (GDS, CDL, hình) | `python3 scripts/layout/build_layout.py` | bất kỳ (Python 3 + gdstk, matplotlib) |
+| Layout dải CFSR và LT-RTPG | `python3 scripts/layout/build_layout_2.py` | bất kỳ (Python 3 + gdstk) |
 | DRC / LVS / RCX | `bash scripts/layout/assura.sh drc\|lvs\|rcx TSPC_LFSR_8bit` | máy ảo Cadence (Assura 4.1) |
 | So sánh các khối CFSR | `python3 scripts/gen_tb_cfsr_cmp.py && bash scripts/run_cfsr_cmp.sh` | máy ảo Cadence |
 
-Chi tiết từng bước: [docs/3_mo_phong.md](docs/3_mo_phong.md), [docs/5_layout.md](docs/5_layout.md) mục 5.6.
+Chi tiết từng bước: [docs/3_mo_phong.md](docs/3_mo_phong.md), [docs/5_layout.md](docs/5_layout.md) mục 5.7.
 
 ## 6. Nguồn gốc file của thành viên khác
 

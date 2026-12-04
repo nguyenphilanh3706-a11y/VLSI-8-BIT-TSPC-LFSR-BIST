@@ -1,0 +1,14 @@
+# tb_TSPC_CFSR_post corner SS  Fri Dec  4 16:06:11 BDT 2026
+T=800ps f=1250MHz  RESULT fx_tb_TSPC_CFSR_post_800ps_SS PASS 301/301 T=8e-10 tre_ps=295.9 P_dut_uW=147.316 P_clk_uW=95.265 P_tai_uW=8.213 E_dut_pJ=0.1179 E_clk_pJ=0.0762
+T=700ps f=1429MHz  RESULT fx_tb_TSPC_CFSR_post_700ps_SS PASS 301/301 T=7e-10 tre_ps=293.8 P_dut_uW=168.202 P_clk_uW=106.877 P_tai_uW=9.369 E_dut_pJ=0.1177 E_clk_pJ=0.0748
+T=650ps f=1538MHz  RESULT fx_tb_TSPC_CFSR_post_650ps_SS PASS 301/301 T=6.5e-10 tre_ps=291.9 P_dut_uW=181.110 P_clk_uW=113.223 P_tai_uW=10.081 E_dut_pJ=0.1177 E_clk_pJ=0.0736
+T=600ps f=1667MHz  RESULT fx_tb_TSPC_CFSR_post_600ps_SS FAIL 282/301 T=6e-10 tre_ps=289.2 P_dut_uW=196.022 P_clk_uW=119.812 P_tai_uW=10.911 E_dut_pJ=0.1176 E_clk_pJ=0.0719
+T=560ps f=1786MHz  RESULT fx_tb_TSPC_CFSR_post_560ps_SS FAIL 265/301 T=5.6e-10 tre_ps=286.4 P_dut_uW=209.668 P_clk_uW=125.133 P_tai_uW=11.682 E_dut_pJ=0.1174 E_clk_pJ=0.0701
+T=540ps f=1852MHz  RESULT fx_tb_TSPC_CFSR_post_540ps_SS FAIL 265/301 T=5.4e-10 tre_ps=284.8 P_dut_uW=217.175 P_clk_uW=127.795 P_tai_uW=12.111 E_dut_pJ=0.1173 E_clk_pJ=0.0690
+T=520ps f=1923MHz  RESULT fx_tb_TSPC_CFSR_post_520ps_SS FAIL 265/301 T=5.2e-10 tre_ps=283.1 P_dut_uW=225.196 P_clk_uW=130.455 P_tai_uW=12.571 E_dut_pJ=0.1171 E_clk_pJ=0.0678
+T=500ps f=2000MHz  RESULT fx_tb_TSPC_CFSR_post_500ps_SS FAIL 251/301 T=5e-10 tre_ps=281.2 P_dut_uW=233.795 P_clk_uW=133.097 P_tai_uW=13.068 E_dut_pJ=0.1169 E_clk_pJ=0.0665
+T=480ps f=2083MHz  RESULT fx_tb_TSPC_CFSR_post_480ps_SS FAIL 242/301 T=4.8e-10 tre_ps=285.8 P_dut_uW=243.053 P_clk_uW=135.709 P_tai_uW=13.609 E_dut_pJ=0.1167 E_clk_pJ=0.0651
+T=460ps f=2174MHz  RESULT fx_tb_TSPC_CFSR_post_460ps_SS FAIL 143/301 T=4.6e-10 tre_ps=403.0 P_dut_uW=254.158 P_clk_uW=138.170 P_tai_uW=15.431 E_dut_pJ=0.1169 E_clk_pJ=0.0636
+T=440ps f=2273MHz  RESULT fx_tb_TSPC_CFSR_post_440ps_SS FAIL 16/301 T=4.4e-10 tre_ps=315.0 P_dut_uW=252.038 P_clk_uW=140.905 P_tai_uW=13.120 E_dut_pJ=0.1109 E_clk_pJ=0.0620
+T=420ps f=2381MHz  RESULT fx_tb_TSPC_CFSR_post_420ps_SS FAIL 11/301 T=4.2e-10 tre_ps=271.5 P_dut_uW=238.365 P_clk_uW=143.220 P_tai_uW=12.747 E_dut_pJ=0.1001 E_clk_pJ=0.0602
+T=400ps f=2500MHz  RESULT fx_tb_TSPC_CFSR_post_400ps_SS FAIL 6/301 T=4e-10 tre_ps=356.3 P_dut_uW=251.469 P_clk_uW=145.649 P_tai_uW=13.613 E_dut_pJ=0.1006 E_clk_pJ=0.0583

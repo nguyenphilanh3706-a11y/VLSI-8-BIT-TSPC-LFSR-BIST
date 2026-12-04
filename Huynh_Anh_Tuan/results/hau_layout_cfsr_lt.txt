@@ -1,0 +1,13 @@
+# Hau layout 04/12/2026: TSPC_CFSR_8bit (RCX) va TSPC_LFSR_8bit + LT_RTPG_8bit (ca hai RCX, moi dai mot nhanh dem clock), 500 MHz, 300 canh clock.
+# Cot: RESULT <testbench_corner> <PASS|FAIL> <dung>/<tong> T tre_ps P_dut_uW P_clk_uW P_tai_uW E_dut_pJ E_clk_pJ
+RESULT tb_TSPC_CFSR_post_NN PASS 301/301 T=2e-09 tre_ps=210.2 P_dut_uW=64.037 P_clk_uW=39.541 P_tai_uW=3.632 E_dut_pJ=0.1281 E_clk_pJ=0.0791
+RESULT tb_TSPC_CFSR_post_SS PASS 301/301 T=2e-09 tre_ps=297.8 P_dut_uW=59.775 P_clk_uW=38.746 P_tai_uW=3.365 E_dut_pJ=0.1195 E_clk_pJ=0.0775
+RESULT tb_TSPC_CFSR_post_FF PASS 301/301 T=2e-09 tre_ps=163.7 P_dut_uW=69.330 P_clk_uW=40.565 P_tai_uW=3.986 E_dut_pJ=0.1387 E_clk_pJ=0.0811
+RESULT tb_LT_RTPG_post_LP1_NN PASS 301/301 T=2e-09 tre_ps=315.0 P_dut_uW=156.922 P_clk_uW=89.523 P_tai_uW=7.256 E_dut_pJ=0.3138 E_clk_pJ=0.1790
+RESULT tb_LT_RTPG_post_LP0_NN PASS 301/301 T=2e-09 tre_ps=416.9 P_dut_uW=164.974 P_clk_uW=89.522 P_tai_uW=13.672 E_dut_pJ=0.3299 E_clk_pJ=0.1790
+RESULT tb_LT_RTPG_post_LP1_SS PASS 301/301 T=2e-09 tre_ps=441.0 P_dut_uW=145.574 P_clk_uW=87.994 P_tai_uW=6.567 E_dut_pJ=0.2911 E_clk_pJ=0.1760
+RESULT tb_LT_RTPG_post_LP0_SS PASS 301/301 T=2e-09 tre_ps=584.9 P_dut_uW=153.082 P_clk_uW=87.993 P_tai_uW=12.763 E_dut_pJ=0.3062 E_clk_pJ=0.1760
+RESULT tb_LT_RTPG_post_LP1_FF PASS 301/301 T=2e-09 tre_ps=246.7 P_dut_uW=170.945 P_clk_uW=91.411 P_tai_uW=8.263 E_dut_pJ=0.3419 E_clk_pJ=0.1828
+RESULT tb_LT_RTPG_post_LP0_FF PASS 301/301 T=2e-09 tre_ps=326.6 P_dut_uW=179.621 P_clk_uW=91.411 P_tai_uW=14.881 E_dut_pJ=0.3592 E_clk_pJ=0.1828
+# Lan chay dau LT-RTPG (mot cap INV_CLK cho ca 16 flip-flop), corner FF:
+RESULT tb_LT_RTPG_post_LP1_FF FAIL 7/301 T=2e-09 tre_ps=1711.7 P_dut_uW=144.178 P_clk_uW=86.723 P_tai_uW=1.176 E_dut_pJ=0.2884 E_clk_pJ=0.1734

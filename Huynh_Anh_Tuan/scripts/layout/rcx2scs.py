@@ -10,7 +10,7 @@ Vi du: python3 scripts/layout/rcx2scs.py layout/rcx/TSPC_LFSR_8bit_rcx.sp layout
 import re, sys
 
 src, dst, name, pins = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4].split()
-out, rcx_pins = [], None
+out, rcx_pins, in_hdr = [], None, False
 for line in open(src):
     line = line.rstrip("\n")
     if line.startswith("*") or not line.strip():
@@ -28,6 +28,10 @@ for line in open(src):
     line = re.sub(r"\s(n|p)mos1v(\s|$)", lambda k: " gpdk090_%smos1v%s" % (k.group(1), k.group(2)), line)
     if line.strip() == "+":
         continue
+    if line.startswith("+") and in_hdr:          # .SUBCKT dai, chan tiep o dong "+ ..." (khoi nhieu chan)
+        rcx_pins += line[1:].split()
+    elif not line.startswith("+"):
+        in_hdr = bool(m)
     out.append(line)
 assert set(rcx_pins) == set(pins), (rcx_pins, pins)
 hdr = ["// %s sau layout: Assura RCX (R + C), sinh boi scripts/layout/rcx2scs.py" % name,

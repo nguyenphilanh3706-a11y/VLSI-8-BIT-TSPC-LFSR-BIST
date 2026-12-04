@@ -8,8 +8,9 @@ Spectre, gpdk090, cell TV3 commit `435f6f0`. Bản TSPC trước layout dùng fl
 | `chi_tiet_24-11/*.check` | `scripts/run_tv4.sh` | log chi tiết của 9 testbench chạy 24/11 (MS cell TV1, TSPC có as/ad, MS đo cả mạng clock) |
 | `pvt/<tb>.txt` | `scripts/run_pvt.sh` | PVT 27 điểm (NN/SS/FF × 0,8/1,0/1,2 V × 0/27/125 °C) cho MS, TSPC trước layout (as/ad), TSPC sau layout |
 | `spectre_chi_tiet.txt` | `scripts/run_tv4.sh` | log đầy đủ: vector có trễ lớn nhất, công suất và năng lượng mỗi chu kỳ từng nguồn |
-| `fmax/<tb>_<corner>.txt` | `scripts/run_fmax.sh` | quét chu kỳ clock cho MS_LFSR (cell TV1) và TSPC_LFSR (`_asad`: có as/ad) ở NN/SS/FF; `*_ff_tam_*` là MS với flip-flop tạm (19/11); `*_post_*` là bản hậu layout (`tb_TSPC_LFSR_post_ff_tam_NN` là bản 21/11 với flip-flop tạm) |
+| `fmax/<tb>_<corner>.txt` | `scripts/run_fmax.sh` | quét chu kỳ clock cho MS_LFSR (cell TV1) và TSPC_LFSR (`_asad`: có as/ad) ở NN/SS/FF; `*_ff_tam_*` là MS với flip-flop tạm (19/11); `*_post_*` là bản hậu layout (`tb_TSPC_LFSR_post_ff_tam_NN` là bản 21/11 với flip-flop tạm; `tb_TSPC_CFSR_post_NN/SS` là dải TSPC_CFSR_8bit, 04/12) |
 | `hau_layout.txt` | `scripts/run_tv4.sh` | dòng `RESULT` của 6 testbench hậu layout (TSPC với layout flip-flop TV2), thử đặt khối XOR đầu hàng, bản 21/11 với flip-flop tạm kèm lỗi race và hai cách sửa |
+| `hau_layout_cfsr_lt.txt`, `hau_layout_cfsr_lt_chi_tiet.txt` | `scripts/run_tv4.sh` | 9 testbench hậu layout chạy 04/12/2026: `tb_TSPC_CFSR_post` (dải TSPC_CFSR_8bit) và `tb_LT_RTPG_post_LP0/LP1` (dải TSPC_LFSR_8bit + LT_RTPG_8bit, nhánh clock riêng cho mỗi dải) ở NN/SS/FF; bản chi tiết có log từng testbench |
 | `slew/<tb>_NN.txt` | `scripts/run_slew.sh` | quét độ dốc sườn clock |
 | `cfsr_cmp/` | `scripts/run_cfsr_cmp.sh` | So sánh CFSR_FB_CMOS / CFSR_FB / CFSR_FB_OPT (netlist schematic và RCX của TV3, branch `195bacb`, 22/11/2026) và CFSR_FB_OPT3 (TV3 `9e64f25`, RCX do TV4 trích từ GDS của TV3, 04/12/2026) trong thanh ghi TSPC: `spectre_500MHz*.txt` (24 testbench), `fmax_cmp_CFSR_<khối>_<NN\|SS>.txt` |
 | `so_transistor.md` | `scripts/count_tx.py` | số transistor và MOS nối clock của mỗi cell/khối |
