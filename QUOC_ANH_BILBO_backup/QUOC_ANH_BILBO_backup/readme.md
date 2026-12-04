@@ -11,9 +11,9 @@
 | :---: | :--- | :--- | :---: |
 | **Tuần 1** | Thiết kế và kiểm chứng mạch tổ hợp điều khiển đa chế độ BILBO đơn bit. | • `BILBO_Mux_Logic` (`schematic`, `symbol`)<br>• `tb_BILBO_Mux_Logic` (`schematic`) | **Đạt 100%** (`0 errors`) |
 | **Tuần 2** | Tích hợp thanh ghi đa năng 8-bit `BILBO_8BIT` hoàn chỉnh và chạy mô phỏng chuyển đổi tuần tự 4 chế độ. | • `BILBO_CELL` (`schematic`, `symbol`)<br>• `BILBO_8BIT` (`schematic`, `symbol`)<br>• `tb_BILBO_8BIT` (`schematic`) | **Đạt 100%** (`0 errors`) |
-| **Tuần 3** | Layout các khối BILBO (đặt và đi dây bằng Encounter từ cell lá), kiểm tra DRC / LVS bằng Assura, trích ký sinh RCX. | • `BILBO_Mux_Logic`, `BILBO_CELL`, `BILBO_8BIT` (`layout`, `av_extracted`)<br>• `TSPC_DFF_R` (`layout` canh lưới 0,27 µm, `av_extracted`) | DRC 0 lỗi, LVS Match (cả 4 cell) |
+| **Tuần 3** | Layout các khối BILBO (đặt và đi dây bằng Encounter từ cell lá), kiểm tra DRC / LVS bằng Assura, trích ký sinh RCX, mô phỏng sau layout bằng ADE L. | • `BILBO_Mux_Logic`, `BILBO_CELL`, `BILBO_8BIT` (`layout`, `av_extracted`)<br>• `TSPC_DFF_R` (`layout` canh lưới 0,27 µm, `av_extracted`) | DRC 0 lỗi, LVS Match (cả 4 cell); mô phỏng sau layout đúng 20/20 chu kỳ, trễ CLK→Q 75,7 ps |
 
-Kết quả Tuần 3 (bảng số liệu, hình chụp Virtuoso, báo cáo Assura): `THUC_HANH_week3_layout/KET_QUA_LAYOUT.md`. `BILBO_8BIT` có 332 transistor, khung layout 24,98 × 24,93 µm.
+Kết quả Tuần 3 (bảng số liệu, hình chụp Virtuoso, báo cáo Assura, mô phỏng trước và sau layout): `THUC_HANH_week3_layout/KET_QUA_LAYOUT.md`. `BILBO_8BIT` có 332 transistor, khung layout 24,98 × 24,93 µm.
 
 ---
 
