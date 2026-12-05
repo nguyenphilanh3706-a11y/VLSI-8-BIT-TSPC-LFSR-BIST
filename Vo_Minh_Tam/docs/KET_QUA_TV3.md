@@ -1,6 +1,6 @@
 # Kết quả TV3: cổng XOR, mạng hồi tiếp LFSR, CFSR
 
-Virtuoso ADE L (Spectre), 27 °C, VDD 1,2 V. Số trễ và năng lượng ở mọi mục là bảng Outputs của ADE L (chi tiết, ảnh, log: mục 14 đến 17; tổng hợp mọi phiên bản: mục 18). Mỗi ngõ vào qua 2 INV_X1 đệm (giống ngõ ra flip-flop), mỗi ngõ ra tải 4 INV_X1.
+Virtuoso ADE L (Spectre), 27 °C, VDD 1,2 V. Số trễ và năng lượng trong các bảng là bảng Outputs của ADE L (chi tiết, ảnh, log: mục 14 đến 17; tổng hợp mọi phiên bản: mục 18); riêng các phép quét chọn kích thước ở mục 16 chạy netlist Spectre cùng testbench. Mỗi ngõ vào qua 2 INV_X1 đệm (giống ngõ ra flip-flop), mỗi ngõ ra tải 4 INV_X1.
 Trễ = lần cắt 0,6 V cuối cùng của ngõ ra, tính từ giữa sườn vào, lấy lớn nhất trên mọi vector.
 Tổng W = tổng bề rộng kênh của các transistor (đại diện diện tích trước khi vẽ layout).
 
@@ -115,7 +115,7 @@ Mọi testbench sau layout PASS (XOR 9/9, XORTAP8 16/16, CFSR_FB 256/256 ở c�
 | CFSR_FB_CMOS | 182,3 → 259,5 ps | 367,8 ps | 202,1 ps | 0,0367 pJ |
 | CFSR_FB | 174,2 → 251,9 ps | 356,6 ps | 196,7 ps | 0,0334 pJ |
 
-Trễ sau layout lớn hơn trước layout 20 đến 45 % vì thêm tụ và điện trở dây. Cả trước và sau layout đều dùng as/ad/ps/pd
+Trễ sau layout lớn hơn trước layout 20 đến 52 % vì thêm tụ và điện trở dây. Cả trước và sau layout đều dùng as/ad/ps/pd
 đúng theo W (callback CDF). Bảng cũ đo bằng netlist viết tay không ghi as/ad nên model lấy mặc định 1 µm², làm số trước layout lớn hơn số sau layout.
 Sau layout XOR cổng truyền nhanh hơn CMOS (90,8 và 91,6 so với 100,1 ps ở NN);
 CFSR_FB nhanh hơn CFSR_FB_CMOS 3 % ở NN và SS, tốn ít hơn 9 % năng lượng.
@@ -131,7 +131,7 @@ của thanh ghi 8 bit); sau layout: view `post`.
 | XOR2_TG6 | 101,8 / 115,2 ps | 141,5 / 159,9 ps | 81,1 / 91,9 ps | 0,0216 / 0,0241 pJ |
 | XNOR2_X1 | 101,8 / 119,0 ps | 141,6 / 166,4 ps | 80,9 / 94,0 ps | 0,0194 / 0,0211 pJ |
 
-Với tải 8 cổng, sau layout các cấu trúc chênh nhau dưới 4 ps ở NN và dưới 7 ps ở SS; XOR2_X1 tốn ít năng lượng nhất (ngõ ra được kéo thẳng về ray),
+Với tải 8 cổng, sau layout các cấu trúc chênh nhau dưới 4 ps ở NN và dưới 7 ps ở SS; XOR2_X1 tốn ít năng lượng nhất trong ba cổng XOR2 (ngõ ra được kéo thẳng về ray),
 XOR2_TG6 có diện tích nhỏ nhất. Vì vậy tầng đầu mạng hồi tiếp (ngõ vào từ flip-flop, tải 1 cổng) dùng XOR2_TG6,
 tầng cuối (lái ngõ D) dùng XOR2_X1 / XNOR2_X1.
 
@@ -194,8 +194,8 @@ Cellview: CFSR_FB_OPT, AOI21_X1, XNOR2_X1 đủ 4 view trong TV3_CELLS; XOR2_X1 
 
 | CFSR_FB_OPT so với | Transistor | Diện tích cell | Trễ NN | Trễ SS | Năng lượng | Diện tích x trễ x năng lượng |
 |---|---|---|---|---|---|---|
-| CFSR_FB | -25 % | -29 % | -12 % | -11 % | -13 % | -46 % |
-| CFSR_FB_CMOS | -43 % | -46 % | -15 % | -14 % | -20 % | -63 % |
+| CFSR_FB | -25 % | -29 % | -12 % | -11 % | -13 % | -45 % |
+| CFSR_FB_CMOS | -43 % | -46 % | -15 % | -14 % | -20 % | -64 % |
 
 Đường dài nhất của CFSR_FB_OPT đi qua NOR3 (3 pMOS nối tiếp), AOI21 rồi XNOR2.
 Chạy lại: `TB_CFSR_FB_OPT` (schematic, `ade_NN`) và view `post` (`ade_NN_post`), cách chạy ở `HUONG_DAN_TV3.md` mục 4.
@@ -429,7 +429,7 @@ FB = !x2 ^ !W = x2 ^ W, giữ cùng hàm. Mức ngõ ra ở thời điểm lấy
 | CFSR_FB_OPT2 | 38 | | | 2 INV (tải thật) | 125,1 / 192,3 ps | 176,1 / 274,5 ps | 97,8 / 148,5 ps | 0,0162 / 0,0232 pJ |
 | CFSR_FB_OPT3 | 36 | | | 2 INV (tải thật) | 119,1 / 177,6 ps | 170,8 / 256,5 ps | 93,7 / 138,3 ps | 0,0154 / 0,0217 pJ |
 
-Sau layout, với tải thật, CFSR_FB_OPT3 nhanh hơn CFSR_FB_OPT2 7,7 % (NN), 6,6 % (SS), 6,9 % (FF), ít hơn 6,7 % năng lượng,
+Sau layout, với tải thật, CFSR_FB_OPT3 nhanh hơn CFSR_FB_OPT2 7,6 % (NN), 6,6 % (SS), 6,9 % (FF), ít hơn 6,5 % năng lượng,
 bớt 2 transistor và nhỏ hơn 2,7 % khung layout. Với tải 4 INV cũng nhanh hơn 3,7 đến 4,9 % sau layout.
 Layout: XNOR2_TG6 vẽ mới (9 cột, 2,70 µm; Y nối qua Metal3), XOR2_TG6B và NOR3_LP30 sửa từ XOR2_TG6 và NOR3_LP;
 ba cell và khối: DRC 0 lỗi, LVS Match; khối P&R cùng cấu hình (UTIL 0,9, vòng nguồn 0,3 µm), view av_extracted.
