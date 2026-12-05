@@ -444,6 +444,20 @@ ba cell và khối: DRC 0 lỗi, LVS Match; khối P&R cùng cấu hình (UTIL 0
 
 Testbench: TB_XNOR2_TG6, TB_XOR2_TG6B, TB_NOR3_LP30 (netlist `cells/<CELL>/tb_<CELL>.scs`).
 
+### 17.4 Sáu cell mới sau layout (ADE L, config view `post` dùng `av_extracted`, tải FO4, đều 9/9 vector)
+
+| Cell | Trễ NN trước / sau | Trễ SS trước / sau | Trễ FF trước / sau | Năng lượng NN trước / sau |
+|---|---|---|---|---|
+| NOR3_LP | 46,1 / 49,7 ps | 65,2 / 70,4 ps | 36,3 / 39,0 ps | 0,0020 / 0,0021 pJ |
+| AOI21_LP | 39,3 / 44,1 ps | 54,1 / 60,8 ps | 31,5 / 35,3 ps | 0,0030 / 0,0033 pJ |
+| XNOR2_TG | 43,7 / 49,4 ps | 59,7 / 67,9 ps | 35,3 / 39,7 ps | 0,0054 / 0,0062 pJ |
+| XNOR2_TG6 | 49,7 / 60,4 ps | 68,2 / 83,5 ps | 40,2 / 48,4 ps | 0,0046 / 0,0052 pJ |
+| XOR2_TG6B | 27,6 / 33,8 ps | 38,2 / 46,9 ps | 21,9 / 26,6 ps | 0,0031 / 0,0036 pJ |
+| NOR3_LP30 | 54,7 / 59,1 ps | 77,5 / 83,9 ps | 43,0 / 46,3 ps | 0,0021 / 0,0022 pJ |
+
+Trễ NN sau layout tăng 8 % (NOR3_LP, NOR3_LP30) đến 22 và 23 % (XNOR2_TG6, XOR2_TG6B). Ảnh `anh/ade_l/<CELL>_<góc>_post.png`, `anh/viva_ade/<CELL>_<góc>_post.png`,
+log `log/<CELL>_<góc>_post.log`, netlist RCX `layout/rcx/<CELL>_rcx.scs`.
+
 ## 18. Tổng hợp mọi phiên bản khối hồi tiếp
 
 ### 18.1 Số liệu sau layout (tải 4 INV_X1, ADE L, 256/256 vector ở NN, SS, FF)
@@ -473,7 +487,7 @@ Bản chọn là CFSR_FB_OPT3; TV4 đã dùng bản này trong LFSR 8 bit (nhán
 
 ### 18.3 Số lần chạy ADE L
 
-190 lần, đều PASS, mỗi lần có ảnh ADE L trong `anh/ade_l/` và ảnh dạng sóng ViVA trong `anh/viva_ade/`: 114 lần bộ testbench chính (mục 14), 31 lần ở mục 15 (log `bien_the*.log`),
-45 lần cho 6 cell mới và CFSR_FB_OPT2, CFSR_FB_OPT3 (mục 16, 17). Log CIW của 45 lần chạy này (CFSR_FB_OPT2, CFSR_FB_OPT3: tải 4 INV và tải thật, 3 góc, trước và sau layout; 6 cell mới: 3 góc) in lại từ kết quả mô phỏng bằng `tbReport` trong `tb_ade.il`, số trùng bảng mục 16.2, 16.3, 17.2, 17.3.
+208 lần, đều PASS, mỗi lần có ảnh ADE L trong `anh/ade_l/` và ảnh dạng sóng ViVA trong `anh/viva_ade/`: 114 lần bộ testbench chính (mục 14), 31 lần ở mục 15 (log `bien_the*.log`),
+45 lần cho 6 cell mới và CFSR_FB_OPT2, CFSR_FB_OPT3 (mục 16, 17). Log CIW của 45 lần chạy này (CFSR_FB_OPT2, CFSR_FB_OPT3: tải 4 INV và tải thật, 3 góc, trước và sau layout; 6 cell mới: 3 góc) in lại từ kết quả mô phỏng bằng `tbReport` trong `tb_ade.il`, số trùng bảng mục 16.2, 16.3, 17.2, 17.3. Thêm 18 lần sau layout của 6 cell mới (mục 17.4, 3 góc), log CIW cắt từ CDS.log của phiên chạy.
 
 Báo cáo Word đầy đủ (schematic, cách tối ưu, mọi phiên bản kèm ảnh): `docs/BAO_CAO_TV3.docx`.
