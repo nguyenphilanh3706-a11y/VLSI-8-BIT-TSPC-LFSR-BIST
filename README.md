@@ -316,6 +316,18 @@ In **Virtuoso Visualization & Analysis (ViVA) / ADE L Calculator**, the followin
 | **Member 5** | **DFT / BILBO & MISR Architect** | `BILBO_Cell`, `BILBO_8bit_MISR` | Design 4-mode `C[1:0]` steering multiplexer (Reset, Normal, Scan, Test) & E-TSPC embedded logic (N1); verify MISR signature compaction; layout. |
 | **Member 6** | **System Lead, CUT & PVT Analyst** | `FA_28T_Mirror`, `CUT_RCA_4bit`, `Top_BIST_TB` | Design 4-bit 28T Mirror Adder CUT with internal SA0/SA1/SOP fault switches (N3); execute full BIST PASS/FAIL demo; run PVT & post-layout PEX sweeps. |
 
+### 8.3. Member 1 Layout Results (`MS_DFF_SetReset`)
+
+Layout, Assura DRC/LVS/RCX and post-layout ADE L simulation of `MS_DFF_SetReset` are in `VLSI_TV1_layout/` (see `VLSI_TV1_layout/KET_QUA_LAYOUT.md`).
+
+| Item | Result |
+| :--- | :--- |
+| Block size (Encounter P&R) | 9.45 × 9.33 µm (88.2 µm²), 26 transistors |
+| DRC / LVS | 0 violations / Match (`INV_QB`, `NOR`, `TG`, `MS_DFF_SetReset`) |
+| RCX (`av_extracted`) | 154 R, 150 C |
+| t_CQ (Q rise / fall), schematic → av_extracted | 68.4 / 90.7 ps → 88.7 / 118.1 ps |
+| Power 5–21 ns, timing testbench, schematic → av_extracted | 5.3 µW → 6.4 µW |
+
 ---
 
 ## 9. References

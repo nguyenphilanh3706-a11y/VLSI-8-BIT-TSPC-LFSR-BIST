@@ -1,0 +1,372 @@
+// View name: av_extracted
+subckt MS_DFF_SetReset_av_extracted CLK CLKB D GND Q Q_bar RESET SET VDD
+    c1 (VDD GND) capacitor c=4.759e-15
+    c2 (CLK GND) capacitor c=1.53e-16
+    c3 (CLKB GND) capacitor c=2.871e-17
+    c4 (D GND) capacitor c=1.545e-16
+    c5 (Q GND) capacitor c=1.268e-16
+    c6 (Q_bar GND) capacitor c=1.745e-16
+    c7 (RESET GND) capacitor c=1.212e-16
+    c8 (SET GND) capacitor c=1.444e-16
+    c9 (s2 GND) capacitor c=5.905e-17
+    c10 (m1 GND) capacitor c=9.966e-17
+    c11 (m2 GND) capacitor c=3.183e-16
+    c12 (s1 GND) capacitor c=1.095e-16
+    c13 (m3 GND) capacitor c=7.179e-17
+    c14 (XI1\|net012 GND) capacitor c=2.634e-17
+    c15 (XI10\|net012 GND) capacitor c=1.153e-17
+    c16 (XI0\|net012 GND) capacitor c=3.987e-18
+    c17 (XI11\|net012 GND) capacitor c=1.362e-17
+    c18 (\11\:m2 GND) capacitor c=7.004e-17
+    c19 (\16\:CLKB GND) capacitor c=6.475e-17
+    c20 (\13\:RESET GND) capacitor c=6.836e-17
+    c21 (\12\:CLKB GND) capacitor c=7.841e-17
+    c22 (\9\:CLK GND) capacitor c=6.454e-17
+    c23 (\4\:CLK GND) capacitor c=7.296e-17
+    c24 (\5\:s1 GND) capacitor c=6.569e-17
+    c25 (\5\:RESET GND) capacitor c=7.406e-17
+    c26 (\13\:SET GND) capacitor c=6.821e-17
+    c27 (\7\:m1 GND) capacitor c=6.745e-17
+    c28 (\5\:SET GND) capacitor c=8.128e-17
+    c29 (\8\:Q GND) capacitor c=7.257e-17
+    c30 (\13\:Q GND) capacitor c=6.955e-17
+    c31 (\13\:m2 GND) capacitor c=5.335e-17
+    c32 (\22\:CLK GND) capacitor c=3.656e-17
+    c33 (\14\:RESET GND) capacitor c=5.436e-17
+    c34 (\18\:CLK GND) capacitor c=3.783e-17
+    c35 (\8\:CLKB GND) capacitor c=4.393e-17
+    c36 (\4\:CLKB GND) capacitor c=3.259e-17
+    c37 (\7\:s1 GND) capacitor c=5.427e-17
+    c38 (\7\:RESET GND) capacitor c=6.464e-17
+    c39 (\11\:SET GND) capacitor c=5.675e-17
+    c40 (\5\:m1 GND) capacitor c=5.183e-17
+    c41 (\7\:SET GND) capacitor c=5.629e-17
+    c42 (\10\:Q GND) capacitor c=5.026e-17
+    c43 (\11\:Q GND) capacitor c=5.433e-17
+    c44 (\23\:CLK GND) capacitor c=2.039e-16
+    c45 (\17\:CLKB GND) capacitor c=1.259e-16
+    c46 (\7\:m2 GND) capacitor c=3.077e-16
+    c47 (\12\:RESET GND) capacitor c=1.221e-16
+    c48 (\18\:s1 GND) capacitor c=1.066e-16
+    c49 (\14\:CLK GND) capacitor c=9.021e-17
+    c50 (\13\:CLK GND) capacitor c=6.782e-17
+    c51 (\8\:s1 GND) capacitor c=1.357e-16
+    c52 (\8\:RESET GND) capacitor c=2.843e-16
+    c53 (\8\:CLK GND) capacitor c=1.002e-16
+    c54 (\7\:s2 GND) capacitor c=1.611e-16
+    c55 (\8\:m1 GND) capacitor c=1.197e-16
+    c56 (\4\:s1 GND) capacitor c=1.537e-16
+    c57 (\14\:SET GND) capacitor c=2.15e-16
+    c58 (\4\:RESET GND) capacitor c=1.509e-16
+    c59 (\15\:Q GND) capacitor c=1.715e-16
+    c60 (\5\:s2 GND) capacitor c=1.022e-16
+    c61 (\4\:m1 GND) capacitor c=1.134e-16
+    c62 (\4\:SET GND) capacitor c=2.293e-16
+    c63 (\2\:Q GND) capacitor c=2.436e-16
+    c64 (\8\:m2 GND) capacitor c=1.049e-16
+    c65 (\13\:CLKB GND) capacitor c=1.863e-16
+    c66 (\11\:RESET GND) capacitor c=6.697e-17
+    c67 (\11\:CLK GND) capacitor c=1.738e-16
+    c68 (\10\:CLKB GND) capacitor c=1.888e-16
+    c69 (\5\:CLK GND) capacitor c=1.906e-16
+    c70 (\5\:CLKB GND) capacitor c=1.945e-16
+    c71 (\2\:CLKB GND) capacitor c=1.829e-16
+    c72 (\2\:CLK GND) capacitor c=1.85e-16
+    c73 (\1\:RESET GND) capacitor c=1.564e-16
+    c74 (\8\:SET GND) capacitor c=1.515e-16
+    c75 (\1\:SET GND) capacitor c=1.666e-16
+    c76 (\4\:Q GND) capacitor c=1.109e-16
+    c77 (\6\:Q GND) capacitor c=1.521e-16
+    c78 (\21\:CLKB GND) capacitor c=4.735e-17
+    c79 (\20\:CLKB GND) capacitor c=1.383e-16
+    c80 (\20\:s1 GND) capacitor c=1.46e-16
+    c81 (\19\:s1 GND) capacitor c=1.614e-16
+    c82 (\15\:CLK GND) capacitor c=7.112e-17
+    c83 (\16\:CLK GND) capacitor c=1.46e-16
+    c84 (\17\:CLK GND) capacitor c=6.561e-17
+    c85 (\16\:m2 GND) capacitor c=1.422e-16
+    c86 (\10\:m2 GND) capacitor c=5.237e-17
+    c87 (\19\:CLK GND) capacitor c=4.141e-17
+    c88 (\15\:CLKB GND) capacitor c=6.156e-17
+    c89 (\15\:s1 GND) capacitor c=2.39e-16
+    c90 (\10\:m3 GND) capacitor c=2.354e-16
+    c91 (\10\:RESET GND) capacitor c=5.098e-17
+    c92 (\3\:m3 GND) capacitor c=1.26e-16
+    c93 (\10\:CLK GND) capacitor c=5.13e-17
+    c94 (\9\:CLKB GND) capacitor c=1.348e-16
+    c95 (\9\:s1 GND) capacitor c=1.332e-16
+    c96 (\13\:m1 GND) capacitor c=7.497e-17
+    c97 (\7\:CLK GND) capacitor c=5.297e-17
+    c98 (\7\:CLKB GND) capacitor c=1.101e-16
+    c99 (\6\:s2 GND) capacitor c=2.095e-16
+    c100 (\11\:m1 GND) capacitor c=8.888e-17
+    c101 (\1\:CLKB GND) capacitor c=4.188e-17
+    c102 (\1\:CLK GND) capacitor c=5.437e-17
+    c103 (\3\:D GND) capacitor c=2.843e-16
+    c104 (\3\:s1 GND) capacitor c=1.08e-16
+    c105 (\18\:Q GND) capacitor c=1.036e-16
+    c106 (\3\:RESET GND) capacitor c=6.126e-17
+    c107 (\10\:SET GND) capacitor c=1.13e-16
+    c108 (\2\:m2 GND) capacitor c=1.409e-16
+    c109 (\3\:m1 GND) capacitor c=4.086e-17
+    c110 (\2\:s2 GND) capacitor c=4.777e-17
+    c111 (\3\:SET GND) capacitor c=6.345e-17
+    c112 (\3\:Q_bar GND) capacitor c=2.126e-16
+    c113 (\1\:Q GND) capacitor c=2.953e-17
+    c114 (\3\:Q GND) capacitor c=8.117e-17
+    c115 (\18\:m2 GND) capacitor c=4.855e-17
+    c116 (\17\:s1 GND) capacitor c=5.537e-17
+    c117 (\6\:m3 GND) capacitor c=8.153e-17
+    c118 (\5\:m3 GND) capacitor c=5.62e-17
+    c119 (\11\:s1 GND) capacitor c=3.097e-19
+    c120 (\8\:s2 GND) capacitor c=5.974e-17
+    c121 (\4\:D GND) capacitor c=4.377e-17
+    c122 (\6\:m2 GND) capacitor c=1.023e-16
+    c123 (\16\:Q GND) capacitor c=7.941e-17
+    c124 (\4\:Q_bar GND) capacitor c=3.284e-19
+    c125 (\8\:m3 GND) capacitor c=5.489e-19
+    c126 (\14\:s1 GND) capacitor c=3.614e-17
+    c127 (\15\:m1 GND) capacitor c=5.165e-17
+    c128 (\13\:s1 GND) capacitor c=6.059e-17
+    c129 (\10\:s2 GND) capacitor c=6.043e-17
+    c130 (\9\:m1 GND) capacitor c=5.277e-17
+    c131 (\1\:D GND) capacitor c=5.902e-17
+    c132 (\19\:Q GND) capacitor c=2.267e-20
+    c133 (\4\:m2 GND) capacitor c=4.916e-20
+    c134 (\4\:s2 GND) capacitor c=8e-17
+    c135 (\1\:Q_bar GND) capacitor c=4.653e-17
+    c136 (\17\:m2 GND) capacitor c=1.639e-16
+    c137 (\20\:CLK GND) capacitor c=1.776e-16
+    c138 (\9\:RESET GND) capacitor c=1.14e-16
+    c139 (\7\:m3 GND) capacitor c=1.558e-16
+    c140 (\4\:m3 GND) capacitor c=1.733e-16
+    c141 (\10\:s1 GND) capacitor c=1.415e-16
+    c142 (\16\:m1 GND) capacitor c=1.44e-16
+    c143 (\10\:m1 GND) capacitor c=1.393e-16
+    c144 (\2\:D GND) capacitor c=1.158e-16
+    c145 (\3\:m2 GND) capacitor c=1.511e-16
+    c146 (\17\:Q GND) capacitor c=1.581e-16
+    c147 (\3\:s2 GND) capacitor c=1.379e-16
+    c148 (\2\:Q_bar GND) capacitor c=1.285e-16
+    c149 (\19\:CLKB GND) capacitor c=1.658e-16
+    c150 (\24\:CLK GND) capacitor c=1.273e-16
+    re1 (CLKB \21\:CLKB) resistor r=0.01159 c=0
+    rf1 (\15\:CLK \16\:CLK) resistor r=0.4901 c=0
+    rf2 (\16\:CLK \17\:CLK) resistor r=1.8901 c=0
+    rf3 (\20\:s1 \19\:s1) resistor r=1.4844 c=0
+    rf4 (\21\:CLKB \20\:CLKB) resistor r=1.7658 c=0
+    rg1 (Q \14\:Q) resistor r=0.8052 c=0
+    rg2 (\14\:Q \15\:Q) resistor r=2.1386 c=0
+    rg3 (\2\:Q \14\:Q) resistor r=1.4 c=0
+    rg4 (SET \4\:SET) resistor r=1.0537 c=0
+    rg5 (\4\:SET \14\:SET) resistor r=0.6144 c=0
+    rg6 (\7\:s2 \5\:s2) resistor r=0.7045 c=0
+    rg7 (\8\:m1 \4\:m1) resistor r=2.0144 c=0
+    rg8 (\13\:CLK \15\:CLK) resistor r=1.5019 c=0
+    rg9 (\14\:CLK \16\:CLK) resistor r=1.6457 c=0
+    rg10 (\19\:s1 \18\:s1) resistor r=1.5019 c=0
+    rg11 (\20\:s1 \8\:s1) resistor r=1.7358 c=0
+    rg12 (\8\:s1 \4\:s1) resistor r=0.5201 c=0
+    rg13 (\12\:RESET \8\:RESET) resistor r=0.5522 c=0
+    rg14 (\8\:RESET \4\:RESET) resistor r=0.6144 c=0
+    rg15 (\7\:m2 m2) resistor r=2.8844 c=0
+    rg16 (\20\:CLKB \17\:CLKB) resistor r=2.1386 c=0
+    rg17 (CLK \23\:CLK) resistor r=0.9415 c=0
+    rg18 (\23\:CLK \24\:CLK) resistor r=0.7786 c=0
+    rg19 (\24\:CLK \8\:CLK) resistor r=0.2427 c=0
+    rg20 (\24\:CLK \17\:CLK) resistor r=0.2129 c=0
+    rh1 (\1\:Q \2\:Q) resistor r=1.6415 c=0
+    rh2 (\2\:Q \3\:Q) resistor r=2.2629 c=0
+    rh3 (\3\:SET \4\:SET) resistor r=3.2901 c=0
+    rh4 (Q_bar \3\:Q_bar) resistor r=2.6987 c=0
+    rh5 (\3\:m1 \4\:m1) resistor r=3.1658 c=0
+    rh6 (\5\:s2 \2\:s2) resistor r=2.9019 c=0
+    rh7 (m2 \2\:m2) resistor r=3.2901 c=0
+    rh8 (\4\:RESET \3\:RESET) resistor r=3.1658 c=0
+    rh9 (\14\:SET \10\:SET) resistor r=3.5367 c=0
+    rh10 (\18\:Q \15\:Q) resistor r=1.5019 c=0
+    rh11 (\4\:s1 \3\:s1) resistor r=3.4144 c=0
+    rh12 (D \3\:D) resistor r=2.8701 c=0
+    rh13 (\6\:s2 \7\:s2) resistor r=2.9481 c=0
+    rh14 (RESET \8\:RESET) resistor r=2.3511 c=0
+    rh15 (\8\:CLK \1\:CLK) resistor r=1.5481 c=0
+    rh16 (\8\:s1 \9\:s1) resistor r=3.0415 c=0
+    rh17 (\13\:m1 \14\:m1) resistor r=1.6069 c=0
+    rh18 (\14\:m1 \8\:m1) resistor r=0.1512 c=0
+    rh19 (\11\:m1 \14\:m1) resistor r=1.4 c=0
+    rh20 (\13\:CLK \7\:CLK) resistor r=2.9589 c=0
+    rh21 (\14\:CLK \10\:CLK) resistor r=1.6094 c=0
+    rh22 (\12\:RESET \10\:RESET) resistor r=3.0565 c=0
+    rh23 (\10\:m3 \3\:m3) resistor r=2.0274 c=0
+    rh24 (\15\:s1 \18\:s1) resistor r=2.8989 c=0
+    rh25 (\16\:m2 \7\:m2) resistor r=1.8896 c=0
+    rh26 (\7\:m2 \10\:m2) resistor r=1.7657 c=0
+    rh27 (\23\:CLK \19\:CLK) resistor r=2.8989 c=0
+    rh28 (\17\:CLKB \18\:CLKB) resistor r=1.5019 c=0
+    rh29 (\18\:CLKB \9\:CLKB) resistor r=0.4341 c=0
+    rh30 (\9\:CLKB \19\:CLKB) resistor r=0.4093 c=0
+    rh31 (\19\:CLKB \1\:CLKB) resistor r=0.2222 c=0
+    rh32 (\19\:CLKB \7\:CLKB) resistor r=2.1969 c=0
+    rh33 (\15\:CLKB \18\:CLKB) resistor r=1.4 c=0
+    ri2 (\4\:Q \1\:Q) resistor r=0.017 c=0
+    ri4 (\6\:Q \3\:Q) resistor r=0.017 c=0
+    ri5 (\1\:Q_bar \2\:Q_bar) resistor r=15.4533 c=0
+    ri6 (\2\:Q_bar \3\:Q_bar) resistor r=0.5849 c=0
+    ri7 (\3\:Q_bar \4\:Q_bar) resistor r=15.0071 c=0
+    ri9 (\1\:SET \3\:SET) resistor r=0.009 c=0
+    ri10 (s2 \2\:s2) resistor r=5.2483 c=0
+    ri11 (\2\:s2 \3\:s2) resistor r=0.3217 c=0
+    ri12 (\3\:s2 \4\:s2) resistor r=15.7427 c=0
+    ri14 (\3\:m1 m1) resistor r=0.01556 c=0
+    ri16 (\8\:SET \10\:SET) resistor r=0.008 c=0
+    ri18 (\1\:RESET \3\:RESET) resistor r=0.007 c=0
+    ri19 (\3\:m2 \2\:m2) resistor r=0.6195 c=0
+    ri20 (\2\:m2 \5\:m2) resistor r=0.072 c=0
+    ri21 (\3\:m2 \6\:m2) resistor r=5.6133 c=0
+    ri22 (\4\:m2 \5\:m2) resistor r=15 c=0
+    ri23 (\16\:Q \17\:Q) resistor r=5.6133 c=0
+    ri24 (\17\:Q \18\:Q) resistor r=0.6983 c=0
+    ri25 (\18\:Q \19\:Q) resistor r=15.0147 c=0
+    ri27 (s1 \3\:s1) resistor r=0.015 c=0
+    ri28 (\1\:D \2\:D) resistor r=15.4632 c=0
+    ri29 (\3\:D \4\:D) resistor r=15.3458 c=0
+    ri30 (\3\:D \2\:D) resistor r=0.1405 c=0
+    ri31 (\1\:CLKB \2\:CLKB) resistor r=1.4022 c=0
+    ri33 (\1\:CLK \2\:CLK) resistor r=1.42 c=0
+    ri35 (\8\:s2 \6\:s2) resistor r=15.3846 c=0
+    ri36 (\6\:s2 \9\:s2) resistor r=0.075 c=0
+    ri37 (\9\:s2 \10\:s2) resistor r=15.4533 c=0
+    ri38 (\9\:m1 \10\:m1) resistor r=15.4533 c=0
+    ri39 (\10\:m1 \11\:m1) resistor r=0.5841 c=0
+    ri40 (\11\:m1 \12\:m1) resistor r=15.0069 c=0
+    ri42 (\5\:CLKB \7\:CLKB) resistor r=0.001509 c=0
+    ri44 (\7\:CLK \5\:CLK) resistor r=0.02444 c=0
+    ri45 (\10\:s1 \9\:s1) resistor r=0.4589 c=0
+    ri46 (\9\:s1 \12\:s1) resistor r=0.03833 c=0
+    ri47 (\10\:s1 \13\:s1) resistor r=15.4533 c=0
+    ri48 (\11\:s1 \12\:s1) resistor r=15 c=0
+    ri49 (\15\:m1 \16\:m1) resistor r=15.4533 c=0
+    ri50 (\16\:m1 \13\:m1) resistor r=0.5834 c=0
+    ri51 (\13\:m1 \17\:m1) resistor r=15.0067 c=0
+    ri52 (\10\:CLK \11\:CLK) resistor r=1.4022 c=0
+    ri54 (\9\:CLKB \10\:CLKB) resistor r=1.42 c=0
+    ri56 (\2\:m3 \3\:m3) resistor r=1.4376 c=0
+    ri57 (\2\:m3 \4\:m3) resistor r=0.4533 c=0
+    ri58 (\4\:m3 \5\:m3) resistor r=15.6133 c=0
+    ri59 (m3 \2\:m3) resistor r=15 c=0
+    ri60 (\9\:RESET \10\:RESET) resistor r=0.05961 c=0
+    ri61 (\9\:RESET \11\:RESET) resistor r=10 c=0
+    ri62 (\6\:m3 \7\:m3) resistor r=5.6133 c=0
+    ri63 (\7\:m3 \9\:m3) resistor r=0.7427 c=0
+    ri64 (\9\:m3 \10\:m3) resistor r=0.05176 c=0
+    ri65 (\8\:m3 \9\:m3) resistor r=15 c=0
+    ri66 (\14\:s1 \15\:s1) resistor r=15.2037 c=0
+    ri67 (\15\:s1 \16\:s1) resistor r=0.085 c=0
+    ri68 (\16\:s1 \17\:s1) resistor r=15.6133 c=0
+    ri70 (\10\:m2 \8\:m2) resistor r=0.02889 c=0
+    ri71 (\19\:CLK \20\:CLK) resistor r=0.002222 c=0
+    ri74 (\15\:CLKB \13\:CLKB) resistor r=0.02 c=0
+    ri75 (\15\:m2 \16\:m2) resistor r=0.001481 c=0
+    ri76 (\15\:m2 \17\:m2) resistor r=0.4533 c=0
+    ri77 (\17\:m2 \18\:m2) resistor r=15.6133 c=0
+    ri78 (\14\:m2 \15\:m2) resistor r=15 c=0
+    rj1 (\8\:Q \9\:Q) resistor r=36.5435 c=0
+    rj2 (\9\:Q \10\:Q) resistor r=48.5435 c=0
+    rj3 (\4\:Q \9\:Q) resistor r=10 c=0
+    rj4 (\11\:Q \12\:Q) resistor r=48.5435 c=0
+    rj5 (\12\:Q \13\:Q) resistor r=60.5435 c=0
+    rj6 (\6\:Q \12\:Q) resistor r=10 c=0
+    rj7 (\5\:SET \6\:SET) resistor r=36.5435 c=0
+    rj8 (\6\:SET \7\:SET) resistor r=48.5435 c=0
+    rj9 (\1\:SET \6\:SET) resistor r=10 c=0
+    rj10 (\5\:m1 \6\:m1) resistor r=48.5435 c=0
+    rj11 (\6\:m1 \7\:m1) resistor r=36.5435 c=0
+    rj12 (m1 \6\:m1) resistor r=10 c=0
+    rj13 (\5\:RESET \6\:RESET) resistor r=36.5435 c=0
+    rj14 (\6\:RESET \7\:RESET) resistor r=48.5435 c=0
+    rj15 (\1\:RESET \6\:RESET) resistor r=10 c=0
+    rj16 (\11\:SET \12\:SET) resistor r=48.5435 c=0
+    rj17 (\12\:SET \13\:SET) resistor r=36.5435 c=0
+    rj18 (\8\:SET \12\:SET) resistor r=10 c=0
+    rj19 (\5\:s1 \6\:s1) resistor r=36.5435 c=0
+    rj20 (\6\:s1 \7\:s1) resistor r=48.5435 c=0
+    rj21 (s1 \6\:s1) resistor r=10 c=0
+    rj22 (\4\:CLKB \2\:CLKB) resistor r=38.5435 c=0
+    rj23 (\4\:CLK \2\:CLK) resistor r=60.5435 c=0
+    rj24 (\9\:CLK \5\:CLK) resistor r=60.5435 c=0
+    rj25 (\8\:CLKB \5\:CLKB) resistor r=38.5435 c=0
+    rj26 (\18\:CLK \11\:CLK) resistor r=38.5435 c=0
+    rj27 (\12\:CLKB \10\:CLKB) resistor r=60.5435 c=0
+    rj28 (\13\:RESET \11\:RESET) resistor r=36.5435 c=0
+    rj29 (\11\:RESET \14\:RESET) resistor r=48.5435 c=0
+    rj30 (\11\:m2 \12\:m2) resistor r=36.5435 c=0
+    rj31 (\12\:m2 \13\:m2) resistor r=48.5435 c=0
+    rj32 (\8\:m2 \12\:m2) resistor r=10 c=0
+    rj33 (\22\:CLK \20\:CLK) resistor r=38.5435 c=0
+    rj34 (\16\:CLKB \13\:CLKB) resistor r=60.5435 c=0
+    XI8\|MPM0 (\18\:m2 \16\:CLKB \17\:s1 VDD) gpdk090_pmos1v w=1.2e-07 \
+        l=1e-07 as=0.0696p ad=0.0696p ps=1.16u pd=1.16u m=(1)*(1) \
+        simM=(1)*(1)
+    XI3\|MPM0 (\17\:m1 \12\:CLKB \5\:m3 VDD) gpdk090_pmos1v w=1.2e-07 \
+        l=1e-07 as=0.0696p ad=0.0696p ps=1.16u pd=1.16u m=(1)*(1) \
+        simM=(1)*(1)
+    XI2\|MPM0 (\4\:D \4\:CLK \12\:m1 VDD) gpdk090_pmos1v w=1.2e-07 l=1e-07 \
+        as=0.0696p ad=0.0696p ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    XI9\|MPM0 (\11\:s1 \9\:CLK \8\:s2 VDD) gpdk090_pmos1v w=1.2e-07 \
+        l=1e-07 as=0.0696p ad=0.0696p ps=1.16u pd=1.16u m=(1)*(1) \
+        simM=(1)*(1)
+    XI1\|MPM0 (XI1\|net012 \11\:m2 VDD VDD) gpdk090_pmos1v w=9.6e-07 \
+        l=1e-07 as=0.3264p ad=0.2112p ps=2.6u pd=1.4u m=(1)*(1) \
+        simM=(1)*(1)
+    XI1\|MPM1 (\6\:m3 \13\:RESET XI1\|net012 VDD) gpdk090_pmos1v w=9.6e-07 \
+        l=1e-07 as=0.2112p ad=0.3264p ps=1.4u pd=2.6u m=(1)*(1) \
+        simM=(1)*(1)
+    XI10\|MPM0 (XI10\|net012 \5\:s1 VDD VDD) gpdk090_pmos1v w=9.6e-07 \
+        l=1e-07 as=0.3264p ad=0.2112p ps=2.6u pd=1.4u m=(1)*(1) \
+        simM=(1)*(1)
+    XI10\|MPM1 (\16\:Q \5\:RESET XI10\|net012 VDD) gpdk090_pmos1v \
+        w=9.6e-07 l=1e-07 as=0.2112p ad=0.3264p ps=1.4u pd=2.6u m=(1)*(1) \
+        simM=(1)*(1)
+    XI0\|MPM0 (XI0\|net012 \7\:m1 VDD VDD) gpdk090_pmos1v w=9.6e-07 \
+        l=1e-07 as=0.3264p ad=0.2112p ps=2.6u pd=1.4u m=(1)*(1) \
+        simM=(1)*(1)
+    XI0\|MPM1 (\6\:m2 \13\:SET XI0\|net012 VDD) gpdk090_pmos1v w=9.6e-07 \
+        l=1e-07 as=0.2112p ad=0.3264p ps=1.4u pd=2.6u m=(1)*(1) \
+        simM=(1)*(1)
+    XI11\|MPM0 (XI11\|net012 \8\:Q VDD VDD) gpdk090_pmos1v w=9.6e-07 \
+        l=1e-07 as=0.3264p ad=0.2112p ps=2.6u pd=1.4u m=(1)*(1) \
+        simM=(1)*(1)
+    XI11\|MPM1 (s2 \5\:SET XI11\|net012 VDD) gpdk090_pmos1v w=9.6e-07 \
+        l=1e-07 as=0.2112p ad=0.3264p ps=1.4u pd=2.6u m=(1)*(1) \
+        simM=(1)*(1)
+    XI16\|MPM0 (\4\:Q_bar \13\:Q VDD VDD) gpdk090_pmos1v w=4.8e-07 l=1e-07 \
+        as=0.1632p ad=0.1632p ps=1.64u pd=1.64u m=(1)*(1) simM=(1)*(1)
+    XI8\|MNM0 (\14\:m2 \22\:CLK \14\:s1 GND) gpdk090_nmos1v w=1.2e-07 \
+        l=1e-07 as=0.0696p ad=0.0696p ps=1.16u pd=1.16u m=(1)*(1) \
+        simM=(1)*(1)
+    XI3\|MNM0 (\15\:m1 \18\:CLK m3 GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0696p ad=0.0696p ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    XI2\|MNM0 (\1\:D \4\:CLKB \9\:m1 GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0696p ad=0.0696p ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    XI9\|MNM0 (\13\:s1 \8\:CLKB \10\:s2 GND) gpdk090_nmos1v w=1.2e-07 \
+        l=1e-07 as=0.0696p ad=0.0696p ps=1.16u pd=1.16u m=(1)*(1) \
+        simM=(1)*(1)
+    XI1\|MNM0 (\8\:m3 \13\:m2 GND GND) gpdk090_nmos1v w=2.4e-07 l=1e-07 \
+        as=0.0816p ad=0.0528p ps=1.16u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    XI1\|MNM1 (GND \14\:RESET \8\:m3 GND) gpdk090_nmos1v w=2.4e-07 l=1e-07 \
+        as=0.0528p ad=0.0816p ps=0.68u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    XI10\|MNM0 (\19\:Q \7\:s1 GND GND) gpdk090_nmos1v w=2.4e-07 l=1e-07 \
+        as=0.0816p ad=0.0528p ps=1.16u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    XI10\|MNM1 (GND \7\:RESET \19\:Q GND) gpdk090_nmos1v w=2.4e-07 l=1e-07 \
+        as=0.0528p ad=0.0816p ps=0.68u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    XI0\|MNM0 (\4\:m2 \5\:m1 GND GND) gpdk090_nmos1v w=2.4e-07 l=1e-07 \
+        as=0.0816p ad=0.0528p ps=1.16u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    XI0\|MNM1 (GND \11\:SET \4\:m2 GND) gpdk090_nmos1v w=2.4e-07 l=1e-07 \
+        as=0.0528p ad=0.0816p ps=0.68u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    XI11\|MNM0 (\4\:s2 \10\:Q GND GND) gpdk090_nmos1v w=2.4e-07 l=1e-07 \
+        as=0.0816p ad=0.0528p ps=1.16u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    XI11\|MNM1 (GND \7\:SET \4\:s2 GND) gpdk090_nmos1v w=2.4e-07 l=1e-07 \
+        as=0.0528p ad=0.0816p ps=0.68u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    XI16\|MNM0 (\1\:Q_bar \11\:Q GND GND) gpdk090_nmos1v w=2.4e-07 l=1e-07 \
+        as=0.0816p ad=0.0816p ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+ends MS_DFF_SetReset_av_extracted

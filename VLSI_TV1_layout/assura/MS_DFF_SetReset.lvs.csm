@@ -1,0 +1,8 @@
+Schematic           | Layout                              | Status
+-------------------------------------------------------------------------------
+NOR                 | NOR layout 24119080                 | matched         
+TG                  | TG layout 24119080                  | matched         
+INV_QB              | INV_QB layout 24119080              | matched         
+MS_DFF_SetReset     | MS_DFF_SetReset layout 24119080     | matched         
+
+Schematic and Layout Match

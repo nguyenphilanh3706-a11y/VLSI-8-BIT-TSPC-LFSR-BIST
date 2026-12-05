@@ -1,0 +1,6 @@
+pnr MS_DFF_SetReset rc=0
+      1 PNR_BOX MS_DFF_SetReset {0 0 9.45 9.33}
+      1 PNR_DONE MS_DFF_SetReset
+      2   Verification Complete : 0 Viols.  0 Wrngs.
+DRC MS_DFF_SetReset: 0 luat vi pham
+LVS MS_DFF_SetReset: Schematic and Layout Match
