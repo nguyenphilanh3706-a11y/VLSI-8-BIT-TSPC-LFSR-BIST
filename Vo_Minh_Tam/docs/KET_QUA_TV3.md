@@ -473,7 +473,7 @@ Bản chọn là CFSR_FB_OPT3; TV4 đã dùng bản này trong LFSR 8 bit (nhán
 
 ### 18.3 Số lần chạy ADE L
 
-190 lần, đều PASS, mỗi lần có ảnh trong `anh/ade_l/`: 114 lần bộ testbench chính (mục 14), 31 lần ở mục 15 (log `bien_the*.log`),
+190 lần, đều PASS, mỗi lần có ảnh ADE L trong `anh/ade_l/` và ảnh dạng sóng ViVA trong `anh/viva_ade/`: 114 lần bộ testbench chính (mục 14), 31 lần ở mục 15 (log `bien_the*.log`),
 45 lần cho 6 cell mới và CFSR_FB_OPT2, CFSR_FB_OPT3 (mục 16, 17). Log CIW của 24 lần chạy CFSR_FB_OPT2, CFSR_FB_OPT3 (tải 4 INV và tải thật, 3 góc, trước và sau layout) in lại từ kết quả mô phỏng bằng `tbReport` trong `tb_ade.il`, số trùng bảng mục 16.2, 17.2; 21 lần của 6 cell mới chỉ có ảnh ADE L.
 
 Báo cáo Word đầy đủ (schematic, cách tối ưu, mọi phiên bản kèm ảnh): `docs/BAO_CAO_TV3.docx`.

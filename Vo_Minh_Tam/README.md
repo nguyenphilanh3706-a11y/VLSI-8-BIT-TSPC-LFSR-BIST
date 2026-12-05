@@ -76,7 +76,7 @@ Hai phương án dùng nhiều XOR 6T được giữ làm đối chứng (đo tr
 | `cadence/tb_ade.il` | hàm Virtuoso dựng testbench `TB_*`, phiên ADE L, chấm từng vector, vẽ ViVA |
 | `tb/pwl/` | dạng sóng vào (nguồn vpwlf) của các testbench `TB_*` |
 | `log/` | bảng từng vector (log CIW) của 169 lần chạy ADE L (114 lần bộ chính, `bien_the*.log` 31 lần, CFSR_FB_OPT2 và CFSR_FB_OPT3 24 lần); 21 lần chạy của 6 cell mới chỉ có ảnh trong `anh/ade_l/` |
-| `anh/ade_l/`, `anh/viva_ade/` | ảnh ADE L (bảng Outputs) + ViVA của cả 190 lần chạy; ảnh dạng sóng ViVA riêng của 114 lần chạy bộ chính |
+| `anh/ade_l/`, `anh/viva_ade/` | ảnh ADE L (bảng Outputs) + ViVA và ảnh dạng sóng ViVA riêng (`tbView`) của cả 190 lần chạy |
 | `docs/BAO_CAO_CHUONG3_TV3.md`, `.docx` | phần Chương 3 của báo cáo nhóm |
 | `docs/BAO_CAO_TV3.docx` | báo cáo riêng TV3: thiết kế schematic, cách tối ưu, mọi phiên bản (số liệu, ảnh ADE L, DRC/LVS) |
 | `docs/TAI_LIEU_THAM_KHAO.md` | sách và bài báo tham khảo (chuẩn APA), đoạn lấy từ mỗi tài liệu và lý do |
