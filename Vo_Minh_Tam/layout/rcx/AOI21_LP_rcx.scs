@@ -1,0 +1,51 @@
+// AOI21_LP sau layout: Assura RCX
+simulator lang=spectre
+subckt AOI21_LP A1 A2 B GND VDD Y
+    c1 (VDD GND) capacitor c=3.34e-16
+    c2 (A1 GND) capacitor c=1.172e-16
+    c3 (A2 GND) capacitor c=1.285e-16
+    c4 (B GND) capacitor c=1.619e-16
+    c5 (p1 GND) capacitor c=1.178e-16
+    c6 (n1 GND) capacitor c=4.095e-18
+    c7 (\2\:B GND) capacitor c=6.517e-17
+    c8 (\2\:A2 GND) capacitor c=6.8e-17
+    c9 (\2\:A1 GND) capacitor c=6.967e-17
+    c10 (\4\:B GND) capacitor c=5.472e-17
+    c11 (\4\:A2 GND) capacitor c=5.957e-17
+    c12 (\4\:A1 GND) capacitor c=5.972e-17
+    c13 (\1\:Y GND) capacitor c=1.779e-16
+    c14 (\5\:Y GND) capacitor c=1.07e-16
+    c15 (\3\:p1 GND) capacitor c=1.148e-16
+    c16 (\3\:Y GND) capacitor c=7.529e-17
+    c17 (\2\:Y GND) capacitor c=2.248e-17
+    c18 (\4\:Y GND) capacitor c=3.597e-17
+    rh1 (\3\:p1 p1) resistor r=0.432 c=0
+    rh2 (\5\:Y \1\:Y) resistor r=2.048 c=0
+    ri1 (Y \1\:Y) resistor r=0.06667 c=0
+    ri2 (\1\:Y \2\:Y) resistor r=15.08 c=0
+    ri3 (Y \3\:Y) resistor r=15.5787 c=0
+    ri5 (p1 \2\:p1) resistor r=16.4267 c=0
+    ri8 (\3\:p1 \4\:p1) resistor r=16.4267 c=0
+    ri9 (\4\:Y \5\:Y) resistor r=16.48 c=0
+    rj1 (\2\:B \3\:B) resistor r=42.5435 c=0
+    rj2 (\3\:B \4\:B) resistor r=54.5435 c=0
+    rj3 (B \3\:B) resistor r=10 c=0
+    rj4 (\2\:A2 \3\:A2) resistor r=42.5435 c=0
+    rj5 (\3\:A2 \4\:A2) resistor r=48.5435 c=0
+    rj6 (A2 \3\:A2) resistor r=10 c=0
+    rj7 (\2\:A1 \3\:A1) resistor r=42.5435 c=0
+    rj8 (\3\:A1 \4\:A1) resistor r=48.5435 c=0
+    rj9 (A1 \3\:A1) resistor r=10 c=0
+    MMP2 (\2\:p1 \2\:B \3\:Y VDD) gpdk090_pmos1v w=3.6e-07 l=1e-07 \
+        as=0.1224p ad=0.0792p ps=1.4u pd=0.8u m=(1)*(1) simM=(1)*(1)
+    MMP1 (VDD \2\:A2 \2\:p1 VDD) gpdk090_pmos1v w=3.6e-07 l=1e-07 \
+        as=0.0792p ad=0.0792p ps=0.8u pd=0.8u m=(1)*(1) simM=(1)*(1)
+    MMP0 (\4\:p1 \2\:A1 VDD VDD) gpdk090_pmos1v w=3.6e-07 l=1e-07 \
+        as=0.0792p ad=0.1224p ps=0.8u pd=1.4u m=(1)*(1) simM=(1)*(1)
+    MMN2 (GND \4\:B \2\:Y GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 as=0.0696p \
+        ad=0.0468p ps=1.16u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    MMN1 (n1 \4\:A2 GND GND) gpdk090_nmos1v w=2.4e-07 l=1e-07 as=0.0468p \
+        ad=0.0528p ps=0.68u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    MMN0 (\4\:Y \4\:A1 n1 GND) gpdk090_nmos1v w=2.4e-07 l=1e-07 as=0.0528p \
+        ad=0.0816p ps=0.68u pd=1.16u m=(1)*(1) simM=(1)*(1)
+ends AOI21_LP

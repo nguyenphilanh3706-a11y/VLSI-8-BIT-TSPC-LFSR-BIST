@@ -432,7 +432,7 @@ FB = !x2 ^ !W = x2 ^ W, giữ cùng hàm. Mức ngõ ra ở thời điểm lấy
 Sau layout, với tải thật, CFSR_FB_OPT3 nhanh hơn CFSR_FB_OPT2 7,6 % (NN), 6,6 % (SS), 6,9 % (FF), ít hơn 6,5 % năng lượng,
 bớt 2 transistor và nhỏ hơn 2,7 % khung layout. Với tải 4 INV cũng nhanh hơn 3,7 đến 4,9 % sau layout.
 Layout: XNOR2_TG6 vẽ mới (9 cột, 2,70 µm; Y nối qua Metal3), XOR2_TG6B và NOR3_LP30 sửa từ XOR2_TG6 và NOR3_LP;
-ba cell và khối: DRC 0 lỗi, LVS Match; khối P&R cùng cấu hình (UTIL 0,9, vòng nguồn 0,3 µm), view av_extracted.
+ba cell và khối: DRC 0 lỗi, LVS Match; khối P&R cùng cấu hình (UTIL 0,9, vòng nguồn 0,3 µm), view av_extracted 187 điện trở và 193 tụ. Netlist RCX của khối và 6 cell mới: `layout/rcx/<CELL>_rcx.scs`.
 
 ### 17.3 Cell mới (ADE L, trước layout, tải FO4, đều 9/9 vector)
 

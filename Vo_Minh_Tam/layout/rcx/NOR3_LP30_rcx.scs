@@ -1,0 +1,48 @@
+// NOR3_LP30 sau layout: Assura RCX
+simulator lang=spectre
+subckt NOR3_LP30 A B C GND VDD Y
+    c1 (VDD GND) capacitor c=2.338e-16
+    c2 (A GND) capacitor c=6.054e-17
+    c3 (B GND) capacitor c=1.347e-16
+    c4 (C GND) capacitor c=1.634e-16
+    c5 (p1 GND) capacitor c=4.094e-18
+    c6 (p2 GND) capacitor c=4.094e-18
+    c7 (\2\:C GND) capacitor c=6.171e-17
+    c8 (\2\:B GND) capacitor c=6.718e-17
+    c9 (\1\:A GND) capacitor c=5.993e-17
+    c10 (\4\:C GND) capacitor c=5.733e-17
+    c11 (\4\:B GND) capacitor c=5.828e-17
+    c12 (\3\:A GND) capacitor c=5.636e-17
+    c13 (\2\:A GND) capacitor c=5.848e-17
+    c14 (\1\:Y GND) capacitor c=1.528e-16
+    c15 (\5\:Y GND) capacitor c=8.634e-17
+    c16 (\3\:Y GND) capacitor c=6.651e-17
+    c17 (\2\:Y GND) capacitor c=2.248e-17
+    c18 (\4\:Y GND) capacitor c=3.817e-17
+    rh1 (\5\:Y \1\:Y) resistor r=1.832 c=0
+    ri1 (Y \1\:Y) resistor r=0.06667 c=0
+    ri2 (\1\:Y \2\:Y) resistor r=15.08 c=0
+    ri3 (Y \3\:Y) resistor r=15.5787 c=0
+    ri6 (\4\:Y \5\:Y) resistor r=16.48 c=0
+    ri8 (\2\:A A) resistor r=10 c=0
+    rj1 (\2\:C \3\:C) resistor r=45.5435 c=0
+    rj2 (\3\:C \4\:C) resistor r=54.5435 c=0
+    rj3 (C \3\:C) resistor r=10 c=0
+    rj4 (\2\:B \3\:B) resistor r=45.5435 c=0
+    rj5 (\3\:B \4\:B) resistor r=54.5435 c=0
+    rj6 (B \3\:B) resistor r=10 c=0
+    rj7 (\1\:A \2\:A) resistor r=45.5435 c=0
+    rj8 (\2\:A \3\:A) resistor r=54.5435 c=0
+    MMP2 (p2 \2\:C \3\:Y VDD) gpdk090_pmos1v w=3e-07 l=1e-07 as=0.102p \
+        ad=0.066p ps=1.28u pd=0.74u m=(1)*(1) simM=(1)*(1)
+    MMP1 (p1 \2\:B p2 VDD) gpdk090_pmos1v w=3e-07 l=1e-07 as=0.066p \
+        ad=0.066p ps=0.74u pd=0.74u m=(1)*(1) simM=(1)*(1)
+    MMP0 (VDD \1\:A p1 VDD) gpdk090_pmos1v w=3e-07 l=1e-07 as=0.066p \
+        ad=0.102p ps=0.74u pd=1.28u m=(1)*(1) simM=(1)*(1)
+    MMN2 (GND \4\:C \2\:Y GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 as=0.0696p \
+        ad=0.0408p ps=1.16u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    MMN1 (\4\:Y \4\:B GND GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 as=0.0408p \
+        ad=0.0408p ps=0.68u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    MMN0 (GND \3\:A \4\:Y GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 as=0.0408p \
+        ad=0.0696p ps=0.68u pd=1.16u m=(1)*(1) simM=(1)*(1)
+ends NOR3_LP30
