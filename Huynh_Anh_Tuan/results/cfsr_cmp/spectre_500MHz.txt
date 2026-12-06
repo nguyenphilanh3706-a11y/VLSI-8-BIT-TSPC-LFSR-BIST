@@ -13,9 +13,9 @@ RESULT cmp_CFSR_FB_rcx_SS PASS 301/301 T=2e-09 tre_ps=238.3 P_dut_uW=63.808 P_cl
 RESULT cmp_CFSR_OPT3_FF PASS 301/301 T=2e-09 tre_ps=128.5 P_dut_uW=69.598 P_clk_uW=25.082 P_tai_uW=3.619 E_dut_pJ=0.1392 E_clk_pJ=0.0502
 RESULT cmp_CFSR_OPT3_NN PASS 301/301 T=2e-09 tre_ps=163.5 P_dut_uW=65.623 P_clk_uW=24.047 P_tai_uW=3.323 E_dut_pJ=0.1312 E_clk_pJ=0.0481
 RESULT cmp_CFSR_OPT3_SS PASS 301/301 T=2e-09 tre_ps=229.0 P_dut_uW=62.484 P_clk_uW=23.262 P_tai_uW=3.110 E_dut_pJ=0.1250 E_clk_pJ=0.0465
-RESULT cmp_CFSR_OPT3_rcx_FF PASS 301/301 T=2e-09 tre_ps=129.5 P_dut_uW=68.213 P_clk_uW=25.080 P_tai_uW=3.666 E_dut_pJ=0.1364 E_clk_pJ=0.0502
-RESULT cmp_CFSR_OPT3_rcx_NN PASS 301/301 T=2e-09 tre_ps=164.9 P_dut_uW=64.248 P_clk_uW=24.054 P_tai_uW=3.363 E_dut_pJ=0.1285 E_clk_pJ=0.0481
-RESULT cmp_CFSR_OPT3_rcx_SS PASS 301/301 T=2e-09 tre_ps=231.0 P_dut_uW=61.124 P_clk_uW=23.265 P_tai_uW=3.143 E_dut_pJ=0.1222 E_clk_pJ=0.0465
+RESULT cmp_CFSR_OPT3_rcx_FF PASS 301/301 T=2e-09 tre_ps=129.5 P_dut_uW=68.219 P_clk_uW=25.080 P_tai_uW=3.666 E_dut_pJ=0.1364 E_clk_pJ=0.0502
+RESULT cmp_CFSR_OPT3_rcx_NN PASS 301/301 T=2e-09 tre_ps=164.9 P_dut_uW=64.251 P_clk_uW=24.055 P_tai_uW=3.363 E_dut_pJ=0.1285 E_clk_pJ=0.0481
+RESULT cmp_CFSR_OPT3_rcx_SS PASS 301/301 T=2e-09 tre_ps=231.0 P_dut_uW=61.126 P_clk_uW=23.265 P_tai_uW=3.144 E_dut_pJ=0.1223 E_clk_pJ=0.0465
 RESULT cmp_CFSR_OPT_FF PASS 301/301 T=2e-09 tre_ps=129.8 P_dut_uW=71.099 P_clk_uW=25.086 P_tai_uW=3.608 E_dut_pJ=0.1422 E_clk_pJ=0.0502
 RESULT cmp_CFSR_OPT_NN PASS 301/301 T=2e-09 tre_ps=165.1 P_dut_uW=67.100 P_clk_uW=24.056 P_tai_uW=3.315 E_dut_pJ=0.1342 E_clk_pJ=0.0481
 RESULT cmp_CFSR_OPT_SS PASS 301/301 T=2e-09 tre_ps=231.1 P_dut_uW=63.940 P_clk_uW=23.269 P_tai_uW=3.105 E_dut_pJ=0.1279 E_clk_pJ=0.0465

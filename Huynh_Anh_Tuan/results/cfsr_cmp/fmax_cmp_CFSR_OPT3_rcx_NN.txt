@@ -1,17 +1,17 @@
-# cmp_CFSR_OPT3_rcx corner NN  Fri Dec  4 14:24:24 BDT 2026
-T=400ps f=2500MHz  RESULT fx_cmp_CFSR_OPT3_rcx_400ps_NN PASS 301/301 T=4e-10 tre_ps=163.2 P_dut_uW=308.486 P_clk_uW=119.367 P_tai_uW=15.837 E_dut_pJ=0.1234 E_clk_pJ=0.0477
-T=390ps f=2564MHz  RESULT fx_cmp_CFSR_OPT3_rcx_390ps_NN PASS 301/301 T=3.9e-10 tre_ps=163.1 P_dut_uW=316.261 P_clk_uW=122.303 P_tai_uW=16.237 E_dut_pJ=0.1233 E_clk_pJ=0.0477
-T=380ps f=2632MHz  RESULT fx_cmp_CFSR_OPT3_rcx_380ps_NN PASS 301/301 T=3.8e-10 tre_ps=162.8 P_dut_uW=324.399 P_clk_uW=125.368 P_tai_uW=16.660 E_dut_pJ=0.1233 E_clk_pJ=0.0476
-T=370ps f=2703MHz  RESULT fx_cmp_CFSR_OPT3_rcx_370ps_NN PASS 301/301 T=3.7e-10 tre_ps=162.5 P_dut_uW=332.972 P_clk_uW=128.557 P_tai_uW=17.104 E_dut_pJ=0.1232 E_clk_pJ=0.0476
-T=360ps f=2778MHz  RESULT fx_cmp_CFSR_OPT3_rcx_360ps_NN PASS 301/301 T=3.6e-10 tre_ps=162.2 P_dut_uW=341.969 P_clk_uW=131.874 P_tai_uW=17.571 E_dut_pJ=0.1231 E_clk_pJ=0.0475
-T=350ps f=2857MHz  RESULT fx_cmp_CFSR_OPT3_rcx_350ps_NN PASS 301/301 T=3.5e-10 tre_ps=161.8 P_dut_uW=351.419 P_clk_uW=135.341 P_tai_uW=18.065 E_dut_pJ=0.1230 E_clk_pJ=0.0474
-T=330ps f=3030MHz  RESULT fx_cmp_CFSR_OPT3_rcx_330ps_NN PASS 301/301 T=3.3e-10 tre_ps=160.8 P_dut_uW=371.876 P_clk_uW=142.718 P_tai_uW=19.143 E_dut_pJ=0.1227 E_clk_pJ=0.0471
-T=320ps f=3125MHz  RESULT fx_cmp_CFSR_OPT3_rcx_320ps_NN PASS 301/301 T=3.2e-10 tre_ps=160.3 P_dut_uW=382.905 P_clk_uW=146.616 P_tai_uW=19.735 E_dut_pJ=0.1225 E_clk_pJ=0.0469
-T=310ps f=3226MHz  RESULT fx_cmp_CFSR_OPT3_rcx_310ps_NN PASS 301/301 T=3.1e-10 tre_ps=159.8 P_dut_uW=394.470 P_clk_uW=150.679 P_tai_uW=20.363 E_dut_pJ=0.1223 E_clk_pJ=0.0467
-T=300ps f=3333MHz  RESULT fx_cmp_CFSR_OPT3_rcx_300ps_NN PASS 301/301 T=3e-10 tre_ps=159.3 P_dut_uW=406.652 P_clk_uW=154.885 P_tai_uW=21.027 E_dut_pJ=0.1220 E_clk_pJ=0.0465
-T=290ps f=3448MHz  RESULT fx_cmp_CFSR_OPT3_rcx_290ps_NN PASS 301/301 T=2.9e-10 tre_ps=158.6 P_dut_uW=419.416 P_clk_uW=159.221 P_tai_uW=21.734 E_dut_pJ=0.1216 E_clk_pJ=0.0462
-T=280ps f=3571MHz  RESULT fx_cmp_CFSR_OPT3_rcx_280ps_NN PASS 301/301 T=2.8e-10 tre_ps=157.9 P_dut_uW=432.819 P_clk_uW=163.710 P_tai_uW=22.497 E_dut_pJ=0.1212 E_clk_pJ=0.0458
-T=270ps f=3704MHz  RESULT fx_cmp_CFSR_OPT3_rcx_270ps_NN FAIL 283/301 T=2.7e-10 tre_ps=157.0 P_dut_uW=446.833 P_clk_uW=168.385 P_tai_uW=23.311 E_dut_pJ=0.1206 E_clk_pJ=0.0455
-T=260ps f=3846MHz  RESULT fx_cmp_CFSR_OPT3_rcx_260ps_NN FAIL 280/301 T=2.6e-10 tre_ps=156.0 P_dut_uW=461.485 P_clk_uW=173.154 P_tai_uW=24.186 E_dut_pJ=0.1200 E_clk_pJ=0.0450
-T=250ps f=4000MHz  RESULT fx_cmp_CFSR_OPT3_rcx_250ps_NN FAIL 265/301 T=2.5e-10 tre_ps=182.7 P_dut_uW=476.817 P_clk_uW=178.118 P_tai_uW=25.132 E_dut_pJ=0.1192 E_clk_pJ=0.0445
-T=240ps f=4167MHz  RESULT fx_cmp_CFSR_OPT3_rcx_240ps_NN FAIL 9/301 T=2.4e-10 tre_ps=150.1 P_dut_uW=277.395 P_clk_uW=180.468 P_tai_uW=17.373 E_dut_pJ=0.0666 E_clk_pJ=0.0433
+# cmp_CFSR_OPT3_rcx corner NN  Sun Dec  6 15:20:35 BDT 2026
+T=400ps f=2500MHz  RESULT fx_cmp_CFSR_OPT3_rcx_400ps_NN PASS 301/301 T=4e-10 tre_ps=163.3 P_dut_uW=308.499 P_clk_uW=119.366 P_tai_uW=15.837 E_dut_pJ=0.1234 E_clk_pJ=0.0477
+T=390ps f=2564MHz  RESULT fx_cmp_CFSR_OPT3_rcx_390ps_NN PASS 301/301 T=3.9e-10 tre_ps=163.1 P_dut_uW=316.275 P_clk_uW=122.302 P_tai_uW=16.238 E_dut_pJ=0.1233 E_clk_pJ=0.0477
+T=380ps f=2632MHz  RESULT fx_cmp_CFSR_OPT3_rcx_380ps_NN PASS 301/301 T=3.8e-10 tre_ps=162.8 P_dut_uW=324.414 P_clk_uW=125.366 P_tai_uW=16.660 E_dut_pJ=0.1233 E_clk_pJ=0.0476
+T=370ps f=2703MHz  RESULT fx_cmp_CFSR_OPT3_rcx_370ps_NN PASS 301/301 T=3.7e-10 tre_ps=162.6 P_dut_uW=332.982 P_clk_uW=128.559 P_tai_uW=17.104 E_dut_pJ=0.1232 E_clk_pJ=0.0476
+T=360ps f=2778MHz  RESULT fx_cmp_CFSR_OPT3_rcx_360ps_NN PASS 301/301 T=3.6e-10 tre_ps=162.2 P_dut_uW=341.982 P_clk_uW=131.879 P_tai_uW=17.572 E_dut_pJ=0.1231 E_clk_pJ=0.0475
+T=350ps f=2857MHz  RESULT fx_cmp_CFSR_OPT3_rcx_350ps_NN PASS 301/301 T=3.5e-10 tre_ps=161.8 P_dut_uW=351.433 P_clk_uW=135.341 P_tai_uW=18.066 E_dut_pJ=0.1230 E_clk_pJ=0.0474
+T=330ps f=3030MHz  RESULT fx_cmp_CFSR_OPT3_rcx_330ps_NN PASS 301/301 T=3.3e-10 tre_ps=160.8 P_dut_uW=371.890 P_clk_uW=142.719 P_tai_uW=19.143 E_dut_pJ=0.1227 E_clk_pJ=0.0471
+T=320ps f=3125MHz  RESULT fx_cmp_CFSR_OPT3_rcx_320ps_NN PASS 301/301 T=3.2e-10 tre_ps=160.3 P_dut_uW=382.921 P_clk_uW=146.615 P_tai_uW=19.736 E_dut_pJ=0.1225 E_clk_pJ=0.0469
+T=310ps f=3226MHz  RESULT fx_cmp_CFSR_OPT3_rcx_310ps_NN PASS 301/301 T=3.1e-10 tre_ps=159.8 P_dut_uW=394.487 P_clk_uW=150.681 P_tai_uW=20.363 E_dut_pJ=0.1223 E_clk_pJ=0.0467
+T=300ps f=3333MHz  RESULT fx_cmp_CFSR_OPT3_rcx_300ps_NN PASS 301/301 T=3e-10 tre_ps=159.3 P_dut_uW=406.669 P_clk_uW=154.886 P_tai_uW=21.027 E_dut_pJ=0.1220 E_clk_pJ=0.0465
+T=290ps f=3448MHz  RESULT fx_cmp_CFSR_OPT3_rcx_290ps_NN PASS 301/301 T=2.9e-10 tre_ps=158.6 P_dut_uW=419.435 P_clk_uW=159.224 P_tai_uW=21.735 E_dut_pJ=0.1216 E_clk_pJ=0.0462
+T=280ps f=3571MHz  RESULT fx_cmp_CFSR_OPT3_rcx_280ps_NN PASS 301/301 T=2.8e-10 tre_ps=157.9 P_dut_uW=432.841 P_clk_uW=163.709 P_tai_uW=22.497 E_dut_pJ=0.1212 E_clk_pJ=0.0458
+T=270ps f=3704MHz  RESULT fx_cmp_CFSR_OPT3_rcx_270ps_NN FAIL 283/301 T=2.7e-10 tre_ps=157.0 P_dut_uW=446.856 P_clk_uW=168.385 P_tai_uW=23.312 E_dut_pJ=0.1207 E_clk_pJ=0.0455
+T=260ps f=3846MHz  RESULT fx_cmp_CFSR_OPT3_rcx_260ps_NN FAIL 279/301 T=2.6e-10 tre_ps=156.0 P_dut_uW=461.513 P_clk_uW=173.156 P_tai_uW=24.186 E_dut_pJ=0.1200 E_clk_pJ=0.0450
+T=250ps f=4000MHz  RESULT fx_cmp_CFSR_OPT3_rcx_250ps_NN FAIL 265/301 T=2.5e-10 tre_ps=180.7 P_dut_uW=476.842 P_clk_uW=178.113 P_tai_uW=25.132 E_dut_pJ=0.1192 E_clk_pJ=0.0445
+T=240ps f=4167MHz  RESULT fx_cmp_CFSR_OPT3_rcx_240ps_NN FAIL 9/301 T=2.4e-10 tre_ps=150.0 P_dut_uW=278.382 P_clk_uW=180.466 P_tai_uW=17.380 E_dut_pJ=0.0668 E_clk_pJ=0.0433

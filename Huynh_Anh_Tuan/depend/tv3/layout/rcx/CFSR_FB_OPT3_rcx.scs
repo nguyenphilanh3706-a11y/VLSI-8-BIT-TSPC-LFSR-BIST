@@ -1,561 +1,481 @@
-// CFSR_FB_OPT3 sau layout: Assura RCX (R + C), sinh boi scripts/layout/rcx2scs.py
-simulator lang=spice
-.SUBCKT CFSR_FB_OPT3_RCX VDD GND FB Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7
-MavI6/avD1_1	avC15_h6	avI6/avC6_h5	Q5_h10	GND_h8 gpdk090_nmos1v	L=0.1U
-+ W=0.12U
-+ AD=0.0468P	AS=0.1992P	PD=0.68U	PS=2.24U
-MavI6/avD1_2	avI6/avC6	Q5_h9	avC15_h6	GND_h8 gpdk090_nmos1v	L=0.1U
-+ W=0.24U
-+ AD=0.0468P	AS=0.0468P	PD=0.68U	PS=0.68U
-MavI6/avD1_3	GND_h15	Q0_h11	avI6/avC6	GND_h8 gpdk090_nmos1v	L=0.1U	W=0.12U
-+ AD=0.0696P	AS=0.0468P	PD=1.16U	PS=0.68U
-MavI5/avD1_1	FB_h1	avI5/avC6_h5	avC16_h3	GND_h8 gpdk090_nmos1v	L=0.1U
-+ W=0.12U
-+ AD=0.0468P	AS=0.1992P	PD=0.68U	PS=2.24U
-MavI5/avD1_2	avI5/avC6_h6	avC16_h7	FB_h1	GND_h8 gpdk090_nmos1v	L=0.1U
-+ W=0.24U
-+ AD=0.0528P	AS=0.0468P	PD=0.68U	PS=0.68U
-MavI5/avD1_3	GND_h11	avC13_h19	avI5/avC6_h6	GND_h8 gpdk090_nmos1v	L=0.1U
-+ W=0.24U
-+ AD=0.0816P	AS=0.0528P	PD=1.16U	PS=0.68U
-MavI4/avD1_1	GND_h12	avC15_h12	avC16_h14	GND_h8 gpdk090_nmos1v	L=0.1U
-+ W=0.12U
-+ AD=0.0468P	AS=0.0696P	PD=0.68U	PS=1.16U
-MavI4/avD1_2	avI4/avC7	avC12_h16	GND_h12	GND_h8 gpdk090_nmos1v	L=0.1U
-+ W=0.24U
-+ AD=0.0528P	AS=0.0468P	PD=0.68U	PS=0.68U
-MavI4/avD1_3	avC16	avC14_h15	avI4/avC7	GND_h8 gpdk090_nmos1v	L=0.1U
-+ W=0.24U
-+ AD=0.0816P	AS=0.0528P	PD=1.16U	PS=0.68U
-MavI3/avD1_1	avC13_h5	Q6_h10	Q7_h13	GND_h8 gpdk090_nmos1v	L=0.1U	W=0.12U
-+ AD=0.0468P	AS=0.0696P	PD=0.68U	PS=1.16U
-MavI3/avD1_2	Q6_h4	Q7_h10	avC13_h5	GND_h8 gpdk090_nmos1v	L=0.1U	W=0.24U
-+ AD=0.0816P	AS=0.0468P	PD=1.16U	PS=0.68U
-MavI3/avD1_3	GND_h17	Q6_h3	avI3/avC6_h2	GND_h8 gpdk090_nmos1v	L=0.1U	W=0.12U
-+ AD=0.0696P	AS=0.0696P	PD=1.16U	PS=1.16U
-MavI2/avD1_1	GND_h13	Q6_h16	avC12_h3	GND_h8 gpdk090_nmos1v	L=0.1U	W=0.12U
-+ AD=0.0408P	AS=0.0696P	PD=0.68U	PS=1.16U
-MavI2/avD1_2	avC12	Q4_h4	GND_h13	GND_h8 gpdk090_nmos1v	L=0.1U	W=0.12U
-+ AD=0.0408P	AS=0.0408P	PD=0.68U	PS=0.68U
-MavI2/avD1_3	GND_h14	Q3_h4	avC12	GND_h8 gpdk090_nmos1v	L=0.1U	W=0.12U
-+ AD=0.0696P	AS=0.0408P	PD=1.16U	PS=0.68U
-MavI1/avD1_1	GND_h18	Q2_h6	avC14_h6	GND_h8 gpdk090_nmos1v	L=0.1U	W=0.12U
-+ AD=0.0408P	AS=0.0696P	PD=0.68U	PS=1.16U
-MavI1/avD1_2	avC14	Q1_h5	GND_h18	GND_h8 gpdk090_nmos1v	L=0.1U	W=0.12U
-+ AD=0.0408P	AS=0.0408P	PD=0.68U	PS=0.68U
-MavI1/avD1_3	GND_h20	Q0_h7	avC14	GND_h8 gpdk090_nmos1v	L=0.1U	W=0.12U
-+ AD=0.0696P	AS=0.0408P	PD=1.16U	PS=0.68U
-MavI6/avD7_1	VDD_h13	Q0_h18	avI6/avC6_h7	VDD_h11 gpdk090_pmos1v	L=0.1U	W=0.24U
-+ AD=0.0816P	AS=0.0816P	PD=1.16U	PS=1.16U
-MavI6/avD7_2	avC15	Q5_h8	Q0_h14	VDD_h11 gpdk090_pmos1v	L=0.1U	W=0.48U
-+ AD=0.0936P	AS=0.1632P	PD=0.92U	PS=1.64U
-MavI6/avD7_3	Q5_h1	Q0_h10	avC15	VDD_h11 gpdk090_pmos1v	L=0.1U	W=0.24U
-+ AD=0.0816P	AS=0.0936P	PD=1.16U	PS=0.92U
-MavI5/avD7_1	VDD_h18	avC13_h14	avI5/avC6	VDD_h20 gpdk090_pmos1v	L=0.1U
-+ W=0.48U
-+ AD=0.1632P	AS=0.1632P	PD=1.64U	PS=1.64U
-MavI5/avD7_2	FB_h3	avC16_h8	avC13_h15	VDD_h20 gpdk090_pmos1v	L=0.1U
-+ W=0.48U
-+ AD=0.0936P	AS=0.1632P	PD=0.92U	PS=1.64U
-MavI5/avD7_3	avC16_h20	avC13_h20	FB_h3	VDD_h20 gpdk090_pmos1v	L=0.1U
-+ W=0.24U
-+ AD=0.0816P	AS=0.0936P	PD=1.16U	PS=0.92U
-MavI4/avD7_1	avI4/avC8_h4	avC15_h10	avC16_h11	VDD_h11 gpdk090_pmos1v
-+ L=0.1U	W=0.36U
-+ AD=0.0792P	AS=0.1224P	PD=0.8U	PS=1.4U
-MavI4/avD7_2	VDD_h9	avC12_h14	avI4/avC8_h4	VDD_h11 gpdk090_pmos1v	L=0.1U
-+ W=0.36U
-+ AD=0.0792P	AS=0.0792P	PD=0.8U	PS=0.8U
-MavI4/avD7_3	avI4/avC8_h2	avC14_h13	VDD_h9	VDD_h11 gpdk090_pmos1v	L=0.1U
-+ W=0.36U
-+ AD=0.1224P	AS=0.0792P	PD=1.4U	PS=0.8U
-MavI3/avD7_1	avI3/avC6_h5	Q6_h11	VDD_h26	VDD_h20 gpdk090_pmos1v	L=0.1U	W=0.24U
-+ AD=0.0936P	AS=0.0816P	PD=0.92U	PS=1.16U
-MavI3/avD7_2	avC13	Q7_h12	avI3/avC6_h5	VDD_h20 gpdk090_pmos1v	L=0.1U	W=0.48U
-+ AD=0.0936P	AS=0.0936P	PD=0.92U	PS=0.92U
-MavI3/avD7_3	Q7_h2	avI3/avC6_h4	avC13	VDD_h20 gpdk090_pmos1v	L=0.1U	W=0.24U
-+ AD=0.0816P	AS=0.0936P	PD=1.16U	PS=0.92U
-MavI2/avD7_1	avI2/avC7	Q6_h18	avC12_h6	VDD_h20 gpdk090_pmos1v	L=0.1U
-+ W=0.3U
-+ AD=0.066P	AS=0.102P	PD=0.74U	PS=1.28U
-MavI2/avD7_2	avI2/avC8	Q4_h6	avI2/avC7	VDD_h20 gpdk090_pmos1v	L=0.1U
-+ W=0.3U
-+ AD=0.066P	AS=0.066P	PD=0.74U	PS=0.74U
-MavI2/avD7_3	VDD_h25	Q3_h6	avI2/avC8	VDD_h20 gpdk090_pmos1v	L=0.1U	W=0.3U
-+ AD=0.102P	AS=0.066P	PD=1.28U	PS=0.74U
-MavI1/avD7_1	avI1/avC7	Q2_h4	avC14_h3	VDD_h11 gpdk090_pmos1v	L=0.1U
-+ W=0.3U
-+ AD=0.066P	AS=0.102P	PD=0.74U	PS=1.28U
-MavI1/avD7_2	avI1/avC8	Q1_h4	avI1/avC7	VDD_h11 gpdk090_pmos1v	L=0.1U
-+ W=0.3U
-+ AD=0.066P	AS=0.066P	PD=0.74U	PS=0.74U
-MavI1/avD7_3	VDD_h17	Q0_h5	avI1/avC8	VDD_h11 gpdk090_pmos1v	L=0.1U	W=0.3U
-+ AD=0.102P	AS=0.066P	PD=1.28U	PS=0.74U
-Rj1	Q6_h3	Q6_h2	   54.5435
-Rj2	Q0_h5	Q0_h6	   45.5435
-Rj3	Q0_h6	Q0_h7	   54.5435
-Rj4	Q0_h1	Q0_h6	   10.0000
-Rj5	avI3/avC6_h4	avI3/avC6	   58.5435
-Rj6	Q1_h4	Q1_h1	   45.5435
-Rj7	Q1_h1	Q1_h5	   54.5435
-Rj8	Q7_h10	Q7_h11	   48.5435
-Rj9	Q7_h11	Q7_h12	   36.5435
-Rj10	Q7_h6	Q7_h11	   10.0000
-Rj11	Q2_h4	Q2_h5	   45.5435
-Rj12	Q2_h5	Q2_h6	   54.5435
-Rj13	Q2_h1	Q2_h5	   10.0000
-Rj14	Q6_h10	Q6_h8	   54.5435
-Rj15	Q6_h8	Q6_h11	   48.5435
-Rj16	Q0_h10	Q0_h8	   48.5435
-Rj17	Q0_h8	Q0_h11	   54.5435
-Rj18	Q3_h4	Q3_h5	   54.5435
-Rj19	Q3_h5	Q3_h6	   45.5435
-Rj20	Q3_h1	Q3_h5	   10.0000
-Rj21	Q5_h8	Q5_h6	   36.5435
-Rj22	Q5_h6	Q5_h9	   48.5435
-Rj23	Q4_h4	Q4_h5	   54.5435
-Rj24	Q4_h5	Q4_h6	   45.5435
-Rj25	Q4_h1	Q4_h5	   10.0000
-Rj26	avI6/avC6_h5	avI6/avC6_h3	   54.5435
-Rj27	Q6_h16	Q6_h17	   54.5435
-Rj28	Q6_h17	Q6_h18	   45.5435
-Rj29	Q6_h12	Q6_h17	   10.0000
-Rj30	Q0_h18	Q0_h15	   58.5435
-Rj31	avC13_h14	avC13_h11	   46.5435
-Rj32	avC14_h13	avC14_h14	   42.5435
-Rj33	avC14_h14	avC14_h15	   48.5435
-Rj34	avC14_h10	avC14_h14	   10.0000
-Rj35	avI5/avC6_h5	avI5/avC6_h3	   54.5435
-Rj36	avC12_h14	avC12_h15	   42.5435
-Rj37	avC12_h15	avC12_h16	   48.5435
-Rj38	avC12_h11	avC12_h15	   10.0000
-Rj39	avC16_h7	avC16_h5	   48.5435
-Rj40	avC16_h5	avC16_h8	   36.5435
-Rj41	avC15_h10	avC15_h11	   42.5435
-Rj42	avC15_h11	avC15_h12	   54.5435
-Rj43	avC15_h7	avC15_h11	   10.0000
-Rj44	avC13_h19	avC13_h17	   48.5435
-Rj45	avC13_h17	avC13_h20	   48.5435
-Ri1	Q6_h1	Q6_h2	   11.4267
-Ri2	Q7_h1	Q7_h3	    1.5813
-Ri3	Q7_h3	Q7_h4	9.333E-03
-Ri4	Q7_h2	Q7_h3	   15.0000
-Ri6	Q0_h1	Q0_h3	7.500E-03
-Ri7	avC14	avC14_h2	   16.4800
-Ri8	avI3/avC6	avI3/avC6_h2	   15.4461
-Ri9	avI3/avC6	avI3/avC6_h3	    1.8907
-Ri10	Q6_h4	Q6_h5	   16.7893
-Ri11	avC13	avC13_h2	   15.0720
-Ri12	avC13_h2	avC13_h3	    1.4187
-Ri13	Q1_h1	Q1_h2	   10.0000
-Ri14	Q1_h2	Q1_h3	    1.4008
-Ri15	Q7_h6	Q7_h7	2.400E-02
-Ri16	Q7_h7	Q7_h8	    1.5573
-Ri17	Q7_h6	Q7_h9	    1.5280
-Ri19	Q2_h1	Q2_h3	1.083E-02
-Ri20	avC13_h5	avC13_h6	   16.4800
-Ri21	avI3/avC6_h5	avI3/avC6_h6	   16.5280
-Ri22	avC14_h3	avC14_h4	   15.5787
-Ri23	avC14_h4	avC14_h5	6.667E-02
-Ri24	avC14_h5	avC14_h6	   15.0800
-Ri25	Q6_h6	Q6_h7	    1.4027
-Ri26	Q6_h7	Q6_h8	   10.0240
-Ri27	Q7_h13	Q7_h14	   16.6347
-Ri28	Q5_h1	Q5_h2	   15.3600
-Ri29	Q5_h2	Q5_h3	    1.5307
-Ri30	Q0_h8	Q0_h9	   11.7360
-Ri31	avC15	avC15_h2	   15.3013
-Ri32	avC15_h2	avC15_h3	    1.4347
-Ri33	avI6/avC6	avI6/avC6_h2	   16.4800
-Ri35	Q3_h1	Q3_h3	1.083E-02
-Ri36	Q5_h6	Q5_h7	   11.5280
-Ri37	avC12	avC12_h2	   16.4800
-Ri38	Q0_h13	Q0_h14	   16.4267
-Ri39	avC15_h6	avC15_h5	   16.7893
-Ri40	Q4_h1	Q4_h2	2.667E-03
-Ri41	Q4_h2	Q4_h3	    1.4400
-Ri42	avI6/avC6_h3	avI6/avC6_h4	   11.6827
-Ri43	Q5_h10	Q5_h11	   16.6347
-Ri45	Q6_h12	Q6_h14	1.250E-02
-Ri46	Q0_h15	Q0_h16	6.133E-02
-Ri47	Q0_h16	Q0_h17	    1.6747
-Ri48	avC12_h3	avC12_h4	   15.0800
-Ri49	avC12_h4	avC12_h5	6.667E-02
-Ri50	avC12_h5	avC12_h7	    0.5787
-Ri51	avC12_h7	avC12_h8	9.333E-03
-Ri52	avC12_h6	avC12_h7	   15.0000
-Ri53	avI6/avC6_h7	avI6/avC6_h6	   15.6453
-Ri54	avI5/avC6	avI5/avC6_h2	   17.0453
-Ri55	avI4/avC8	avI4/avC8_h2	   16.4267
-Ri56	avC16	avC16_h2	   16.4800
-Ri57	avC13_h11	avC13_h12	6.133E-02
-Ri58	avC13_h12	avC13_h10	5.714E-03
-Ri59	avC13_h12	avC13_h13	    1.6918
-Ri60	avC16_h3	avC16_h4	   16.6347
-Ri61	avC14_h9	avC14_h10	2.667E-03
-Ri62	avC14_h9	avC14_h11	    1.4523
-Ri63	avI5/avC6_h3	avI5/avC6_h4	   11.6827
-Ri64	FB_h1	FB_h2	   16.7893
-Ri65	avC13_h15	avC13_h16	   16.4267
-Ri66	avC12_h10	avC12_h11	2.667E-03
-Ri67	avC12_h10	avC12_h12	    1.4504
-Ri68	avI4/avC8_h3	avI4/avC8_h4	   16.4267
-Ri69	avC16_h5	avC16_h6	   11.5280
-Ri71	avC15_h7	avC15_h9	1.083E-02
-Ri72	avI5/avC6_h6	avI5/avC6_h7	   16.4800
-Ri73	FB_h3	FB_h4	   15.3013
-Ri74	FB_h4	FB_h2	    1.4347
-Ri75	avC16_h11	avC16_h12	   15.5787
-Ri76	avC16_h12	avC16_h13	6.667E-02
-Ri77	avC16_h13	avC16_h14	   15.0800
-Ri78	avC13_h17	avC13_h18	   11.7360
-Ri79	avC16_h20	avC16_h17	   15.1174
-Ri80	avC16_h17	avC16_h21	    0.2054
-Ri81	avC16_h21	avC16_h16	    0.1307
-Ri82	VDD_h9	VDD_h10	   15.3691
-Ri83	VDD_h10	VDD_h12	    0.7200
-Ri84	VDD_h10	VDD_h6	    2.6285
-Ri85	VDD_h10	VDD_h13	   15.3691
-Ri86	VDD_h14	VDD_h10	7.200E-02
-Ri87	VDD_h10	VDD_h15	    0.5760
-Ri88	VDD_h15	VDD_h16	    0.4320
-Ri89	VDD_h16	VDD_h17	   15.3597
-Ri90	VDD_h16	VDD_h2	    1.6205
-Ri91	VDD_h11	VDD_h12	    2.1429
-Ri92	VDD_h11	VDD_h14	    1.6667
-Ri93	VDD_h11	VDD_h15	    2.1429
-Ri94	VDD_h11	VDD_h16	   15.0000
-Ri95	VDD_h18	VDD_h19	   15.3691
-Ri96	VDD_h21	VDD_h19	7.200E-02
-Ri97	VDD_h19	VDD_h22	    0.7200
-Ri98	VDD_h19	VDD_h7	    2.6285
-Ri99	VDD_h19	VDD_h23	    0.5760
-Ri100	VDD_h23	VDD_h24	    0.4320
-Ri101	VDD_h24	VDD_h3	    1.6205
-Ri102	VDD_h19	VDD_h25	   15.3691
-Ri103	VDD_h24	VDD_h26	   15.4173
-Ri104	VDD_h20	VDD_h21	    2.1429
-Ri105	VDD_h20	VDD_h22	    1.6667
-Ri106	VDD_h20	VDD_h23	    1.6667
-Ri107	VDD_h20	VDD_h24	   15.0000
-Ri109	GND_h5	GND_h7	    0.8500
-Ri110	GND_h9	GND_h7	    0.3600
-Ri111	GND_h7	GND_h10	    0.2475
-Ri112	GND_h7	GND_h11	   15.3055
-Ri113	GND_h7	GND_h12	   15.3055
-Ri114	GND_h7	GND_h13	   15.3055
-Ri115	GND_h7	GND_h14	   15.3055
-Ri116	GND_h7	GND_h15	   15.3055
-Ri117	GND_h16	GND_h7	    0.6300
-Ri118	GND_h16	GND_h17	   15.2798
-Ri119	GND_h10	GND_h18	   15.3123
-Ri120	GND_h16	GND_h19	    0.2200
-Ri121	GND_h19	GND_h3	    1.4000
-Ri122	GND_h16	GND_h20	   15.2798
-Ri123	GND_h8	GND_h9	    1.1538
-Ri124	GND_h8	GND_h10	    1.0714
-Ri125	GND_h8	GND_h16	   15.0000
-Ri126	GND_h2	GND_h19	    1.4000
-Rh1	GND_h1	GND_h2	    2.1330
-Rh2	GND_h2	GND_h3	5.800E-02
-Rh3	GND_h3	GND_h4	    2.1330
-Rh4	VDD_h1	VDD_h2	    1.5140
-Rh5	VDD_h2	VDD_h3	    1.0560
-Rh6	VDD_h3	VDD_h4	    1.5140
-Rh7	Q7_h4	Q7_h5	    3.2431
-Rh8	Q0_h4	Q0_h3	    3.0415
-Rh9	Q1	Q1_h3	    1.0368
-Rh10	Q7_h8	Q7_h1	    0.3240
-Rh11	avC13_h3	avC13_h4	    1.4000
-Rh12	avI3/avC6_h6	avI3/avC6_h3	    0.3240
-Rh13	Q2	Q2_h3	    2.6412
-Rh14	avC14_h7	avC14_h8	2.195E-02
-Rh15	avC14_h7	avC14_h2	    0.4320
-Rh16	avC14_h5	avC14_h7	    1.4000
-Rh17	avC13_h6	avC13_h7	    1.4000
-Rh18	Q7_h14	Q7_h9	    0.3240
-Rh19	Q6	Q6_h9	    0.7728
-Rh20	Q6_h9	Q6_h6	    0.4668
-Rh21	Q6_h6	Q6_h5	    0.3240
-Rh22	Q6_h5	Q6_h1	    0.3240
-Rh23	Q3	Q3_h3	    2.7783
-Rh24	avC15_h3	avC15_h4	    0.1509
-Rh25	avC15_h4	avC15_h5	2.300E-02
-Rh26	Q4	Q4_h3	    1.0632
-Rh27	Q6_h14	Q6_h15	    3.1658
-Rh28	Q5_h11	Q5_h7	    0.3240
-Rh29	Q5_h7	Q5_h3	    0.3240
-Rh30	Q5_h3	Q5_h5	    0.1360
-Rh31	avC12_h9	avC12_h8	    3.1658
-Rh32	avC12_h4	avC12_h2	    1.8320
-Rh33	Q0_h17	Q0_h13	    0.3240
-Rh34	Q0_h13	Q0_h12	    0.2643
-Rh35	Q0_h12	Q0_h9	2.464E-02
-Rh36	Q0_h12	Q0	    0.8613
-Rh37	avI6/avC6_h6	avI6/avC6_h4	    1.7240
-Rh38	avI6/avC6_h4	avI6/avC6_h2	    0.3240
-Rh39	avC13_h10	avC13_h9	    1.5319
-Rh40	avC14_h11	avC14_h12	    1.5019
-Rh41	avC12_h12	avC12_h13	    1.5019
-Rh42	avI4/avC8_h3	avI4/avC8	    0.4320
-Rh43	avI5/avC6_h7	avI5/avC6_h4	    0.3240
-Rh44	avI5/avC6_h4	avI5/avC6_h2	    0.3240
-Rh45	FB_h6	FB_h2	4.235E-03
-Rh47	avC16_h13	avC16_h15	    1.4639
-Rh48	avC16_h15	avC16_h2	    0.5799
-Rh49	avC16_h15	avC16_h9	    0.4362
-Rh50	avC13_h18	avC13_h16	    0.3240
-Rh51	avC13_h16	avC13_h13	    0.3240
-Rh52	avC15_h13	avC15_h9	    2.9748
-Rh53	avC16_h16	avC16_h6	    1.7240
-Rh54	avC16_h6	avC16_h4	    0.3240
-Rh55	avC16_h17	avC16_h18	    3.0415
-Rh56	VDD_h5	VDD_h6	    1.5140
-Rh57	VDD_h6	VDD_h7	    1.0560
-Rh58	VDD_h7	VDD_h8	    1.5140
-Rh59	GND_h21	GND_h22	    2.1330
-Rh60	GND_h22	GND_h23	5.800E-02
-Rh61	GND_h23	GND_h24	    2.1330
-Rh62	GND_h5	GND_h22	    1.4000
-Rh63	GND_h5	GND_h23	    1.4000
-Rg1	Q7_h15	Q7_h5	    2.3872
-Rg2	Q5_h4	Q5_h5	    2.9019
-Rg3	Q0_h12	Q0_h4	    2.3872
-Rg4	Q6_h15	Q6_h9	    2.1386
-Rg5	avC13_h7	avC13_h8	    0.2639
-Rg6	avC13_h8	avC13_h4	    0.3854
-Rg7	avC13_h8	avC13_h9	    2.7533
-Rg8	avC14_h12	avC14_h8	    2.8314
-Rg9	avC12_h13	avC12_h17	    1.5019
-Rg10	avC12_h18	avC12_h9	    2.0144
-Rg11	avC16_h9	avC16_h10	    2.9019
-Rg12	avC15_h13	avC15_h4	    2.8844
-Rg13	avC16_h18	avC16_h19	    1.6115
-Rg14	VDD_h5	VDD_h1	    1.8000
-Rg15	VDD_h8	VDD	    0.8999
-Rg16	VDD	VDD_h4	    0.9001
-Rg17	GND_h21	GND	    1.0199
-Rg18	GND	GND_h1	    1.0201
-Rg19	GND_h24	GND_h4	    2.0400
-Rg20	FB	FB_h6	    2.2362
-Rf1	Q7	Q7_h15	    0.5568
-Rf2	Q5	Q5_h4	    0.9125
-Rf3	avC12_h17	avC12_h18	    0.8629
-Rf4	avC16_h10	avC16_h19	    0.7386
-C1	VDD	GND	5.230E-16
-C2	FB	GND	1.032E-16
-C3	Q0	GND	1.062E-16
-C4	Q1	GND	1.532E-16
-C5	Q2	GND	1.730E-16
-C6	Q3	GND	2.075E-16
-C7	Q4	GND	1.465E-16
-C8	Q5	GND	1.077E-16
-C9	Q6	GND	1.177E-16
-C10	Q7	GND	8.115E-17
-C11	avC14	GND	3.840E-17
-C12	avC12	GND	4.038E-17
-C13	avC13	GND	5.180E-18
-C14	avC15	GND	8.258E-17
-C15	avC16	GND	4.306E-17
-C16	avI6/avC6	GND	4.233E-17
-C17	avI5/avC6	GND	1.433E-16
-C18	avI4/avC8	GND	1.358E-16
-C19	avI4/avC7	GND	1.316E-18
-C20	avI3/avC6	GND	1.958E-16
-C21	avI2/avC8	GND	1.478E-18
-C22	avI2/avC7	GND	4.069E-18
-C23	avI1/avC8	GND	2.881E-18
-C24	avI1/avC7	GND	3.623E-18
-C25	avC13_h20	GND	4.096E-17
-C26	avC15_h10	GND	5.540E-17
-C27	avC16_h8	GND	5.832E-17
-C28	avC12_h14	GND	6.744E-17
-C29	avC14_h13	GND	7.005E-17
-C30	avC13_h14	GND	7.231E-17
-C31	Q0_h18	GND	6.355E-17
-C32	Q6_h18	GND	6.038E-17
-C33	Q4_h6	GND	5.633E-17
-C34	Q5_h8	GND	6.053E-17
-C35	Q3_h6	GND	5.335E-17
-C36	Q0_h10	GND	4.738E-17
-C37	Q6_h11	GND	6.172E-17
-C38	Q2_h4	GND	4.975E-17
-C39	Q7_h12	GND	5.959E-17
-C40	Q1_h4	GND	5.723E-17
-C41	avI3/avC6_h4	GND	4.429E-17
-C42	Q0_h5	GND	5.221E-17
-C43	avC13_h19	GND	6.080E-17
-C44	avC15_h12	GND	5.255E-17
-C45	avC16_h7	GND	5.299E-17
-C46	avC12_h16	GND	5.782E-17
-C47	avI5/avC6_h5	GND	4.589E-17
-C48	avC14_h15	GND	5.768E-17
-C49	Q6_h16	GND	5.764E-17
-C50	avI6/avC6_h5	GND	4.447E-17
-C51	Q4_h4	GND	6.274E-17
-C52	Q5_h9	GND	5.989E-17
-C53	Q3_h4	GND	5.146E-17
-C54	Q0_h11	GND	6.117E-17
-C55	Q6_h10	GND	5.566E-17
-C56	Q2_h6	GND	5.453E-17
-C57	Q7_h10	GND	5.583E-17
-C58	Q1_h5	GND	5.811E-17
-C59	Q0_h7	GND	5.952E-17
-C60	Q6_h3	GND	5.968E-17
-C61	VDD_h5	GND	4.614E-16
-C62	VDD_h8	GND	2.921E-16
-C63	avC16_h18	GND	7.449E-17
-C64	avC15_h13	GND	1.964E-16
-C65	avC16_h9	GND	8.538E-17
-C66	FB_h6	GND	2.066E-16
-C67	avC12_h13	GND	1.166E-16
-C68	avC14_h12	GND	3.241E-16
-C69	avC13_h9	GND	2.365E-16
-C70	avC12_h9	GND	1.884E-16
-C71	Q6_h15	GND	1.938E-16
-C72	avC15_h4	GND	3.268E-16
-C73	Q0_h12	GND	1.141E-16
-C74	Q5_h5	GND	7.072E-17
-C75	Q6_h9	GND	2.762E-16
-C76	avC14_h8	GND	1.424E-16
-C77	avC13_h7	GND	1.299E-16
-C78	avC13_h4	GND	4.851E-17
-C79	Q0_h4	GND	1.210E-16
-C80	Q7_h5	GND	1.969E-16
-C81	VDD_h1	GND	5.382E-16
-C82	VDD_h4	GND	3.023E-16
-C83	avC13_h17	GND	1.694E-16
-C84	avC15_h7	GND	6.614E-17
-C85	avC16_h5	GND	1.262E-16
-C86	avC12_h11	GND	6.348E-17
-C87	avI5/avC6_h3	GND	1.462E-16
-C88	avC14_h10	GND	6.085E-17
-C89	avC13_h11	GND	4.778E-17
-C90	Q0_h15	GND	5.517E-17
-C91	Q6_h12	GND	1.861E-16
-C92	avI6/avC6_h3	GND	1.410E-16
-C93	Q4_h1	GND	6.950E-17
-C94	Q5_h6	GND	1.252E-16
-C95	Q3_h1	GND	1.271E-16
-C96	Q0_h8	GND	1.782E-16
-C97	Q6_h8	GND	6.435E-17
-C98	Q2_h1	GND	6.873E-17
-C99	Q7_h6	GND	5.692E-17
-C100	Q1_h1	GND	7.052E-17
-C101	Q0_h1	GND	5.123E-17
-C102	Q6_h2	GND	4.592E-17
-C103	avC16_h10	GND	8.617E-17
-C104	avC16_h19	GND	8.031E-17
-C105	avC12_h17	GND	8.118E-17
-C106	avC12_h18	GND	1.465E-16
-C107	Q5_h4	GND	9.897E-17
-C108	Q7_h15	GND	2.250E-16
-C109	VDD_h6	GND	3.348E-16
-C110	VDD_h7	GND	3.899E-16
-C111	avC16_h17	GND	9.716E-17
-C112	avC16_h16	GND	9.082E-17
-C113	avC16_h13	GND	2.656E-17
-C114	avC13_h18	GND	1.638E-16
-C115	avI5/avC6_h7	GND	1.477E-16
-C116	avC15_h9	GND	1.406E-16
-C117	avI4/avC8_h3	GND	1.369E-16
-C118	avC16_h6	GND	2.397E-16
-C119	avC12_h12	GND	4.800E-17
-C120	FB_h2	GND	2.127E-16
-C121	avC13_h16	GND	6.966E-17
-C122	avI5/avC6_h4	GND	2.175E-16
-C123	avC14_h11	GND	6.307E-17
-C124	avC16_h4	GND	1.901E-16
-C125	avC13_h10	GND	3.657E-17
-C126	avC16_h2	GND	1.766E-16
-C127	avC13_h13	GND	1.111E-16
-C128	avI5/avC6_h2	GND	1.734E-16
-C129	avI6/avC6_h6	GND	1.711E-16
-C130	Q0_h17	GND	1.210E-16
-C131	avC12_h4	GND	5.255E-17
-C132	avC12_h8	GND	1.803E-16
-C133	Q5_h11	GND	1.949E-16
-C134	Q6_h14	GND	1.055E-16
-C135	avI6/avC6_h4	GND	2.168E-16
-C136	Q4_h3	GND	2.127E-16
-C137	Q0_h13	GND	1.283E-16
-C138	avC15_h5	GND	1.214E-16
-C139	Q5_h7	GND	2.230E-16
-C140	avC12_h2	GND	9.712E-17
-C141	avC15_h3	GND	7.004E-17
-C142	avI6/avC6_h2	GND	1.464E-16
-C143	Q3_h3	GND	2.340E-16
-C144	Q0_h9	GND	2.371E-16
-C145	Q5_h3	GND	1.112E-16
-C146	Q7_h14	GND	1.605E-16
-C147	avC14_h5	GND	6.913E-17
-C148	Q6_h6	GND	1.830E-16
-C149	avC13_h6	GND	3.153E-17
-C150	avI3/avC6_h6	GND	1.292E-16
-C151	Q2_h3	GND	2.827E-16
-C152	Q7_h9	GND	1.678E-16
-C153	Q7_h8	GND	1.832E-16
-C154	Q6_h5	GND	2.752E-16
-C155	avC13_h3	GND	1.302E-16
-C156	Q1_h3	GND	1.975E-16
-C157	avC14_h2	GND	7.237E-17
-C158	avI3/avC6_h3	GND	2.106E-16
-C159	Q7_h1	GND	1.649E-16
-C160	Q0_h3	GND	9.303E-17
-C161	Q7_h4	GND	1.118E-16
-C162	Q6_h1	GND	1.618E-16
-C163	VDD_h2	GND	2.918E-16
-C164	VDD_h3	GND	3.140E-16
-C165	VDD_h11	GND	4.264E-16
-C166	VDD_h20	GND	5.223E-16
-C167	avC16_h20	GND	3.760E-17
-C168	avC16_h11	GND	8.893E-17
-C169	FB_h3	GND	8.158E-17
-C170	avC13_h15	GND	6.109E-17
-C171	VDD_h9	GND	5.083E-17
-C172	VDD_h18	GND	6.690E-17
-C173	avI6/avC6_h7	GND	1.390E-16
-C174	VDD_h13	GND	6.406E-17
-C175	VDD_h25	GND	3.252E-17
-C176	Q5_h1	GND	7.984E-17
-C177	VDD_h26	GND	4.468E-17
-C178	avC14_h3	GND	8.889E-17
-C179	avI3/avC6_h5	GND	3.658E-17
-C180	Q7_h2	GND	1.333E-18
-C181	VDD_h17	GND	3.084E-17
-C182	avC16_h14	GND	2.281E-17
-C183	avI5/avC6_h6	GND	4.649E-17
-C184	FB_h1	GND	9.922E-17
-C185	avC16_h3	GND	7.502E-17
-C186	Q5_h10	GND	7.904E-17
-C187	avC12_h3	GND	2.980E-17
-C188	avC15_h6	GND	9.974E-17
-C189	Q7_h13	GND	4.412E-17
-C190	avC14_h6	GND	2.771E-17
-C191	avC13_h5	GND	5.523E-17
-C192	Q6_h4	GND	8.733E-17
-C193	avI3/avC6_h2	GND	1.017E-16
-C194	VDD_h10	GND	3.988E-16
-C195	VDD_h19	GND	5.248E-16
-C196	avC16_h21	GND	6.800E-17
-C197	avC16_h12	GND	1.080E-16
-C198	FB_h4	GND	1.140E-16
-C199	avC12_h10	GND	7.469E-17
-C200	avC14_h9	GND	6.279E-17
-C201	avC13_h12	GND	1.006E-16
-C202	Q0_h16	GND	9.897E-17
-C203	avC12_h5	GND	1.009E-16
-C204	Q4_h2	GND	7.368E-17
-C205	avC15_h2	GND	1.192E-16
-C206	Q5_h2	GND	8.383E-17
-C207	avC14_h4	GND	1.111E-16
-C208	Q6_h7	GND	8.341E-17
-C209	Q7_h7	GND	5.760E-17
-C210	avC13_h2	GND	1.255E-16
-C211	avC13_h8	GND	1.855E-16
-C212	avC16_h15	GND	1.017E-16
-.ENDS CFSR_FB_OPT3_RCX
+// CFSR_FB_OPT3 sau layout: netlist Assura RCX chinh thuc cua TV3 (Vo_Minh_Tam/layout/rcx/CFSR_FB_OPT3_rcx.scs,
+// branch cell/XOR-CFSR-LOGIC(3), commit 7765c29, 06/12/2026): khoi P&R, 36 MOS, 187 R, 193 C.
+// TV4 chi doi ten subckt thanh CFSR_FB_OPT3_RCX va them vo boc CFSR_FB_OPT3 cung thu tu chan voi netlist schematic.
+// Ban TV4 tu trich truoc 06/12 (251 R, 212 C) con trong lich su git.
 simulator lang=spectre
+subckt CFSR_FB_OPT3_RCX FB GND Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 VDD
+    c1 (VDD GND) capacitor c=5.621e-15
+    c2 (FB GND) capacitor c=1.016e-16
+    c3 (Q0 GND) capacitor c=1.062e-16
+    c4 (Q1 GND) capacitor c=1.532e-16
+    c5 (Q2 GND) capacitor c=1.73e-16
+    c6 (Q3 GND) capacitor c=2.075e-16
+    c7 (Q4 GND) capacitor c=1.465e-16
+    c8 (Q5 GND) capacitor c=1.077e-16
+    c9 (Q6 GND) capacitor c=1.177e-16
+    c10 (Q7 GND) capacitor c=8.115e-17
+    c11 (n012 GND) capacitor c=3.84e-17
+    c12 (n346 GND) capacitor c=4.038e-17
+    c13 (t05 GND) capacitor c=8.258e-17
+    c14 (wn GND) capacitor c=4.306e-17
+    c15 (t67n GND) capacitor c=1.306e-16
+    c16 (XI5\|An GND) capacitor c=1.433e-16
+    c17 (XI0\|An GND) capacitor c=4.233e-17
+    c18 (XI1\|An GND) capacitor c=1.958e-16
+    c19 (XI3\|p1 GND) capacitor c=1.478e-18
+    c20 (XI3\|p2 GND) capacitor c=4.069e-18
+    c21 (XI2\|p1 GND) capacitor c=2.881e-18
+    c22 (XI2\|p2 GND) capacitor c=3.623e-18
+    c23 (XI4\|p1 GND) capacitor c=1.373e-16
+    c24 (XI4\|n1 GND) capacitor c=1.316e-18
+    c25 (\20\:t67n GND) capacitor c=4.106e-17
+    c26 (\10\:t05 GND) capacitor c=5.54e-17
+    c27 (\8\:wn GND) capacitor c=5.623e-17
+    c28 (\14\:n346 GND) capacitor c=6.748e-17
+    c29 (\13\:n012 GND) capacitor c=7.013e-17
+    c30 (\14\:t67n GND) capacitor c=7.064e-17
+    c31 (\18\:Q0 GND) capacitor c=6.363e-17
+    c32 (\18\:Q6 GND) capacitor c=6.038e-17
+    c33 (\6\:Q4 GND) capacitor c=5.744e-17
+    c34 (\8\:Q5 GND) capacitor c=6.052e-17
+    c35 (\6\:Q3 GND) capacitor c=5.158e-17
+    c36 (\10\:Q0 GND) capacitor c=4.738e-17
+    c37 (\11\:Q6 GND) capacitor c=6.153e-17
+    c38 (\4\:Q2 GND) capacitor c=4.975e-17
+    c39 (\12\:Q7 GND) capacitor c=5.959e-17
+    c40 (\4\:Q1 GND) capacitor c=5.836e-17
+    c41 (\4\:XI1\|An GND) capacitor c=4.429e-17
+    c42 (\5\:Q0 GND) capacitor c=4.942e-17
+    c43 (\19\:t67n GND) capacitor c=6.085e-17
+    c44 (\12\:t05 GND) capacitor c=5.261e-17
+    c45 (\7\:wn GND) capacitor c=5.389e-17
+    c46 (\16\:n346 GND) capacitor c=5.786e-17
+    c47 (\5\:XI5\|An GND) capacitor c=4.589e-17
+    c48 (\15\:n012 GND) capacitor c=5.767e-17
+    c49 (\16\:Q6 GND) capacitor c=5.764e-17
+    c50 (\5\:XI0\|An GND) capacitor c=4.452e-17
+    c51 (\4\:Q4 GND) capacitor c=6.281e-17
+    c52 (\9\:Q5 GND) capacitor c=5.988e-17
+    c53 (\4\:Q3 GND) capacitor c=5.15e-17
+    c54 (\11\:Q0 GND) capacitor c=6.166e-17
+    c55 (\10\:Q6 GND) capacitor c=5.722e-17
+    c56 (\6\:Q2 GND) capacitor c=5.469e-17
+    c57 (\10\:Q7 GND) capacitor c=5.742e-17
+    c58 (\5\:Q1 GND) capacitor c=5.816e-17
+    c59 (\7\:Q0 GND) capacitor c=5.956e-17
+    c60 (\3\:Q6 GND) capacitor c=5.987e-17
+    c61 (\16\:wn GND) capacitor c=7.449e-17
+    c62 (\13\:t05 GND) capacitor c=1.964e-16
+    c63 (\9\:wn GND) capacitor c=8.303e-17
+    c64 (\6\:FB GND) capacitor c=2.061e-16
+    c65 (\13\:n346 GND) capacitor c=1.167e-16
+    c66 (\12\:n012 GND) capacitor c=3.242e-16
+    c67 (\9\:t67n GND) capacitor c=2.365e-16
+    c68 (\9\:n346 GND) capacitor c=1.884e-16
+    c69 (\15\:Q6 GND) capacitor c=1.932e-16
+    c70 (\4\:t05 GND) capacitor c=3.268e-16
+    c71 (\12\:Q0 GND) capacitor c=1.141e-16
+    c72 (\5\:Q5 GND) capacitor c=7.072e-17
+    c73 (\9\:Q6 GND) capacitor c=2.763e-16
+    c74 (\8\:n012 GND) capacitor c=1.431e-16
+    c75 (\7\:t67n GND) capacitor c=1.299e-16
+    c76 (\4\:t67n GND) capacitor c=4.853e-17
+    c77 (\4\:Q0 GND) capacitor c=1.21e-16
+    c78 (\5\:Q7 GND) capacitor c=1.969e-16
+    c79 (\17\:t67n GND) capacitor c=1.694e-16
+    c80 (\7\:t05 GND) capacitor c=6.614e-17
+    c81 (\5\:wn GND) capacitor c=1.262e-16
+    c82 (\11\:n346 GND) capacitor c=6.348e-17
+    c83 (\3\:XI5\|An GND) capacitor c=1.462e-16
+    c84 (\10\:n012 GND) capacitor c=6.085e-17
+    c85 (\11\:t67n GND) capacitor c=4.778e-17
+    c86 (\15\:Q0 GND) capacitor c=5.517e-17
+    c87 (\12\:Q6 GND) capacitor c=1.861e-16
+    c88 (\3\:XI0\|An GND) capacitor c=1.41e-16
+    c89 (\1\:Q4 GND) capacitor c=6.95e-17
+    c90 (\6\:Q5 GND) capacitor c=1.252e-16
+    c91 (\1\:Q3 GND) capacitor c=1.271e-16
+    c92 (\8\:Q0 GND) capacitor c=1.782e-16
+    c93 (\8\:Q6 GND) capacitor c=6.435e-17
+    c94 (\1\:Q2 GND) capacitor c=6.873e-17
+    c95 (\6\:Q7 GND) capacitor c=5.692e-17
+    c96 (\1\:Q1 GND) capacitor c=7.052e-17
+    c97 (\1\:Q0 GND) capacitor c=5.123e-17
+    c98 (\2\:Q6 GND) capacitor c=4.592e-17
+    c99 (\10\:wn GND) capacitor c=8.617e-17
+    c100 (\17\:wn GND) capacitor c=8.025e-17
+    c101 (\17\:n346 GND) capacitor c=8.096e-17
+    c102 (\18\:n346 GND) capacitor c=1.466e-16
+    c103 (\4\:Q5 GND) capacitor c=9.898e-17
+    c104 (\15\:Q7 GND) capacitor c=2.25e-16
+    c105 (\19\:wn GND) capacitor c=9.716e-17
+    c106 (\21\:wn GND) capacitor c=9.104e-17
+    c107 (\13\:wn GND) capacitor c=2.656e-17
+    c108 (\18\:t67n GND) capacitor c=1.638e-16
+    c109 (\7\:XI5\|An GND) capacitor c=1.488e-16
+    c110 (\9\:t05 GND) capacitor c=1.406e-16
+    c111 (\3\:XI4\|p1 GND) capacitor c=1.384e-16
+    c112 (\6\:wn GND) capacitor c=2.397e-16
+    c113 (\12\:n346 GND) capacitor c=4.8e-17
+    c114 (\2\:FB GND) capacitor c=2.127e-16
+    c115 (\16\:t67n GND) capacitor c=6.966e-17
+    c116 (\4\:XI5\|An GND) capacitor c=2.175e-16
+    c117 (\11\:n012 GND) capacitor c=6.307e-17
+    c118 (\4\:wn GND) capacitor c=1.901e-16
+    c119 (\10\:t67n GND) capacitor c=3.657e-17
+    c120 (\2\:wn GND) capacitor c=1.766e-16
+    c121 (\13\:t67n GND) capacitor c=1.118e-16
+    c122 (\2\:XI5\|An GND) capacitor c=1.734e-16
+    c123 (\6\:XI0\|An GND) capacitor c=1.711e-16
+    c124 (\17\:Q0 GND) capacitor c=1.24e-16
+    c125 (\4\:n346 GND) capacitor c=5.171e-17
+    c126 (\8\:n346 GND) capacitor c=1.804e-16
+    c127 (\11\:Q5 GND) capacitor c=1.95e-16
+    c128 (\14\:Q6 GND) capacitor c=1.055e-16
+    c129 (\4\:XI0\|An GND) capacitor c=2.172e-16
+    c130 (\3\:Q4 GND) capacitor c=2.127e-16
+    c131 (\13\:Q0 GND) capacitor c=1.283e-16
+    c132 (\5\:t05 GND) capacitor c=1.214e-16
+    c133 (\7\:Q5 GND) capacitor c=2.23e-16
+    c134 (\2\:n346 GND) capacitor c=9.618e-17
+    c135 (\3\:t05 GND) capacitor c=7.004e-17
+    c136 (\2\:XI0\|An GND) capacitor c=1.464e-16
+    c137 (\3\:Q3 GND) capacitor c=2.34e-16
+    c138 (\9\:Q0 GND) capacitor c=2.368e-16
+    c139 (\3\:Q5 GND) capacitor c=1.112e-16
+    c140 (\14\:Q7 GND) capacitor c=1.605e-16
+    c141 (\5\:n012 GND) capacitor c=6.913e-17
+    c142 (\6\:Q6 GND) capacitor c=1.831e-16
+    c143 (\6\:t67n GND) capacitor c=3.153e-17
+    c144 (\6\:XI1\|An GND) capacitor c=1.289e-16
+    c145 (\3\:Q2 GND) capacitor c=2.827e-16
+    c146 (\9\:Q7 GND) capacitor c=1.679e-16
+    c147 (\8\:Q7 GND) capacitor c=1.832e-16
+    c148 (\5\:Q6 GND) capacitor c=2.752e-16
+    c149 (\3\:t67n GND) capacitor c=1.302e-16
+    c150 (\3\:Q1 GND) capacitor c=1.975e-16
+    c151 (\2\:n012 GND) capacitor c=7.237e-17
+    c152 (\3\:XI1\|An GND) capacitor c=2.106e-16
+    c153 (\1\:Q7 GND) capacitor c=1.649e-16
+    c154 (\3\:Q0 GND) capacitor c=9.303e-17
+    c155 (\4\:Q7 GND) capacitor c=1.119e-16
+    c156 (\1\:Q6 GND) capacitor c=1.618e-16
+    c157 (\18\:wn GND) capacitor c=3.76e-17
+    c158 (\11\:wn GND) capacitor c=8.893e-17
+    c159 (\3\:FB GND) capacitor c=8.158e-17
+    c160 (\15\:t67n GND) capacitor c=6.109e-17
+    c161 (\7\:XI0\|An GND) capacitor c=1.39e-16
+    c162 (\1\:Q5 GND) capacitor c=7.984e-17
+    c163 (\3\:n012 GND) capacitor c=8.889e-17
+    c164 (\5\:XI1\|An GND) capacitor c=3.658e-17
+    c165 (\2\:Q7 GND) capacitor c=1.333e-18
+    c166 (\14\:wn GND) capacitor c=2.281e-17
+    c167 (\6\:XI5\|An GND) capacitor c=4.649e-17
+    c168 (\1\:FB GND) capacitor c=9.936e-17
+    c169 (\3\:wn GND) capacitor c=7.502e-17
+    c170 (\10\:Q5 GND) capacitor c=7.907e-17
+    c171 (\3\:n346 GND) capacitor c=2.98e-17
+    c172 (\6\:t05 GND) capacitor c=9.978e-17
+    c173 (\13\:Q7 GND) capacitor c=4.412e-17
+    c174 (\6\:n012 GND) capacitor c=2.771e-17
+    c175 (\5\:t67n GND) capacitor c=6.015e-17
+    c176 (\4\:Q6 GND) capacitor c=8.733e-17
+    c177 (\2\:XI1\|An GND) capacitor c=1.017e-16
+    c178 (\20\:wn GND) capacitor c=6.8e-17
+    c179 (\12\:wn GND) capacitor c=1.08e-16
+    c180 (\4\:FB GND) capacitor c=1.14e-16
+    c181 (\10\:n346 GND) capacitor c=7.469e-17
+    c182 (\9\:n012 GND) capacitor c=6.279e-17
+    c183 (\12\:t67n GND) capacitor c=1.006e-16
+    c184 (\16\:Q0 GND) capacitor c=9.897e-17
+    c185 (\5\:n346 GND) capacitor c=1.009e-16
+    c186 (\2\:Q4 GND) capacitor c=7.368e-17
+    c187 (\2\:t05 GND) capacitor c=1.192e-16
+    c188 (\2\:Q5 GND) capacitor c=8.383e-17
+    c189 (\4\:n012 GND) capacitor c=1.111e-16
+    c190 (\7\:Q6 GND) capacitor c=8.341e-17
+    c191 (\7\:Q7 GND) capacitor c=5.76e-17
+    c192 (\8\:t67n GND) capacitor c=1.847e-16
+    c193 (\15\:wn GND) capacitor c=1.015e-16
+    rf1 (Q7 \15\:Q7) resistor r=0.5568 c=0
+    rf2 (Q5 \4\:Q5) resistor r=0.9125 c=0
+    rf3 (\17\:n346 \18\:n346) resistor r=0.8629 c=0
+    rf4 (\10\:wn \17\:wn) resistor r=0.7386 c=0
+    rg1 (\15\:Q7 \5\:Q7) resistor r=2.3872 c=0
+    rg2 (\4\:Q5 \5\:Q5) resistor r=2.9019 c=0
+    rg3 (\12\:Q0 \4\:Q0) resistor r=2.3872 c=0
+    rg4 (\15\:Q6 \9\:Q6) resistor r=2.1386 c=0
+    rg5 (\7\:t67n \8\:t67n) resistor r=0.2639 c=0
+    rg6 (\8\:t67n \4\:t67n) resistor r=0.3854 c=0
+    rg7 (\8\:t67n \9\:t67n) resistor r=2.7533 c=0
+    rg8 (\12\:n012 \8\:n012) resistor r=2.8314 c=0
+    rg9 (\13\:n346 \17\:n346) resistor r=1.5019 c=0
+    rg10 (\18\:n346 \9\:n346) resistor r=2.0144 c=0
+    rg11 (\9\:wn \10\:wn) resistor r=2.9019 c=0
+    rg12 (\13\:t05 \4\:t05) resistor r=2.8844 c=0
+    rg13 (\16\:wn \17\:wn) resistor r=3.0115 c=0
+    rg14 (FB \6\:FB) resistor r=2.2362 c=0
+    rh1 (\4\:Q7 \5\:Q7) resistor r=3.2431 c=0
+    rh2 (\4\:Q0 \3\:Q0) resistor r=3.0415 c=0
+    rh3 (Q1 \3\:Q1) resistor r=1.0368 c=0
+    rh4 (\8\:Q7 \1\:Q7) resistor r=0.324 c=0
+    rh5 (\3\:t67n \4\:t67n) resistor r=1.4 c=0
+    rh6 (\6\:XI1\|An \3\:XI1\|An) resistor r=0.324 c=0
+    rh7 (Q2 \3\:Q2) resistor r=2.6412 c=0
+    rh8 (\7\:n012 \8\:n012) resistor r=0.02195 c=0
+    rh9 (\7\:n012 \2\:n012) resistor r=0.432 c=0
+    rh10 (\5\:n012 \7\:n012) resistor r=1.4 c=0
+    rh11 (\6\:t67n \7\:t67n) resistor r=1.4 c=0
+    rh12 (\14\:Q7 \9\:Q7) resistor r=0.324 c=0
+    rh13 (Q6 \9\:Q6) resistor r=0.7728 c=0
+    rh14 (\9\:Q6 \6\:Q6) resistor r=0.4668 c=0
+    rh15 (\6\:Q6 \5\:Q6) resistor r=0.324 c=0
+    rh16 (\5\:Q6 \1\:Q6) resistor r=0.324 c=0
+    rh17 (Q3 \3\:Q3) resistor r=2.7783 c=0
+    rh18 (\3\:t05 \4\:t05) resistor r=0.1509 c=0
+    rh19 (\4\:t05 \5\:t05) resistor r=0.023 c=0
+    rh20 (Q4 \3\:Q4) resistor r=1.0632 c=0
+    rh21 (\14\:Q6 \15\:Q6) resistor r=3.1658 c=0
+    rh22 (\11\:Q5 \7\:Q5) resistor r=0.324 c=0
+    rh23 (\7\:Q5 \3\:Q5) resistor r=0.324 c=0
+    rh24 (\3\:Q5 \5\:Q5) resistor r=0.136 c=0
+    rh25 (\9\:n346 \8\:n346) resistor r=3.1658 c=0
+    rh26 (\4\:n346 \2\:n346) resistor r=1.832 c=0
+    rh27 (\17\:Q0 \13\:Q0) resistor r=0.324 c=0
+    rh28 (\13\:Q0 \12\:Q0) resistor r=0.2643 c=0
+    rh29 (\12\:Q0 \9\:Q0) resistor r=0.02464 c=0
+    rh30 (\12\:Q0 Q0) resistor r=0.8613 c=0
+    rh31 (\6\:XI0\|An \4\:XI0\|An) resistor r=1.724 c=0
+    rh32 (\4\:XI0\|An \2\:XI0\|An) resistor r=0.324 c=0
+    rh33 (\10\:t67n \9\:t67n) resistor r=1.5319 c=0
+    rh34 (\11\:n012 \12\:n012) resistor r=1.5019 c=0
+    rh35 (\12\:n346 \13\:n346) resistor r=1.5019 c=0
+    rh36 (\3\:XI4\|p1 XI4\|p1) resistor r=0.432 c=0
+    rh37 (\7\:XI5\|An \4\:XI5\|An) resistor r=0.324 c=0
+    rh38 (\4\:XI5\|An \2\:XI5\|An) resistor r=0.324 c=0
+    rh39 (\6\:FB \2\:FB) resistor r=0.004235 c=0
+    rh41 (\13\:wn \15\:wn) resistor r=1.4639 c=0
+    rh42 (\15\:wn \2\:wn) resistor r=0.5799 c=0
+    rh43 (\15\:wn \9\:wn) resistor r=0.4362 c=0
+    rh44 (\18\:t67n \16\:t67n) resistor r=0.324 c=0
+    rh45 (\16\:t67n \13\:t67n) resistor r=0.324 c=0
+    rh46 (\13\:t05 \9\:t05) resistor r=2.9748 c=0
+    rh47 (\21\:wn \6\:wn) resistor r=0.324 c=0
+    rh48 (\6\:wn \4\:wn) resistor r=0.324 c=0
+    rh49 (\19\:wn \16\:wn) resistor r=1.6415 c=0
+    ri1 (\1\:Q6 \2\:Q6) resistor r=11.4267 c=0
+    ri2 (\1\:Q7 \3\:Q7) resistor r=1.5813 c=0
+    ri3 (\3\:Q7 \4\:Q7) resistor r=0.009333 c=0
+    ri4 (\2\:Q7 \3\:Q7) resistor r=15 c=0
+    ri6 (\1\:Q0 \3\:Q0) resistor r=0.0075 c=0
+    ri7 (n012 \2\:n012) resistor r=16.48 c=0
+    ri8 (XI1\|An \2\:XI1\|An) resistor r=15.4461 c=0
+    ri9 (XI1\|An \3\:XI1\|An) resistor r=1.8907 c=0
+    ri10 (\4\:Q6 \5\:Q6) resistor r=16.7893 c=0
+    ri11 (t67n \2\:t67n) resistor r=15.072 c=0
+    ri12 (\2\:t67n \3\:t67n) resistor r=1.4187 c=0
+    ri13 (\1\:Q1 \2\:Q1) resistor r=10 c=0
+    ri14 (\2\:Q1 \3\:Q1) resistor r=1.4008 c=0
+    ri15 (\6\:Q7 \7\:Q7) resistor r=0.024 c=0
+    ri16 (\7\:Q7 \8\:Q7) resistor r=1.5573 c=0
+    ri17 (\6\:Q7 \9\:Q7) resistor r=1.528 c=0
+    ri19 (\1\:Q2 \3\:Q2) resistor r=0.01083 c=0
+    ri20 (\5\:t67n \6\:t67n) resistor r=16.48 c=0
+    ri21 (\5\:XI1\|An \6\:XI1\|An) resistor r=16.528 c=0
+    ri22 (\3\:n012 \4\:n012) resistor r=15.5787 c=0
+    ri23 (\4\:n012 \5\:n012) resistor r=0.06667 c=0
+    ri24 (\5\:n012 \6\:n012) resistor r=15.08 c=0
+    ri25 (\6\:Q6 \7\:Q6) resistor r=1.4027 c=0
+    ri26 (\7\:Q6 \8\:Q6) resistor r=10.024 c=0
+    ri27 (\13\:Q7 \14\:Q7) resistor r=16.6347 c=0
+    ri28 (\1\:Q5 \2\:Q5) resistor r=15.36 c=0
+    ri29 (\2\:Q5 \3\:Q5) resistor r=1.5307 c=0
+    ri30 (\8\:Q0 \9\:Q0) resistor r=11.736 c=0
+    ri31 (t05 \2\:t05) resistor r=15.3013 c=0
+    ri32 (\2\:t05 \3\:t05) resistor r=1.4347 c=0
+    ri33 (XI0\|An \2\:XI0\|An) resistor r=16.48 c=0
+    ri35 (\1\:Q3 \3\:Q3) resistor r=0.01083 c=0
+    ri36 (\6\:Q5 \7\:Q5) resistor r=11.528 c=0
+    ri37 (n346 \2\:n346) resistor r=16.48 c=0
+    ri38 (\13\:Q0 \14\:Q0) resistor r=16.4267 c=0
+    ri39 (\6\:t05 \5\:t05) resistor r=16.7893 c=0
+    ri40 (\1\:Q4 \2\:Q4) resistor r=0.002667 c=0
+    ri41 (\2\:Q4 \3\:Q4) resistor r=1.44 c=0
+    ri42 (\3\:XI0\|An \4\:XI0\|An) resistor r=11.6827 c=0
+    ri43 (\10\:Q5 \11\:Q5) resistor r=16.6347 c=0
+    ri45 (\12\:Q6 \14\:Q6) resistor r=0.0125 c=0
+    ri46 (\15\:Q0 \16\:Q0) resistor r=0.06133 c=0
+    ri47 (\16\:Q0 \17\:Q0) resistor r=1.6747 c=0
+    ri48 (\3\:n346 \4\:n346) resistor r=15.08 c=0
+    ri49 (\4\:n346 \5\:n346) resistor r=0.06667 c=0
+    ri50 (\5\:n346 \7\:n346) resistor r=0.5787 c=0
+    ri51 (\7\:n346 \8\:n346) resistor r=0.009333 c=0
+    ri52 (\6\:n346 \7\:n346) resistor r=15 c=0
+    ri53 (\7\:XI0\|An \6\:XI0\|An) resistor r=15.6453 c=0
+    ri54 (XI5\|An \2\:XI5\|An) resistor r=17.0453 c=0
+    ri55 (XI4\|p1 \2\:XI4\|p1) resistor r=16.4267 c=0
+    ri56 (wn \2\:wn) resistor r=16.48 c=0
+    ri57 (\11\:t67n \12\:t67n) resistor r=0.06133 c=0
+    ri58 (\12\:t67n \10\:t67n) resistor r=0.005714 c=0
+    ri59 (\12\:t67n \13\:t67n) resistor r=1.6918 c=0
+    ri60 (\3\:wn \4\:wn) resistor r=16.6347 c=0
+    ri61 (\9\:n012 \10\:n012) resistor r=0.002667 c=0
+    ri62 (\9\:n012 \11\:n012) resistor r=1.4523 c=0
+    ri63 (\3\:XI5\|An \4\:XI5\|An) resistor r=11.6827 c=0
+    ri64 (\1\:FB \2\:FB) resistor r=16.7893 c=0
+    ri65 (\15\:t67n \16\:t67n) resistor r=16.4267 c=0
+    ri66 (\10\:n346 \11\:n346) resistor r=0.002667 c=0
+    ri67 (\10\:n346 \12\:n346) resistor r=1.4504 c=0
+    ri68 (\3\:XI4\|p1 \4\:XI4\|p1) resistor r=16.4267 c=0
+    ri69 (\5\:wn \6\:wn) resistor r=11.528 c=0
+    ri71 (\7\:t05 \9\:t05) resistor r=0.01083 c=0
+    ri72 (\6\:XI5\|An \7\:XI5\|An) resistor r=16.48 c=0
+    ri73 (\3\:FB \4\:FB) resistor r=15.3013 c=0
+    ri74 (\4\:FB \2\:FB) resistor r=1.4347 c=0
+    ri75 (\11\:wn \12\:wn) resistor r=15.5787 c=0
+    ri76 (\12\:wn \13\:wn) resistor r=0.06667 c=0
+    ri77 (\13\:wn \14\:wn) resistor r=15.08 c=0
+    ri78 (\17\:t67n \18\:t67n) resistor r=11.736 c=0
+    ri79 (\18\:wn \19\:wn) resistor r=15.1174 c=0
+    ri80 (\19\:wn \20\:wn) resistor r=0.2054 c=0
+    ri81 (\20\:wn \21\:wn) resistor r=1.5307 c=0
+    rj1 (\3\:Q6 \2\:Q6) resistor r=54.5435 c=0
+    rj2 (\5\:Q0 \6\:Q0) resistor r=45.5435 c=0
+    rj3 (\6\:Q0 \7\:Q0) resistor r=54.5435 c=0
+    rj4 (\1\:Q0 \6\:Q0) resistor r=10 c=0
+    rj5 (\4\:XI1\|An XI1\|An) resistor r=58.5435 c=0
+    rj6 (\4\:Q1 \1\:Q1) resistor r=45.5435 c=0
+    rj7 (\1\:Q1 \5\:Q1) resistor r=54.5435 c=0
+    rj8 (\10\:Q7 \11\:Q7) resistor r=48.5435 c=0
+    rj9 (\11\:Q7 \12\:Q7) resistor r=36.5435 c=0
+    rj10 (\6\:Q7 \11\:Q7) resistor r=10 c=0
+    rj11 (\4\:Q2 \5\:Q2) resistor r=45.5435 c=0
+    rj12 (\5\:Q2 \6\:Q2) resistor r=54.5435 c=0
+    rj13 (\1\:Q2 \5\:Q2) resistor r=10 c=0
+    rj14 (\10\:Q6 \8\:Q6) resistor r=54.5435 c=0
+    rj15 (\8\:Q6 \11\:Q6) resistor r=48.5435 c=0
+    rj16 (\10\:Q0 \8\:Q0) resistor r=48.5435 c=0
+    rj17 (\8\:Q0 \11\:Q0) resistor r=54.5435 c=0
+    rj18 (\4\:Q3 \5\:Q3) resistor r=54.5435 c=0
+    rj19 (\5\:Q3 \6\:Q3) resistor r=45.5435 c=0
+    rj20 (\1\:Q3 \5\:Q3) resistor r=10 c=0
+    rj21 (\8\:Q5 \6\:Q5) resistor r=36.5435 c=0
+    rj22 (\6\:Q5 \9\:Q5) resistor r=48.5435 c=0
+    rj23 (\4\:Q4 \5\:Q4) resistor r=54.5435 c=0
+    rj24 (\5\:Q4 \6\:Q4) resistor r=45.5435 c=0
+    rj25 (\1\:Q4 \5\:Q4) resistor r=10 c=0
+    rj26 (\5\:XI0\|An \3\:XI0\|An) resistor r=54.5435 c=0
+    rj27 (\16\:Q6 \17\:Q6) resistor r=54.5435 c=0
+    rj28 (\17\:Q6 \18\:Q6) resistor r=45.5435 c=0
+    rj29 (\12\:Q6 \17\:Q6) resistor r=10 c=0
+    rj30 (\18\:Q0 \15\:Q0) resistor r=58.5435 c=0
+    rj31 (\14\:t67n \11\:t67n) resistor r=46.5435 c=0
+    rj32 (\13\:n012 \14\:n012) resistor r=42.5435 c=0
+    rj33 (\14\:n012 \15\:n012) resistor r=48.5435 c=0
+    rj34 (\10\:n012 \14\:n012) resistor r=10 c=0
+    rj35 (\5\:XI5\|An \3\:XI5\|An) resistor r=54.5435 c=0
+    rj36 (\14\:n346 \15\:n346) resistor r=42.5435 c=0
+    rj37 (\15\:n346 \16\:n346) resistor r=48.5435 c=0
+    rj38 (\11\:n346 \15\:n346) resistor r=10 c=0
+    rj39 (\7\:wn \5\:wn) resistor r=48.5435 c=0
+    rj40 (\5\:wn \8\:wn) resistor r=36.5435 c=0
+    rj41 (\10\:t05 \11\:t05) resistor r=42.5435 c=0
+    rj42 (\11\:t05 \12\:t05) resistor r=54.5435 c=0
+    rj43 (\7\:t05 \11\:t05) resistor r=10 c=0
+    rj44 (\19\:t67n \17\:t67n) resistor r=48.5435 c=0
+    rj45 (\17\:t67n \20\:t67n) resistor r=48.5435 c=0
+    XI5\|MMP0 (VDD \14\:t67n XI5\|An VDD) gpdk090_pmos1v w=4.8e-07 l=1e-07 \
+        as=0.1632p ad=0.1632p ps=1.64u pd=1.64u m=(1)*(1) simM=(1)*(1)
+    XI5\|MMP1 (\3\:FB \8\:wn \15\:t67n VDD) gpdk090_pmos1v w=4.8e-07 \
+        l=1e-07 as=0.1632p ad=0.0936p ps=1.64u pd=0.92u m=(1)*(1) \
+        simM=(1)*(1)
+    XI5\|MMP2 (\18\:wn \20\:t67n \3\:FB VDD) gpdk090_pmos1v w=2.4e-07 \
+        l=1e-07 as=0.0936p ad=0.0816p ps=0.92u pd=1.16u m=(1)*(1) \
+        simM=(1)*(1)
+    XI0\|MMP0 (VDD \18\:Q0 \7\:XI0\|An VDD) gpdk090_pmos1v w=2.4e-07 \
+        l=1e-07 as=0.0816p ad=0.0816p ps=1.16u pd=1.16u m=(1)*(1) \
+        simM=(1)*(1)
+    XI0\|MMP1 (t05 \8\:Q5 \14\:Q0 VDD) gpdk090_pmos1v w=4.8e-07 l=1e-07 \
+        as=0.1632p ad=0.0936p ps=1.64u pd=0.92u m=(1)*(1) simM=(1)*(1)
+    XI0\|MMP2 (\1\:Q5 \10\:Q0 t05 VDD) gpdk090_pmos1v w=2.4e-07 l=1e-07 \
+        as=0.0936p ad=0.0816p ps=0.92u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    XI1\|MMP0 (\5\:XI1\|An \11\:Q6 VDD VDD) gpdk090_pmos1v w=2.4e-07 \
+        l=1e-07 as=0.0816p ad=0.0936p ps=1.16u pd=0.92u m=(1)*(1) \
+        simM=(1)*(1)
+    XI1\|MMP1 (t67n \12\:Q7 \5\:XI1\|An VDD) gpdk090_pmos1v w=4.8e-07 \
+        l=1e-07 as=0.0936p ad=0.0936p ps=0.92u pd=0.92u m=(1)*(1) \
+        simM=(1)*(1)
+    XI1\|MMP2 (\2\:Q7 \4\:XI1\|An t67n VDD) gpdk090_pmos1v w=2.4e-07 \
+        l=1e-07 as=0.0936p ad=0.0816p ps=0.92u pd=1.16u m=(1)*(1) \
+        simM=(1)*(1)
+    XI3\|MMP2 (XI3\|p2 \18\:Q6 \6\:n346 VDD) gpdk090_pmos1v w=3e-07 \
+        l=1e-07 as=0.102p ad=0.066p ps=1.28u pd=0.74u m=(1)*(1) \
+        simM=(1)*(1)
+    XI3\|MMP1 (XI3\|p1 \6\:Q4 XI3\|p2 VDD) gpdk090_pmos1v w=3e-07 l=1e-07 \
+        as=0.066p ad=0.066p ps=0.74u pd=0.74u m=(1)*(1) simM=(1)*(1)
+    XI3\|MMP0 (VDD \6\:Q3 XI3\|p1 VDD) gpdk090_pmos1v w=3e-07 l=1e-07 \
+        as=0.066p ad=0.102p ps=0.74u pd=1.28u m=(1)*(1) simM=(1)*(1)
+    XI2\|MMP2 (XI2\|p2 \4\:Q2 \3\:n012 VDD) gpdk090_pmos1v w=3e-07 l=1e-07 \
+        as=0.102p ad=0.066p ps=1.28u pd=0.74u m=(1)*(1) simM=(1)*(1)
+    XI2\|MMP1 (XI2\|p1 \4\:Q1 XI2\|p2 VDD) gpdk090_pmos1v w=3e-07 l=1e-07 \
+        as=0.066p ad=0.066p ps=0.74u pd=0.74u m=(1)*(1) simM=(1)*(1)
+    XI2\|MMP0 (VDD \5\:Q0 XI2\|p1 VDD) gpdk090_pmos1v w=3e-07 l=1e-07 \
+        as=0.066p ad=0.102p ps=0.74u pd=1.28u m=(1)*(1) simM=(1)*(1)
+    XI4\|MMP2 (\4\:XI4\|p1 \10\:t05 \11\:wn VDD) gpdk090_pmos1v w=3.6e-07 \
+        l=1e-07 as=0.1224p ad=0.0792p ps=1.4u pd=0.8u m=(1)*(1) \
+        simM=(1)*(1)
+    XI4\|MMP1 (VDD \14\:n346 \4\:XI4\|p1 VDD) gpdk090_pmos1v w=3.6e-07 \
+        l=1e-07 as=0.0792p ad=0.0792p ps=0.8u pd=0.8u m=(1)*(1) \
+        simM=(1)*(1)
+    XI4\|MMP0 (\2\:XI4\|p1 \13\:n012 VDD VDD) gpdk090_pmos1v w=3.6e-07 \
+        l=1e-07 as=0.0792p ad=0.1224p ps=0.8u pd=1.4u m=(1)*(1) \
+        simM=(1)*(1)
+    XI5\|MMN2 (\1\:FB \5\:XI5\|An \3\:wn GND) gpdk090_nmos1v w=1.2e-07 \
+        l=1e-07 as=0.1992p ad=0.0468p ps=2.24u pd=0.68u m=(1)*(1) \
+        simM=(1)*(1)
+    XI5\|MMN1 (\6\:XI5\|An \7\:wn \1\:FB GND) gpdk090_nmos1v w=2.4e-07 \
+        l=1e-07 as=0.0468p ad=0.0528p ps=0.68u pd=0.68u m=(1)*(1) \
+        simM=(1)*(1)
+    XI5\|MMN0 (GND \19\:t67n \6\:XI5\|An GND) gpdk090_nmos1v w=2.4e-07 \
+        l=1e-07 as=0.0528p ad=0.0816p ps=0.68u pd=1.16u m=(1)*(1) \
+        simM=(1)*(1)
+    XI0\|MMN2 (\6\:t05 \5\:XI0\|An \10\:Q5 GND) gpdk090_nmos1v w=1.2e-07 \
+        l=1e-07 as=0.1992p ad=0.0468p ps=2.24u pd=0.68u m=(1)*(1) \
+        simM=(1)*(1)
+    XI0\|MMN1 (XI0\|An \9\:Q5 \6\:t05 GND) gpdk090_nmos1v w=2.4e-07 \
+        l=1e-07 as=0.0468p ad=0.0468p ps=0.68u pd=0.68u m=(1)*(1) \
+        simM=(1)*(1)
+    XI0\|MMN0 (GND \11\:Q0 XI0\|An GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0468p ad=0.0696p ps=0.68u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    XI1\|MMN2 (\5\:t67n \10\:Q6 \13\:Q7 GND) gpdk090_nmos1v w=1.2e-07 \
+        l=1e-07 as=0.0696p ad=0.0468p ps=1.16u pd=0.68u m=(1)*(1) \
+        simM=(1)*(1)
+    XI1\|MMN1 (\4\:Q6 \10\:Q7 \5\:t67n GND) gpdk090_nmos1v w=2.4e-07 \
+        l=1e-07 as=0.0468p ad=0.0816p ps=0.68u pd=1.16u m=(1)*(1) \
+        simM=(1)*(1)
+    XI1\|MMN0 (GND \3\:Q6 \2\:XI1\|An GND) gpdk090_nmos1v w=1.2e-07 \
+        l=1e-07 as=0.0696p ad=0.0696p ps=1.16u pd=1.16u m=(1)*(1) \
+        simM=(1)*(1)
+    XI3\|MMN2 (GND \16\:Q6 \3\:n346 GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0696p ad=0.0408p ps=1.16u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    XI3\|MMN1 (n346 \4\:Q4 GND GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0408p ad=0.0408p ps=0.68u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    XI3\|MMN0 (GND \4\:Q3 n346 GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0408p ad=0.0696p ps=0.68u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    XI2\|MMN2 (GND \6\:Q2 \6\:n012 GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0696p ad=0.0408p ps=1.16u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    XI2\|MMN1 (n012 \5\:Q1 GND GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0408p ad=0.0408p ps=0.68u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    XI2\|MMN0 (GND \7\:Q0 n012 GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0408p ad=0.0696p ps=0.68u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    XI4\|MMN2 (GND \12\:t05 \14\:wn GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0696p ad=0.0468p ps=1.16u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    XI4\|MMN1 (XI4\|n1 \16\:n346 GND GND) gpdk090_nmos1v w=2.4e-07 l=1e-07 \
+        as=0.0468p ad=0.0528p ps=0.68u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    XI4\|MMN0 (wn \15\:n012 XI4\|n1 GND) gpdk090_nmos1v w=2.4e-07 l=1e-07 \
+        as=0.0528p ad=0.0816p ps=0.68u pd=1.16u m=(1)*(1) simM=(1)*(1)
+ends CFSR_FB_OPT3_RCX
+
 subckt CFSR_FB_OPT3 Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 FB VDD GND
-    XR (VDD GND FB Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7) CFSR_FB_OPT3_RCX
+    XR (FB GND Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 VDD) CFSR_FB_OPT3_RCX
 ends CFSR_FB_OPT3

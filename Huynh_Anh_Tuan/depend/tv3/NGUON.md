@@ -15,7 +15,7 @@ Bản sao **chỉ đọc** từ repo nhóm `nguyenphilanh3706-a11y/VLSI-8-BIT-TS
 | `layout/gds/AOI21_X1.gds, XNOR2_X1.gds` | Layout cell của TV3 | Dự phòng cho layout TSPC_CFSR_8bit |
 | `layout/rcx/CFSR_FB_rcx.scs, CFSR_FB_OPT_rcx.scs, CFSR_FB_CMOS_rcx.scs` | Netlist sau layout (Assura RCX, R + C) của 3 khối hồi tiếp CFSR | So sánh 3 khối trong thanh ghi TSPC ([docs/4_ket_qua.md](../../docs/4_ket_qua.md) mục 4.3) |
 | `layout/gds/CFSR_FB_OPT3.gds, NOR3_LP30.gds, AOI21_LP.gds, XNOR2_TG6.gds, XOR2_TG6B.gds`, `layout/cdl/CFSR_FB_OPT3.cdl` | Layout và CDL của TV3 (`9e64f25`) | Trích RCX cho CFSR_FB_OPT3 |
-| `layout/rcx/CFSR_FB_OPT3_rcx.scs` | **Do TV4 tạo** (TV3 chưa có): Assura RCX trên GDS + CDL của TV3, DRC 0 lỗi, LVS khớp, 36 MOS, 251 R, 212 C | So sánh OPT3 trong thanh ghi TSPC (mục 4.3.2) |
+| `layout/rcx/CFSR_FB_OPT3_rcx.scs` | Netlist RCX chính thức của TV3 (`Vo_Minh_Tam/layout/rcx/CFSR_FB_OPT3_rcx.scs`, commit `7765c29`, 06/12/2026): khối P&R, 36 MOS, 187 R, 193 C. TV4 chỉ đổi tên subckt thành `CFSR_FB_OPT3_RCX` và thêm vỏ bọc `CFSR_FB_OPT3` cùng thứ tự chân với netlist schematic. Bản TV4 tự trích trước đó (251 R, 212 C) còn trong lịch sử git | So sánh OPT3 trong thanh ghi TSPC (mục 4.3.2) |
 
 Không sửa các file này. Khi TV3 cập nhật repo: chép lại đè thư mục này rồi chạy lại mô phỏng Spectre.
 
@@ -24,3 +24,4 @@ Lịch sử đồng bộ:
 - **22/11/2026**, `435f6f0`: thêm AOI21_X1, XNOR2_X1, CFSR_FB_OPT; `TSPC_CFSR_8bit` chuyển từ CFSR_FB (56T) sang CFSR_FB_OPT (42T). Các cell còn lại giống hệt `86e42ee`. Bỏ `check.awk`, `lfsr_model.awk` vì branch của TV3 không còn hai file này.
 - **22/11/2026**, `195bacb` ("Hoàn thiện tài liệu và Chương 3 của TV3"): TV3 thêm thư viện Virtuoso, testbench vòng kín, ảnh, báo cáo. Các file netlist và GDS ở đây **giống hệt** `435f6f0` (đã so bằng `git diff`). Lấy thêm 3 netlist RCX của khối hồi tiếp vào `layout/rcx/`.
 - **04/12/2026**, `9e64f25`: thêm CFSR_FB_OPT3 (36T) và các cell NOR3_LP30, AOI21_LP, XNOR2_TG6, XOR2_TG6B (kèm NOR3_LP, XNOR2_TG, CFSR_FB_OPT2 vì `cells.scs` của TV3 include); `TSPC_CFSR_8bit` chuyển từ CFSR_FB_OPT (42T) sang CFSR_FB_OPT3. `XORTAP8.scs`, `CFSR_FB.scs` chỉ thêm biến thể đối chứng ở cuối file, các mạch cũ không đổi.
+- **06/12/2026**, `7765c29`: TV3 đưa netlist RCX chính thức của CFSR_FB_OPT3 (187 R, 193 C); TV4 thay bản tự trích bằng bản này và chạy lại 3 testbench + quét f_max NN/SS: số liệu không đổi ở độ chính xác của bảng. TV3 không đổi netlist, GDS của cell.

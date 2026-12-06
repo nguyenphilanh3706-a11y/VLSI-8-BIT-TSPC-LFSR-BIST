@@ -148,21 +148,21 @@ RESULT cmp_CFSR_OPT3_SS PASS 301/301 T=2e-09 tre_ps=229.0 P_dut_uW=62.484 P_clk_
 == cmp_CFSR_OPT3_rcx_FF
 PASS: 301/301 vector dung, 0 sai
   tre lon nhat  129.5 ps  (vector 100 [k=100 Q=02], truoc do [k=99 Q=81], ngo ra Q0)
-  DUT(VVDD)     cong suat TB    68.21 uW   nang luong/chu ky 0.1364 pJ
+  DUT(VVDD)     cong suat TB    68.22 uW   nang luong/chu ky 0.1364 pJ
   clock(VVDDCK) cong suat TB    25.08 uW   nang luong/chu ky 0.0502 pJ
   tai(VVDDL)    cong suat TB     3.67 uW   nang luong/chu ky 0.0073 pJ
-RESULT cmp_CFSR_OPT3_rcx_FF PASS 301/301 T=2e-09 tre_ps=129.5 P_dut_uW=68.213 P_clk_uW=25.080 P_tai_uW=3.666 E_dut_pJ=0.1364 E_clk_pJ=0.0502
+RESULT cmp_CFSR_OPT3_rcx_FF PASS 301/301 T=2e-09 tre_ps=129.5 P_dut_uW=68.219 P_clk_uW=25.080 P_tai_uW=3.666 E_dut_pJ=0.1364 E_clk_pJ=0.0502
 == cmp_CFSR_OPT3_rcx_NN
 PASS: 301/301 vector dung, 0 sai
   tre lon nhat  164.9 ps  (vector 100 [k=100 Q=02], truoc do [k=99 Q=81], ngo ra Q0)
   DUT(VVDD)     cong suat TB    64.25 uW   nang luong/chu ky 0.1285 pJ
   clock(VVDDCK) cong suat TB    24.05 uW   nang luong/chu ky 0.0481 pJ
   tai(VVDDL)    cong suat TB     3.36 uW   nang luong/chu ky 0.0067 pJ
-RESULT cmp_CFSR_OPT3_rcx_NN PASS 301/301 T=2e-09 tre_ps=164.9 P_dut_uW=64.248 P_clk_uW=24.054 P_tai_uW=3.363 E_dut_pJ=0.1285 E_clk_pJ=0.0481
+RESULT cmp_CFSR_OPT3_rcx_NN PASS 301/301 T=2e-09 tre_ps=164.9 P_dut_uW=64.251 P_clk_uW=24.055 P_tai_uW=3.363 E_dut_pJ=0.1285 E_clk_pJ=0.0481
 == cmp_CFSR_OPT3_rcx_SS
 PASS: 301/301 vector dung, 0 sai
   tre lon nhat  231.0 ps  (vector 100 [k=100 Q=02], truoc do [k=99 Q=81], ngo ra Q0)
-  DUT(VVDD)     cong suat TB    61.12 uW   nang luong/chu ky 0.1222 pJ
+  DUT(VVDD)     cong suat TB    61.13 uW   nang luong/chu ky 0.1223 pJ
   clock(VVDDCK) cong suat TB    23.26 uW   nang luong/chu ky 0.0465 pJ
   tai(VVDDL)    cong suat TB     3.14 uW   nang luong/chu ky 0.0063 pJ
-RESULT cmp_CFSR_OPT3_rcx_SS PASS 301/301 T=2e-09 tre_ps=231.0 P_dut_uW=61.124 P_clk_uW=23.265 P_tai_uW=3.143 E_dut_pJ=0.1222 E_clk_pJ=0.0465
+RESULT cmp_CFSR_OPT3_rcx_SS PASS 301/301 T=2e-09 tre_ps=231.0 P_dut_uW=61.126 P_clk_uW=23.265 P_tai_uW=3.144 E_dut_pJ=0.1223 E_clk_pJ=0.0465
