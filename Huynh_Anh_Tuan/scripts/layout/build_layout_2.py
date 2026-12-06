@@ -207,7 +207,10 @@ def build(name, fn, order, cells, wid, acc, extra):
 
 
 CFSR_ORDER = os.environ.get("CFSR_ORDER", "XB F0 F1 AO N0 X0 F2 F3 N1 F4 F5 F6 F7 X1").split()
-LT_ORDER = os.environ.get("LT_ORDER", "7 6 5 4 3 2 1 0").split()
+# Lat bit i dung Q(i) va Q(i+1); lat 7 dung Q7 va Q0 (quay vong), nen dat thang hang 8 lat luon co mot net Q
+# noi tu dau nay sang dau kia cua dai (~150 um). Thu tu 2 1 0 7 6 5 4 3 de net dai do la Q3 (chi noi D cua FF4),
+# giu Q0 ngan (Q0 la ngo ra TSPC_DFF_S va vao XOR hoi tiep, tai nang nhat). Thu tu gap vong (0 7 1 6 ...) het ray Metal4.
+LT_ORDER = os.environ.get("LT_ORDER", "2 1 0 7 6 5 4 3").split()
 
 if __name__ == "__main__":
     want = sys.argv[1:] or ["CFSR", "LT"]

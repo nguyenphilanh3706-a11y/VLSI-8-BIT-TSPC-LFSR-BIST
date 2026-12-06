@@ -1,6 +1,6 @@
 # Gói bàn giao của TV4 cho TV6 (CUT, top BIST)
 
-Người gửi: TV4 – Huỳnh Anh Tuấn. Ngày 28/11/2026, cập nhật 04/12/2026 (thêm layout `TSPC_CFSR_8bit` và `LT_RTPG_8bit`). Công nghệ gpdk090, VDD 1,2 V, Cadence Virtuoso IC6.1.5.
+Người gửi: TV4 – Huỳnh Anh Tuấn. Ngày 28/11/2026, cập nhật 06/12/2026 (layout `TSPC_CFSR_8bit` và `LT_RTPG_8bit`). Công nghệ gpdk090, VDD 1,2 V, Cadence Virtuoso IC6.1.5.
 Nguồn gốc: branch `module/LFSR-8BIT-PRPG(4)`, commit `365c199`. Gói này gồm đủ những gì cần để ghép khối bộ sinh mẫu (TPG) của TV4 vào hệ BIST.
 
 Phần riêng cho TV5 (quy ước LFSR, chữ ký MISR theo `BILBO_8BIT`) nằm ở gói [`../For_TV5/`](../For_TV5/README_TV5.md); bảng chữ ký ở mục 5 dưới đây giống bên đó.
@@ -51,13 +51,14 @@ CLK, RST ──┬────────────────────�
 | `TSPC_LFSR_8bit` + `LT_RTPG_8bit`, LP = 0 | 301/301 ở NN, SS, FF | 315,6 / 446,1 / 246,3 ps | P_tải CUT 14,44 µW |
 | `TSPC_LFSR_8bit` + `LT_RTPG_8bit`, LP = 1 | 301/301 ở NN, SS, FF | 269,4 / 380,2 / 210,3 ps | P_tải CUT 7,97 µW (**−44,8 %**) |
 | `TSPC_CFSR_8bit` sau layout (RCX) | 301/301 ở NN, SS, FF | 210,2 / 297,8 / 163,7 ps | 64,0 + 39,5 µW |
-| `TSPC_LFSR_8bit` + `LT_RTPG_8bit` sau layout, LP = 0 | 301/301 ở NN, SS, FF | 416,9 / 584,9 / 326,6 ps | P_tải CUT 13,67 µW |
-| `TSPC_LFSR_8bit` + `LT_RTPG_8bit` sau layout, LP = 1 | 301/301 ở NN, SS, FF | 315,0 / 441,0 / 246,7 ps | P_tải CUT 7,26 µW (**−46,9 %**) |
+| `TSPC_LFSR_8bit` + `LT_RTPG_8bit` sau layout, LP = 0 | 301/301 ở NN, SS, FF | 356,1 / 501,3 / 278,3 ps | P_tải CUT 13,67 µW |
+| `TSPC_LFSR_8bit` + `LT_RTPG_8bit` sau layout, LP = 1 | 301/301 ở NN, SS, FF | 282,2 / 402,2 / 218,5 ps | P_tải CUT 7,26 µW (**−46,9 %**) |
 
 - Dải `TSPC_LFSR_8bit` sau layout đúng tới 2,63 GHz (NN) và 1,85 GHz (SS).
 - Layout: 79,02 × 2,76 µm = 218,10 µm², một hàng, ray VDD/GND Metal1 dùng khuôn cell của TV3. Assura cho DRC 0 lỗi và LVS khớp.
 - Chân ra ở Metal4: `CLK`, `RST`, `Q0..Q7`; nhãn nguồn `VDD`, `GND` ở Metal1.
-- **Layout `LT_RTPG_8bit`** (04/12/2026): 169,88 × 2,76 µm = 468,9 µm², một hàng cùng khuôn, DRC 0 lỗi, LVS khớp. Chân Metal4: `Q0..Q7`, `CLK`, `RST`, `LP`, `V0..V7`; thứ tự subckt như bảng mục 2. Đặt ngay sau `TSPC_LFSR_8bit` trong cùng hàng hoặc hàng kế tiếp, nối Q0..Q7 bằng Metal4.
+- **Layout `LT_RTPG_8bit`** (06/12/2026): 169,88 × 2,76 µm = 468,9 µm², một hàng cùng khuôn, DRC 0 lỗi, LVS khớp. Chân Metal4: `Q0..Q7`, `CLK`, `RST`, `LP`, `V0..V7`; thứ tự subckt như bảng mục 2. Lát bit đặt từ trái sang phải theo thứ tự 2, 1, 0, 7, 6, 5, 4, 3, nên chân Q, V không xếp theo thứ tự số. Đặt ngay sau `TSPC_LFSR_8bit` trong cùng hàng hoặc hàng kế tiếp, nối Q0..Q7 bằng Metal4 ngắn nhất có thể, nhất là **Q0** (tải nặng nhất: vào XOR hồi tiếp của LFSR và hai lát bit 0, 7).
+- **Tần số của khối sinh mẫu (LFSR + LT_RTPG) sau layout:** ≥ 2,00 GHz ở NN, **1,56 GHz ở SS** (cả LP = 0 và LP = 1), tức dùng được cả dải 1,2–1,5 GHz ở mọi corner. Lề ở SS so với 1,5 GHz chỉ khoảng 4 %: dây và tải thêm khi ghép top có thể kéo giới hạn xuống, nên kiểm lại sau khi ghép.
 - **Layout `TSPC_CFSR_8bit`** (04/12/2026): 84,02 × 2,76 µm = 231,9 µm², DRC 0 lỗi, LVS khớp; sau layout đúng tới 2,22 GHz (NN) và 1,54 GHz (SS). Chân giống `TSPC_LFSR_8bit`. Chỉ cần khi top BIST dùng chuỗi 256 trạng thái.
 - Ảnh Virtuoso: `hinh/virtuoso_layout_TSPC_CFSR_8bit_hoi_tiep.png`, `hinh/virtuoso_layout_LT_RTPG_8bit_dau.png`; hình toàn dải `hinh/layout_*.png`.
 

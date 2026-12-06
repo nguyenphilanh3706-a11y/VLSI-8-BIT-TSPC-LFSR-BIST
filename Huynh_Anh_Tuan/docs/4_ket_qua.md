@@ -103,8 +103,11 @@ Mỗi điểm chạy đủ 300 chu kỳ; PASS khi cả 301 trạng thái đúng.
 | MS_LFSR_8bit, hậu layout (flip-flop tạm) | **1,33 GHz** (750 ps đúng, 700 ps sai) | – | – |
 | TSPC_LFSR_8bit, hậu layout (layout flip-flop TV2, 22/11) | **2,63 GHz** (380 ps đúng, 370 ps sai) | **1,85 GHz** (540 ps đúng, 530 ps sai) | – |
 | TSPC_LFSR_8bit, hậu layout bản 21/11 (flip-flop tạm DFF_TSPC_TMP) | 3,45 GHz (290 ps đúng, 280 ps sai) | – | – |
+| TSPC_CFSR_8bit, hậu layout (04/12) | **2,22 GHz** (450 ps đúng, 420 ps sai) | **1,54 GHz** (650 ps đúng, 600 ps sai) | – |
+| LFSR + LT_RTPG, LP = 0 / LP = 1 (trước layout) | 2,63 / 2,78 GHz | 1,79 / 2,00 GHz | – |
+| **LFSR + LT_RTPG, hậu layout**, LP = 0 và LP = 1 | **≥ 2,00 GHz** (đúng mọi điểm đã thử, nhỏ nhất 500 ps) | **1,56 GHz** (640 ps đúng, 610 ps sai) | – |
 
-Trước layout, cùng điều kiện as/ad, TSPC (TV2) đạt **1,25 lần** (NN) và **1,29 lần** (SS) tần số của MS (TV1). Ở điểm sai đầu tiên, bit sai đầu tiên của cả hai là Q0 (đường Q → XORTAP8 → D0). Dòng hậu layout MS vẫn là flip-flop tạm (chờ layout TV1). Chi tiết từng điểm: [`results/fmax/`](../results/fmax/); TSPC_CFSR_8bit ở [`results/cfsr_cmp/`](../results/cfsr_cmp/) (`fmax_cmp_CFSR_OPT3_*`).
+Trước layout, cùng điều kiện as/ad, TSPC (TV2) đạt **1,25 lần** (NN) và **1,29 lần** (SS) tần số của MS (TV1). Ở điểm sai đầu tiên, bit sai đầu tiên của cả hai là Q0 (đường Q → XORTAP8 → D0). Dòng hậu layout MS vẫn là flip-flop tạm (chờ layout TV1). Chi tiết từng điểm: [`results/fmax/`](../results/fmax/); TSPC_CFSR_8bit ở [`results/cfsr_cmp/`](../results/cfsr_cmp/) (`fmax_cmp_CFSR_OPT3_*`). Khối sinh mẫu LFSR + LT_RTPG sau layout (đường giao cho TV6) chạy đúng ở cả dải mục tiêu 1,2–1,5 GHz ở mọi corner; xem [5.6](5_layout.md#56-dải-tspc_cfsr_8bit-và-lt_rtpg_8bit-04122026).
 
 ### 4.3.1. So sánh 3 khối hồi tiếp CFSR của TV3 trong thanh ghi TSPC (22/11/2026)
 

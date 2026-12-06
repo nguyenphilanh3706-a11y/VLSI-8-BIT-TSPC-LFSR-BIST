@@ -66,9 +66,10 @@ Netlist gốc của TV2 không có `as/ad`; bảng trên thêm `as/ad` cho TV2 t
 | Dải | Kích thước | DRC / LVS | Hậu layout NN / SS / FF |
 |---|---|---|---|
 | TSPC_CFSR_8bit (CFSR_FB_OPT3 của TV3) | 84,02 × 2,76 µm = 231,9 µm² | 0 lỗi / khớp | PASS 301/301 cả 3 corner; trễ 210,2 / 297,8 / 163,7 ps; P_DUT NN 64,0 µW, P_clock 39,5 µW |
-| LT_RTPG_8bit (sau TSPC_LFSR_8bit) | 169,88 × 2,76 µm = 468,9 µm² | 0 lỗi / khớp | LP = 1: PASS, trễ 315,0 / 441,0 / 246,7 ps; LP = 0: PASS, trễ 416,9 / 584,9 / 326,6 ps |
+| LT_RTPG_8bit (sau TSPC_LFSR_8bit) | 169,88 × 2,76 µm = 468,9 µm² | 0 lỗi / khớp | LP = 1: PASS, trễ 282,2 / 402,2 / 218,5 ps; LP = 0: PASS, trễ 356,1 / 501,3 / 278,3 ps |
 
 - f_max dải CFSR sau layout: **2,22 GHz** (NN), **1,54 GHz** (SS), vẫn trên mục tiêu 1,2–1,5 GHz.
+- f_max khối sinh mẫu LFSR + LT_RTPG sau layout: **≥ 2,00 GHz** (NN, đúng mọi điểm đã thử) và **1,56 GHz** (SS), cả LP = 0 và LP = 1: đạt cả dải mục tiêu 1,2–1,5 GHz ở mọi corner.
 - LT-RTPG sau layout, LP = 1 so với LP = 0: công suất tải CUT 13,67 → 7,26 µW (**−46,9 %** ở NN; trước layout −44,8 %).
 - Mỗi dải TSPC cần nhánh đệm clock riêng. Dùng chung một cặp INV_CLK cho 16 flip-flop (LFSR + LT) thì sườn clock chậm và corner FF sai 7/301; thêm một INV_CLK riêng cho LT thì PASS cả 3 corner.
 - Chi tiết: [docs/5_layout.md, mục 5.6](docs/5_layout.md#56-dải-tspc_cfsr_8bit-và-lt_rtpg_8bit-04122026).
