@@ -4,7 +4,8 @@
 Ket qua:
   layout/gds/DFF_TSPC_TMP.gds, DFF_MS_TMP.gds, INV_CLK.gds   cell la (khuon cell TV3); DFF_TSPC_TMP khong con dung
                                                               tu 22/11 (dai TSPC dung TSPC_DFF_S/R cua TV2)
-  layout/gds/TSPC_LFSR_8bit.gds, MS_LFSR_8bit.gds            dai LFSR 8 bit (1 hang, gom ca cell la)
+  layout/gds/TSPC_LFSR_8bit.gds                               dai LFSR 8 bit (1 hang, gom ca cell la)
+  (dai MS_LFSR_8bit dung cell TV1 tu 06/12/2026: build_layout_2.py MS; MS_TMP=1 de sinh lai ban flip-flop tam cu)
   layout/cdl/<ten>.cdl                                        netlist so sanh LVS (sinh tu netlist Spectre)
   out/hinh_layout/layout_<ten>.png                            hinh xem nhanh (anh trong docs/images
                                                               chup tu Virtuoso, khong ghi de)
@@ -160,13 +161,15 @@ def main():
     for n in ("XOR2_TG6", "XOR2_X1"):
         cells[n] = gdstk.read_gds(os.path.join(TV3G, n + ".gds")).top_level()[0]
         wid[n] = round(cells[n].bounding_box()[1][0] - 0.12, 3)
-    info = {}
+    pj = os.path.join(ROOT, "layout", "dien_tich.json")
+    info = json.load(open(pj)) if os.path.exists(pj) else {}  # giu so cua cac dai do build_layout_2.py sinh
+    kinds = ("TSPC", "MS") if os.environ.get("MS_TMP") else ("TSPC",)
     for n in gen:  # cell la
         lib = gdstk.Library("tv4_lay", unit=1e-6, precision=5e-10)
         lib.add(cells[n]); lib.write_gds(os.path.join(GDS, n + ".gds"))
         open(os.path.join(CDL, n + ".cdl"), "w").write(cdl_text(subs, [n]))
         info[n] = {"width": wid[n], "height": cellgen.H, "area": round(wid[n] * cellgen.H, 2)}
-    for kind in ("TSPC", "MS"):
+    for kind in kinds:
         row, top = lfsr_row(kind, cells, wid, XOR_POS[kind])
         lib = gdstk.Library("tv4_lay", unit=1e-6, precision=5e-10)
         if kind == "MS":
@@ -180,10 +183,10 @@ def main():
         open(os.path.join(CDL, row.name + ".cdl"), "w").write(ext + cdl_text(subs, used) + "\n" + top)
         info[row.name] = {"width": round(row.width, 3), "height": cellgen.H, "area": round(row.width * cellgen.H, 2),
                           "metal4_tracks": row.track_of}
-    for n in list(gen) + ["TSPC_LFSR_8bit", "MS_LFSR_8bit"]:
+    for n in list(gen) + [k + "_LFSR_8bit" for k in kinds]:
         render.draw(os.path.join(GDS, n + ".gds"), n, os.path.join(IMG, "layout_%s.png" % n),
                     1.8 if n in gen else 0.3)
-    json.dump(info, open(os.path.join(ROOT, "layout", "dien_tich.json"), "w"), indent=1)
+    json.dump(info, open(pj, "w"), indent=1)
     print(json.dumps({k: v["area"] for k, v in info.items()}))
 
 

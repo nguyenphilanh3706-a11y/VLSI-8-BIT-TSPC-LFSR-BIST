@@ -23,20 +23,20 @@ def chart(panels,title,out,names):
     fig.tight_layout(rect=(0,0.08,1,1))
     fig.savefig(out,dpi=150,bbox_inches="tight",facecolor=SURF)
 chart([("Số transistor (khối LFSR)\nthấp hơn là tốt",[234,144],"{:.0f}"),
-       ("Trễ CLK→Q lớn nhất (ps)\nNN, 500 MHz – thấp hơn là tốt",[139.2,143.1],"{:.1f}"),
-       ("Công suất logic P_DUT (µW)*\nNN, 500 MHz – thấp hơn là tốt",[62.0,42.0],"{:.1f}"),
+       ("Trễ CLK→Q lớn nhất (ps)\nNN, 500 MHz – thấp hơn là tốt",[141.2,143.1],"{:.1f}"),
+       ("Công suất logic P_DUT (µW)*\nNN, 500 MHz – thấp hơn là tốt",[63.8,42.0],"{:.1f}"),
        ("Công suất mạng clock (µW)*\nNN, 500 MHz – thấp hơn là tốt",[19.0,24.0],"{:.1f}"),
-       ("Tổng P_DUT + P_clock (µW)\nNN, 500 MHz – thấp hơn là tốt",[81.1,66.0],"{:.1f}"),
-       ("Tần số tối đa f_max (GHz)\nNN, 301/301 trạng thái đúng – cao hơn là tốt",[3.33,4.17],"{:.2f}")],
-      "Trước layout: MS (cell TV1) và TSPC (cell TV2), LFSR 8 bit, gpdk090, cả hai có as/ad (24/11/2026). *MS: inverter tạo CLKB tính vào mạng clock",
+       ("Tổng P_DUT + P_clock (µW)\nNN, 500 MHz – thấp hơn là tốt",[82.8,66.0],"{:.1f}"),
+       ("Tần số tối đa f_max (GHz)\nNN, 301/301 trạng thái đúng – cao hơn là tốt",[3.23,4.17],"{:.2f}")],
+      "Trước layout: MS (cell TV1) và TSPC (cell TV2), LFSR 8 bit, gpdk090, cả hai có as/ad (06/12/2026). *MS: inverter tạo CLKB tính vào mạng clock",
       "docs/images/so_sanh_MS_TSPC.png",
       ["MS_LFSR_8bit (MS_DFF_SetReset TV1 26T, 2 pha clock)","TSPC_LFSR_8bit (TSPC_DFF TV2 15T, 1 pha clock)"])
-chart([("Diện tích layout (µm²)\nmột hàng cao 2,76 µm – thấp hơn là tốt",[235.48,218.10],"{:.1f}"),
-       ("Trễ CLK→Q lớn nhất (ps)\nNN, 500 MHz – thấp hơn là tốt",[381.6,238.8],"{:.1f}"),
-       ("P_DUT + P_clock (µW)\nNN, 500 MHz – thấp hơn là tốt",[160.6,102.3],"{:.1f}"),
-       ("Tần số tối đa f_max (GHz)\nNN, 301/301 trạng thái đúng – cao hơn là tốt",[1.33,2.63],"{:.2f}")],
-      "Sau layout (trích RC): MS (flip-flop tạm, 21/11) và TSPC (layout flip-flop TV2, 22/11/2026), LFSR 8 bit, gpdk090","docs/images/so_sanh_hau_layout.png",
-      ["MS_LFSR_8bit (flip-flop tạm 24T, 2 pha clock)","TSPC_LFSR_8bit (layout flip-flop TV2 15T, 1 pha clock)"])
+chart([("Diện tích layout (µm²)\nmột hàng cao 2,76 µm – thấp hơn là tốt",[485.87,218.10],"{:.1f}"),
+       ("Trễ CLK→Q lớn nhất (ps)\nNN, 500 MHz – thấp hơn là tốt",[454.2,238.8],"{:.1f}"),
+       ("P_DUT + P_clock (µW)\nNN, 500 MHz – thấp hơn là tốt",[210.3,102.3],"{:.1f}"),
+       ("Tần số tối đa f_max (GHz)\nNN, 301/301 trạng thái đúng – cao hơn là tốt",[1.30,2.63],"{:.2f}")],
+      "Sau layout (trích RC): MS (cell layout TV1, 06/12/2026) và TSPC (layout flip-flop TV2), LFSR 8 bit, gpdk090","docs/images/so_sanh_hau_layout.png",
+      ["MS_LFSR_8bit (layout MS_DFF_SetReset TV1 26T, 2 pha clock)","TSPC_LFSR_8bit (layout flip-flop TV2 15T, 1 pha clock)"])
 
 # PVT: tre CLK->Q lon nhat o 500 MHz (27 diem / ban, tat ca PASS 301/301)
 import re

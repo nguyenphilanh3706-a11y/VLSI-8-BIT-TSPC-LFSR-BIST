@@ -12,7 +12,7 @@ Mỗi cell là một file Spectre (`subckt`), ghép theo thứ tự include: mod
 | `INV_CLK` | A Y VDD GND | inverter gấp 4 lần INV_X1 (N 0,48 / P 0,96 µm): đệm clock, tạo CLKB | 2 |
 | `AND2_T` | A B Y VDD GND | NAND2_X1 + INV_X1, tính a_i trong LT-RTPG | 6 |
 | `MUX2_N` | A B S SB Y VDD GND | Y = S ? B : A bằng 3 NAND2_X1; SB đưa từ ngoài vào để 8 mux dùng chung một inverter | 12 |
-| `DFF_MS_TMP` | D CLK CLKB SET RST Q VDD GND | flip-flop master-slave cổng truyền tạm của TV4, 4 TG + 4 NOR2 (NOR làm luôn SET/RST); từ 24/11 chỉ còn dùng trong dải layout MS (TV1 chưa có layout) | 24 |
+| `DFF_MS_TMP` | D CLK CLKB SET RST Q VDD GND | flip-flop master-slave cổng truyền tạm của TV4, 4 TG + 4 NOR2 (NOR làm luôn SET/RST); không còn dùng (netlist MS dùng cell TV1 từ 24/11, layout từ 06/12) | 24 |
 | `DFF_TSPC_TMP` | D CLK SET RST Q VDD GND | flip-flop TSPC 9T (Yuan–Svensson) kích cạnh lên + SET/RST, chưa có keeper; **không còn dùng** từ 22/11 (netlist và layout dải TSPC đều dùng cell TV2), giữ lại để đối chiếu | 17 |
 | `DFF_MS` | như DFF_MS_TMP | **lớp chuyển đổi**: khối MS chỉ gọi tên này; từ 24/11/2026 trỏ tới `MS_DFF_SetReset` của TV1 ([`depend/tv1/`](../depend/tv1/NGUON.md), 26T) | – |
 
@@ -73,7 +73,7 @@ Số transistor và MOS nối clock đếm tự động từ netlist: `python3 s
 
 **TSPC (TV2) – đã thay ngày 22/11/2026.** TV2 nộp hai cell riêng (chỉ Reset, chỉ Set) thay vì một cell có cả SET/RST, nên các khối gọi thẳng `TSPC_DFF_S` (FF0) và `TSPC_DFF_R` (các FF còn lại), bỏ lớp chuyển đổi `DFF_TSPC`. Layout của TV2 (commit `ac228bf`) đã thay vào dải `TSPC_LFSR_8bit` cùng ngày ([5. Layout](5_layout.md)). Khi TV2 cập nhật: chép lại `depend/tv2/`, chạy lại mô phỏng, `build_layout.py`, Assura và mô phỏng hậu layout.
 
-**MS (TV1) – đã thay netlist ngày 24/11/2026.** TV1 nộp `MS_DFF_SetReset` (branch `cell/MS_DFF(1)`, commit `fa999e9`, chỉ có thư viện Virtuoso). TV4 xuất netlist từ schematic bằng OCEAN, chép vào [`depend/tv1/`](../depend/tv1/NGUON.md) và đổi dòng `X0` của [`cells/DFF_MS/DFF_MS.scs`](../cells/DFF_MS/DFF_MS.scs) sang cell này (RESET của TV1 tích cực cao, nối thẳng RST; Q_bar để hở). Khối MS, testbench và golden model không đổi. Layout `MS_DFF_SetReset` trên branch chưa có hình vẽ, nên dải layout MS vẫn dùng DFF_MS_TMP.
+**MS (TV1) – đã thay netlist ngày 24/11/2026, layout ngày 06/12/2026.** TV1 nộp `MS_DFF_SetReset` (branch `cell/MS_DFF(1)`, commit `fa999e9`, chỉ có thư viện Virtuoso). TV4 xuất netlist từ schematic bằng OCEAN, chép vào [`depend/tv1/`](../depend/tv1/NGUON.md) và đổi dòng `X0` của [`cells/DFF_MS/DFF_MS.scs`](../cells/DFF_MS/DFF_MS.scs) sang cell này (RESET của TV1 tích cực cao, nối thẳng RST; Q_bar để hở). Khối MS, testbench và golden model không đổi. Ngày 06/12/2026 cập nhật thân pMOS `PM1` của NOR nối VDD (schematic TV1 sửa ở commit `069a482`) và thay dải layout MS bằng các cell con trong layout của TV1 (commit `2d9711a`, [5. Layout](5_layout.md)).
 
 Khi TV1 cập nhật cell (hoặc có layout):
 
@@ -81,7 +81,7 @@ Khi TV1 cập nhật cell (hoặc có layout):
 2. Nếu đổi thứ tự hay tên chân, sửa dòng `X0` trong `cells/DFF_MS/DFF_MS.scs`.
 3. Chạy lại `scripts/ngspice/precheck_ngspice.py`, `scripts/run_tv4.sh`, `run_fmax.sh`, `run_slew.sh`, `count_tx.py`; cập nhật [`4_ket_qua.md`](4_ket_qua.md).
 4. Chạy lại `scripts/cadence/gen_skill.py` và vẽ lại thư viện `tv4`.
-5. Layout: chép GDS + CDL của TV1 vào `depend/tv1/layout/`, thêm vị trí chân vào bảng `ACC` (và `DROP` nếu chân chỉ có Metal1) trong `scripts/layout/build_layout.py`, cho dải MS đọc cell mới như dải TSPC đọc cell TV2, rồi chạy lại Assura và mô phỏng hậu layout ([5.6](5_layout.md#56-cách-chạy-lại)).
+5. Layout: chép GDS cell con của TV1 (đổi tên `TV1_*`) và CDL vào `depend/tv1/layout/`, chạy `python3 scripts/layout/build_layout_2.py MS` (hàm `ms`, vị trí chân trong bảng `M1PINS`), rồi chạy lại Assura và mô phỏng hậu layout.
 
 Khối, testbench và golden model giữ nguyên.
 

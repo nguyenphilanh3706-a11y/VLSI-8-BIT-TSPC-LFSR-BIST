@@ -1,18 +1,9 @@
-# tb_MS_LFSR corner NN  Tue Nov 24 11:36:58 BDT 2026
-T=800ps f=1250MHz  RESULT fx_tb_MS_LFSR_800ps_NN PASS 301/301 T=8e-10 tre_ps=139.1 P_dut_uW=164.911 P_clk_uW=32.332 P_tai_uW=8.583 E_dut_pJ=0.1319 E_clk_pJ=0.0259
-T=700ps f=1429MHz  RESULT fx_tb_MS_LFSR_700ps_NN PASS 301/301 T=7e-10 tre_ps=139.1 P_dut_uW=187.828 P_clk_uW=36.934 P_tai_uW=9.763 E_dut_pJ=0.1315 E_clk_pJ=0.0259
-T=650ps f=1538MHz  RESULT fx_tb_MS_LFSR_650ps_NN PASS 301/301 T=6.5e-10 tre_ps=139.1 P_dut_uW=201.914 P_clk_uW=39.770 P_tai_uW=10.488 E_dut_pJ=0.1312 E_clk_pJ=0.0259
-T=600ps f=1667MHz  RESULT fx_tb_MS_LFSR_600ps_NN PASS 301/301 T=6e-10 tre_ps=139.1 P_dut_uW=218.342 P_clk_uW=43.100 P_tai_uW=11.336 E_dut_pJ=0.1310 E_clk_pJ=0.0259
-T=550ps f=1818MHz  RESULT fx_tb_MS_LFSR_550ps_NN PASS 301/301 T=5.5e-10 tre_ps=139.1 P_dut_uW=237.744 P_clk_uW=47.025 P_tai_uW=12.340 E_dut_pJ=0.1308 E_clk_pJ=0.0259
-T=500ps f=2000MHz  RESULT fx_tb_MS_LFSR_500ps_NN PASS 301/301 T=5e-10 tre_ps=139.1 P_dut_uW=261.026 P_clk_uW=51.707 P_tai_uW=13.548 E_dut_pJ=0.1305 E_clk_pJ=0.0259
-T=450ps f=2222MHz  RESULT fx_tb_MS_LFSR_450ps_NN PASS 301/301 T=4.5e-10 tre_ps=139.0 P_dut_uW=289.499 P_clk_uW=57.462 P_tai_uW=15.029 E_dut_pJ=0.1303 E_clk_pJ=0.0259
-T=400ps f=2500MHz  RESULT fx_tb_MS_LFSR_400ps_NN PASS 301/301 T=4e-10 tre_ps=139.0 P_dut_uW=325.176 P_clk_uW=64.579 P_tai_uW=16.884 E_dut_pJ=0.1301 E_clk_pJ=0.0258
-# tb_MS_LFSR corner NN  Tue Nov 24 15:28:20 BDT 2026
-T=350ps f=2857MHz  RESULT fx_tb_MS_LFSR_350ps_NN PASS 301/301 T=3.5e-10 tre_ps=138.9 P_dut_uW=371.212 P_clk_uW=73.732 P_tai_uW=19.273 E_dut_pJ=0.1299 E_clk_pJ=0.0258
-T=300ps f=3333MHz  RESULT fx_tb_MS_LFSR_300ps_NN PASS 301/301 T=3e-10 tre_ps=139.2 P_dut_uW=433.250 P_clk_uW=85.989 P_tai_uW=22.481 E_dut_pJ=0.1300 E_clk_pJ=0.0258
-T=280ps f=3571MHz  RESULT fx_tb_MS_LFSR_280ps_NN FAIL 10/301 T=2.8e-10 tre_ps=140.2 P_dut_uW=350.706 P_clk_uW=92.134 P_tai_uW=16.700 E_dut_pJ=0.0982 E_clk_pJ=0.0258
-T=260ps f=3846MHz  RESULT fx_tb_MS_LFSR_260ps_NN FAIL 9/301 T=2.6e-10 tre_ps=151.5 P_dut_uW=369.491 P_clk_uW=99.278 P_tai_uW=17.364 E_dut_pJ=0.0961 E_clk_pJ=0.0258
-T=240ps f=4167MHz  RESULT fx_tb_MS_LFSR_240ps_NN FAIL 7/301 T=2.4e-10 tre_ps=180.3 P_dut_uW=67.603 P_clk_uW=107.443 P_tai_uW=1.210 E_dut_pJ=0.0162 E_clk_pJ=0.0258
-T=220ps f=4545MHz  RESULT fx_tb_MS_LFSR_220ps_NN FAIL 6/301 T=2.2e-10 tre_ps=138.9 P_dut_uW=88.845 P_clk_uW=117.241 P_tai_uW=2.107 E_dut_pJ=0.0195 E_clk_pJ=0.0258
-T=200ps f=5000MHz  RESULT fx_tb_MS_LFSR_200ps_NN FAIL 5/301 T=2e-10 tre_ps=132.8 P_dut_uW=466.821 P_clk_uW=128.602 P_tai_uW=22.582 E_dut_pJ=0.0934 E_clk_pJ=0.0257
-T=180ps f=5556MHz  RESULT fx_tb_MS_LFSR_180ps_NN FAIL 3/301 T=1.8e-10 tre_ps=150.1 P_dut_uW=617.508 P_clk_uW=142.779 P_tai_uW=31.045 E_dut_pJ=0.1112 E_clk_pJ=0.0257
+# tb_MS_LFSR corner NN  Sun Dec  6 20:24:34 BDT 2026
+T=340ps f=2941MHz  RESULT fx_tb_MS_LFSR_340ps_NN PASS 301/301 T=3.4e-10 tre_ps=140.9 P_dut_uW=392.481 P_clk_uW=75.899 P_tai_uW=19.921 E_dut_pJ=0.1334 E_clk_pJ=0.0258
+T=320ps f=3125MHz  RESULT fx_tb_MS_LFSR_320ps_NN PASS 301/301 T=3.2e-10 tre_ps=141.0 P_dut_uW=416.930 P_clk_uW=80.630 P_tai_uW=21.163 E_dut_pJ=0.1334 E_clk_pJ=0.0258
+T=310ps f=3226MHz  RESULT fx_tb_MS_LFSR_310ps_NN PASS 301/301 T=3.1e-10 tre_ps=141.1 P_dut_uW=430.417 P_clk_uW=83.236 P_tai_uW=21.847 E_dut_pJ=0.1334 E_clk_pJ=0.0258
+T=300ps f=3333MHz  RESULT fx_tb_MS_LFSR_300ps_NN FAIL 161/301 T=3e-10 tre_ps=141.4 P_dut_uW=419.812 P_clk_uW=85.979 P_tai_uW=20.889 E_dut_pJ=0.1259 E_clk_pJ=0.0258
+T=290ps f=3448MHz  RESULT fx_tb_MS_LFSR_290ps_NN FAIL 10/301 T=2.9e-10 tre_ps=141.7 P_dut_uW=347.495 P_clk_uW=88.981 P_tai_uW=16.194 E_dut_pJ=0.1008 E_clk_pJ=0.0258
+T=280ps f=3571MHz  RESULT fx_tb_MS_LFSR_280ps_NN FAIL 10/301 T=2.8e-10 tre_ps=151.1 P_dut_uW=359.311 P_clk_uW=92.173 P_tai_uW=16.782 E_dut_pJ=0.1006 E_clk_pJ=0.0258
+T=270ps f=3704MHz  RESULT fx_tb_MS_LFSR_270ps_NN FAIL 9/301 T=2.7e-10 tre_ps=145.8 P_dut_uW=362.947 P_clk_uW=95.635 P_tai_uW=16.764 E_dut_pJ=0.0980 E_clk_pJ=0.0258
+T=260ps f=3846MHz  RESULT fx_tb_MS_LFSR_260ps_NN FAIL 8/301 T=2.6e-10 tre_ps=157.2 P_dut_uW=379.078 P_clk_uW=99.287 P_tai_uW=17.413 E_dut_pJ=0.0986 E_clk_pJ=0.0258

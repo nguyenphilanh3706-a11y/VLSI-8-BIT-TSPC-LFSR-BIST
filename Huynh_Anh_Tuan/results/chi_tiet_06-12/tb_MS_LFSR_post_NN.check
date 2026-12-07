@@ -1,0 +1,8 @@
+== tb_MS_LFSR_post_NN
+spectre completes with 0 errors, 5 warnings, and 4 notices.
+PASS: 301/301 vector dung, 0 sai
+  tre lon nhat  454.2 ps  (vector 141 [k=141 Q=1E], truoc do [k=140 Q=8F], ngo ra Q0)
+  DUT(VVDD)     cong suat TB   165.31 uW   nang luong/chu ky 0.3306 pJ
+  clock(VVDDCK) cong suat TB    44.95 uW   nang luong/chu ky 0.0899 pJ
+  tai(VVDDL)    cong suat TB     4.87 uW   nang luong/chu ky 0.0097 pJ
+RESULT tb_MS_LFSR_post_NN PASS 301/301 T=2e-09 tre_ps=454.2 P_dut_uW=165.311 P_clk_uW=44.953 P_tai_uW=4.871 E_dut_pJ=0.3306 E_clk_pJ=0.0899

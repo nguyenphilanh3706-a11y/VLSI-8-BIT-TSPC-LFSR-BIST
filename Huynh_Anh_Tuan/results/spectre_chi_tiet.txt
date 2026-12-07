@@ -1,4 +1,4 @@
-# Chi tiet tung testbench (trich log run_tv4.sh): ban MS 19/11/2026 (flip-flop tam), ban TSPC 22/11/2026 (flip-flop TSPC cua TV2): so vector dung, vector co tre lon nhat, cong suat 3 nguon.
+# Chi tiet tung testbench (trich log run_tv4.sh): ban MS 06/12/2026 (MS_DFF_SetReset cua TV1), ban TSPC 22/11/2026 (flip-flop TSPC cua TV2): so vector dung, vector co tre lon nhat, cong suat 3 nguon.
 == tb_LT_RTPG_LP0_FF
 spectre completes with 0 errors, 5 warnings, and 2 notices.
 PASS: 301/301 vector dung, 0 sai
@@ -50,27 +50,27 @@ RESULT tb_LT_RTPG_LP1_SS PASS 301/301 T=2e-09 tre_ps=380.2 P_dut_uW=150.245 P_cl
 == tb_MS_LFSR_FF
 spectre completes with 0 errors, 5 warnings, and 2 notices.
 PASS: 301/301 vector dung, 0 sai
-  tre lon nhat  188.2 ps  (vector 77 [k=77 Q=8E], truoc do [k=76 Q=47], ngo ra Q0)
-  DUT(VVDD)     cong suat TB    99.40 uW   nang luong/chu ky 0.1988 pJ
-  clock(VVDDCK) cong suat TB    22.13 uW   nang luong/chu ky 0.0443 pJ
-  tai(VVDDL)    cong suat TB     5.57 uW   nang luong/chu ky 0.0111 pJ
-RESULT tb_MS_LFSR_FF PASS 301/301 T=2e-09 tre_ps=188.2 P_dut_uW=99.402 P_clk_uW=22.133 P_tai_uW=5.565 E_dut_pJ=0.1988 E_clk_pJ=0.0443
+  tre lon nhat  110.8 ps  (vector 272 [k=272 Q=96], truoc do [k=271 Q=4B], ngo ra Q0)
+  DUT(VVDD)     cong suat TB    75.43 uW   nang luong/chu ky 0.1509 pJ
+  clock(VVDDCK) cong suat TB    13.57 uW   nang luong/chu ky 0.0271 pJ
+  tai(VVDDL)    cong suat TB     3.91 uW   nang luong/chu ky 0.0078 pJ
+RESULT tb_MS_LFSR_FF PASS 301/301 T=2e-09 tre_ps=110.8 P_dut_uW=75.425 P_clk_uW=13.570 P_tai_uW=3.913 E_dut_pJ=0.1509 E_clk_pJ=0.0271
 == tb_MS_LFSR_NN
-spectre completes with 0 errors, 5 warnings, and 3 notices.
+spectre completes with 0 errors, 5 warnings, and 2 notices.
 PASS: 301/301 vector dung, 0 sai
-  tre lon nhat  240.1 ps  (vector 77 [k=77 Q=8E], truoc do [k=76 Q=47], ngo ra Q0)
-  DUT(VVDD)     cong suat TB    94.14 uW   nang luong/chu ky 0.1883 pJ
-  clock(VVDDCK) cong suat TB    21.31 uW   nang luong/chu ky 0.0426 pJ
-  tai(VVDDL)    cong suat TB     5.00 uW   nang luong/chu ky 0.0100 pJ
-RESULT tb_MS_LFSR_NN PASS 301/301 T=2e-09 tre_ps=240.1 P_dut_uW=94.142 P_clk_uW=21.312 P_tai_uW=5.005 E_dut_pJ=0.1883 E_clk_pJ=0.0426
+  tre lon nhat  141.2 ps  (vector 272 [k=272 Q=96], truoc do [k=271 Q=4B], ngo ra Q0)
+  DUT(VVDD)     cong suat TB    69.79 uW   nang luong/chu ky 0.1396 pJ
+  clock(VVDDCK) cong suat TB    13.00 uW   nang luong/chu ky 0.0260 pJ
+  tai(VVDDL)    cong suat TB     3.59 uW   nang luong/chu ky 0.0072 pJ
+RESULT tb_MS_LFSR_NN PASS 301/301 T=2e-09 tre_ps=141.2 P_dut_uW=69.786 P_clk_uW=12.997 P_tai_uW=3.590 E_dut_pJ=0.1396 E_clk_pJ=0.0260
 == tb_MS_LFSR_SS
-spectre completes with 0 errors, 7 warnings, and 3 notices.
+spectre completes with 0 errors, 9 warnings, and 3 notices.
 PASS: 301/301 vector dung, 0 sai
-  tre lon nhat  336.5 ps  (vector 231 [k=231 Q=9E], truoc do [k=230 Q=4F], ngo ra Q0)
-  DUT(VVDD)     cong suat TB    89.92 uW   nang luong/chu ky 0.1798 pJ
-  clock(VVDDCK) cong suat TB    20.71 uW   nang luong/chu ky 0.0414 pJ
-  tai(VVDDL)    cong suat TB     4.53 uW   nang luong/chu ky 0.0091 pJ
-RESULT tb_MS_LFSR_SS PASS 301/301 T=2e-09 tre_ps=336.5 P_dut_uW=89.921 P_clk_uW=20.706 P_tai_uW=4.534 E_dut_pJ=0.1798 E_clk_pJ=0.0414
+  tre lon nhat  197.8 ps  (vector 17 [k=17 Q=96], truoc do [k=16 Q=4B], ngo ra Q0)
+  DUT(VVDD)     cong suat TB    65.52 uW   nang luong/chu ky 0.1310 pJ
+  clock(VVDDCK) cong suat TB    12.61 uW   nang luong/chu ky 0.0252 pJ
+  tai(VVDDL)    cong suat TB     3.35 uW   nang luong/chu ky 0.0067 pJ
+RESULT tb_MS_LFSR_SS PASS 301/301 T=2e-09 tre_ps=197.8 P_dut_uW=65.523 P_clk_uW=12.612 P_tai_uW=3.349 E_dut_pJ=0.1310 E_clk_pJ=0.0252
 == tb_TSPC_CFSR_FF
 PASS: 301/301 vector dung, 0 sai
   tre lon nhat  128.5 ps  (vector 100 [k=100 Q=02], truoc do [k=99 Q=81], ngo ra Q0)

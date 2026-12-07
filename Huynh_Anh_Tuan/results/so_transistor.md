@@ -21,4 +21,4 @@
 | TSPC_CFSR_8bit | 156 | 32 |
 | LT_RTPG_8bit | 362 | 32 |
 
-MS_LFSR_8bit dung MS_DFF_SetReset cua TV1, cac khoi TSPC dung TSPC_DFF_R/S cua TV2. DFF_*_TMP la flip-flop tam cua TV4 (DFF_MS_TMP chi con dung cho dai layout MS).
+MS_LFSR_8bit dung MS_DFF_SetReset cua TV1, cac khoi TSPC dung TSPC_DFF_R/S cua TV2. DFF_*_TMP la flip-flop tam cua TV4, khong con dung (dai layout MS dung cell con layout cua TV1 tu 06/12/2026).

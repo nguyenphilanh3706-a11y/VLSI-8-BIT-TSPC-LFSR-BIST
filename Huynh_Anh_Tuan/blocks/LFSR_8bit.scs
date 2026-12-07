@@ -1,7 +1,7 @@
 // LFSR_8bit.scs - loi PRNG 8 bit cua TV4 (Huynh Anh Tuan).
 // Da thuc 1 + x + x^6 + x^7 + x^8 (W&H Bang 11.8): dich Q0 -> Q7, D0 = Q0 ^ Q5 ^ Q6 ^ Q7 (XORTAP8 cua TV3).
 // Nap seed 0x01 khi RST = 1: FF0 la TSPC_DFF_S (SET = RST), FF1..FF7 la TSPC_DFF_R (flip-flop TSPC cua TV2, depend/tv2).
-// Ban MS van dung flip-flop tam DFF_MS_TMP (qua DFF_MS) cho den khi TV1 nop cell. QB cua cell TV2 de ho (nut dong).
+// Ban MS dung MS_DFF_SetReset cua TV1 (qua lop DFF_MS, depend/tv1). QB cua cell TV2 de ho (nut dong).
 // Can: cell TV3 commit 435f6f0 (INV_X1 NAND2_X1 NOR2_X1 NOR3_X1 XOR2_X1 XOR2_TG6 AOI21_X1 XNOR2_X1), XORTAP8/XORTAP8_CMOS, CFSR_FB_OPT3 (9e64f25, them NOR3_LP30 AOI21_LP XNOR2_TG6 XOR2_TG6B), cells/cells.scs cua TV4 (INV_CLK, DFF_MS), depend/tv2 (TSPC_DFF_R, TSPC_DFF_S commit 25fc686).
 // Nguon: VDD, GND (quy uoc nhom, giong TV3).
 simulator lang=spectre

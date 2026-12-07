@@ -1,10 +1,11 @@
-"""build_layout_2.py - layout dai TSPC_CFSR_8bit va LT_RTPG_8bit (04/12/2026), cung cach voi build_layout.py:
+"""build_layout_2.py - layout dai TSPC_CFSR_8bit, LT_RTPG_8bit (04/12/2026) va MS_LFSR_8bit (06/12/2026), cung cach voi build_layout.py:
 xep cell thanh mot hang cao 2,76 um (pitch-matching ngang), di day Metal3 doc + Metal4 ngang (rowgen).
 
-  python3 scripts/layout/build_layout_2.py [CFSR] [LT]
+  python3 scripts/layout/build_layout_2.py [CFSR] [LT] [MS]   (khong tham so: ca ba dai)
 Cell dung nguyen layout cua ban (khong sua):
   TSPC_DFF_R (TV2, depend/tv2/layout/gds/TV2_TSPC.gds);
-  XOR2_TG6, XNOR2_TG6, NOR3_LP30, AOI21_LP, XOR2_TG6B (khoi hoi tiep CFSR_FB_OPT3), XOR2_X1, NAND2_X1, INV_X1 (TV3).
+  XOR2_TG6, XNOR2_TG6, NOR3_LP30, AOI21_LP, XOR2_TG6B (khoi hoi tiep CFSR_FB_OPT3), XOR2_X1, NAND2_X1, INV_X1 (TV3);
+  TV1_NOR, TV1_TG, TV1_INV_QB, TV1_FILL2 (cell con layout MS_DFF_SetReset cua TV1, depend/tv1/layout/gds/TV1_cells.gds).
 Chan chi co Metal1 trong cell TV3: Via1 + dem Metal2 o muc hang (tv3access.py), giong cach noi chan D/RST cua cell TV2.
 Ket qua: layout/gds/<khoi>.gds, layout/cdl/<khoi>.cdl, them vao layout/dien_tich.json.
 """
@@ -15,6 +16,8 @@ import gdstk
 import rowgen, cellgen, pinaccess, tv3access
 from build_layout import ROOT, TV3G, TV2G, TV2C, GDS, CDL, ACC, drop
 
+TV1G = os.path.join(ROOT, "depend", "tv1", "layout", "gds", "TV1_cells.gds")
+TV1C = os.path.join(ROOT, "depend", "tv1", "layout", "cdl", "TV1_cells.cdl")
 TV3 = ["XOR2_TG6", "XNOR2_TG6", "NOR3_LP30", "AOI21_LP", "XOR2_TG6B", "XOR2_X1", "NAND2_X1", "INV_X1"]
 # diem dat Via2 chon tay cho chan da co Metal2 trong cell TV3 (toa do trong cell)
 ACC2 = {
@@ -29,7 +32,9 @@ ACC2 = {
     "TSPC_DFF_R": ACC["TSPC_DFF_R"],
 }
 # chan chi co Metal1: vi tri tren soc Metal1 (high/low) de tach Metal3 khoi chan ra o cot ben canh
-M1PINS = {"NOR3_LP30": {"A": "high", "B": "high", "C": "high"}, "AOI21_LP": {"A1": "high", "A2": "high", "B": "high"},
+M1PINS = {"TV1_TG": {"gp": "high", "gn": "low"},
+          "TV1_NOR": {"A": "low", "B": "high", "OUT": "high"}, "TV1_INV_QB": {"Q": "low"},
+          "NOR3_LP30": {"A": "high", "B": "high", "C": "high"}, "AOI21_LP": {"A1": "high", "A2": "high", "B": "high"},
           "NAND2_X1": {"A": "low", "B": "low"}, "INV_X1": {"A": "low", "Y": "high"}}
 
 
@@ -44,6 +49,21 @@ def load():
         for c in lib.cells:          # cell con (via cua Encounter...) cung phai ghi ra
             cells.setdefault(c.name, c)
         wid[n] = round(cells[n].bounding_box()[1][0] - 0.12, 3)
+    for c in gdstk.read_gds(TV1G).cells:   # cell la cua TV1 (khung 2,76 um), ten doi thanh TV1_*
+        cells[c.name] = c
+        wid[c.name] = round([p for p in c.polygons if (p.layer, p.datatype) == (99, 0)][0].bounding_box()[1][0], 3)
+        acc.setdefault(c.name, {}); extra.setdefault(c.name, [])
+    # TG cua TV1: 4 chan tren 3 cot cach 0,27 um (a, gp/gn chung cot giua, b) -> dem Metal2 cua a, b khong dat duoc
+    # canh gp/gn (METAL2.SP.1 >= 0,14). Noi a, b bang cau Metal1 ra ngoai cell 0,29 um (sang cell FILL2 hai ben).
+    yb = 1.32
+    acc["TV1_TG"].update({"a": (-0.29, yb), "b": (1.37, yb)})
+    extra["TV1_TG"] += [("M1", -0.42, yb - 0.075, 0.33, yb + 0.075), ("Via1", -0.36, yb - 0.07, -0.22, yb + 0.07),
+                        ("M2", -0.42, yb - 0.16, -0.16, yb + 0.16),
+                        ("M1", 0.75, yb - 0.075, 1.50, yb + 0.075), ("Via1", 1.30, yb - 0.07, 1.44, yb + 0.07),
+                        ("M2", 1.24, yb - 0.16, 1.50, yb + 0.16)]
+    for n in ("INV_CLK",):                  # cell cua TV4 (layout/gds), diem noi nhu build_layout.py
+        cells[n] = gdstk.read_gds(os.path.join(GDS, n + ".gds")).top_level()[0]
+        wid[n] = 1.62; acc[n] = dict(ACC[n]); extra[n] = []
     for n, a in ACC2.items():
         acc[n] = dict(a); extra[n] = list(drop(n)) if n == "TSPC_DFF_R" else []
     for n, pins in M1PINS.items():
@@ -54,6 +74,19 @@ def load():
             (x, y), shapes = r
             acc[n][p] = (x, y)
             extra[n] += [(l, x + a, y + b, x + c, y + d) for (l, a, b, c, d) in shapes]
+    # soc Metal1 OUT cua NOR (TV1) chi rong 0,12 um < Via1 0,14: them dem Metal1 0,15 x 0,15 quanh Via1 (VIA1.E.1)
+    # (Via1 dat o y 1,99 tren o tiep xuc Metal1 [1,88; 2,12] cua soc; dem Metal1 rong 0,26 cho VIA1.E.2)
+    x, y = acc["TV1_NOR"]["OUT"]
+    shp = [s for s in extra["TV1_NOR"] if not (abs(s[1] + s[3] - 2 * x) < 1e-6 and abs(s[2] + s[4] - 2 * y) < 1e-6)]
+    y = 1.99
+    acc["TV1_NOR"]["OUT"] = (x, y)
+    extra["TV1_NOR"] = shp + [("Via1", x - 0.07, y - 0.07, x + 0.07, y + 0.07), ("M2", x - 0.13, y - 0.16, x + 0.13, y + 0.16),
+                              ("M1", x - 0.13, y - 0.075, x + 0.13, y + 0.075)]
+    # gp cua TG cung cot voi gn (x 0,54): dua diem noi gp sang x 0,83 bang Metal2 (cot cua b, b da noi ra ngoai bang
+    # cau Metal1) de Metal3 cua gp va gn khong chung cot, moi net clock chi can mot ray Metal4.
+    x, y = acc["TV1_TG"]["gp"]
+    acc["TV1_TG"]["gp"] = (round(x + 0.30, 3), y)
+    extra["TV1_TG"].append(("M2", x - 0.13, y - 0.075, x + 0.43, y + 0.075))
     return cells, wid, acc, extra
 
 
@@ -85,11 +118,15 @@ class Strip:
                 self.row.obst.append((x + a, b, x + c, d, nets["Y"]))
         acc, ext = self.acc_of(iname, cell)
         self.row.place(iname, self.c[cell], self.w[cell], acc, ext)
+        if cell.startswith("TV1_FILL"):      # cell lap day: khong co transistor, khong vao CDL
+            return
         if cell not in self.used:
             self.used.append(cell)
         R = self.row
         for p, n in nets.items():
-            if n is not None and p in acc:
+            if n == "GND":
+                R.tie_gnd((iname, p))
+            elif n is not None and p in acc:
                 R.connect(n, (iname, p))
                 side = HINT.get(cell, {}).get(p)
                 if side and not (p == "Y" and iname in getattr(self, "ovr", {})):
@@ -111,7 +148,7 @@ HDR = {}   # cell -> thu tu chan trong .SUBCKT cua file CDL (TV3: "A B GND VDD Y
 
 
 def cdl_line(iname, cell, nets):
-    nn = dict(nets, VDD="VDD", GND="GND")
+    nn = dict(((p, n.split("|")[0] if n else n) for p, n in nets.items()), VDD="VDD", GND="GND")
     return "X%s %s %s" % (iname, " ".join(nn.get(p) or ("nc_%s_%s" % (iname, p)) for p in HDR[cell]), cell)
 
 
@@ -132,6 +169,37 @@ def cfsr(s, order):
             k = int(o[1]); ff(s, k, "D0" if k == 0 else "Q%d" % (k - 1), "Q%d" % k)
         else:
             s.put(o, *fb[o])
+    return ["CLK", "RST"] + ["Q%d" % i for i in range(8)]
+
+
+def ms(s, order):
+    """Dai MS_LFSR_8bit voi flip-flop that cua TV1 (MS_DFF_SetReset 26T: 4 TG + 4 NOR + INV_QB, cell la khung 2,76 um),
+    dat phang tung cell la trong hang nhu dai TSPC. order: vi tri khoi XOR ('X' = sau FF7)."""
+    s.put("CK", "INV_CLK", {"A": "CLK", "Y": "CLKB"})
+    nf = [0]
+    def fill():
+        nf[0] += 1; s.put("P%d" % nf[0], "TV1_FILL2", {})
+    def tg(i, a, b, gn, gp):
+        fill(); s.put(i, "TV1_TG", {"a": a, "b": b, "gn": gn, "gp": gp}); fill()
+    xors = lambda: (s.put("X0", "XOR2_TG6", {"A": "Q0", "B": "Q5", "Y": "t05"}),
+                    s.put("X1", "XOR2_TG6", {"A": "Q6", "B": "Q7", "Y": "t67"}),
+                    s.put("X2", "XOR2_X1", {"A": "t05", "B": "t67", "Y": "D0"}))
+    for o in order:
+        if o == "X":
+            xors(); continue
+        k = int(o)
+        d = "D0" if k == 0 else "Q%d" % (k - 1)
+        st, rs = ("RST", "GND") if k == 0 else ("GND", "RST")
+        m1, m2, m3, s1, s2, q = ["%s_%d" % (n, k) for n in ("m1", "m2", "m3", "s1", "s2")] + ["Q%d" % k]
+        tg("F%dT2" % k, m1, d, "CLKB", "CLK")
+        s.put("F%dN0" % k, "TV1_NOR", {"A": m1, "B": st, "OUT": m2})
+        tg("F%dT3" % k, m3, m1, "CLK", "CLKB")
+        s.put("F%dN1" % k, "TV1_NOR", {"A": m2, "B": rs, "OUT": m3})
+        tg("F%dT8" % k, s1, m2, "CLK", "CLKB")
+        s.put("F%dN10" % k, "TV1_NOR", {"A": s1, "B": rs, "OUT": q})
+        tg("F%dT9" % k, s2, s1, "CLKB", "CLK")
+        s.put("F%dN11" % k, "TV1_NOR", {"A": q, "B": st, "OUT": s2})
+        s.put("F%dI" % k, "TV1_INV_QB", {"Q": q, "Q_bar": None})
     return ["CLK", "RST"] + ["Q%d" % i for i in range(8)]
 
 
@@ -166,8 +234,10 @@ def cell_cdl(used):
     tv2 = {}
     for n in ("TSPC_DFF_R",):
         tv2.update(_subckts(open(os.path.join(TV2C, n + ".cdl")).read()))
+    tv1 = _subckts(open(TV1C).read())
+    tv4 = _subckts(open(os.path.join(CDL, "INV_CLK.cdl")).read())
     for u in used:
-        s = tv2.get(u) or tv3[u]
+        s = tv2.get(u) or tv1.get(u) or tv4.get(u) or tv3[u]
         HDR[u] = s.splitlines()[0].split()[2:]
         txt.append(s)
     return "\n".join(txt)
@@ -207,18 +277,21 @@ def build(name, fn, order, cells, wid, acc, extra):
 
 
 CFSR_ORDER = os.environ.get("CFSR_ORDER", "XB F0 F1 AO N0 X0 F2 F3 N1 F4 F5 F6 F7 X1").split()
+MS_ORDER = os.environ.get("MS_ORDER", "0 1 2 3 4 5 6 7 X").split()
 # Lat bit i dung Q(i) va Q(i+1); lat 7 dung Q7 va Q0 (quay vong), nen dat thang hang 8 lat luon co mot net Q
 # noi tu dau nay sang dau kia cua dai (~150 um). Thu tu 2 1 0 7 6 5 4 3 de net dai do la Q3 (chi noi D cua FF4),
 # giu Q0 ngan (Q0 la ngo ra TSPC_DFF_S va vao XOR hoi tiep, tai nang nhat). Thu tu gap vong (0 7 1 6 ...) het ray Metal4.
 LT_ORDER = os.environ.get("LT_ORDER", "2 1 0 7 6 5 4 3").split()
 
 if __name__ == "__main__":
-    want = sys.argv[1:] or ["CFSR", "LT"]
+    want = sys.argv[1:] or ["CFSR", "LT", "MS"]
     cells, wid, acc, extra = load()
     p = os.path.join(ROOT, "layout", "dien_tich.json")
     info = json.load(open(p))
     if "CFSR" in want:
         info["TSPC_CFSR_8bit"] = build("TSPC_CFSR_8bit", cfsr, CFSR_ORDER, cells, wid, acc, extra)
+    if "MS" in want:
+        info["MS_LFSR_8bit"] = build("MS_LFSR_8bit", ms, MS_ORDER, cells, wid, acc, extra)
     if "LT" in want:
         info["LT_RTPG_8bit"] = build("LT_RTPG_8bit", lt, LT_ORDER, cells, wid, acc, extra)
     json.dump(info, open(p, "w"), indent=1)

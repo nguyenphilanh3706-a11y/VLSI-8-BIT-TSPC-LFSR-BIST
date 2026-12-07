@@ -6,10 +6,10 @@
 RESULT tb_TSPC_LFSR_post_NN PASS 301/301 T=2e-09 tre_ps=238.8 P_dut_uW=61.527 P_clk_uW=40.726 P_tai_uW=3.512 E_dut_pJ=0.1231 E_clk_pJ=0.0815
 RESULT tb_TSPC_LFSR_post_SS PASS 301/301 T=2e-09 tre_ps=335.7 P_dut_uW=57.238 P_clk_uW=39.929 P_tai_uW=3.272 E_dut_pJ=0.1145 E_clk_pJ=0.0799
 RESULT tb_TSPC_LFSR_post_FF PASS 301/301 T=2e-09 tre_ps=186.8 P_dut_uW=66.812 P_clk_uW=41.754 P_tai_uW=3.834 E_dut_pJ=0.1336 E_clk_pJ=0.0835
-# MS_LFSR_8bit (flip-flop tam DFF_MS_TMP, 21/11/2026, khong doi):
-RESULT tb_MS_LFSR_post_NN PASS 301/301 T=2e-09 tre_ps=381.6 P_dut_uW=118.268 P_clk_uW=42.318 P_tai_uW=5.134 E_dut_pJ=0.2365 E_clk_pJ=0.0846
-RESULT tb_MS_LFSR_post_SS PASS 301/301 T=2e-09 tre_ps=535.7 P_dut_uW=111.567 P_clk_uW=41.709 P_tai_uW=4.599 E_dut_pJ=0.2231 E_clk_pJ=0.0834
-RESULT tb_MS_LFSR_post_FF PASS 301/301 T=2e-09 tre_ps=298.1 P_dut_uW=125.990 P_clk_uW=43.136 P_tai_uW=5.766 E_dut_pJ=0.2520 E_clk_pJ=0.0863
+# MS_LFSR_8bit (cell con layout MS_DFF_SetReset cua TV1, commit 2d9711a, 06/12/2026), khoi XOR o cuoi hang:
+RESULT tb_MS_LFSR_post_NN PASS 301/301 T=2e-09 tre_ps=454.2 P_dut_uW=165.311 P_clk_uW=44.953 P_tai_uW=4.871 E_dut_pJ=0.3306 E_clk_pJ=0.0899
+RESULT tb_MS_LFSR_post_SS PASS 301/301 T=2e-09 tre_ps=643.8 P_dut_uW=156.935 P_clk_uW=44.567 P_tai_uW=4.457 E_dut_pJ=0.3139 E_clk_pJ=0.0891
+RESULT tb_MS_LFSR_post_FF PASS 301/301 T=2e-09 tre_ps=351.5 P_dut_uW=175.352 P_clk_uW=45.508 P_tai_uW=5.366 E_dut_pJ=0.3507 E_clk_pJ=0.0910
 
 ## Thu nghiem 22/11: khoi XOR dat dau hang (TSPC_XOR=-1 python3 scripts/layout/build_layout.py), DRC 0, LVS khop
 # tre CLK->Q giam nhung f_max khong tang (NN: 400 ps dung, 380 ps sai 295/301), nen giu khoi XOR o cuoi hang

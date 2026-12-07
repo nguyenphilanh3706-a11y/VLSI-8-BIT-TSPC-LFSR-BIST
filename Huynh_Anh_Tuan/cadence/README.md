@@ -5,7 +5,7 @@ Hai thư viện OpenAccess (Virtuoso IC6.1.5, gpdk090) lấy từ máy ảo Cade
 | Thư viện | Nội dung | Kích thước |
 |---|---|---|
 | `tv4/` | 26 cell schematic + symbol và 3 testbench schematic (29 cell) | ~2,7 MB |
-| `tv4_lay/` | layout bốn dải `TSPC_LFSR_8bit`, `MS_LFSR_8bit`, `TSPC_CFSR_8bit`, `LT_RTPG_8bit` và các cell con (16 cell) | ~0,5 MB |
+| `tv4_lay/` | layout bốn dải `TSPC_LFSR_8bit`, `MS_LFSR_8bit`, `TSPC_CFSR_8bit`, `LT_RTPG_8bit` và các cell con (20 cell) | ~0,5 MB |
 
 ## Mở thư viện
 
@@ -43,14 +43,14 @@ Layout **nhập từ GDS** (`layout/gds/*.gds`, sinh bằng `scripts/layout/buil
 strmin -library tv4_lay -strmFile layout/gds/TSPC_LFSR_8bit.gds -attachTechFileOfLib gpdk090 -topCell TSPC_LFSR_8bit
 ```
 
-Thư viện chỉ có view `layout`, không có schematic đi kèm. LVS so với netlist CDL trong `layout/cdl/` bằng `scripts/layout/assura.sh`. Cell `TSPC_DFF_S`, `TSPC_DFF_R` trong thư viện này là layout của TV2 (GDS `depend/tv2/layout/gds/TV2_TSPC.gds`); `XOR2_TG6`, `XOR2_X1`, `XOR2_TG6B`, `XNOR2_TG6`, `NOR3_LP30`, `AOI21_LP`, `NAND2_X1`, `INV_X1` là layout của TV3.
+Thư viện chỉ có view `layout`, không có schematic đi kèm. LVS so với netlist CDL trong `layout/cdl/` bằng `scripts/layout/assura.sh`. Cell `TSPC_DFF_S`, `TSPC_DFF_R` trong thư viện này là layout của TV2 (GDS `depend/tv2/layout/gds/TV2_TSPC.gds`); `XOR2_TG6`, `XOR2_X1`, `XOR2_TG6B`, `XNOR2_TG6`, `NOR3_LP30`, `AOI21_LP`, `NAND2_X1`, `INV_X1` là layout của TV3; `TV1_NOR`, `TV1_TG`, `TV1_INV_QB`, `TV1_FILL2` là cell con trong layout flip-flop của TV1 (GDS `depend/tv1/layout/gds/TV1_cells.gds`, commit TV1 `2d9711a`).
 
 | Cell | Nội dung |
 |---|---|
 | `TSPC_LFSR_8bit` | dải TSPC: TSPC_DFF_S + 7 TSPC_DFF_R (TV2) + 2 XOR2_TG6 + XOR2_X1 (TV3), 79,02 × 2,76 µm |
-| `MS_LFSR_8bit` | dải MS: INV_CLK + 8 DFF_MS_TMP (flip-flop tạm) + 2 XOR2_TG6 + XOR2_X1, 85,32 × 2,76 µm |
+| `MS_LFSR_8bit` | dải MS: INV_CLK + 8 flip-flop MS_DFF_SetReset của TV1 (mỗi cái 4 TV1_NOR + 4 TV1_TG + TV1_INV_QB, TG kẹp giữa hai TV1_FILL2) + 2 XOR2_TG6 + XOR2_X1, 176,04 × 2,76 µm (06/12/2026) |
 | `TSPC_CFSR_8bit` | dải CFSR: 8 TSPC_DFF_R (TV2) + khối CFSR_FB_OPT3 trải phẳng (XOR2_TG6B, NOR3_LP30, AOI21_LP, XNOR2_TG6, XOR2_TG6 của TV3), 84,02 × 2,76 µm (04/12/2026) |
 | `LT_RTPG_8bit` | dải LT-RTPG: 8 khối (TSPC_DFF_R của TV2 + XOR2_X1, NAND2_X1, INV_X1 của TV3), 169,88 × 2,76 µm (04/12/2026) |
-| `TSPC_DFF_S`, `TSPC_DFF_R`, `DFF_MS_TMP`, `INV_CLK`, các cell TV3 ở trên | cell con |
+| `TSPC_DFF_S`, `TSPC_DFF_R`, `TV1_*`, `INV_CLK`, các cell TV3 ở trên | cell con (`DFF_MS_TMP` còn trong thư viện, không dùng) |
 
 Mở layout thấy cả nội dung cell con: *Options → Display*, đặt *Stop level* = 20 (hoặc bấm Shift+F).
