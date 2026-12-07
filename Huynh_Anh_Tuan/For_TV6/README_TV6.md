@@ -9,7 +9,7 @@ Phần riêng cho TV5 (quy ước LFSR, chữ ký MISR theo `BILBO_8BIT`) nằm 
 
 | Thư mục | Nội dung | Dùng khi |
 |---|---|---|
-| `cadence/` | Thư viện Virtuoso `tv4` (schematic + symbol của 26 cell, 3 testbench) và `tv4_lay` (layout dải `TSPC_LFSR_8bit`, `TSPC_CFSR_8bit`, `LT_RTPG_8bit`). Cách mở: [`cadence/README.md`](cadence/README.md) | Ghép bằng schematic: *Create → Instance → Library `tv4`*, view `symbol` |
+| `cadence/` | Thư viện Virtuoso `tv4` (schematic + symbol của 35 cell, 3 testbench) và `tv4_lay` (layout dải `TSPC_LFSR_8bit`, `TSPC_CFSR_8bit`, `LT_RTPG_8bit`). Cách mở: [`cadence/README.md`](cadence/README.md) | Ghép bằng schematic: *Create → Instance → Library `tv4`*, view `symbol` |
 | `netlist/` | Netlist Spectre: `blocks/` (khối của TV4), `cells/`, `depend/` (cell TV1/TV2/TV3), `tb/` (testbench mẫu), `layout/rcx/` (netlist sau layout), `scripts/` (chạy và so với golden model) | Mô phỏng bằng netlist, hoặc tham khảo cách dựng testbench |
 | `layout/` | `TSPC_LFSR_8bit.gds`, `TSPC_CFSR_8bit.gds`, `LT_RTPG_8bit.gds` (đã gồm các cell con), `.cdl` để chạy LVS, `_rcx.sp` (netlist RC trích ra), `dien_tich.json` | Ghép layout top BIST |
 | `golden/` | Chuỗi giá trị chuẩn từ golden model, vector V[7:0] tới CUT và **chữ ký MISR chuẩn tính theo cấu trúc BILBO_8BIT của TV5** | So kết quả mô phỏng top BIST |

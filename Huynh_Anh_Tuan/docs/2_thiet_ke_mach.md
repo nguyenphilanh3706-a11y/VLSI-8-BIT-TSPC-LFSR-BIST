@@ -80,14 +80,14 @@ Khi TV1 cập nhật cell (hoặc có layout):
 1. Xuất lại netlist, chép đè `depend/tv1/cells/MS_DFF_SetReset/MS_DFF_SetReset.scs`.
 2. Nếu đổi thứ tự hay tên chân, sửa dòng `X0` trong `cells/DFF_MS/DFF_MS.scs`.
 3. Chạy lại `scripts/ngspice/precheck_ngspice.py`, `scripts/run_tv4.sh`, `run_fmax.sh`, `run_slew.sh`, `count_tx.py`; cập nhật [`4_ket_qua.md`](4_ket_qua.md).
-4. Chạy lại `scripts/cadence/gen_skill.py` và vẽ lại thư viện `tv4`.
+4. Chạy lại `scripts/cadence/ve_dep/` và vẽ lại thư viện `tv4`.
 5. Layout: chép GDS cell con của TV1 (đổi tên `TV1_*`) và CDL vào `depend/tv1/layout/`, chạy `python3 scripts/layout/build_layout_2.py MS` (hàm `ms`, vị trí chân trong bảng `M1PINS`), rồi chạy lại Assura và mô phỏng hậu layout.
 
 Khối, testbench và golden model giữ nguyên.
 
 ## 2.6. Ảnh schematic trong Virtuoso
 
-Các khối TSPC và testbench được vẽ lại cho dễ đọc bằng [`scripts/cadence/ve_khoi_de_doc.il`](../scripts/cadence/ve_khoi_de_doc.il) (8 flip-flop một hàng, Q(k−1) → D(k) nối dây thật, mạng hồi tiếp ở dưới; CLK, RST, nguồn nối bằng nhãn tên net). Mọi schematic `schCheck` 0 lỗi 0 cảnh báo; ảnh xuất bằng `hiExportImage` rồi đổi nền trắng. Bản MS chưa vẽ lại, chờ flip-flop của TV1.
+Toàn bộ schematic và symbol của TV4 vẽ lại ngày 07/12/2026 bằng [`scripts/cadence/ve_dep/`](../scripts/cadence/ve_dep/README.md) (Python đọc netlist gốc → SKILL `ve_dep.il`). Cổng logic dùng ký hiệu chuẩn (INV, AND, NOR, cổng truyền TG, MUX), khối dùng hình chữ nhật, chân clock có tam giác, CLKB có vòng tròn. Instance xếp thành hàng; nguồn VDD/GND là ray ngang; mỗi chân đi ra bằng đoạn ngắn rồi xuống kênh dây giữa các hàng; mọi kết nối là dây thật (không nối bằng nhãn), tên net được giữ. Kết quả: 15 cell và 3 testbench schCheck 0 lỗi 0 cảnh báo; netlist xuất từ Virtuoso khớp netlist gốc. Ảnh xuất trực tiếp từ cửa sổ Virtuoso bằng `hiExportImage` (tắt lưới, cắt vừa nội dung), giữ nguyên nền đen như trên màn hình.
 
 **TSPC_LFSR_8bit** (1 TSPC_DFF_S + 7 TSPC_DFF_R của TV2, XORTAP8 của TV3):
 
@@ -104,21 +104,38 @@ Các khối TSPC và testbench được vẽ lại cho dễ đọc bằng [`scri
 
 </details>
 
+**MS_LFSR_8bit** (8 DFF_MS dùng flip-flop của TV1, XORTAP8; INV_CLK tạo CLKB):
+
+![MS_LFSR_8bit](images/sch_MS_LFSR_8bit.png)
+
+<details>
+<summary>DFF_MS và MS_DFF_SetReset (flip-flop của TV1: 4 cổng truyền, 4 NOR, 1 INV)</summary>
+
+![DFF_MS](images/sch_DFF_MS.png)
+
+![MS_DFF_SetReset](images/sch_MS_DFF_SetReset.png)
+
+</details>
+
 **LT_RTPG_8bit** (mỗi cột một bit: AND2_T, XOR2_X1, TSPC_DFF_R làm T-FF, MUX2_N; INV_X1 tạo LPB):
 
 ![LT_RTPG_8bit](images/sch_LT_RTPG_8bit.png)
 
 **Symbol** (dùng khi ghép vào hệ thống BIST):
 
-| TSPC_LFSR_8bit | TSPC_CFSR_8bit | LT_RTPG_8bit |
-|---|---|---|
-| ![](images/sym_TSPC_LFSR_8bit.png) | ![](images/sym_TSPC_CFSR_8bit.png) | ![](images/sym_LT_RTPG_8bit.png) |
+| TSPC_LFSR_8bit | TSPC_CFSR_8bit | LT_RTPG_8bit | MS_LFSR_8bit |
+|---|---|---|---|
+| ![](images/sym_TSPC_LFSR_8bit.png) | ![](images/sym_TSPC_CFSR_8bit.png) | ![](images/sym_LT_RTPG_8bit.png) | ![](images/sym_MS_LFSR_8bit.png) |
 
-| INV_CLK | AND2_T | MUX2_N |
-|---|---|---|
-| ![](images/sym_INV_CLK.png) | ![](images/sym_AND2_T.png) | ![](images/sym_MUX2_N.png) |
+| INV_CLK | AND2_T | MUX2_N | DFF_MS |
+|---|---|---|---|
+| ![](images/sym_INV_CLK.png) | ![](images/sym_AND2_T.png) | ![](images/sym_MUX2_N.png) | ![](images/sym_DFF_MS.png) |
 
-**Testbench schematic** (giống testbench netlist `tb/*.scs`: nguồn riêng cho DUT `VDD`, clock `VDDCK`, tải `VDDL`; clock qua 2 INV_CLK; mỗi Q tải 1 INV_X1, mỗi V tải 4 INV_X1; biến thiết kế `tclk`, `trf`, `lp`):
+| TV1_NOR | TV1_TG | TV1_INV_QB | MS_DFF_SetReset |
+|---|---|---|---|
+| ![](images/sym_TV1_NOR.png) | ![](images/sym_TV1_TG.png) | ![](images/sym_TV1_INV_QB.png) | ![](images/sym_MS_DFF_SetReset.png) |
+
+**Testbench schematic** (giống testbench netlist `tb/*.scs`, netlist xuất ra trùng từng instance, tham số và tên net: nguồn riêng cho DUT `VDD`, clock `VDDCK`, tải `VDDL`; clock qua 2 INV_CLK; mỗi Q tải 1 INV_X1, mỗi V tải 4 INV_X1; biến thiết kế `tclk`, `trf`, `lp`):
 
 ![tb_TSPC_LFSR_8bit](images/sch_tb_TSPC_LFSR_8bit.png)
 
@@ -133,4 +150,4 @@ Các khối TSPC và testbench được vẽ lại cho dễ đọc bằng [`scri
 
 ## 2.7. Thư viện Virtuoso `tv4`
 
-Thư viện `tv4` (gắn gpdk090) có 26 cell (bản sao cell TV3 và TV2, cell TV4, 5 khối trên) và 3 testbench schematic. Cell vẽ tự động từ chính các netlist đã mô phỏng bằng script SKILL ([3. Mô phỏng, mục 3.5](3_mo_phong.md#35-virtuoso-thư-viện-tv4)). Các khối TSPC, LT_RTPG và testbench sau đó được vẽ lại cho dễ đọc (mục 2.6). Kết quả 22/11/2026: 26/26 cell và 3 testbench schCheck 0 lỗi 0 cảnh báo.
+Thư viện `tv4` (gắn gpdk090) có 35 cell (bản sao cell TV1, TV2, TV3; cell TV4; 5 khối trên) và 3 testbench schematic. Cell của TV4 và bản sao cell TV1 vẽ tự động từ chính các netlist đã mô phỏng (mục 2.6, [3. Mô phỏng, mục 3.5](3_mo_phong.md#35-virtuoso-thư-viện-tv4)); cell của TV2, TV3 chép nguyên từ thư viện của hai bạn. Kết quả 07/12/2026: 15 cell của TV4 và 3 testbench schCheck 0 lỗi 0 cảnh báo, netlist khớp netlist gốc.

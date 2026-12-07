@@ -132,7 +132,7 @@ Huynh_Anh_Tuan/
 │   ├── check_tv4.awk         so dạng sóng với .exp, đo trễ và công suất
 │   ├── count_tx.py           đếm transistor, cổng nối clock
 │   ├── ve_so_sanh.py         vẽ biểu đồ so sánh MS và TSPC (trước và sau layout)
-│   ├── cadence/              SKILL: tạo thư viện tv4, vẽ schematic + symbol từ netlist, vẽ khối/testbench dễ đọc + mô phỏng OCEAN
+│   ├── cadence/              SKILL: tạo thư viện tv4, ve_dep/ vẽ schematic + symbol (ký hiệu cổng chuẩn) từ netlist, mô phỏng OCEAN
 │   ├── hinh/                 ghép dạng sóng ViVA với dải giá trị bus (ảnh symbol/schematic/layout trong docs chụp trực tiếp từ Virtuoso)
 │   ├── layout/               sinh layout (Python + gdstk), Assura DRC/LVS/RCX, đổi netlist RCX sang Spectre
 │   └── ngspice/              kiểm tra logic nhanh không cần Cadence

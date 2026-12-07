@@ -181,7 +181,7 @@ TSPC dùng chung một pha clock cho cả ba tầng; khi sườn chậm, có kho
 
 ## 4.6. Schematic, symbol, kiểm tra sơ bộ
 
-- Thư viện Virtuoso `tv4`: 26 cell vẽ từ netlist (gồm TSPC_DFF_R/S của TV2), **26/26 schCheck 0 lỗi 0 cảnh báo** (vẽ lại 22/11/2026; QB để hở của cell TV2 gắn `basic/noConn`).
+- Thư viện Virtuoso `tv4`: 15 cell của TV4 (kể cả bản sao cell TV1) và 3 testbench vẽ lại từ netlist ngày 07/12/2026, **schCheck 0 lỗi 0 cảnh báo**, netlist xuất ra khớp netlist gốc; cell của TV2, TV3 chép nguyên từ thư viện của hai bạn.
 - ngspice (mô hình giả, chỉ kiểm tra logic): 6/6 testbench NN PASS 301/301.
 - Các số TSPC (netlist TV2 gốc) ở bảng 4.1 chạy ngày 22/11/2026; TSPC có as/ad và PVT của TSPC chạy ngày 24/11/2026; bản MS (cell TV1, kể cả PVT, f_max, sườn clock) chạy lại ngày 06/12/2026 sau khi TV1 sửa thân pMOS của NOR, testbench sinh từ golden model MATLAB. Kiểm tra logic bằng ngspice: 6/6 PASS 301/301.
 

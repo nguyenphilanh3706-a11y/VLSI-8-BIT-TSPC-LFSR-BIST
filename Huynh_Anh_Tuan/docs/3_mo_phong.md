@@ -110,28 +110,26 @@ Script đổi mọi nguồn 1,2 V trong testbench (DUT, clock, tải, xung CLK/R
 
 ## 3.5. Virtuoso: thư viện `tv4`
 
-Schematic và symbol vẽ tự động từ netlist, nên luôn khớp với mạch đã mô phỏng. Bản đã vẽ sẵn (thư viện `tv4` và layout `tv4_lay`) có trong [`cadence/`](../cadence/README.md): chỉ cần thêm một dòng `SOFTINCLUDE` vào `cds.lib` là mở được, không phải chạy lại các bước dưới.
+Schematic và symbol vẽ tự động từ netlist (thư viện `tv4` tạo trước bằng `scripts/cadence/tv4_lib.il`), nên luôn khớp với mạch đã mô phỏng. Bản đã vẽ sẵn (thư viện `tv4` và layout `tv4_lay`) có trong [`cadence/`](../cadence/README.md): chỉ cần thêm một dòng `SOFTINCLUDE` vào `cds.lib` là mở được, không phải chạy lại các bước dưới.
 
 ```bash
-python3 scripts/cadence/gen_skill.py        # netlist -> scripts/cadence/tv4_build.il
+cd scripts/cadence/ve_dep
+python3 run.py                       # kiem tra hinh hoc + anh xem truoc (prev/)
+python3 emit_skill.py ve_dep.il      # netlist -> SKILL
 ```
 
-Trong CIW của Virtuoso:
+Trong CIW của Virtuoso (cần thư viện `tv4` gắn gpdk090, và thư viện gốc của TV3 `TV3_CELLS`, TV2 `TV2_TSPC` khai báo với tên `TV3_NEW`, `TV2_NEW` để chép cell của hai bạn):
 ```lisp
-load("<thu muc>/scripts/cadence/tv4_lib.il")     ; tao thu vien tv4 gan gpdk090 (neu chua co), them DEFINE vao cds.lib
-tv4Overwrite = t                                 ; (tuy chon) ve lai cell da co
-load("<thu muc>/scripts/cadence/tv4_build.il")   ; ve schematic + symbol tung cell, chay schCheck, in so loi
+load("<thu muc>/scripts/cadence/ve_dep/ve_dep.il")   ; chep cell TV2/TV3, ve symbol + schematic TV4 va 3 testbench, chay schCheck
 ```
 
-Thư viện tạo tại `/home/buet/pjck_tv4/tv4` (biến `path` trong `tv4_lib.il`), nhật ký `/home/buet/pjck_tv4/tv4_build_log.txt`; đổi hai đường dẫn này nếu máy khác. `tv4_build.il` xóa cell cũ (hoặc CDF cũ) trước khi vẽ lại, để không bật hộp thoại "Overwrite Base Cell CDF".
+Nhật ký ghi ở `/home/buet/pjck_tv4/ve_dep_log.txt` (biến `vdLog` đầu file); đổi đường dẫn này nếu máy khác. Kiểm tra netlist: xuất netlist từng cell bằng ADE rồi `python3 netcmp.py <thu_muc_netlist> <repo>`.
 
 Mô phỏng bằng ADE L: tạo cell testbench có DUT lấy từ `tv4`, nguồn `vdc` 1,2 V cho VDD, `vpulse` cho CLK (chu kỳ 2 ns, sườn 20 ps) và RST (1 → 0 tại 1 ns); Model Libraries trỏ tới `gpdk090.scs`, section NN; `tran` 602 ns, `moderate`; cách dựng giống testbench Spectre ở mục 3.2.
 
-Vẽ lại khối cho dễ đọc, dựng testbench schematic và mô phỏng ngay trong Virtuoso (luồng ADE/OCEAN), trong CIW:
+Mô phỏng testbench schematic ngay trong Virtuoso (luồng ADE/OCEAN), trong CIW (chỉ nạp file để dùng `vkSim`, `vkExport`; không gọi `vkAll`, `vkTb` vì hai hàm này vẽ lại theo kiểu cũ):
 ```lisp
 load("<thu muc>/scripts/cadence/ve_khoi_de_doc.il")
-vkAll()                                                   ; TSPC_LFSR_8bit, _CMOS, TSPC_CFSR_8bit, LT_RTPG_8bit
-vkTb("tb_TSPC_LFSR_8bit" "TSPC_LFSR_8bit")                ; tuong tu: tb_TSPC_CFSR_8bit, ("tb_LT_RTPG_8bit" "LT")
 vkSim("tb_TSPC_LFSR_8bit" "NN" '("CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7") nil "<thu muc ra>")
 vkExport("TSPC_LFSR_8bit" "schematic" "<ra>.png" 4800 2700)
 ```
