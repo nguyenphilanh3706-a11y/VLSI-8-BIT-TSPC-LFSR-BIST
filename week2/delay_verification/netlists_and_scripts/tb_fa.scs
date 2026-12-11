@@ -1,0 +1,37 @@
+// Testbench: Full Adder (mirror 28T) propagation delay
+// Corner/VDD/temperature are substituted by run.sh
+simulator lang=spectre
+global 0
+parameters vdd=VDDVAL
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=CORNER
+include "cells.scs"
+
+VS (VDD 0) vsource dc=vdd type=dc
+VG (GND 0) vsource dc=0 type=dc
+
+// Input stimulus: ideal pulses -> CMOS drivers
+VP1 (p1 0) vsource type=pulse val0=0 val1=vdd delay=1n rise=20p fall=20p width=2n period=4n
+VP2 (p2 0) vsource type=pulse val0=0 val1=vdd delay=1n rise=20p fall=20p width=2n period=4n
+VP3 (p3 0) vsource type=pulse val0=0 val1=vdd delay=1n rise=20p fall=20p width=2n period=4n
+D1 (p1 cin1 GND VDD) DRV
+D2 (p2 a2   GND VDD) DRV
+D3 (p3 b3   GND VDD) DRV
+
+// DUT1: A=1, B=0, CIN toggles  -> Cout = CIN, Sum = /CIN   (CIN->Cout, CIN->Sum)
+F1 (VDD GND cin1 co1 GND s1 VDD) TSPC_BIST_Lib
+// DUT2: A toggles, B=0, CIN=1  -> Cout = A, Sum = /A       (A->Cout, A->Sum)
+F2 (a2 GND VDD co2 GND s2 VDD) TSPC_BIST_Lib
+// DUT3: A=0, B toggles, CIN=0  -> Sum = B                  (B->Sum)
+F3 (GND b3 GND co3 GND s3 VDD) TSPC_BIST_Lib
+
+// Loads: Cout drives CIN of a next FA (like in the RCA), Sum drives one INV_X1
+L1c (VDD GND co1 x1 GND y1 VDD) TSPC_BIST_Lib
+L2c (VDD GND co2 x2 GND y2 VDD) TSPC_BIST_Lib
+L3c (VDD GND co3 x3 GND y3 VDD) TSPC_BIST_Lib
+L1s (s1 GND VDD z1) INV_X1
+L2s (s2 GND VDD z2) INV_X1
+L3s (s3 GND VDD z3) INV_X1
+
+simulatorOptions options reltol=1e-4 vabstol=1e-6 iabstol=1e-12 temp=TEMPVAL tnom=27 gmin=1e-12
+tran tran stop=10n step=1p maxstep=5p errpreset=conservative
+save cin1 a2 b3 co1 s1 co2 s2 s3

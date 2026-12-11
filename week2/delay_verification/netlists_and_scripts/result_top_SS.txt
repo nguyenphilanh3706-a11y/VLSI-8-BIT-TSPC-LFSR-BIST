@@ -1,0 +1,44 @@
+=== TOP SS VDD=1.08 T=120 C, 255 cycles, reference T=4e-9
+NODE I0.net33         max=  168.50 ps
+NODE I0.net31         max=  114.18 ps
+NODE I0.net30         max=  114.74 ps
+NODE I0.net29         max=  114.93 ps
+NODE I0.net28         max=  114.29 ps
+NODE I0.net27         max=  132.04 ps
+NODE I0.net26         max=  132.78 ps
+NODE I0.net25         max=  121.84 ps
+PATH tcq   LFSR CLK->Q0..Q7   max=  168.50 ps  (I0.net33)
+NODE I0.net22         max=  360.36 ps
+NODE I0.net23         max=  467.37 ps
+NODE I0.net21         max=  648.52 ps
+NODE I0.net24         max=  787.05 ps
+NODE I0.net20         max=  715.26 ps
+PATH arr   RCA S0..S3,Cout    max=  787.05 ps  (I0.net24)
+NODE I0.I2.K0.net17   max=  529.40 ps
+NODE I0.I2.K1.net17   max=  629.68 ps
+NODE I0.I2.K2.net17   max=  816.15 ps
+NODE I0.I2.K3.net17   max=  949.64 ps
+NODE I0.I2.K4.net17   max=  849.53 ps
+NODE I0.I2.K5.net17   max=  240.74 ps
+NODE I0.I2.K6.net17   max=  264.32 ps
+NODE I0.I2.K7.net17   max=  264.37 ps
+PATH arr   BILBO D (K0..K7)   max=  949.64 ps  (I0.I2.K3.net17)
+NODE SIG0             max=  109.87 ps
+NODE SIG1             max=   95.03 ps
+NODE SIG2             max=   95.03 ps
+NODE SIG3             max=   95.04 ps
+NODE SIG4             max=   95.03 ps
+NODE SIG5             max=  109.95 ps
+NODE SIG6             max=  109.76 ps
+NODE SIG7             max=  101.80 ps
+PATH tcq   BILBO CLK->SIG     max=  109.95 ps  (SIG5)
+signature after 255 cycles (ref): 11101111
+T_clk=2e-9  f=500 MHz  PASS (final sig 11101111)
+T_clk=1.5e-9  f=667 MHz  PASS (final sig 11101111)
+T_clk=1.2e-9  f=833 MHz  PASS (final sig 11101111)
+T_clk=1.1e-9  f=909 MHz  PASS (final sig 11101111)
+T_clk=1e-9  f=1000 MHz  PASS (final sig 11101111)
+T_clk=9e-10  f=1111 MHz  FAIL (first wrong cycle CYC)
+T_clk=8e-10  f=1250 MHz  FAIL (first wrong cycle CYC)
+T_clk=7e-10  f=1429 MHz  FAIL (first wrong cycle CYC)
+T_clk=6e-10  f=1667 MHz  FAIL (first wrong cycle CYC)

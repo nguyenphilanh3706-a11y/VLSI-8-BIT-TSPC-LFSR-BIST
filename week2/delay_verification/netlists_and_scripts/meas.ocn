@@ -1,0 +1,61 @@
+; Ocean measurement script for FA and RCA delays
+; Variables RAWDIR, VDD, OUTF, TBKIND are prepended by meas.sh
+VH = VDD / 2.0
+
+procedure( tcross(sig edge nth)
+  cross(v(sig) VH nth edge)
+)
+
+; delay from the nth <ein> edge of <in> to the next <eout> edge of <out>
+procedure( pd(in ein out eout nth)
+  let( (t1 t2 w)
+    t1 = cross(v(in) VH nth ein)
+    w  = clip(v(out) t1 nil)
+    t2 = cross(w VH 1 eout)
+    if( and(t1 t2) then (t2 - t1) else nil)
+  )
+)
+
+procedure( ps(x) if(x then sprintf(nil "%8.2f" x*1e12) else "     n/a"))
+
+procedure( row(fp name in out inv)
+  ; inv = t means output is inverted w.r.t. input
+  let( (lh hl avg erise efall)
+    if( inv then
+      hl = pd(in "rising"  out "falling" 1)
+      lh = pd(in "falling" out "rising"  1)
+    else
+      lh = pd(in "rising"  out "rising"  1)
+      hl = pd(in "falling" out "falling" 1)
+    )
+    avg = if( and(lh hl) then (lh + hl)/2.0 else nil)
+    fprintf(fp "%-22s  tpLH=%s ps  tpHL=%s ps  tp=%s ps\n" name ps(lh) ps(hl) ps(avg))
+    list(lh hl avg)
+  )
+)
+
+openResults(RAWDIR)
+selectResult('tran)
+fp = outfile(OUTF "w")
+fprintf(fp "RESULT %s  VDD=%g V  (50%%-50%% delays)\n" TBKIND VDD)
+
+when( TBKIND == "FA"
+  row(fp "FA  CIN -> Cout" "cin1" "co1" nil)
+  row(fp "FA  CIN -> Sum"  "cin1" "s1"  t)
+  row(fp "FA  A   -> Cout" "a2"   "co2" nil)
+  row(fp "FA  A   -> Sum"  "a2"   "s2"  t)
+  row(fp "FA  B   -> Sum"  "b3"   "s3"  nil)
+)
+
+when( TBKIND == "RCA"
+  row(fp "RCA CIN -> c1"    "cin" "R1.c1" nil)
+  row(fp "RCA CIN -> c2"    "cin" "R1.c2" nil)
+  row(fp "RCA CIN -> c3"    "cin" "R1.c3" nil)
+  row(fp "RCA CIN -> Cout"  "cin" "co_r1" nil)
+  row(fp "RCA CIN -> S3"    "cin" "s3_r1" t)
+  row(fp "RCA A0  -> Cout"  "a0"  "co_r2" nil)
+  row(fp "RCA A0  -> S3"    "a0"  "s3_r2" t)
+)
+
+close(fp)
+exit()
