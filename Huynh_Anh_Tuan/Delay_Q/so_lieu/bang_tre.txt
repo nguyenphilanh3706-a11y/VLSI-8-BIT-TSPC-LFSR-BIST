@@ -1,0 +1,32 @@
+DO TRE THEO CHUAN NHOM - TV4 (Huynh Anh Tuan) - chay bang ADE tu schematic tv4
+VDD = 1.2 V, xung CLK tr = tf = 50 ps, tai C_L = 10 fF moi ngo ra, moc 50 % (0.6 V)
+Testbench schematic tb_DO_TRE_LFSR, tb_DO_TRE_LT (thu vien tv4), NN, 27 C, T = 2 ns (500 MHz), 40 canh clock
+t_pLH: CLK len -> ra len ; t_pHL: CLK len -> ra xuong ; tb = trung binh, max = lon nhat (ps)
+
+BANG 1. LFSR 8 bit (TSPC_LFSR_8bit): tre CLK -> Q[7:0]
+Bit | t_pLH tb    max | t_pHL tb    max | t_pd=(LH+HL)/2
+Q0  |    83.1    85.3 |    97.3   103.7 |    90.2
+Q1  |    76.7    76.7 |    78.1    78.1 |    77.4
+Q2  |    76.7    76.7 |    78.1    78.1 |    77.4
+Q3  |    76.7    76.7 |    78.1    78.1 |    77.4
+Q4  |    76.7    76.7 |    78.1    78.1 |    77.4
+Q5  |    84.2    86.7 |    83.2    86.9 |    83.7
+Q6  |    83.5    83.7 |    85.5    87.5 |    84.5
+Q7  |    78.6    79.4 |    81.7    82.4 |    80.2
+=> t_pcq lon nhat cua bus Q[7:0] = 103.7 ps
+
+BANG 2. Khoi LT-RTPG (LT_RTPG_8bit), moi V tai 10 fF (trung binh LH / HL, ps)
+Bit | LP=0: CLK->V   LH     HL | LP=0: Q->V (MUX) LH    HL | LP=1: CLK->V   LH     HL
+V0  |              150.6  154.0 |                 93.8   82.6 |              142.3  132.6
+V1  |              143.5  133.5 |                 93.2   79.5 |              142.3  132.4
+V2  |              143.5  133.6 |                 93.1   79.5 |              142.3  132.4
+V3  |              143.5  133.6 |                 93.1   79.5 |              142.3  132.4
+V4  |              143.6  133.6 |                 93.2   79.4 |              142.3  132.4
+V5  |              151.4  140.3 |                 93.6   81.2 |              142.3  132.5
+V6  |              152.0  142.5 |                 94.7   81.6 |              142.3  132.5
+V7  |              145.7  137.6 |                 93.3   80.2 |              142.4  132.4
+=> max: LP=0 CLK->V 164.5 ps ; Q->V (qua MUX) 96.0 ps ; LP=1 CLK->V 142.4 ps
+
+Bieu thuc Calculator trong ADE (Outputs), vi du Q1 o canh 20 ns:
+delay(?wf1 v("/CLK" ?result "tran") ?value1 0.6 ?edge1 "rising" ?nth1 1 ?td1 19.9n
+      ?wf2 v("/Q1" ?result "tran") ?value2 0.6 ?edge2 "either" ?nth2 1 ?td2 0 ?td2r0 nil)

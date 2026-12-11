@@ -20,7 +20,7 @@ Bộ sinh mẫu giả ngẫu nhiên 8 bit (PRPG) với đa thức nguyên thủy
 
 > **Trạng thái phần TV4: Hoàn thành.** Bản MS chỉ dùng để so sánh. So sánh MS/TSPC đã dùng cell thật của TV1 và TV2 ở cả trước và sau layout (06/12/2026).
 
-> **Đọc nhanh:** [KET_QUA_TV4.md](KET_QUA_TV4.md) (tóm tắt kết quả 1 trang) · [HUONG_DAN_TV4.md](HUONG_DAN_TV4.md) (chân khối, quy tắc dùng, cách chạy lại) · [cadence/](cadence/README.md) (thư viện Virtuoso `tv4`, `tv4_lay`) · [`report1,4.docx`](report1,4.docx) (Chương 1 + Chương 4) · [Gói cho TV5](For_TV5/README_TV5.md) · [Gói cho TV6](For_TV6/README_TV6.md).
+> **Đọc nhanh:** [KET_QUA_TV4.md](KET_QUA_TV4.md) (tóm tắt kết quả 1 trang) · [HUONG_DAN_TV4.md](HUONG_DAN_TV4.md) (chân khối, quy tắc dùng, cách chạy lại) · [Delay_Q/](Delay_Q/README.md) (đo trễ theo chuẩn nhóm) · [cadence/](cadence/README.md) (thư viện Virtuoso `tv4`, `tv4_lay`) · [`report1,4.docx`](report1,4.docx) (Chương 1 + Chương 4) · [Gói cho TV5](For_TV5/README_TV5.md) · [Gói cho TV6](For_TV6/README_TV6.md).
 
 > **Flip-flop đang dùng:** bản TSPC dùng **cell thật của TV2** (TSPC_DFF_R/S 15T, có keeper) cả ở netlist (commit `25fc686`) lẫn layout (commit `ac228bf`). Bản MS dùng **cell thật của TV1** (`MS_DFF_SetReset` 26T) ở netlist (commit `fa999e9`, thân pMOS NOR nối VDD theo commit `069a482`) và layout (cell con NOR/TG/INV_QB, commit `2d9711a`). Cách thay: [Thiết kế mạch, 2.5](docs/2_thiet_ke_mach.md#25-thay-flip-flop-tạm).
 

@@ -270,6 +270,37 @@ def tb_layout(tbname, dut, syms):
     return Layout(tbname, syms, bands, rows, [])
 
 
+SRC_DO = [("VVDD", "vdc", "VDD", [("vdc", "1.2")]), ("VGND", "vdc", "GND", [("vdc", "0")]),
+          ("VCK", "vpulse", "CLK", [("v1", "0"), ("v2", "1.2"), ("td", "tclk"), ("tr", "trf"), ("tf", "trf"), ("pw", "tclk/2-trf"), ("per", "tclk")]),
+          ("VRST", "vpulse", "RST", [("v1", "1.2"), ("v2", "0"), ("td", "tclk/2"), ("tr", "trf"), ("tf", "trf"), ("pw", "1"), ("per", "2")])]
+
+
+def tb_do_layout(tbname, lt, syms):
+    """testbench do tre theo chuan nhom: CLK vao thang (tr = tf = trf = 50 ps), moi ngo ra tai 10 fF"""
+    srcs = list(SRC_DO)
+    if lt:
+        srcs.append(("VLP", "vdc", "LP", [("vdc", "lp*1.2")]))
+    row0 = [Inst(n, cell, {"PLUS": plus, "MINUS": "gnd!"}, params=dict(p)) for (n, cell, plus, p) in srcs]
+    qs = {"Q%d" % k: "Q%d" % k for k in range(8)}
+    row1 = [Inst("XDUT", "TSPC_LFSR_8bit", dict(CLK="CLK", RST="RST", VDD="VDD", GND="GND", **qs))]
+    out = "Q"
+    if lt:
+        vs = {"V%d" % k: "V%d" % k for k in range(8)}
+        row1.append(Inst("XLT", "LT_RTPG_8bit", dict(CLK="CLK", RST="RST", LP="LP", VDD="VDD", GND="GND", **qs, **vs)))
+        out = "V"
+    caps = [Inst("C%s%d" % (out, k), "cap", {"PLUS": "%s%d" % (out, k), "MINUS": "GND"}, params={"c": "10f"})
+            for k in reversed(range(8))]
+    rows = [dict(items=row0, side_chan="below", noalign=True), dict(items=row1, side_chan="below"),
+            dict(items=caps, side_chan="above", x=[2.0 * k + 4.0 for k in range(8)])]
+    bands = [("chan", 0), ("row", 0), ("rail", "gnd!"), ("chan", 1), ("row", 1), ("chan", 2), ("row", 2), ("chan", 3)]
+    return Layout(tbname, syms, bands, rows, [])
+
+
+def tb_do_layouts(syms):
+    return {"tb_DO_TRE_LFSR": tb_do_layout("tb_DO_TRE_LFSR", False, syms),
+            "tb_DO_TRE_LT": tb_do_layout("tb_DO_TRE_LT", True, syms)}
+
+
 def tb_layouts(syms):
     return {"tb_TSPC_LFSR_8bit": tb_layout("tb_TSPC_LFSR_8bit", "TSPC_LFSR_8bit", syms),
             "tb_TSPC_CFSR_8bit": tb_layout("tb_TSPC_CFSR_8bit", "TSPC_CFSR_8bit", syms),

@@ -204,13 +204,17 @@ def main(out):
         parts.append(sch_skill(lay))
     if os.environ.get("ONLY_TB"):
         parts = [HEAD]
-    for n, lay in cells.tb_layouts(syms).items():
+    tbl = dict(cells.tb_layouts(syms))
+    tbl.update(cells.tb_do_layouts(syms))
+    if os.environ.get("ONLY_TB") == "DO":
+        tbl = cells.tb_do_layouts(syms)
+    for n, lay in tbl.items():
         lay.build()
         errs = lay.check()
         if errs:
             raise SystemExit("%s: %s" % (n, errs[:3]))
         parts.append('vdR = errset(progn(\n%s\n) t)\nunless(vdR vdOut("LOI %s %%L\\n" errset.errset))' % (sch_skill(lay), n))
-    tbs = " ".join('"%s"' % n for n in cells.tb_layouts(syms))
+    tbs = " ".join('"%s"' % n for n in tbl)
     parts.append('foreach(c list(%s)\n  let((cv) cv = dbOpenCellViewByType("tv4" c "schematic" "schematic" "a")\n'
                  '    fprintf(vdLog "resave %%s schCheck %%L\\n" c schCheck(cv)) dbSave(cv) dbClose(cv)))' % tbs)
     parts.append('close(vdLog)\nprintln("ve_dep xong")')
