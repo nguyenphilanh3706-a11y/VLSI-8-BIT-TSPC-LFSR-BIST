@@ -1,0 +1,15 @@
+Starting Monte Carlo Sampling...
+
+Current time: Fri Dec 11 14:46:59 2026 
+Best design point: 1
+Design specs: 
+	QUOC_ANH_BILBO:tb_BILBO_CELL:1	corner	Nominal - 
+	delay(?wf1 VT("/CLK") ?value1 0.6 ?edge1 "rising" ?nth1 2 ?td1 1e-09 ?wf2 VT("/net5") ?value2 0.6 ?edge2 "falling" ?nth2 1 ?td2 nil ?stop nil ?multiple nil)		82.26p
+	delay(?wf1 VT("/CLK") ?value1 0.6 ?edge1 "rising" ?nth1 3 ?td1 1e-09 ?wf2 VT("/net5") ?value2 0.6 ?edge2 "rising" ?nth2 2 ?td2 nil ?stop nil ?multiple nil)		Error	No
+Design parameters: 
+
+MonteCarlo.2
+Number of points completed: 100
+Number of simulation errors: 95
+MonteCarlo.2 completed. 
+Current time: Fri Dec 11 14:47:28 2026 
