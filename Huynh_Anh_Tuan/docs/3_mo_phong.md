@@ -22,12 +22,12 @@ flowchart LR
 |---|---|---|---|
 | `tb_TSPC_LFSR_8bit` | TSPC_LFSR_8bit | NN, SS, FF | mỗi Q tải 1 INV_X1 |
 | `tb_TSPC_LFSR_8bit_CMOS` | TSPC_LFSR_8bit_CMOS | NN, SS, FF | như trên |
-| `tb_TSPC_CFSR_8bit` | TSPC_CFSR_8bit (CFSR_FB_OPT3) | NN, SS, FF | 256 trạng thái từ 0x00 |
+| `tb_TSPC_CFSR_8bit` | TSPC_CFSR_8bit (V34 + TSPC_DFF_R_OPT) | NN, SS, FF | 256 trạng thái từ 0x00 |
 | `tb_MS_LFSR_8bit` | MS_LFSR_8bit (cell TV1) | NN, SS, FF | inverter tạo CLKB lấy nguồn VDD của DUT |
 | `tb_MS_LFSR_ck` | MS_LFSR_8bit_ck | NN, SS, FF | inverter tạo CLKB lấy nguồn VDDCK: P_clk gồm cả phần tạo CLKB |
 | `tb_LT_RTPG_8bit` | TSPC_LFSR_8bit + LT_RTPG_8bit | NN, SS, FF | biến `lp` = 0 / 1; mỗi V_i tải 4 INV_X1 (giả lập ngõ vào CUT) |
 | `tb_TSPC_LFSR_slew`, `tb_MS_LFSR_slew` | clock nối thẳng nguồn, không qua đệm | NN | quét độ dốc sườn clock (biến `trf`) |
-| `tb_cmp_CFSR_CMOS`, `tb_cmp_CFSR_FB`, `tb_cmp_CFSR_OPT` | TSPC_CFSR_8bit với khối hồi tiếp CFSR_FB_CMOS / CFSR_FB / CFSR_FB_OPT của TV3 | NN, SS, FF | so sánh khối hồi tiếp ([4.4](4_ket_qua.md#44-so-sánh-khối-hồi-tiếp-cfsr-của-tv3-trong-thanh-ghi-tspc)) |
+| `tb_cmp_CFSR_CMOS`, `tb_cmp_CFSR_FB`, `tb_cmp_CFSR_OPT`, `tb_cmp_CFSR_OPT3` | thanh ghi 8 TSPC_DFF_R với khối hồi tiếp CFSR_FB_CMOS / CFSR_FB / CFSR_FB_OPT / CFSR_FB_OPT3 của TV3 | NN, SS, FF | so sánh khối hồi tiếp ([4.4](4_ket_qua.md#44-so-sánh-khối-hồi-tiếp-cfsr-của-tv3-trong-thanh-ghi-tspc)) |
 
 Sau layout không có testbench riêng: cùng testbench nhưng chạy view **config** để chọn netlist trích RC của khối (`av_extracted`, Assura RCX):
 
@@ -35,7 +35,7 @@ Sau layout không có testbench riêng: cùng testbench nhưng chạy view **con
 |---|---|
 | `tb_TSPC_LFSR_8bit/post`, `tb_TSPC_CFSR_8bit/post`, `tb_MS_LFSR_8bit/post` | cả khối thanh ghi |
 | `tb_LT_RTPG_clk2/post` | TSPC_LFSR_8bit và LT_RTPG_8bit (hai dải layout, clock vào từng dải qua 1 tầng đệm) |
-| `tb_cmp_CFSR_{CMOS,FB,OPT}/rcx`, `tb_TSPC_CFSR_8bit/rcxfb` | chỉ khối hồi tiếp của TV3, flip-flop vẫn là schematic |
+| `tb_cmp_CFSR_{CMOS,FB,OPT,OPT3}/rcx` | chỉ khối hồi tiếp của TV3, flip-flop vẫn là schematic |
 
 **Kích thích** (giống nhau ở mọi testbench; biến thiết kế `tclk`, `vdd`, `trf`, `lp`):
 - RST = 1 trong [0; 0,5T] rồi về 0; cạnh lên clock thứ k ở thời điểm kT;

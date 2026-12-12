@@ -2,3 +2,4 @@
 simulator lang=spectre
 include "TSPC_DFF_R/TSPC_DFF_R.scs"
 include "TSPC_DFF_S/TSPC_DFF_S.scs"
+include "TSPC_DFF_R_OPT/TSPC_DFF_R_OPT.scs"

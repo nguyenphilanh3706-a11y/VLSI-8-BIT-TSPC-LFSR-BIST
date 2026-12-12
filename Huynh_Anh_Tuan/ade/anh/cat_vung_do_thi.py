@@ -10,5 +10,8 @@ src, dst = sys.argv[1], sys.argv[2]
 os.makedirs(dst, exist_ok=True)
 for tien_to, hop in VUNG.items():
     for f in sorted(glob.glob(os.path.join(src, tien_to + "*.png"))):
-        Image.open(f).convert("RGB").crop(hop).save(os.path.join(dst, os.path.basename(f)))
+        im = Image.open(f).convert("RGB")
+        if sum(im.getpixel((100, 400))) > 600:   # cua so ViVA dang mo panel Browser ben trai: cat nhu do thi bd_
+            hop = VUNG["bd_"]
+        im.crop(hop).save(os.path.join(dst, os.path.basename(f)))
         print(os.path.basename(f))

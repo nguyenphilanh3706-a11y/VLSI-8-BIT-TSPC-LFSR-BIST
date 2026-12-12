@@ -9,7 +9,7 @@ Chạy bằng `scripts/layout/assura.sh` trên GDS trong `layout/gds/`, ngày 21
 | INV_CLK | 0 lỗi | khớp |
 | TSPC_LFSR_8bit (TSPC_DFF_S/R của TV2, 22/11) | 0 lỗi | khớp ([`TSPC_LFSR_8bit_lvs.csm`](TSPC_LFSR_8bit_lvs.csm)) |
 | MS_LFSR_8bit (TV1_NOR/TG/INV_QB của TV1, 06/12/2026) | 0 lỗi | khớp ([`MS_LFSR_8bit_lvs.csm`](MS_LFSR_8bit_lvs.csm)) |
-| TSPC_CFSR_8bit (CFSR_FB_OPT3 của TV3 + TSPC_DFF của TV2, 04/12/2026) | 0 lỗi | khớp ([`TSPC_CFSR_8bit_lvs.csm`](TSPC_CFSR_8bit_lvs.csm)) |
+| TSPC_CFSR_8bit (V34 của TV3 + TSPC_DFF_R_OPT của TV2, 12/12/2026) | 0 lỗi | khớp ([`TSPC_CFSR_8bit_lvs.csm`](TSPC_CFSR_8bit_lvs.csm)) |
 | LT_RTPG_8bit (TSPC_DFF_R của TV2, XOR2_X1/NAND2_X1/INV_X1 của TV3, 04/12/2026) | 0 lỗi | khớp ([`LT_RTPG_8bit_lvs.csm`](LT_RTPG_8bit_lvs.csm)) |
 | XOR2_TG6, XOR2_X1 (GDS của TV3, `depend/tv3/layout/gds/`) | 0 lỗi | khớp |
 | TSPC_DFF_S, TSPC_DFF_R (GDS của TV2, `depend/tv2/layout/gds/`) | 0 lỗi (TV2) | khớp trong LVS của dải |

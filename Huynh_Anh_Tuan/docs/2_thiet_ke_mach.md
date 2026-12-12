@@ -31,17 +31,18 @@ Bản sao lấy từ branch `cell/TSPC_DFF(2)`, commit `25fc686` (22/11/2026), k
 
 ## 2.3. Cell của TV3 dùng lại (`depend/tv3/`)
 
-INV_X1, NAND2_X1, NOR2_X1, NOR3_X1, AOI21_X1, XOR2_X1 (CMOS 12T), XNOR2_X1 (CMOS 12T), XOR2_TG6 (6T), NOR3_LP30, AOI21_LP, XNOR2_TG6, XOR2_TG6B (cell của CFSR_FB_OPT3) và các khối:
+INV_X1, NAND2_X1, NOR2_X1, NOR3_X1, AOI21_X1, XOR2_X1 (CMOS 12T), XNOR2_X1 (CMOS 12T), XOR2_TG6 (6T), NOR3_LP30, AOI21_LP, XNOR2_TG6, XOR2_TG6B (cell của CFSR_FB_OPT3), DPL_XOR_O16, INV_O16, XOR2_5T_O16, NAND3_O16, OAI21_O16, XOR2_C2TG_NOINV_O16 (cell của V34) và các khối:
 
 | Khối | Chức năng | T |
 |---|---|---:|
 | `XORTAP8` | D0 = Q0 ⊕ Q5 ⊕ Q6 ⊕ Q7: tầng 1 hai XOR2_TG6, tầng 2 XOR2_X1 phục hồi mức | 24 |
 | `XORTAP8_CMOS` | cùng hàm, 3 XOR2_X1 (đối chứng) | 36 |
-| `CFSR_FB_OPT3` | D0 = Q0 ⊕ Q5 ⊕ Q6 ⊕ Q7 ⊕ NOR(Q0..Q6), thêm trạng thái 0x00; rút gọn thành (Q6 ⊕ Q7) ⊕ [(Q0 ⊕ Q5) + NOR3(Q0,Q1,Q2)·NOR3(Q3,Q4,Q6)]: XOR2_TG6 (Q0 ⊕ Q5) + XNOR2_TG6 (cho !(Q6 ⊕ Q7)) + 2 NOR3_LP30 + AOI21_LP + XOR2_TG6B ở tầng cuối; TV3 tối ưu theo tải thật là ngõ D của TSPC_DFF_R. **Dùng trong TSPC_CFSR_8bit từ 04/12/2026** | 36 |
+| `CFSR_FB_OPT3` | D0 = Q0 ⊕ Q5 ⊕ Q6 ⊕ Q7 ⊕ NOR(Q0..Q6), thêm trạng thái 0x00; rút gọn thành (Q6 ⊕ Q7) ⊕ [(Q0 ⊕ Q5) + NOR3(Q0,Q1,Q2)·NOR3(Q3,Q4,Q6)]: XOR2_TG6 (Q0 ⊕ Q5) + XNOR2_TG6 (cho !(Q6 ⊕ Q7)) + 2 NOR3_LP30 + AOI21_LP + XOR2_TG6B ở tầng cuối; TV3 tối ưu theo tải thật là ngõ D của TSPC_DFF_R. Dùng trong TSPC_CFSR_8bit 04/12–11/12/2026, nay ở bản so sánh `TSPC_CFSR_8bit_OPT3` | 36 |
+| `CFSR_FB_O16` (V34) | cùng hàm; dùng cả Q và QB (Q0n..Q7n) của flip-flop: DPL_XOR (Q5 ⊕ Q6), XOR 5T, 2 NAND3 thay NOR3, OAI21, XOR cổng truyền ở tầng cuối. TV3 chốt bản này cho top-level. **Dùng trong TSPC_CFSR_8bit từ 12/12/2026** | 35 |
 | `CFSR_FB_OPT` | cùng hàm, 2 XOR2_TG6 + 2 NOR3 + AOI21 + XNOR2 (dùng tới 03/12/2026) | 42 |
 | `CFSR_FB` | bản cũ, XORTAP8 ⊕ ZERO7 (TV3 giữ để so sánh, TV4 không dùng nữa) | 56 |
 
-Bản sao lấy từ branch `cell/XOR-CFSR-LOGIC(3)`, commit `435f6f0` (PR #2, chưa gộp vào `main`; bản `195bacb` ngày 22/11 có netlist giống hệt); CFSR_FB_OPT3 và các cell NOR3_LP30, AOI21_LP, XNOR2_TG6, XOR2_TG6B lấy từ commit `9e64f25` (02/12/2026), không sửa ([`depend/tv3/NGUON.md`](../depend/tv3/NGUON.md)).
+Bản sao lấy từ branch `cell/XOR-CFSR-LOGIC(3)`, commit `435f6f0` (PR #2, chưa gộp vào `main`; bản `195bacb` ngày 22/11 có netlist giống hệt); CFSR_FB_OPT3 và các cell NOR3_LP30, AOI21_LP, XNOR2_TG6, XOR2_TG6B lấy từ commit `9e64f25` (02/12/2026); V34 (`CFSR_FB_O16` và 6 cell lá O16) lấy từ thư viện `TV3_L4` (commit `6ce0f07`, 11/12/2026), không sửa ([`depend/tv3/NGUON.md`](../depend/tv3/NGUON.md)).
 
 ## 2.4. Khối của TV4 (`blocks/`)
 
@@ -50,7 +51,7 @@ Bản sao lấy từ branch `cell/XOR-CFSR-LOGIC(3)`, commit `435f6f0` (PR #2, c
 | `MS_LFSR_8bit` | CLK RST Q0..Q7 VDD GND | 8 DFF_MS (MS_DFF_SetReset của TV1) + XORTAP8 + INV_CLK tạo CLKB dùng chung | 234 | 66 |
 | `TSPC_LFSR_8bit` | CLK RST Q0..Q7 VDD GND | 1 TSPC_DFF_S + 7 TSPC_DFF_R (TV2) + XORTAP8, chỉ một pha clock | 144 | 32 |
 | `TSPC_LFSR_8bit_CMOS` | như trên | như trên nhưng XORTAP8_CMOS (đối chứng mạng hồi tiếp) | 156 | 32 |
-| `TSPC_CFSR_8bit` | như trên | 8 TSPC_DFF_R + CFSR_FB_OPT3, reset về 0x00, 256 trạng thái | 156 | 32 |
+| `TSPC_CFSR_8bit` | như trên | 8 TSPC_DFF_R_OPT (TV2) + CFSR_FB_O16 (V34 của TV3, lấy cả Q và QB), reset về 0x00, 256 trạng thái | 155 | 32 |
 | `LT_RTPG_8bit` | Q0..Q7 CLK RST LP V0..V7 VDD GND | mỗi bit: AND2_T + XOR2_X1 + TSPC_DFF_R (T-FF) + MUX2_N; 1 INV_X1 tạo LPB | 362 | 32 |
 
 Nối dây LFSR (giống nhau ở cả 4 khối):
@@ -93,7 +94,7 @@ Toàn bộ schematic và symbol của TV4 vẽ lại ngày 07/12/2026 bằng [`s
 
 ![TSPC_LFSR_8bit](images/sch_TSPC_LFSR_8bit.png)
 
-**TSPC_CFSR_8bit** (8 TSPC_DFF_R, CFSR_FB_OPT3):
+**TSPC_CFSR_8bit** (8 TSPC_DFF_R_OPT, CFSR_FB_O16; nối QB của mỗi flip-flop vào Q0n..Q7n):
 
 ![TSPC_CFSR_8bit](images/sch_TSPC_CFSR_8bit.png)
 

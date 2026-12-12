@@ -30,8 +30,8 @@ def flat(name, ports=None):
 
 
 rows = []
-for nmx in ["MS_DFF_SetReset", "DFF_MS_TMP", "DFF_TSPC_TMP", "TSPC_DFF_R", "TSPC_DFF_S", "XORTAP8", "XORTAP8_CMOS", "ZERO7", "CFSR_FB", "CFSR_FB_OPT", "AND2_T", "MUX2_N",
-            "MS_LFSR_8bit", "TSPC_LFSR_8bit", "TSPC_LFSR_8bit_CMOS", "TSPC_CFSR_8bit", "LT_RTPG_8bit"]:
+for nmx in ["MS_DFF_SetReset", "DFF_MS_TMP", "DFF_TSPC_TMP", "TSPC_DFF_R", "TSPC_DFF_S", "TSPC_DFF_R_OPT", "XORTAP8", "XORTAP8_CMOS", "ZERO7", "CFSR_FB", "CFSR_FB_OPT", "CFSR_FB_OPT3", "CFSR_FB_O16", "AND2_T", "MUX2_N",
+            "MS_LFSR_8bit", "TSPC_LFSR_8bit", "TSPC_LFSR_8bit_CMOS", "TSPC_CFSR_8bit", "TSPC_CFSR_8bit_OPT3", "LT_RTPG_8bit"]:
     n, k = flat(nmx)
     rows.append((nmx, n, k))
 out = ["| Cell | So transistor | Cong MOS noi CLK/CLKB (tinh ca inverter tao CLKB) |", "|---|---:|---:|"]
@@ -41,4 +41,4 @@ print(txt)
 os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
 open(os.path.join(ROOT, "docs", "so_transistor.md"), "w").write(
     "# So transistor va tai clock (dem tu netlist)\n\n" + txt +
-    "\n\nMS_LFSR_8bit dung MS_DFF_SetReset cua TV1, cac khoi TSPC dung TSPC_DFF_R/S cua TV2. DFF_*_TMP la flip-flop tam cua TV4 (DFF_MS_TMP chi con dung cho dai layout MS).\n")
+    "\n\nMS_LFSR_8bit dung MS_DFF_SetReset cua TV1, cac khoi TSPC dung TSPC_DFF_R/S cua TV2 (TSPC_CFSR_8bit dung TSPC_DFF_R_OPT + CFSR_FB_O16 = V34 cua TV3; TSPC_CFSR_8bit_OPT3 la ban cu de so sanh). DFF_*_TMP la flip-flop tam cua TV4 (DFF_MS_TMP chi con dung cho dai layout MS).\n")

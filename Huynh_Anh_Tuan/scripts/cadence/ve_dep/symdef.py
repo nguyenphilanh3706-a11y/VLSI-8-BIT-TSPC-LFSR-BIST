@@ -160,7 +160,7 @@ def all_symbols():
                                   bottom_sig=[("SET", i), ("RST", i)], W=2.0)
     q = [("Q%d" % k, o) for k in range(8)]
     for nm in ("TSPC_LFSR_8bit", "TSPC_LFSR_8bit_CMOS", "TSPC_CFSR_8bit", "MS_LFSR_8bit",
-               "TSPC_CFSR_8bit_CMOS", "TSPC_CFSR_8bit_FB", "TSPC_CFSR_8bit_OPT"):
+               "TSPC_CFSR_8bit_CMOS", "TSPC_CFSR_8bit_FB", "TSPC_CFSR_8bit_OPT", "TSPC_CFSR_8bit_OPT3"):
         S[nm] = sym_block(nm, [("CLK", i), ("RST", i)], q, clk=("CLK",), W=2.0)
     S["MS_LFSR_8bit_ck"] = sym_block("MS_LFSR_8bit_ck", [("CLK", i), ("RST", i)], q, top=("VDD", "VDDCK"), clk=("CLK",), W=2.0)
     S["LT_RTPG_8bit"] = sym_block("LT_RTPG_8bit", [("Q%d" % k, i) for k in range(8)] + [("CLK", i), ("RST", i), ("LP", i)],

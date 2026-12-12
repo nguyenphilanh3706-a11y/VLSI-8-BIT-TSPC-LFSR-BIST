@@ -32,7 +32,7 @@ Huỳnh Anh Tuấn (TV4). Cập nhật 12/12/2026. Trang này tóm tắt kết q
 | MS_LFSR_8bit (cell TV1, 26T/FF) | 234 | 126,4 ps | 58,6 µW | 16,3 µW | 74,8 µW | 4,17 / 2,94 GHz |
 | **TSPC_LFSR_8bit (cell TV2, 15T/FF)** | **144** | **132,8 ps** | **37,9 µW** | **22,2 µW** | **60,1 µW** | **5,26 / 3,85 GHz** |
 | TSPC so với MS | **−38,5 %** | +5,1 % | **−35,3 %** | +36,5 % | **−19,7 %** | **×1,26 / ×1,31** |
-| TSPC_CFSR_8bit (CFSR_FB_OPT3 của TV3) | 156 | 120,3 ps | 38,8 µW | 22,2 µW | 61,0 µW | 5,00 / 3,57 GHz |
+| TSPC_CFSR_8bit (V34 của TV3 + TSPC_DFF_R_OPT của TV2) | 155 | 126,2 ps | 45,5 µW | 22,6 µW | 68,1 µW | 4,00 / 2,78 GHz |
 | LFSR + LT_RTPG, LP = 0 → 1 | 144 + 362 | 229,4 → 200,4 ps | 109,6 → 104,6 µW | 39,1 µW | – | 3,85 → 4,17 / 2,78 → 2,94 GHz |
 
 P mạng clock của MS gồm cả inverter tạo CLKB nằm trong khối (`tb_MS_LFSR_ck`).
@@ -41,7 +41,7 @@ P mạng clock của MS gồm cả inverter tạo CLKB nằm trong khối (`tb_M
 - **LT-RTPG bật:** công suất tải ngõ vào CUT 7,03 → 4,10 µW (**−41,7 %**).
 - **Tải clock:** 32 cổng MOS nối clock (TSPC) so với 66 (MS), không cần CLKB; nhưng công suất mạng clock của TSPC cao hơn 36,5 % vì MOS nối clock của cell TV2 rộng 240–480 nm (cổng truyền TV1 chỉ 120 nm).
 - **Sườn clock:** TSPC đúng tới 200 ps, sai từ 300 ps; MS của TV1 đúng tới 1000 ps.
-- **Khối hồi tiếp CFSR:** trong 4 khối của TV3 gắn vào thanh ghi TSPC, CFSR_FB_OPT3 (36T) ít transistor nhất, P_DUT thấp nhất (−5,2 % so với CFSR_FB) và f_max cao nhất (5,00 GHz NN; 4,17 GHz với `av_extracted` của khối, +16,7 % so với CFSR_FB).
+- **Khối hồi tiếp CFSR:** TSPC_CFSR_8bit dùng V34 (`CFSR_FB_O16`, 35T) của TV3 với `TSPC_DFF_R_OPT` của TV2, cùng lựa chọn với TV3, TV5. So sánh các khối hồi tiếp của TV3 trong thanh ghi TSPC ở [docs/4_ket_qua.md, 4.4](docs/4_ket_qua.md#44-so-sánh-khối-hồi-tiếp-cfsr-của-tv3-trong-thanh-ghi-tspc).
 
 ![ADE L tb_TSPC_LFSR_8bit NN](docs/images/ade/ade_TSPC_LFSR.png)
 
@@ -63,10 +63,10 @@ P mạng clock của MS gồm cả inverter tạo CLKB nằm trong khối (`tb_M
 
 | Dải | Kích thước | DRC / LVS | Hậu layout NN / SS / FF |
 |---|---|---|---|
-| TSPC_CFSR_8bit (CFSR_FB_OPT3 của TV3) | 84,02 × 2,76 µm = 231,9 µm² | 0 lỗi / khớp | PASS 301/301 cả 3 corner; trễ 205,6 / 291,1 / 160,3 ps; P_DUT NN 63,7 µW, P_clock 37,7 µW |
+| TSPC_CFSR_8bit (V34 của TV3 + TSPC_DFF_R_OPT của TV2) | 88,02 × 2,76 µm = 242,9 µm² | 0 lỗi / khớp | PASS 301/301 cả 3 corner; trễ 247,6 / 350,0 / 193,7 ps; P_DUT NN 76,8 µW, P_clock 40,1 µW |
 | LT_RTPG_8bit (sau TSPC_LFSR_8bit) | 169,88 × 2,76 µm = 468,9 µm² | 0 lỗi / khớp | LP = 1: PASS, trễ 279,1 / 397,6 / 216,3 ps; LP = 0: PASS, trễ 351,7 / 495,1 / 275,0 ps |
 
-- f_max dải CFSR sau layout: **2,27 GHz** (NN), **1,59 GHz** (SS), trên mục tiêu 1,2–1,5 GHz.
+- f_max dải CFSR sau layout: **1,96 GHz** (NN), **1,37 GHz** (SS): đạt 1,2 GHz ở mọi corner nhưng ở SS chưa tới 1,5 GHz.
 - f_max khối sinh mẫu LFSR + LT_RTPG sau layout: **2,27 GHz** (NN) và **1,61 GHz** (SS), cả LP = 0 và LP = 1: đạt cả dải mục tiêu 1,2–1,5 GHz ở mọi corner.
 - LT-RTPG sau layout, LP = 1 so với LP = 0: công suất tải CUT 8,30 → 4,60 µW (**−44,6 %** ở NN).
 - Mỗi dải TSPC có nhánh đệm clock riêng (`tb_LT_RTPG_clk2`), giữ sườn clock trong giới hạn của TSPC.
@@ -90,7 +90,7 @@ TSPC (TV2) so với MS (TV1), NN, 500 MHz, đo bằng ADE L.
 | Diện tích dải, sau layout | (so sánh) | −55,1 % (218,10 so với 485,87 µm²) | TSPC hơn |
 | f_max TSPC_LFSR sau layout, NN / SS | 1,2–1,5 GHz | 2,63 / 1,85 GHz | **Đạt** |
 | f_max LFSR + LT_RTPG sau layout, NN / SS | 1,2–1,5 GHz | 2,27 / 1,61 GHz | **Đạt** |
-| f_max TSPC_CFSR sau layout, NN / SS | 1,2–1,5 GHz | 2,27 / 1,59 GHz | **Đạt** |
+| f_max TSPC_CFSR sau layout, NN / SS | 1,2–1,5 GHz | 1,96 / 1,37 GHz | **Đạt** ở NN; ở SS chỉ tới 1,37 GHz (chưa phủ 1,5 GHz) |
 | f_max trước layout, NN / SS | (so sánh) | TSPC 5,26 / 3,85 GHz, MS 4,17 / 2,94 GHz (×1,26 / ×1,31) | TSPC hơn |
 | LT-RTPG bật LP = 1: công suất tải CUT | golden model: −50 % số bit lật | −41,7 % trước layout, −44,6 % sau layout | Đạt về xu hướng; thấp hơn 50 % một chút |
 | Sườn clock chịu được (TSPC) | ≥ sườn của cây clock | ≤ 200 ps | Đạt với 2 tầng đệm |

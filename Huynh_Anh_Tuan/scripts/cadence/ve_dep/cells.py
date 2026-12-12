@@ -33,6 +33,7 @@ for f in ["cells/INV_CLK/INV_CLK.scs", "cells/AND2_T/AND2_T.scs", "cells/MUX2_N/
           "cells/DFF_MS_TMP/DFF_MS_TMP.scs", "cells/DFF_TSPC_TMP/DFF_TSPC_TMP.scs",
           "depend/tv1/cells/MS_DFF_SetReset/MS_DFF_SetReset.scs", "cells/DFF_MS/DFF_MS.scs",
           "depend/tv2/cells/TSPC_DFF_R/TSPC_DFF_R.scs", "depend/tv2/cells/TSPC_DFF_S/TSPC_DFF_S.scs",
+          "depend/tv2/cells/TSPC_DFF_R_OPT/TSPC_DFF_R_OPT.scs", "depend/tv3/blocks/CFSR_FB_O16.scs",
           "depend/tv3/cells/INV_X1/INV_X1.scs", "depend/tv3/cells/NAND2_X1/NAND2_X1.scs", "depend/tv3/cells/NOR2_X1/NOR2_X1.scs",
           "depend/tv3/cells/XOR2_X1/XOR2_X1.scs",
           "depend/tv3/blocks/XORTAP8.scs", "depend/tv3/blocks/CFSR_FB_OPT3.scs",
@@ -46,10 +47,10 @@ import copy as _copy
 _c = _copy.deepcopy(NET["MS_LFSR_8bit"]); _c["name"] = "MS_LFSR_8bit_ck"; _c["pins"] = _c["pins"][:-2] + ["VDD", "VDDCK", "GND"]
 _c["inst"] = [(n, ["CLK", "CLKB", "VDDCK", "GND"] if n == "ICKB" else nd, m, kv) for (n, nd, m, kv) in _c["inst"]]
 NET["MS_LFSR_8bit_ck"] = _c
-# TSPC_CFSR_8bit_<V>: thanh ghi TSPC_CFSR_8bit voi khoi hoi tiep khac cua TV3 (so sanh khoi hoi tiep)
+# TSPC_CFSR_8bit_<V>: thanh ghi TSPC_CFSR_8bit_OPT3 (8 TSPC_DFF_R, ban CFSR toi 11/12) voi khoi hoi tiep khac cua TV3 (so sanh khoi hoi tiep)
 CMP_FB = {"CMOS": "CFSR_FB_CMOS", "FB": "CFSR_FB", "OPT": "CFSR_FB_OPT"}
 for _v, _fb in CMP_FB.items():
-    _c = _copy.deepcopy(NET["TSPC_CFSR_8bit"]); _c["name"] = "TSPC_CFSR_8bit_" + _v
+    _c = _copy.deepcopy(NET["TSPC_CFSR_8bit_OPT3"]); _c["name"] = "TSPC_CFSR_8bit_" + _v
     _c["inst"] = [(n, nd, _fb if n == "IFB" else m, kv) for (n, nd, m, kv) in _c["inst"]]
     NET[_c["name"]] = _c
 
@@ -93,7 +94,7 @@ def mk_syms():
             pins = {p: (x, y, "T" if y > -0.1 else "B") for p, (x, y) in s["pins"].items()}
             out[cell] = Sym(pins, s["bbox"], body=(-0.25, -0.375, 0.25, 0.0))
             out[cell].lib = "analogLib"
-        elif lib in ("TV3_NEW", "TV2_NEW"):
+        elif lib in ("TV3_NEW", "TV2_NEW", "TV2_E", "TV3_L4"):
             xs = [v[0] for v in s["pins"].values()]
             ys = [v[1] for v in s["pins"].values()]
             body = (min(xs) + 0.25, min(ys) + 0.25, max(xs) - 0.25, max(ys) - 0.25)
@@ -210,7 +211,7 @@ OUTS = {"INV_CLK": ("Y",), "AND2_T": ("Y",), "MUX2_N": ("Y",), "DFF_MS_TMP": ("Q
         "TV1_NOR": ("OUT",), "TV1_INV_QB": ("Q_bar",), "MS_DFF_SetReset": ("Q", "Q_bar"), "DFF_MS": ("Q",),
         "TV1_TG": (), "LT_RTPG_8bit": tuple("V%d" % k for k in range(8))}
 for nm_ in ("TSPC_LFSR_8bit", "TSPC_LFSR_8bit_CMOS", "TSPC_CFSR_8bit", "MS_LFSR_8bit", "MS_LFSR_8bit_ck",
-            "TSPC_CFSR_8bit_CMOS", "TSPC_CFSR_8bit_FB", "TSPC_CFSR_8bit_OPT"):
+            "TSPC_CFSR_8bit_CMOS", "TSPC_CFSR_8bit_FB", "TSPC_CFSR_8bit_OPT", "TSPC_CFSR_8bit_OPT3"):
     OUTS[nm_] = tuple("Q%d" % k for k in range(8))
 
 
@@ -243,7 +244,7 @@ def all_layouts(syms):
     L["DFF_MS"] = cell_gate("DFF_MS", syms)
     for nm_ in ("TSPC_LFSR_8bit", "TSPC_LFSR_8bit_CMOS", "TSPC_CFSR_8bit"):
         L[nm_] = cell_gate(nm_, syms, rows_spec=[["IF%d" % k for k in range(4)], ["IF%d" % k for k in range(4, 8)] + ["IFB"]])
-    for nm_ in ("TSPC_CFSR_8bit_CMOS", "TSPC_CFSR_8bit_FB", "TSPC_CFSR_8bit_OPT"):
+    for nm_ in ("TSPC_CFSR_8bit_CMOS", "TSPC_CFSR_8bit_FB", "TSPC_CFSR_8bit_OPT", "TSPC_CFSR_8bit_OPT3"):
         L[nm_] = cell_gate(nm_, syms, rows_spec=[["IF%d" % k for k in range(4)], ["IF%d" % k for k in range(4, 8)] + ["IFB"]])
     L["MS_LFSR_8bit_ck"] = cell_gate("MS_LFSR_8bit_ck", syms, rows_spec=[["ICKB"] + ["IF%d" % k for k in range(4)], ["IF%d" % k for k in range(4, 8)] + ["IFB"]])
     L["MS_LFSR_8bit"] = cell_gate("MS_LFSR_8bit", syms, rows_spec=[["ICKB"] + ["IF%d" % k for k in range(4)], ["IF%d" % k for k in range(4, 8)] + ["IFB"]])
@@ -345,4 +346,5 @@ def tb_layouts(syms):
          "tb_LT_RTPG_clk2": tb_layout("tb_LT_RTPG_clk2", "LT", syms, clk2=True)}
     for v in CMP_FB:
         d["tb_cmp_CFSR_" + v] = tb_layout("tb_cmp_CFSR_" + v, "TSPC_CFSR_8bit_" + v, syms)
+    d["tb_cmp_CFSR_OPT3"] = tb_layout("tb_cmp_CFSR_OPT3", "TSPC_CFSR_8bit_OPT3", syms)
     return d

@@ -1,11 +1,12 @@
 Schematic           | Layout                              | Status
 -------------------------------------------------------------------------------
-XOR2_TG6B           | XOR2_TG6B                           | matched         
-TSPC_DFF_R          | TSPC_DFF_R                          | matched         
-AOI21_LP            | AOI21_LP                            | matched         
-NOR3_LP30           | NOR3_LP30                           | matched         
-XOR2_TG6            | XOR2_TG6                            | matched         
-XNOR2_TG6           | XNOR2_TG6                           | matched         
+TSPC_DFF_R_OPT      | TSPC_DFF_R_OPT                      | matched         
+NAND3_O16           | NAND3_O16                           | expanded        
+DPL_XOR_O16         | DPL_XOR_O16                         | matched         
+INV_O16             | INV_O16                             | matched         
+XOR2_5T_O16         | XOR2_5T_O16                         | matched         
+OAI21_O16           | OAI21_O16                           | matched         
+XOR2_C2TG_NOINV_O16 | XOR2_C2TG_NOINV_O16                 | matched         
 TSPC_CFSR_8bit      | TSPC_CFSR_8bit                      | matched         
 
 Schematic and Layout Match

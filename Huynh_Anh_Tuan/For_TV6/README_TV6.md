@@ -50,7 +50,7 @@ CLK, RST ──┬────────────────────�
 | `TSPC_LFSR_8bit` sau layout | 301/301 ở NN, SS, FF; PVT 27/27 điểm | 233,9 / 328,7 / 183,1 ps | 61,1 + 38,9 µW |
 | `TSPC_LFSR_8bit` + `LT_RTPG_8bit`, LP = 0 | 301/301 ở NN, SS, FF | 229,4 / 320,0 / 181,5 ps | P_tải CUT 7,03 µW |
 | `TSPC_LFSR_8bit` + `LT_RTPG_8bit`, LP = 1 | 301/301 ở NN, SS, FF | 200,4 / 281,0 / 158,0 ps | P_tải CUT 4,10 µW (**−41,7 %**) |
-| `TSPC_CFSR_8bit` sau layout | 301/301 ở NN, SS, FF | 205,6 / 291,1 / 160,3 ps | 63,7 + 37,7 µW |
+| `TSPC_CFSR_8bit` sau layout | 301/301 ở NN, SS, FF | 247,6 / 350,0 / 193,7 ps | 76,8 + 40,1 µW |
 | `TSPC_LFSR_8bit` + `LT_RTPG_8bit` sau layout, LP = 0 | 301/301 ở NN, SS, FF | 351,7 / 495,1 / 275,0 ps | P_tải CUT 8,30 µW |
 | `TSPC_LFSR_8bit` + `LT_RTPG_8bit` sau layout, LP = 1 | 301/301 ở NN, SS, FF | 279,1 / 397,6 / 216,3 ps | P_tải CUT 4,60 µW (**−44,6 %**) |
 
@@ -59,7 +59,7 @@ CLK, RST ──┬────────────────────�
 - Chân ra ở Metal4: `CLK`, `RST`, `Q0..Q7`; nhãn nguồn `VDD`, `GND` ở Metal1.
 - **Layout `LT_RTPG_8bit`** (06/12/2026): 169,88 × 2,76 µm = 468,9 µm², một hàng cùng khuôn, DRC 0 lỗi, LVS khớp. Chân Metal4: `Q0..Q7`, `CLK`, `RST`, `LP`, `V0..V7`; thứ tự subckt như bảng mục 2. Lát bit đặt từ trái sang phải theo thứ tự 2, 1, 0, 7, 6, 5, 4, 3, nên chân Q, V không xếp theo thứ tự số. Đặt ngay sau `TSPC_LFSR_8bit` trong cùng hàng hoặc hàng kế tiếp, nối Q0..Q7 bằng Metal4 ngắn nhất có thể, nhất là **Q0** (tải nặng nhất: vào XOR hồi tiếp của LFSR và hai lát bit 0, 7).
 - **Tần số của khối sinh mẫu (LFSR + LT_RTPG) sau layout:** 2,27 GHz ở NN, **1,61 GHz ở SS** (cả LP = 0 và LP = 1), tức dùng được cả dải 1,2–1,5 GHz ở mọi corner. Lề ở SS so với 1,5 GHz chỉ khoảng 7 %: dây và tải thêm khi ghép top có thể kéo giới hạn xuống, nên kiểm lại sau khi ghép.
-- **Layout `TSPC_CFSR_8bit`** (04/12/2026): 84,02 × 2,76 µm = 231,9 µm², DRC 0 lỗi, LVS khớp; sau layout đúng tới 2,27 GHz (NN) và 1,59 GHz (SS). Chân giống `TSPC_LFSR_8bit`. Chỉ cần khi top BIST dùng chuỗi 256 trạng thái.
+- **Layout `TSPC_CFSR_8bit`** (12/12/2026, V34 của TV3 + `TSPC_DFF_R_OPT` của TV2): 88,02 × 2,76 µm = 242,9 µm², DRC 0 lỗi, LVS khớp; sau layout đúng tới 1,96 GHz (NN) và 1,37 GHz (SS). Chân giống `TSPC_LFSR_8bit`. Chỉ cần khi top BIST dùng chuỗi 256 trạng thái.
 - Ảnh Virtuoso: `hinh/virtuoso_layout_TSPC_CFSR_8bit_hoi_tiep.png`, `hinh/virtuoso_layout_LT_RTPG_8bit_dau.png`; hình toàn dải `hinh/layout_*.png`.
 
 ## 5. Chuỗi vector và chữ ký MISR chuẩn (`golden/`)

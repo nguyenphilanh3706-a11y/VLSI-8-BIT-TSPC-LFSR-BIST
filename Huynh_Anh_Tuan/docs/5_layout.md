@@ -185,18 +185,18 @@ Thử hai cách trên chính netlist RCX ở corner FF: giảm MN1 xuống 0,12 
 
 ## 5.6. Dải TSPC_CFSR_8bit và LT_RTPG_8bit (04/12/2026)
 
-Hai khối còn lại của TV4 cũng được làm layout, cùng khuôn cao 2,76 µm và cùng cách đi dây Metal3 dọc + Metal4 ngang như dải LFSR, để TV6 có đủ layout khi ghép top BIST. Cell bên trong dùng nguyên layout của bạn, không sửa:
+Hai khối còn lại của TV4 cũng được làm layout (dải CFSR làm lại ngày 12/12/2026 với V34 của TV3 và TSPC_DFF_R_OPT của TV2), cùng khuôn cao 2,76 µm và cùng cách đi dây Metal3 dọc + Metal4 ngang như dải LFSR, để TV6 có đủ layout khi ghép top BIST. Cell bên trong dùng nguyên layout của bạn, không sửa:
 
 | Dải | Thành phần (thứ tự đặt từ trái sang phải) | Kích thước (µm) | Diện tích (µm²) |
 |---|---|---|---:|
-| **TSPC_CFSR_8bit** (156T) | XOR2_TG6B, FF0, FF1, AOI21_LP, NOR3_LP30, XOR2_TG6, FF2, FF3, NOR3_LP30, FF4…FF7, XNOR2_TG6. Flip-flop: 8 TSPC_DFF_R của TV2. Khối hồi tiếp: 6 cell của CFSR_FB_OPT3 (TV3), đặt xen giữa các flip-flop | 84,02 × 2,76 | **231,90** |
+| **TSPC_CFSR_8bit** (155T) | FF4, FF3, FF2, NAND3, FF5, NAND3, FF1, FF6, DPL_XOR, INV, XOR2_5T, FF0, OAI21, FF7, XOR2_C2TG_NOINV. Flip-flop: 8 TSPC_DFF_R_OPT của TV2 (rộng 8,91 µm). Khối hồi tiếp: 7 cell lá O16 của V34 (TV3, `TV3_L4`), đặt xen giữa các flip-flop để D0 và Q0 ngắn | 88,02 × 2,76 | **242,94** |
 | **LT_RTPG_8bit** (362T) | INV_X1 tạo LPB, rồi 8 lát bit theo thứ tự 2, 1, 0, 7, 6, 5, 4, 3 (xem cuối mục); mỗi lát: NAND2_X1 + INV_X1 (AND2_T), 3 NAND2_X1 (MUX2_N), XOR2_X1, TSPC_DFF_R (T-FF). NAND2, INV, XOR2_X1 là cell của TV3; T-FF là cell của TV2 | 169,88 × 2,76 | **468,87** |
 
 ![TSPC_CFSR_8bit](images/layout_TSPC_CFSR_8bit.png)
 
 ![LT_RTPG_8bit (hai nửa dải, trên: x = 0…85 µm, dưới: x = 85…170 µm)](images/layout_LT_RTPG_8bit.png)
 
-Ảnh chụp trong Virtuoso (GDS nhập bằng `strmin` vào `tv4_lay`), ghép từ các khung 12 µm. Phóng to: vùng khối hồi tiếp CFSR (x = 18…30 µm: FF1, AOI21_LP, NOR3_LP30, XOR2_TG6, FF2) và đầu dải LT-RTPG (INV tạo LPB + lát bit 2):
+Ảnh chụp trong Virtuoso (GDS nhập bằng `strmin` vào `tv4_lay`), ghép từ các khung 12 µm. Phóng to: vùng khối hồi tiếp CFSR (DPL_XOR, INV, XOR2_5T giữa FF6 và FF0) và đầu dải LT-RTPG (INV tạo LPB + lát bit 2):
 
 ![Virtuoso: khối hồi tiếp trong dải TSPC_CFSR_8bit](images/virtuoso_layout_TSPC_CFSR_8bit_hoi_tiep.png)
 
@@ -214,18 +214,18 @@ Những điểm khác dải LFSR (`scripts/layout/build_layout_2.py`, `tv3access
 
 | Dải | DRC | LVS |
 |---|---|---|
-| TSPC_CFSR_8bit | **0 lỗi** | **khớp** (TSPC_DFF_R, XOR2_TG6B, NOR3_LP30, AOI21_LP, XOR2_TG6, XNOR2_TG6, top) |
+| TSPC_CFSR_8bit | **0 lỗi** | **khớp** (TSPC_DFF_R_OPT, DPL_XOR_O16, INV_O16, XOR2_5T_O16, NAND3_O16, OAI21_O16, XOR2_C2TG_NOINV_O16, top) |
 | LT_RTPG_8bit | **0 lỗi** | **khớp** (INV_X1, NAND2_X1, XOR2_X1, TSPC_DFF_R, top) |
 
-Lần DRC đầu của dải CFSR báo lỗi lưới 0,005 µm (đoạn Metal3 ngắn được nối dài đối xứng quanh điểm giữa lệch lưới) và VIA1.E.2 (Via1 sát đầu sóc Metal1); đã sửa trong `rowgen.py` (nối dài về phía rãnh, giữ lưới) và `tv3access.py`.
+Lần DRC đầu của dải CFSR báo 2 lỗi METAL1.SP.1.1: đệm Metal1 thêm cho chân Y của NAND3_O16 cách thanh Metal1 cùng net 0,04 µm; đã lấp khe bằng Metal1 cùng net (`build_layout_2.py`). Cell lá O16 chỉ có Metal1 ở vài chân: Via1 + đệm Metal2 đặt ở mức hàng như các cell TV3 khác (`O16_PAD`, `M1PINS`).
 
 **Mô phỏng hậu layout** (ADE L, config `post`; 500 MHz):
 
 | Hậu layout | Corner | Kết quả | Trễ (ps) | P_DUT (µW) | P_clock (µW) | P tải CUT (µW) |
 |---|---|---|---:|---:|---:|---:|
-| TSPC_CFSR_8bit | NN | PASS 301/301 | 205,6 | 63,7 | 37,7 | – |
-| | SS | PASS 301/301 | 291,1 | 59,5 | 36,9 | – |
-| | FF | PASS 301/301 | 160,3 | 68,9 | 38,8 | – |
+| TSPC_CFSR_8bit | NN | PASS 301/301 | 247,6 | 76,8 | 40,1 | – |
+| | SS | PASS 301/301 | 350,0 | 71,9 | 39,2 | – |
+| | FF | PASS 301/301 | 193,7 | 82,9 | 41,1 | – |
 | TSPC_LFSR_8bit + LT_RTPG_8bit, LP = 1 | NN | PASS 301/301 | 279,1 | 154,1 | 86,8 | 4,60 |
 | | SS | PASS 301/301 | 397,6 | 142,6 | 85,3 | 3,81 |
 | | FF | PASS 301/301 | 216,3 | 168,4 | 88,7 | 5,71 |
@@ -243,14 +243,14 @@ Lần DRC đầu của dải CFSR báo lỗi lưới 0,005 µm (đoạn Metal3 n
 
 | TSPC_CFSR_8bit | Trước layout | Sau layout | Thay đổi |
 |---|---:|---:|---:|
-| Trễ CLK→Q NN | 120,3 ps | 205,6 ps | +70,9 % |
-| P_DUT + P_clock NN | 61,0 µW | 101,4 µW | +66,3 % |
-| f_max NN | 5,00 GHz (200 ps) | **2,27 GHz** (440 ps đúng, 430 ps sai) | −55 % |
-| f_max SS | 3,57 GHz (280 ps) | **1,59 GHz** (630 ps đúng, 620 ps sai) | −56 % |
+| Trễ CLK→Q NN | 126,2 ps | 247,6 ps | +96,2 % |
+| P_DUT + P_clock NN | 68,1 µW | 116,9 µW | +71,7 % |
+| f_max NN | 4,00 GHz (250 ps) | **1,96 GHz** (510 ps đúng, 500 ps sai) | −51 % |
+| f_max SS | 2,78 GHz (360 ps) | **1,37 GHz** (730 ps đúng, 720 ps sai) | −51 % |
 
 Nhận xét:
 
-- Cả hai dải đúng golden model ở cả 3 corner sau layout. f_max của dải CFSR (2,27 GHz ở NN, 1,59 GHz ở SS) vẫn trên mức mục tiêu 1,2–1,5 GHz của đề tài. Vòng hồi tiếp CFSR dài: Q6, Q7 ở cuối hàng đi tới XNOR2_TG6, rồi net t67n chạy ngược về XOR2_TG6B ở đầu hàng (khoảng 80 µm), nên f_max sau layout của CFSR thấp hơn LFSR (2,27 so với 2,63 GHz ở NN).
+- Cả hai dải đúng golden model ở cả 3 corner sau layout. f_max của dải CFSR là 1,96 GHz ở NN và 1,37 GHz ở SS: đạt 1,2 GHz ở mọi corner nhưng ở SS chưa tới 1,5 GHz. V34 nhận cả Q và QB của 8 flip-flop (thêm 8 net QB đi dọc dải) nên dây hồi tiếp nhiều hơn LFSR; f_max sau layout của CFSR thấp hơn LFSR (1,96 so với 2,63 GHz ở NN). Bản OPT3 cũ (khối hồi tiếp không dùng QB) đạt 2,27 / 1,59 GHz, so sánh ở [4.4](4_ket_qua.md#44-so-sánh-khối-hồi-tiếp-cfsr-của-tv3-trong-thanh-ghi-tspc).
 - **Cây clock khi ghép LFSR với LT-RTPG:** dùng chung một cặp INV_CLK cho cả 16 flip-flop của hai dải thì sau layout dây CLK tổng cộng khoảng 250 µm làm sườn clock chậm, vượt giới hạn sườn của TSPC (xem [4.6](4_ket_qua.md#46-độ-dốc-sườn-clock-nn-t--2-ns-clock-nối-thẳng-nguồn)); ở corner FF thanh ghi LFSR rơi về 0. Testbench hậu layout của LT-RTPG vì vậy cho mỗi dải **một nhánh đệm clock riêng** (ckb → INV_CLK → CLK cho LFSR, ckb → INV_CLK → CLKT cho LT-RTPG), như một cây clock thực tế; khi đó cả 3 corner đều đúng. **TV6 cần lưu ý khi ghép top BIST: mỗi khối TSPC nên có nhánh đệm clock riêng, sườn ≤ 200 ps.**
 - **LT-RTPG sau layout:** bật LP = 1 giảm công suất tải ngõ vào CUT 8,30 → 4,60 µW (**−44,6 %** ở NN; SS −47,1 %, FF −41,1 %), gần mức −41,7 % trước layout và −50 % số bit lật của golden model. Trễ tới V khi LP = 1 thấp hơn LP = 0 (279,1 so với 351,7 ps ở NN).
 

@@ -32,7 +32,7 @@ procedure(vdCopy(srcLib cell)
         when(dst dbClose(dst))
         dst = dbOpenCellViewByType(vdLib cell v nil "a")
         foreach(ih dst~>instHeaders
-          when(member(ih~>libName '("TV3_CELLS" "TV3_CELLS37" "TV3_NEW" "TV2_TSPC" "TV2_NEW"))
+          when(member(ih~>libName '("TV3_CELLS" "TV3_CELLS37" "TV3_NEW" "TV2_TSPC" "TV2_NEW" "TV2_E" "TV3_L4"))
             dbSetInstHeaderMasterName(ih vdLib ih~>cellName ih~>viewName)
             n = n + 1))
         when(v == "schematic" vdOut("  %s schCheck %L\n" cell schCheck(dst)))
@@ -213,6 +213,16 @@ def main(out):
             if errs:
                 raise SystemExit("%s: %s" % (n, errs[:3]))
             parts.append(sch_skill(lay))
+    elif os.environ.get("ONLY_TB") == "V34":
+        # 12/12/2026: TSPC_CFSR_8bit doi sang V34 (CFSR_FB_O16 cua TV3) + TSPC_DFF_R_OPT cua TV2; ban cu giu ten TSPC_CFSR_8bit_OPT3
+        parts = [HEAD, 'vdCopy("TV2_E" "TSPC_DFF_R_OPT")'] + ['vdCopy("TV3_L4" "%s")' % c for c in
+                 ("DPL_XOR_O16", "INV_O16", "XOR2_5T_O16", "NAND3_O16", "OAI21_O16", "XOR2_C2TG_NOINV_O16", "CFSR_FB_O16")]
+        parts.append(sym_skill("TSPC_CFSR_8bit_OPT3", SD["TSPC_CFSR_8bit_OPT3"]))
+        for n in ("TSPC_CFSR_8bit", "TSPC_CFSR_8bit_OPT3"):
+            lay = lays[n]; lay.build(); errs = lay.check()
+            if errs:
+                raise SystemExit("%s: %s" % (n, errs[:3]))
+            parts.append(sch_skill(lay))
     elif os.environ.get("ONLY_TB"):
         parts = [HEAD]
     tbl = dict(cells.tb_layouts(syms))
@@ -221,6 +231,8 @@ def main(out):
         tbl = cells.tb_do_layouts(syms)
     if os.environ.get("ONLY_TB") == "ADE":
         tbl = dict(cells.tb_layouts(syms))
+    if os.environ.get("ONLY_TB") == "V34":
+        tbl = {"tb_cmp_CFSR_OPT3": cells.tb_layouts(syms)["tb_cmp_CFSR_OPT3"]}
     for n, lay in tbl.items():
         lay.build()
         errs = lay.check()

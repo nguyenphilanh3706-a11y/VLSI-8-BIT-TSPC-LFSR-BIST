@@ -16,11 +16,11 @@ FILES = [  # thu tu phu thuoc: cell con truoc
     "depend/tv3/cells/AOI21_X1/AOI21_X1.scs", "depend/tv3/cells/XNOR2_X1/XNOR2_X1.scs",
     "depend/tv3/cells/NOR3_LP30/NOR3_LP30.scs", "depend/tv3/cells/AOI21_LP/AOI21_LP.scs",
     "depend/tv3/cells/XNOR2_TG6/XNOR2_TG6.scs", "depend/tv3/cells/XOR2_TG6B/XOR2_TG6B.scs",
-    "depend/tv3/blocks/XORTAP8.scs", "depend/tv3/blocks/CFSR_FB.scs", "depend/tv3/blocks/CFSR_FB_OPT.scs", "depend/tv3/blocks/CFSR_FB_OPT3.scs",
+    "depend/tv3/blocks/XORTAP8.scs", "depend/tv3/blocks/CFSR_FB.scs", "depend/tv3/blocks/CFSR_FB_OPT.scs", "depend/tv3/blocks/CFSR_FB_OPT3.scs", "depend/tv3/blocks/CFSR_FB_O16.scs",
     "cells/INV_CLK/INV_CLK.scs", "cells/AND2_T/AND2_T.scs", "cells/MUX2_N/MUX2_N.scs",
     "cells/DFF_MS_TMP/DFF_MS_TMP.scs", "cells/DFF_TSPC_TMP/DFF_TSPC_TMP.scs",
     "depend/tv1/cells/MS_DFF_SetReset/MS_DFF_SetReset.scs", "cells/DFF_MS/DFF_MS.scs",
-    "depend/tv2/cells/TSPC_DFF_R/TSPC_DFF_R.scs", "depend/tv2/cells/TSPC_DFF_S/TSPC_DFF_S.scs",
+    "depend/tv2/cells/TSPC_DFF_R/TSPC_DFF_R.scs", "depend/tv2/cells/TSPC_DFF_S/TSPC_DFF_S.scs", "depend/tv2/cells/TSPC_DFF_R_OPT/TSPC_DFF_R_OPT.scs",
     "blocks/LFSR_8bit.scs", "blocks/LT_RTPG_8bit.scs",
 ]
 OUTPUTS = {"Y", "FB", "Z", "Q", "QB", "Q0", "Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7",
