@@ -98,8 +98,44 @@ $$\text{CLK}\uparrow \xrightarrow{t_{cq,\text{LFSR}}} \text{TSPC\_LFSR\_8bit } Q
 
 ---
 
-## 4. Cấu trúc thư mục kiểm chứng đi kèm
+## 4. Thiết kế Vật lý Layout, Kiểm chứng Assura DRC / LVS / PEX & Mô phỏng Post-Layout
 
-- [`TSPC_BIST_Lib/`](./TSPC_BIST_Lib/TSPC_BIST_Lib) & [`TSPC_BIST_Lib.tar.gz`](./TSPC_BIST_Lib.tar.gz): Thư viện Cadence OpenAccess `.oa` đã cập nhật.
-- [`delay_verification/waveforms/`](./delay_verification/waveforms): 7 ảnh chụp màn hình gốc từ Cadence Virtuoso Schematic Editor & ViVA XL kèm marker 50% VDD.
-- [`delay_verification/netlists_and_scripts/`](./delay_verification/netlists_and_scripts): Bộ testbench Spectre (`.scs`), script đo tự động Ocean (`.ocn`) và log kết quả đo thô (`.txt`).
+Cả hai khối **`TSPC_BIST_Lib` (Full Adder 28T)** và **`CUT_RCA_4bit` (Bộ cộng 4-bit RCA kèm khóa tiêm lỗi `SA0/SA1`)** đã được thiết kế Layout full-custom trên `gpdk090` theo đúng **chuẩn chiều cao hàng cell `2.76 µm` (ray `VDD` – `GND` `Metal1`) và bước cổng `0.54 µm`** của toàn nhóm.
+
+### 4a. Kết quả Sign-off Vật lý (Assura DRC / LVS / RCX)
+
+| Khối thiết kế | Kích thước Khung Cell ($W \times H$) | Diện tích Cell | Assura DRC | Assura LVS | Assura RCX (`av_extracted`) |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **`TSPC_BIST_Lib`** *(Full Adder 28T)* | `14.58 µm × 2.76 µm` *(Nwell: 14.82 × 3.14 µm)* | **40.24 µm²** *(46.53 µm²)* | **0 Errors** | **Schematic and Layout Match** | 14 NMOS, 14 PMOS, 121 $R_p$, 116 $C_p$ |
+| **`CUT_RCA_4bit`** *(4×FA + Fault SA0/SA1)* | `63.72 µm × 2.76 µm` *(Nwell: 63.96 × 3.14 µm)* | **175.87 µm²** *(200.83 µm²)* | **0 Errors** | **Schematic and Layout Match** | 60 NMOS, 60 PMOS, 550 $R_p$, 503 $C_p$ |
+
+![Layout Full Adder 28T trên Virtuoso Layout Suite L](delay_verification/waveforms/08_FA_28T_Layout_Virtuoso.png)
+
+![View av_extracted (RCX PEX) của Full Adder 28T](delay_verification/waveforms/09_FA_28T_PEX_Extracted_Virtuoso.png)
+
+![Layout hoàn chỉnh bộ cộng 4-bit CUT_RCA_4bit](delay_verification/waveforms/10_CUT_RCA_4bit_Layout_Virtuoso.png)
+
+### 4b. Đối chiếu trễ Pre-Layout (Schematic) vs Post-Layout (PEX `av_extracted`)
+
+| Khối & Đường truyền | Pre-Layout TT $t_p$ | **Post-Layout PEX TT ($t_{pLH}$ / $t_{pHL}$ / $t_p$)** | Độ lệch sườn PEX TT | Pre-Layout WC $t_p$ | **Post-Layout PEX WC $t_p$** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **FA:** `CIN → Cout` | 68.53 ps | 135.35 / 138.03 / **136.69 ps** | **2.0%** | 152.45 ps | **305.22 ps** |
+| **FA:** `CIN → Sum` | 94.03 ps | 179.24 / 162.99 / **171.11 ps** | **9.5%** | 211.59 ps | **387.07 ps** |
+| **FA:** `A → Cout` | 69.92 ps | 137.96 / 144.41 / **141.18 ps** | **4.6%** | 154.88 ps | **314.44 ps** |
+| **FA:** `A → Sum` | 89.17 ps | 168.93 / 164.96 / **166.95 ps** | **2.4%** | 201.16 ps | **377.63 ps** |
+| **FA:** **`B → Sum`** | 55.37 ps | 90.14 / 89.19 / **89.67 ps** | **1.1%** | 125.54 ps | **202.81 ps** |
+| **RCA 4-bit:** **`CIN → Cout`** | 273.10 ps | 548.49 / 565.43 / **556.96 ps** | **3.0%** | 611.27 ps | **1247.91 ps** |
+| **RCA 4-bit:** **`CIN → S3`** | 311.23 ps | 648.76 / 614.00 / **631.38 ps** | **5.5%** | 698.00 ps | **1418.50 ps** |
+| **RCA 4-bit:** `A0 → Cout` | 269.52 ps | 553.02 / 563.83 / **558.42 ps** | **1.9%** | 603.21 ps | **1251.35 ps** |
+| **RCA 4-bit:** `A0 → S3` | 307.65 ps | 647.16 / 618.53 / **632.85 ps** | **4.5%** | 689.94 ps | **1421.94 ps** |
+
+![Dạng sóng Pre-Layout vs Post-Layout PEX của CUT_RCA_4bit trên ViVA XL](delay_verification/waveforms/11_CUT_RCA_4bit_Pre_vs_PostLayout_ViVA.png)
+
+---
+
+## 5. Cấu trúc thư mục kiểm chứng đi kèm
+
+- [`TSPC_BIST_Lib/`](./TSPC_BIST_Lib/TSPC_BIST_Lib) & [`TSPC_BIST_Lib.tar.gz`](./TSPC_BIST_Lib.tar.gz): Thư viện Cadence OpenAccess `.oa` đầy đủ 4 view (`schematic`, `symbol`, `layout`, `av_extracted`).
+- [`delay_verification/waveforms/`](./delay_verification/waveforms): 11 ảnh chụp màn hình gốc từ Cadence Virtuoso Schematic Editor, Layout Suite L & ViVA XL.
+- [`delay_verification/drc_lvs_pex_reports/`](./delay_verification/drc_lvs_pex_reports): Các file báo cáo Assura DRC (`0 errors`), LVS (`Schematic and Layout Match`), RCX log và netlist PEX `av_extracted.scs`.
+- [`delay_verification/netlists_and_scripts/`](./delay_verification/netlists_and_scripts): Bộ testbench Spectre (`.scs`), script đo tự động Ocean (`.ocn`), script sinh Layout và log kết quả đo Pre/Post-Layout.
