@@ -1,0 +1,13 @@
+EVcdFile ""
+EVcdInfoFile ""
+VcdFile ""
+VcdInfoFile ""
+VectorFile nil
+allDefinitionFiles ((t "/home/buet/simulation/save_v0.scs"))
+allIncludedPaths nil
+allStimulusFiles nil
+allVectorFiles nil
+definitionFiles ("/home/buet/simulation/save_v0.scs")
+hlcheck "off"
+includePath ""
+stimulusFile nil

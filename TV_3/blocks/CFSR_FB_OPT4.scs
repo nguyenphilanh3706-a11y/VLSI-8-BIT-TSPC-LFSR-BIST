@@ -1,0 +1,52 @@
+// CFSR_FB_OPT4: 38 transistor, chan Q0..Q7, Q0n..Q7n (QB cua DFF), FB
+parameters wa=0.36u wcp=0.48u wtn=0.12u wi=0.12u
+subckt XOR2_TG6 A B Y VDD GND
+    MN0 (An A GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP0 (An A VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN1 (Y B An GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MP1 (Y B A VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+    MN2 (Y An B GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP2 (Y A B VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+ends XOR2_TG6
+subckt XNOR2_TG6 A B Y VDD GND
+    MN0 (An A GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP0 (An A VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN1 (Y B A GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MP1 (Y B An VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+    MN2 (Y A B GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP2 (Y An B VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+ends XNOR2_TG6
+subckt NOR3_P A B C Y VDD GND
+    MN0 (Y A GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MN1 (Y B GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MN2 (Y C GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP0 (p1 A VDD VDD) gpdk090_pmos1v w=0.30u l=0.1u as=((0.30u)<0.2u ? (0.30u)*0.58u : (0.30u)*0.28u) ad=((0.30u)<0.2u ? (0.30u)*0.58u : (0.30u)*0.28u) ps=((0.30u)<0.2u ? 1.16u : 2*((0.30u)+0.28u)) pd=((0.30u)<0.2u ? 1.16u : 2*((0.30u)+0.28u))
+    MP1 (p2 B p1 VDD) gpdk090_pmos1v w=0.30u l=0.1u as=((0.30u)<0.2u ? (0.30u)*0.58u : (0.30u)*0.28u) ad=((0.30u)<0.2u ? (0.30u)*0.58u : (0.30u)*0.28u) ps=((0.30u)<0.2u ? 1.16u : 2*((0.30u)+0.28u)) pd=((0.30u)<0.2u ? 1.16u : 2*((0.30u)+0.28u))
+    MP2 (Y C p2 VDD) gpdk090_pmos1v w=0.30u l=0.1u as=((0.30u)<0.2u ? (0.30u)*0.58u : (0.30u)*0.28u) ad=((0.30u)<0.2u ? (0.30u)*0.58u : (0.30u)*0.28u) ps=((0.30u)<0.2u ? 1.16u : 2*((0.30u)+0.28u)) pd=((0.30u)<0.2u ? 1.16u : 2*((0.30u)+0.28u))
+ends NOR3_P
+subckt AOI21_R A1 A2 B Y VDD GND
+    MN0 (Y A1 n1 GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN1 (n1 A2 GND GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN2 (Y B GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP2 (p1 B VDD VDD) gpdk090_pmos1v w=wa l=0.1u as=((wa)<0.2u ? (wa)*0.58u : (wa)*0.28u) ad=((wa)<0.2u ? (wa)*0.58u : (wa)*0.28u) ps=((wa)<0.2u ? 1.16u : 2*((wa)+0.28u)) pd=((wa)<0.2u ? 1.16u : 2*((wa)+0.28u))
+    MP0 (Y A1 p1 VDD) gpdk090_pmos1v w=wa l=0.1u as=((wa)<0.2u ? (wa)*0.58u : (wa)*0.28u) ad=((wa)<0.2u ? (wa)*0.58u : (wa)*0.28u) ps=((wa)<0.2u ? 1.16u : 2*((wa)+0.28u)) pd=((wa)<0.2u ? 1.16u : 2*((wa)+0.28u))
+    MP1 (Y A2 p1 VDD) gpdk090_pmos1v w=wa l=0.1u as=((wa)<0.2u ? (wa)*0.58u : (wa)*0.28u) ad=((wa)<0.2u ? (wa)*0.58u : (wa)*0.28u) ps=((wa)<0.2u ? 1.16u : 2*((wa)+0.28u)) pd=((wa)<0.2u ? 1.16u : 2*((wa)+0.28u))
+ends AOI21_R
+subckt XOR2_C2TG A B Y VDD GND
+    MN0 (An A GND GND) gpdk090_nmos1v w=wi l=0.1u as=((wi)<0.2u ? (wi)*0.58u : (wi)*0.28u) ad=((wi)<0.2u ? (wi)*0.58u : (wi)*0.28u) ps=((wi)<0.2u ? 1.16u : 2*((wi)+0.28u)) pd=((wi)<0.2u ? 1.16u : 2*((wi)+0.28u))
+    MP0 (An A VDD VDD) gpdk090_pmos1v w=(2*wi) l=0.1u as=(((2*wi))<0.2u ? ((2*wi))*0.58u : ((2*wi))*0.28u) ad=(((2*wi))<0.2u ? ((2*wi))*0.58u : ((2*wi))*0.28u) ps=(((2*wi))<0.2u ? 1.16u : 2*(((2*wi))+0.28u)) pd=(((2*wi))<0.2u ? 1.16u : 2*(((2*wi))+0.28u))
+    MP3 (p1 An VDD VDD) gpdk090_pmos1v w=wcp l=0.1u as=((wcp)<0.2u ? (wcp)*0.58u : (wcp)*0.28u) ad=((wcp)<0.2u ? (wcp)*0.58u : (wcp)*0.28u) ps=((wcp)<0.2u ? 1.16u : 2*((wcp)+0.28u)) pd=((wcp)<0.2u ? 1.16u : 2*((wcp)+0.28u))
+    MP1 (Y B p1 VDD) gpdk090_pmos1v w=wcp l=0.1u as=((wcp)<0.2u ? (wcp)*0.58u : (wcp)*0.28u) ad=((wcp)<0.2u ? (wcp)*0.58u : (wcp)*0.28u) ps=((wcp)<0.2u ? 1.16u : 2*((wcp)+0.28u)) pd=((wcp)<0.2u ? 1.16u : 2*((wcp)+0.28u))
+    MN3 (n1 A GND GND) gpdk090_nmos1v w=(wcp/2) l=0.1u as=(((wcp/2))<0.2u ? ((wcp/2))*0.58u : ((wcp/2))*0.28u) ad=(((wcp/2))<0.2u ? ((wcp/2))*0.58u : ((wcp/2))*0.28u) ps=(((wcp/2))<0.2u ? 1.16u : 2*(((wcp/2))+0.28u)) pd=(((wcp/2))<0.2u ? 1.16u : 2*(((wcp/2))+0.28u))
+    MN1 (Y B n1 GND) gpdk090_nmos1v w=(wcp/2) l=0.1u as=(((wcp/2))<0.2u ? ((wcp/2))*0.58u : ((wcp/2))*0.28u) ad=(((wcp/2))<0.2u ? ((wcp/2))*0.58u : ((wcp/2))*0.28u) ps=(((wcp/2))<0.2u ? 1.16u : 2*(((wcp/2))+0.28u)) pd=(((wcp/2))<0.2u ? 1.16u : 2*(((wcp/2))+0.28u))
+    MN2 (Y An B GND) gpdk090_nmos1v w=wtn l=0.1u as=((wtn)<0.2u ? (wtn)*0.58u : (wtn)*0.28u) ad=((wtn)<0.2u ? (wtn)*0.58u : (wtn)*0.28u) ps=((wtn)<0.2u ? 1.16u : 2*((wtn)+0.28u)) pd=((wtn)<0.2u ? 1.16u : 2*((wtn)+0.28u))
+    MP2 (Y A B VDD) gpdk090_pmos1v w=(2*wtn) l=0.1u as=(((2*wtn))<0.2u ? ((2*wtn))*0.58u : ((2*wtn))*0.28u) ad=(((2*wtn))<0.2u ? ((2*wtn))*0.58u : ((2*wtn))*0.28u) ps=(((2*wtn))<0.2u ? 1.16u : 2*(((2*wtn))+0.28u)) pd=(((2*wtn))<0.2u ? 1.16u : 2*(((2*wtn))+0.28u))
+ends XOR2_C2TG
+subckt CFSR_FB_OPT4 Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 FB VDD GND
+I0 (Q0 Q5 t05 VDD GND) XOR2_TG6
+I1 (Q6 Q7 t67n VDD GND) XNOR2_TG6
+I2 (Q0 Q1 Q2 n012 VDD GND) NOR3_P
+I3 (Q3 Q4 Q6 n346 VDD GND) NOR3_P
+I4 (n012 n346 t05 wn VDD GND) AOI21_R
+I5 (t67n wn FB VDD GND) XOR2_C2TG
+ends CFSR_FB_OPT4

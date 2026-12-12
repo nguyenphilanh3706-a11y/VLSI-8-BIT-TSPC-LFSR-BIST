@@ -1,0 +1,22 @@
+// NOR2_X1_TPD: do tpHL / tpLH tai 50 % VDD. Nguon <chan>in -> 2 INV_X1 -> NOR2_X1_W -> 4 INV_X1
+// vector (A B): 00 10 00 01 11 10 11 01 00
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+include "../cells/cells.scs"
+parameters vdd=1.2
+Vvdd (VDD 0) vsource dc=vdd
+Vgnd (GND 0) vsource dc=0
+VA (Ain 0) vsource type=pwl wave=[ 0 0.0 500p 0.0 520p 1.2 1000p 1.2 1020p 0.0 2000p 0.0 2020p 1.2 3500p 1.2 3520p 0.0 ]
+VB (Bin 0) vsource type=pwl wave=[ 0 0.0 1500p 0.0 1520p 1.2 2500p 1.2 2520p 0.0 3000p 0.0 3020p 1.2 4000p 1.2 4020p 0.0 ]
+XA1 (Ain Am VDD GND) INV_X1
+XA2 (Am A VDD GND) INV_X1
+XB1 (Bin Bm VDD GND) INV_X1
+XB2 (Bm B VDD GND) INV_X1
+XDUT (A B Y VDD GND) NOR2_X1_W
+XL0 (Y L0 VDD GND) INV_X1
+XL1 (Y L1 VDD GND) INV_X1
+XL2 (Y L2 VDD GND) INV_X1
+XL3 (Y L3 VDD GND) INV_X1
+save Ain Bin A B Y
+tr tran stop=4500p maxstep=1p errpreset=conservative

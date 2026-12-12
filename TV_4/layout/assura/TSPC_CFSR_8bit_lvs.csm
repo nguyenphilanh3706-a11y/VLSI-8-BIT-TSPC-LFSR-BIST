@@ -1,0 +1,12 @@
+Schematic           | Layout                              | Status
+-------------------------------------------------------------------------------
+TSPC_DFF_R_OPT      | TSPC_DFF_R_OPT                      | matched         
+NAND3_O16           | NAND3_O16                           | expanded        
+DPL_XOR_O16         | DPL_XOR_O16                         | matched         
+INV_O16             | INV_O16                             | matched         
+XOR2_5T_O16         | XOR2_5T_O16                         | matched         
+OAI21_O16           | OAI21_O16                           | matched         
+XOR2_C2TG_NOINV_O16 | XOR2_C2TG_NOINV_O16                 | matched         
+TSPC_CFSR_8bit      | TSPC_CFSR_8bit                      | matched         
+
+Schematic and Layout Match

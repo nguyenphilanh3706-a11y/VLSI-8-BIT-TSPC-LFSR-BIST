@@ -1,0 +1,42 @@
+// tb_SO_SANH_TV1: so sanh TSPC_DFF_R, TSPC_DFF_S (TV2) voi MS_DFF_SetReset (TV1, thu vien VLSI_TV1) cung dieu kien.
+// CLK 1 GHz, canh 50 ps, len o (k+0.5)T; D theo mau 16 chu ky doi o kT; Q moi cell tai FO4 (INV_X1), QB / Q_bar de ho.
+// Moi flip-flop mot nguon VDD rieng (VDDR, VDDS, VDDM) va mot nguon CLK rieng (CLKR, CLKS, CLKM) de tach cong suat;
+// CLKB cua MS-DFF lay tu inverter clock INV_QB (TV1, P 480n / N 240n) cap nguon rieng VDDC. Tai FO4 dung nguon VDD.
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+include "../cells/INV_X1_tai.scs"
+include "../cells/TSPC_DFF_R/TSPC_DFF_R.scs"
+include "../cells/TSPC_DFF_S/TSPC_DFF_S.scs"
+include "../Tuan4/so_sanh/ms_DFF_SetReset.scs"
+parameters vdd=1.2
+Vvdd (VDD 0) vsource dc=vdd
+Vgnd (GND 0) vsource dc=0
+VVDDR (VDDR 0) vsource dc=vdd
+VVDDS (VDDS 0) vsource dc=vdd
+VVDDM (VDDM 0) vsource dc=vdd
+VVDDC (VDDC 0) vsource dc=vdd
+VZ (Z 0) vsource dc=0
+VCLKR (CLKR 0) vsource type=pulse val0=0 val1=vdd delay=500p rise=50p fall=50p width=450p period=1000p
+VCLKS (CLKS 0) vsource type=pulse val0=0 val1=vdd delay=500p rise=50p fall=50p width=450p period=1000p
+VCLKM (CLKM 0) vsource type=pulse val0=0 val1=vdd delay=500p rise=50p fall=50p width=450p period=1000p
+VD (D 0) vsource type=pwl wave=[ 0p 0  1000p 0  1030p 1.2  3000p 1.2  3030p 0  4000p 0  4030p 1.2  5000p 1.2  5030p 0  7000p 0  7030p 1.2  10000p 1.2  10030p 0  12000p 0  12030p 1.2  13000p 1.2  13030p 0  14000p 0  14030p 1.2  15000p 1.2  15030p 0  16000p 0 ]
+VRST (RST 0) vsource type=pwl wave=[ 0p 1.2  200p 1.2  230p 0  16000p 0 ]
+VSET (SET 0) vsource type=pwl wave=[ 0p 1.2  200p 1.2  230p 0  16000p 0 ]
+XR (D CLKR RST QR QBR VDDR GND) TSPC_DFF_R
+XS (D CLKS SET QS QBS VDDS GND) TSPC_DFF_S
+XM (D CLKM CLKBM Z RST QM QBM VDDM GND) MS_DFF_SetReset
+XCI (CLKM CLKBM VDDC GND) INV_QB
+XLQR0 (QR LQR0 VDD GND) INV_X1
+XLQR1 (QR LQR1 VDD GND) INV_X1
+XLQR2 (QR LQR2 VDD GND) INV_X1
+XLQR3 (QR LQR3 VDD GND) INV_X1
+XLQS0 (QS LQS0 VDD GND) INV_X1
+XLQS1 (QS LQS1 VDD GND) INV_X1
+XLQS2 (QS LQS2 VDD GND) INV_X1
+XLQS3 (QS LQS3 VDD GND) INV_X1
+XLQM0 (QM LQM0 VDD GND) INV_X1
+XLQM1 (QM LQM1 VDD GND) INV_X1
+XLQM2 (QM LQM2 VDD GND) INV_X1
+XLQM3 (QM LQM3 VDD GND) INV_X1
+tr tran stop=16000p maxstep=5p errpreset=conservative

@@ -1,0 +1,481 @@
+// CFSR_FB_OPT3 sau layout: netlist Assura RCX chinh thuc cua TV3 (Vo_Minh_Tam/layout/rcx/CFSR_FB_OPT3_rcx.scs,
+// branch cell/XOR-CFSR-LOGIC(3), commit 7765c29, 06/12/2026): khoi P&R, 36 MOS, 187 R, 193 C.
+// TV4 chi doi ten subckt thanh CFSR_FB_OPT3_RCX va them vo boc CFSR_FB_OPT3 cung thu tu chan voi netlist schematic.
+// Ban TV4 tu trich truoc 06/12 (251 R, 212 C) con trong lich su git.
+simulator lang=spectre
+subckt CFSR_FB_OPT3_RCX FB GND Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 VDD
+    c1 (VDD GND) capacitor c=5.621e-15
+    c2 (FB GND) capacitor c=1.016e-16
+    c3 (Q0 GND) capacitor c=1.062e-16
+    c4 (Q1 GND) capacitor c=1.532e-16
+    c5 (Q2 GND) capacitor c=1.73e-16
+    c6 (Q3 GND) capacitor c=2.075e-16
+    c7 (Q4 GND) capacitor c=1.465e-16
+    c8 (Q5 GND) capacitor c=1.077e-16
+    c9 (Q6 GND) capacitor c=1.177e-16
+    c10 (Q7 GND) capacitor c=8.115e-17
+    c11 (n012 GND) capacitor c=3.84e-17
+    c12 (n346 GND) capacitor c=4.038e-17
+    c13 (t05 GND) capacitor c=8.258e-17
+    c14 (wn GND) capacitor c=4.306e-17
+    c15 (t67n GND) capacitor c=1.306e-16
+    c16 (XI5\|An GND) capacitor c=1.433e-16
+    c17 (XI0\|An GND) capacitor c=4.233e-17
+    c18 (XI1\|An GND) capacitor c=1.958e-16
+    c19 (XI3\|p1 GND) capacitor c=1.478e-18
+    c20 (XI3\|p2 GND) capacitor c=4.069e-18
+    c21 (XI2\|p1 GND) capacitor c=2.881e-18
+    c22 (XI2\|p2 GND) capacitor c=3.623e-18
+    c23 (XI4\|p1 GND) capacitor c=1.373e-16
+    c24 (XI4\|n1 GND) capacitor c=1.316e-18
+    c25 (\20\:t67n GND) capacitor c=4.106e-17
+    c26 (\10\:t05 GND) capacitor c=5.54e-17
+    c27 (\8\:wn GND) capacitor c=5.623e-17
+    c28 (\14\:n346 GND) capacitor c=6.748e-17
+    c29 (\13\:n012 GND) capacitor c=7.013e-17
+    c30 (\14\:t67n GND) capacitor c=7.064e-17
+    c31 (\18\:Q0 GND) capacitor c=6.363e-17
+    c32 (\18\:Q6 GND) capacitor c=6.038e-17
+    c33 (\6\:Q4 GND) capacitor c=5.744e-17
+    c34 (\8\:Q5 GND) capacitor c=6.052e-17
+    c35 (\6\:Q3 GND) capacitor c=5.158e-17
+    c36 (\10\:Q0 GND) capacitor c=4.738e-17
+    c37 (\11\:Q6 GND) capacitor c=6.153e-17
+    c38 (\4\:Q2 GND) capacitor c=4.975e-17
+    c39 (\12\:Q7 GND) capacitor c=5.959e-17
+    c40 (\4\:Q1 GND) capacitor c=5.836e-17
+    c41 (\4\:XI1\|An GND) capacitor c=4.429e-17
+    c42 (\5\:Q0 GND) capacitor c=4.942e-17
+    c43 (\19\:t67n GND) capacitor c=6.085e-17
+    c44 (\12\:t05 GND) capacitor c=5.261e-17
+    c45 (\7\:wn GND) capacitor c=5.389e-17
+    c46 (\16\:n346 GND) capacitor c=5.786e-17
+    c47 (\5\:XI5\|An GND) capacitor c=4.589e-17
+    c48 (\15\:n012 GND) capacitor c=5.767e-17
+    c49 (\16\:Q6 GND) capacitor c=5.764e-17
+    c50 (\5\:XI0\|An GND) capacitor c=4.452e-17
+    c51 (\4\:Q4 GND) capacitor c=6.281e-17
+    c52 (\9\:Q5 GND) capacitor c=5.988e-17
+    c53 (\4\:Q3 GND) capacitor c=5.15e-17
+    c54 (\11\:Q0 GND) capacitor c=6.166e-17
+    c55 (\10\:Q6 GND) capacitor c=5.722e-17
+    c56 (\6\:Q2 GND) capacitor c=5.469e-17
+    c57 (\10\:Q7 GND) capacitor c=5.742e-17
+    c58 (\5\:Q1 GND) capacitor c=5.816e-17
+    c59 (\7\:Q0 GND) capacitor c=5.956e-17
+    c60 (\3\:Q6 GND) capacitor c=5.987e-17
+    c61 (\16\:wn GND) capacitor c=7.449e-17
+    c62 (\13\:t05 GND) capacitor c=1.964e-16
+    c63 (\9\:wn GND) capacitor c=8.303e-17
+    c64 (\6\:FB GND) capacitor c=2.061e-16
+    c65 (\13\:n346 GND) capacitor c=1.167e-16
+    c66 (\12\:n012 GND) capacitor c=3.242e-16
+    c67 (\9\:t67n GND) capacitor c=2.365e-16
+    c68 (\9\:n346 GND) capacitor c=1.884e-16
+    c69 (\15\:Q6 GND) capacitor c=1.932e-16
+    c70 (\4\:t05 GND) capacitor c=3.268e-16
+    c71 (\12\:Q0 GND) capacitor c=1.141e-16
+    c72 (\5\:Q5 GND) capacitor c=7.072e-17
+    c73 (\9\:Q6 GND) capacitor c=2.763e-16
+    c74 (\8\:n012 GND) capacitor c=1.431e-16
+    c75 (\7\:t67n GND) capacitor c=1.299e-16
+    c76 (\4\:t67n GND) capacitor c=4.853e-17
+    c77 (\4\:Q0 GND) capacitor c=1.21e-16
+    c78 (\5\:Q7 GND) capacitor c=1.969e-16
+    c79 (\17\:t67n GND) capacitor c=1.694e-16
+    c80 (\7\:t05 GND) capacitor c=6.614e-17
+    c81 (\5\:wn GND) capacitor c=1.262e-16
+    c82 (\11\:n346 GND) capacitor c=6.348e-17
+    c83 (\3\:XI5\|An GND) capacitor c=1.462e-16
+    c84 (\10\:n012 GND) capacitor c=6.085e-17
+    c85 (\11\:t67n GND) capacitor c=4.778e-17
+    c86 (\15\:Q0 GND) capacitor c=5.517e-17
+    c87 (\12\:Q6 GND) capacitor c=1.861e-16
+    c88 (\3\:XI0\|An GND) capacitor c=1.41e-16
+    c89 (\1\:Q4 GND) capacitor c=6.95e-17
+    c90 (\6\:Q5 GND) capacitor c=1.252e-16
+    c91 (\1\:Q3 GND) capacitor c=1.271e-16
+    c92 (\8\:Q0 GND) capacitor c=1.782e-16
+    c93 (\8\:Q6 GND) capacitor c=6.435e-17
+    c94 (\1\:Q2 GND) capacitor c=6.873e-17
+    c95 (\6\:Q7 GND) capacitor c=5.692e-17
+    c96 (\1\:Q1 GND) capacitor c=7.052e-17
+    c97 (\1\:Q0 GND) capacitor c=5.123e-17
+    c98 (\2\:Q6 GND) capacitor c=4.592e-17
+    c99 (\10\:wn GND) capacitor c=8.617e-17
+    c100 (\17\:wn GND) capacitor c=8.025e-17
+    c101 (\17\:n346 GND) capacitor c=8.096e-17
+    c102 (\18\:n346 GND) capacitor c=1.466e-16
+    c103 (\4\:Q5 GND) capacitor c=9.898e-17
+    c104 (\15\:Q7 GND) capacitor c=2.25e-16
+    c105 (\19\:wn GND) capacitor c=9.716e-17
+    c106 (\21\:wn GND) capacitor c=9.104e-17
+    c107 (\13\:wn GND) capacitor c=2.656e-17
+    c108 (\18\:t67n GND) capacitor c=1.638e-16
+    c109 (\7\:XI5\|An GND) capacitor c=1.488e-16
+    c110 (\9\:t05 GND) capacitor c=1.406e-16
+    c111 (\3\:XI4\|p1 GND) capacitor c=1.384e-16
+    c112 (\6\:wn GND) capacitor c=2.397e-16
+    c113 (\12\:n346 GND) capacitor c=4.8e-17
+    c114 (\2\:FB GND) capacitor c=2.127e-16
+    c115 (\16\:t67n GND) capacitor c=6.966e-17
+    c116 (\4\:XI5\|An GND) capacitor c=2.175e-16
+    c117 (\11\:n012 GND) capacitor c=6.307e-17
+    c118 (\4\:wn GND) capacitor c=1.901e-16
+    c119 (\10\:t67n GND) capacitor c=3.657e-17
+    c120 (\2\:wn GND) capacitor c=1.766e-16
+    c121 (\13\:t67n GND) capacitor c=1.118e-16
+    c122 (\2\:XI5\|An GND) capacitor c=1.734e-16
+    c123 (\6\:XI0\|An GND) capacitor c=1.711e-16
+    c124 (\17\:Q0 GND) capacitor c=1.24e-16
+    c125 (\4\:n346 GND) capacitor c=5.171e-17
+    c126 (\8\:n346 GND) capacitor c=1.804e-16
+    c127 (\11\:Q5 GND) capacitor c=1.95e-16
+    c128 (\14\:Q6 GND) capacitor c=1.055e-16
+    c129 (\4\:XI0\|An GND) capacitor c=2.172e-16
+    c130 (\3\:Q4 GND) capacitor c=2.127e-16
+    c131 (\13\:Q0 GND) capacitor c=1.283e-16
+    c132 (\5\:t05 GND) capacitor c=1.214e-16
+    c133 (\7\:Q5 GND) capacitor c=2.23e-16
+    c134 (\2\:n346 GND) capacitor c=9.618e-17
+    c135 (\3\:t05 GND) capacitor c=7.004e-17
+    c136 (\2\:XI0\|An GND) capacitor c=1.464e-16
+    c137 (\3\:Q3 GND) capacitor c=2.34e-16
+    c138 (\9\:Q0 GND) capacitor c=2.368e-16
+    c139 (\3\:Q5 GND) capacitor c=1.112e-16
+    c140 (\14\:Q7 GND) capacitor c=1.605e-16
+    c141 (\5\:n012 GND) capacitor c=6.913e-17
+    c142 (\6\:Q6 GND) capacitor c=1.831e-16
+    c143 (\6\:t67n GND) capacitor c=3.153e-17
+    c144 (\6\:XI1\|An GND) capacitor c=1.289e-16
+    c145 (\3\:Q2 GND) capacitor c=2.827e-16
+    c146 (\9\:Q7 GND) capacitor c=1.679e-16
+    c147 (\8\:Q7 GND) capacitor c=1.832e-16
+    c148 (\5\:Q6 GND) capacitor c=2.752e-16
+    c149 (\3\:t67n GND) capacitor c=1.302e-16
+    c150 (\3\:Q1 GND) capacitor c=1.975e-16
+    c151 (\2\:n012 GND) capacitor c=7.237e-17
+    c152 (\3\:XI1\|An GND) capacitor c=2.106e-16
+    c153 (\1\:Q7 GND) capacitor c=1.649e-16
+    c154 (\3\:Q0 GND) capacitor c=9.303e-17
+    c155 (\4\:Q7 GND) capacitor c=1.119e-16
+    c156 (\1\:Q6 GND) capacitor c=1.618e-16
+    c157 (\18\:wn GND) capacitor c=3.76e-17
+    c158 (\11\:wn GND) capacitor c=8.893e-17
+    c159 (\3\:FB GND) capacitor c=8.158e-17
+    c160 (\15\:t67n GND) capacitor c=6.109e-17
+    c161 (\7\:XI0\|An GND) capacitor c=1.39e-16
+    c162 (\1\:Q5 GND) capacitor c=7.984e-17
+    c163 (\3\:n012 GND) capacitor c=8.889e-17
+    c164 (\5\:XI1\|An GND) capacitor c=3.658e-17
+    c165 (\2\:Q7 GND) capacitor c=1.333e-18
+    c166 (\14\:wn GND) capacitor c=2.281e-17
+    c167 (\6\:XI5\|An GND) capacitor c=4.649e-17
+    c168 (\1\:FB GND) capacitor c=9.936e-17
+    c169 (\3\:wn GND) capacitor c=7.502e-17
+    c170 (\10\:Q5 GND) capacitor c=7.907e-17
+    c171 (\3\:n346 GND) capacitor c=2.98e-17
+    c172 (\6\:t05 GND) capacitor c=9.978e-17
+    c173 (\13\:Q7 GND) capacitor c=4.412e-17
+    c174 (\6\:n012 GND) capacitor c=2.771e-17
+    c175 (\5\:t67n GND) capacitor c=6.015e-17
+    c176 (\4\:Q6 GND) capacitor c=8.733e-17
+    c177 (\2\:XI1\|An GND) capacitor c=1.017e-16
+    c178 (\20\:wn GND) capacitor c=6.8e-17
+    c179 (\12\:wn GND) capacitor c=1.08e-16
+    c180 (\4\:FB GND) capacitor c=1.14e-16
+    c181 (\10\:n346 GND) capacitor c=7.469e-17
+    c182 (\9\:n012 GND) capacitor c=6.279e-17
+    c183 (\12\:t67n GND) capacitor c=1.006e-16
+    c184 (\16\:Q0 GND) capacitor c=9.897e-17
+    c185 (\5\:n346 GND) capacitor c=1.009e-16
+    c186 (\2\:Q4 GND) capacitor c=7.368e-17
+    c187 (\2\:t05 GND) capacitor c=1.192e-16
+    c188 (\2\:Q5 GND) capacitor c=8.383e-17
+    c189 (\4\:n012 GND) capacitor c=1.111e-16
+    c190 (\7\:Q6 GND) capacitor c=8.341e-17
+    c191 (\7\:Q7 GND) capacitor c=5.76e-17
+    c192 (\8\:t67n GND) capacitor c=1.847e-16
+    c193 (\15\:wn GND) capacitor c=1.015e-16
+    rf1 (Q7 \15\:Q7) resistor r=0.5568 c=0
+    rf2 (Q5 \4\:Q5) resistor r=0.9125 c=0
+    rf3 (\17\:n346 \18\:n346) resistor r=0.8629 c=0
+    rf4 (\10\:wn \17\:wn) resistor r=0.7386 c=0
+    rg1 (\15\:Q7 \5\:Q7) resistor r=2.3872 c=0
+    rg2 (\4\:Q5 \5\:Q5) resistor r=2.9019 c=0
+    rg3 (\12\:Q0 \4\:Q0) resistor r=2.3872 c=0
+    rg4 (\15\:Q6 \9\:Q6) resistor r=2.1386 c=0
+    rg5 (\7\:t67n \8\:t67n) resistor r=0.2639 c=0
+    rg6 (\8\:t67n \4\:t67n) resistor r=0.3854 c=0
+    rg7 (\8\:t67n \9\:t67n) resistor r=2.7533 c=0
+    rg8 (\12\:n012 \8\:n012) resistor r=2.8314 c=0
+    rg9 (\13\:n346 \17\:n346) resistor r=1.5019 c=0
+    rg10 (\18\:n346 \9\:n346) resistor r=2.0144 c=0
+    rg11 (\9\:wn \10\:wn) resistor r=2.9019 c=0
+    rg12 (\13\:t05 \4\:t05) resistor r=2.8844 c=0
+    rg13 (\16\:wn \17\:wn) resistor r=3.0115 c=0
+    rg14 (FB \6\:FB) resistor r=2.2362 c=0
+    rh1 (\4\:Q7 \5\:Q7) resistor r=3.2431 c=0
+    rh2 (\4\:Q0 \3\:Q0) resistor r=3.0415 c=0
+    rh3 (Q1 \3\:Q1) resistor r=1.0368 c=0
+    rh4 (\8\:Q7 \1\:Q7) resistor r=0.324 c=0
+    rh5 (\3\:t67n \4\:t67n) resistor r=1.4 c=0
+    rh6 (\6\:XI1\|An \3\:XI1\|An) resistor r=0.324 c=0
+    rh7 (Q2 \3\:Q2) resistor r=2.6412 c=0
+    rh8 (\7\:n012 \8\:n012) resistor r=0.02195 c=0
+    rh9 (\7\:n012 \2\:n012) resistor r=0.432 c=0
+    rh10 (\5\:n012 \7\:n012) resistor r=1.4 c=0
+    rh11 (\6\:t67n \7\:t67n) resistor r=1.4 c=0
+    rh12 (\14\:Q7 \9\:Q7) resistor r=0.324 c=0
+    rh13 (Q6 \9\:Q6) resistor r=0.7728 c=0
+    rh14 (\9\:Q6 \6\:Q6) resistor r=0.4668 c=0
+    rh15 (\6\:Q6 \5\:Q6) resistor r=0.324 c=0
+    rh16 (\5\:Q6 \1\:Q6) resistor r=0.324 c=0
+    rh17 (Q3 \3\:Q3) resistor r=2.7783 c=0
+    rh18 (\3\:t05 \4\:t05) resistor r=0.1509 c=0
+    rh19 (\4\:t05 \5\:t05) resistor r=0.023 c=0
+    rh20 (Q4 \3\:Q4) resistor r=1.0632 c=0
+    rh21 (\14\:Q6 \15\:Q6) resistor r=3.1658 c=0
+    rh22 (\11\:Q5 \7\:Q5) resistor r=0.324 c=0
+    rh23 (\7\:Q5 \3\:Q5) resistor r=0.324 c=0
+    rh24 (\3\:Q5 \5\:Q5) resistor r=0.136 c=0
+    rh25 (\9\:n346 \8\:n346) resistor r=3.1658 c=0
+    rh26 (\4\:n346 \2\:n346) resistor r=1.832 c=0
+    rh27 (\17\:Q0 \13\:Q0) resistor r=0.324 c=0
+    rh28 (\13\:Q0 \12\:Q0) resistor r=0.2643 c=0
+    rh29 (\12\:Q0 \9\:Q0) resistor r=0.02464 c=0
+    rh30 (\12\:Q0 Q0) resistor r=0.8613 c=0
+    rh31 (\6\:XI0\|An \4\:XI0\|An) resistor r=1.724 c=0
+    rh32 (\4\:XI0\|An \2\:XI0\|An) resistor r=0.324 c=0
+    rh33 (\10\:t67n \9\:t67n) resistor r=1.5319 c=0
+    rh34 (\11\:n012 \12\:n012) resistor r=1.5019 c=0
+    rh35 (\12\:n346 \13\:n346) resistor r=1.5019 c=0
+    rh36 (\3\:XI4\|p1 XI4\|p1) resistor r=0.432 c=0
+    rh37 (\7\:XI5\|An \4\:XI5\|An) resistor r=0.324 c=0
+    rh38 (\4\:XI5\|An \2\:XI5\|An) resistor r=0.324 c=0
+    rh39 (\6\:FB \2\:FB) resistor r=0.004235 c=0
+    rh41 (\13\:wn \15\:wn) resistor r=1.4639 c=0
+    rh42 (\15\:wn \2\:wn) resistor r=0.5799 c=0
+    rh43 (\15\:wn \9\:wn) resistor r=0.4362 c=0
+    rh44 (\18\:t67n \16\:t67n) resistor r=0.324 c=0
+    rh45 (\16\:t67n \13\:t67n) resistor r=0.324 c=0
+    rh46 (\13\:t05 \9\:t05) resistor r=2.9748 c=0
+    rh47 (\21\:wn \6\:wn) resistor r=0.324 c=0
+    rh48 (\6\:wn \4\:wn) resistor r=0.324 c=0
+    rh49 (\19\:wn \16\:wn) resistor r=1.6415 c=0
+    ri1 (\1\:Q6 \2\:Q6) resistor r=11.4267 c=0
+    ri2 (\1\:Q7 \3\:Q7) resistor r=1.5813 c=0
+    ri3 (\3\:Q7 \4\:Q7) resistor r=0.009333 c=0
+    ri4 (\2\:Q7 \3\:Q7) resistor r=15 c=0
+    ri6 (\1\:Q0 \3\:Q0) resistor r=0.0075 c=0
+    ri7 (n012 \2\:n012) resistor r=16.48 c=0
+    ri8 (XI1\|An \2\:XI1\|An) resistor r=15.4461 c=0
+    ri9 (XI1\|An \3\:XI1\|An) resistor r=1.8907 c=0
+    ri10 (\4\:Q6 \5\:Q6) resistor r=16.7893 c=0
+    ri11 (t67n \2\:t67n) resistor r=15.072 c=0
+    ri12 (\2\:t67n \3\:t67n) resistor r=1.4187 c=0
+    ri13 (\1\:Q1 \2\:Q1) resistor r=10 c=0
+    ri14 (\2\:Q1 \3\:Q1) resistor r=1.4008 c=0
+    ri15 (\6\:Q7 \7\:Q7) resistor r=0.024 c=0
+    ri16 (\7\:Q7 \8\:Q7) resistor r=1.5573 c=0
+    ri17 (\6\:Q7 \9\:Q7) resistor r=1.528 c=0
+    ri19 (\1\:Q2 \3\:Q2) resistor r=0.01083 c=0
+    ri20 (\5\:t67n \6\:t67n) resistor r=16.48 c=0
+    ri21 (\5\:XI1\|An \6\:XI1\|An) resistor r=16.528 c=0
+    ri22 (\3\:n012 \4\:n012) resistor r=15.5787 c=0
+    ri23 (\4\:n012 \5\:n012) resistor r=0.06667 c=0
+    ri24 (\5\:n012 \6\:n012) resistor r=15.08 c=0
+    ri25 (\6\:Q6 \7\:Q6) resistor r=1.4027 c=0
+    ri26 (\7\:Q6 \8\:Q6) resistor r=10.024 c=0
+    ri27 (\13\:Q7 \14\:Q7) resistor r=16.6347 c=0
+    ri28 (\1\:Q5 \2\:Q5) resistor r=15.36 c=0
+    ri29 (\2\:Q5 \3\:Q5) resistor r=1.5307 c=0
+    ri30 (\8\:Q0 \9\:Q0) resistor r=11.736 c=0
+    ri31 (t05 \2\:t05) resistor r=15.3013 c=0
+    ri32 (\2\:t05 \3\:t05) resistor r=1.4347 c=0
+    ri33 (XI0\|An \2\:XI0\|An) resistor r=16.48 c=0
+    ri35 (\1\:Q3 \3\:Q3) resistor r=0.01083 c=0
+    ri36 (\6\:Q5 \7\:Q5) resistor r=11.528 c=0
+    ri37 (n346 \2\:n346) resistor r=16.48 c=0
+    ri38 (\13\:Q0 \14\:Q0) resistor r=16.4267 c=0
+    ri39 (\6\:t05 \5\:t05) resistor r=16.7893 c=0
+    ri40 (\1\:Q4 \2\:Q4) resistor r=0.002667 c=0
+    ri41 (\2\:Q4 \3\:Q4) resistor r=1.44 c=0
+    ri42 (\3\:XI0\|An \4\:XI0\|An) resistor r=11.6827 c=0
+    ri43 (\10\:Q5 \11\:Q5) resistor r=16.6347 c=0
+    ri45 (\12\:Q6 \14\:Q6) resistor r=0.0125 c=0
+    ri46 (\15\:Q0 \16\:Q0) resistor r=0.06133 c=0
+    ri47 (\16\:Q0 \17\:Q0) resistor r=1.6747 c=0
+    ri48 (\3\:n346 \4\:n346) resistor r=15.08 c=0
+    ri49 (\4\:n346 \5\:n346) resistor r=0.06667 c=0
+    ri50 (\5\:n346 \7\:n346) resistor r=0.5787 c=0
+    ri51 (\7\:n346 \8\:n346) resistor r=0.009333 c=0
+    ri52 (\6\:n346 \7\:n346) resistor r=15 c=0
+    ri53 (\7\:XI0\|An \6\:XI0\|An) resistor r=15.6453 c=0
+    ri54 (XI5\|An \2\:XI5\|An) resistor r=17.0453 c=0
+    ri55 (XI4\|p1 \2\:XI4\|p1) resistor r=16.4267 c=0
+    ri56 (wn \2\:wn) resistor r=16.48 c=0
+    ri57 (\11\:t67n \12\:t67n) resistor r=0.06133 c=0
+    ri58 (\12\:t67n \10\:t67n) resistor r=0.005714 c=0
+    ri59 (\12\:t67n \13\:t67n) resistor r=1.6918 c=0
+    ri60 (\3\:wn \4\:wn) resistor r=16.6347 c=0
+    ri61 (\9\:n012 \10\:n012) resistor r=0.002667 c=0
+    ri62 (\9\:n012 \11\:n012) resistor r=1.4523 c=0
+    ri63 (\3\:XI5\|An \4\:XI5\|An) resistor r=11.6827 c=0
+    ri64 (\1\:FB \2\:FB) resistor r=16.7893 c=0
+    ri65 (\15\:t67n \16\:t67n) resistor r=16.4267 c=0
+    ri66 (\10\:n346 \11\:n346) resistor r=0.002667 c=0
+    ri67 (\10\:n346 \12\:n346) resistor r=1.4504 c=0
+    ri68 (\3\:XI4\|p1 \4\:XI4\|p1) resistor r=16.4267 c=0
+    ri69 (\5\:wn \6\:wn) resistor r=11.528 c=0
+    ri71 (\7\:t05 \9\:t05) resistor r=0.01083 c=0
+    ri72 (\6\:XI5\|An \7\:XI5\|An) resistor r=16.48 c=0
+    ri73 (\3\:FB \4\:FB) resistor r=15.3013 c=0
+    ri74 (\4\:FB \2\:FB) resistor r=1.4347 c=0
+    ri75 (\11\:wn \12\:wn) resistor r=15.5787 c=0
+    ri76 (\12\:wn \13\:wn) resistor r=0.06667 c=0
+    ri77 (\13\:wn \14\:wn) resistor r=15.08 c=0
+    ri78 (\17\:t67n \18\:t67n) resistor r=11.736 c=0
+    ri79 (\18\:wn \19\:wn) resistor r=15.1174 c=0
+    ri80 (\19\:wn \20\:wn) resistor r=0.2054 c=0
+    ri81 (\20\:wn \21\:wn) resistor r=1.5307 c=0
+    rj1 (\3\:Q6 \2\:Q6) resistor r=54.5435 c=0
+    rj2 (\5\:Q0 \6\:Q0) resistor r=45.5435 c=0
+    rj3 (\6\:Q0 \7\:Q0) resistor r=54.5435 c=0
+    rj4 (\1\:Q0 \6\:Q0) resistor r=10 c=0
+    rj5 (\4\:XI1\|An XI1\|An) resistor r=58.5435 c=0
+    rj6 (\4\:Q1 \1\:Q1) resistor r=45.5435 c=0
+    rj7 (\1\:Q1 \5\:Q1) resistor r=54.5435 c=0
+    rj8 (\10\:Q7 \11\:Q7) resistor r=48.5435 c=0
+    rj9 (\11\:Q7 \12\:Q7) resistor r=36.5435 c=0
+    rj10 (\6\:Q7 \11\:Q7) resistor r=10 c=0
+    rj11 (\4\:Q2 \5\:Q2) resistor r=45.5435 c=0
+    rj12 (\5\:Q2 \6\:Q2) resistor r=54.5435 c=0
+    rj13 (\1\:Q2 \5\:Q2) resistor r=10 c=0
+    rj14 (\10\:Q6 \8\:Q6) resistor r=54.5435 c=0
+    rj15 (\8\:Q6 \11\:Q6) resistor r=48.5435 c=0
+    rj16 (\10\:Q0 \8\:Q0) resistor r=48.5435 c=0
+    rj17 (\8\:Q0 \11\:Q0) resistor r=54.5435 c=0
+    rj18 (\4\:Q3 \5\:Q3) resistor r=54.5435 c=0
+    rj19 (\5\:Q3 \6\:Q3) resistor r=45.5435 c=0
+    rj20 (\1\:Q3 \5\:Q3) resistor r=10 c=0
+    rj21 (\8\:Q5 \6\:Q5) resistor r=36.5435 c=0
+    rj22 (\6\:Q5 \9\:Q5) resistor r=48.5435 c=0
+    rj23 (\4\:Q4 \5\:Q4) resistor r=54.5435 c=0
+    rj24 (\5\:Q4 \6\:Q4) resistor r=45.5435 c=0
+    rj25 (\1\:Q4 \5\:Q4) resistor r=10 c=0
+    rj26 (\5\:XI0\|An \3\:XI0\|An) resistor r=54.5435 c=0
+    rj27 (\16\:Q6 \17\:Q6) resistor r=54.5435 c=0
+    rj28 (\17\:Q6 \18\:Q6) resistor r=45.5435 c=0
+    rj29 (\12\:Q6 \17\:Q6) resistor r=10 c=0
+    rj30 (\18\:Q0 \15\:Q0) resistor r=58.5435 c=0
+    rj31 (\14\:t67n \11\:t67n) resistor r=46.5435 c=0
+    rj32 (\13\:n012 \14\:n012) resistor r=42.5435 c=0
+    rj33 (\14\:n012 \15\:n012) resistor r=48.5435 c=0
+    rj34 (\10\:n012 \14\:n012) resistor r=10 c=0
+    rj35 (\5\:XI5\|An \3\:XI5\|An) resistor r=54.5435 c=0
+    rj36 (\14\:n346 \15\:n346) resistor r=42.5435 c=0
+    rj37 (\15\:n346 \16\:n346) resistor r=48.5435 c=0
+    rj38 (\11\:n346 \15\:n346) resistor r=10 c=0
+    rj39 (\7\:wn \5\:wn) resistor r=48.5435 c=0
+    rj40 (\5\:wn \8\:wn) resistor r=36.5435 c=0
+    rj41 (\10\:t05 \11\:t05) resistor r=42.5435 c=0
+    rj42 (\11\:t05 \12\:t05) resistor r=54.5435 c=0
+    rj43 (\7\:t05 \11\:t05) resistor r=10 c=0
+    rj44 (\19\:t67n \17\:t67n) resistor r=48.5435 c=0
+    rj45 (\17\:t67n \20\:t67n) resistor r=48.5435 c=0
+    XI5\|MMP0 (VDD \14\:t67n XI5\|An VDD) gpdk090_pmos1v w=4.8e-07 l=1e-07 \
+        as=0.1632p ad=0.1632p ps=1.64u pd=1.64u m=(1)*(1) simM=(1)*(1)
+    XI5\|MMP1 (\3\:FB \8\:wn \15\:t67n VDD) gpdk090_pmos1v w=4.8e-07 \
+        l=1e-07 as=0.1632p ad=0.0936p ps=1.64u pd=0.92u m=(1)*(1) \
+        simM=(1)*(1)
+    XI5\|MMP2 (\18\:wn \20\:t67n \3\:FB VDD) gpdk090_pmos1v w=2.4e-07 \
+        l=1e-07 as=0.0936p ad=0.0816p ps=0.92u pd=1.16u m=(1)*(1) \
+        simM=(1)*(1)
+    XI0\|MMP0 (VDD \18\:Q0 \7\:XI0\|An VDD) gpdk090_pmos1v w=2.4e-07 \
+        l=1e-07 as=0.0816p ad=0.0816p ps=1.16u pd=1.16u m=(1)*(1) \
+        simM=(1)*(1)
+    XI0\|MMP1 (t05 \8\:Q5 \14\:Q0 VDD) gpdk090_pmos1v w=4.8e-07 l=1e-07 \
+        as=0.1632p ad=0.0936p ps=1.64u pd=0.92u m=(1)*(1) simM=(1)*(1)
+    XI0\|MMP2 (\1\:Q5 \10\:Q0 t05 VDD) gpdk090_pmos1v w=2.4e-07 l=1e-07 \
+        as=0.0936p ad=0.0816p ps=0.92u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    XI1\|MMP0 (\5\:XI1\|An \11\:Q6 VDD VDD) gpdk090_pmos1v w=2.4e-07 \
+        l=1e-07 as=0.0816p ad=0.0936p ps=1.16u pd=0.92u m=(1)*(1) \
+        simM=(1)*(1)
+    XI1\|MMP1 (t67n \12\:Q7 \5\:XI1\|An VDD) gpdk090_pmos1v w=4.8e-07 \
+        l=1e-07 as=0.0936p ad=0.0936p ps=0.92u pd=0.92u m=(1)*(1) \
+        simM=(1)*(1)
+    XI1\|MMP2 (\2\:Q7 \4\:XI1\|An t67n VDD) gpdk090_pmos1v w=2.4e-07 \
+        l=1e-07 as=0.0936p ad=0.0816p ps=0.92u pd=1.16u m=(1)*(1) \
+        simM=(1)*(1)
+    XI3\|MMP2 (XI3\|p2 \18\:Q6 \6\:n346 VDD) gpdk090_pmos1v w=3e-07 \
+        l=1e-07 as=0.102p ad=0.066p ps=1.28u pd=0.74u m=(1)*(1) \
+        simM=(1)*(1)
+    XI3\|MMP1 (XI3\|p1 \6\:Q4 XI3\|p2 VDD) gpdk090_pmos1v w=3e-07 l=1e-07 \
+        as=0.066p ad=0.066p ps=0.74u pd=0.74u m=(1)*(1) simM=(1)*(1)
+    XI3\|MMP0 (VDD \6\:Q3 XI3\|p1 VDD) gpdk090_pmos1v w=3e-07 l=1e-07 \
+        as=0.066p ad=0.102p ps=0.74u pd=1.28u m=(1)*(1) simM=(1)*(1)
+    XI2\|MMP2 (XI2\|p2 \4\:Q2 \3\:n012 VDD) gpdk090_pmos1v w=3e-07 l=1e-07 \
+        as=0.102p ad=0.066p ps=1.28u pd=0.74u m=(1)*(1) simM=(1)*(1)
+    XI2\|MMP1 (XI2\|p1 \4\:Q1 XI2\|p2 VDD) gpdk090_pmos1v w=3e-07 l=1e-07 \
+        as=0.066p ad=0.066p ps=0.74u pd=0.74u m=(1)*(1) simM=(1)*(1)
+    XI2\|MMP0 (VDD \5\:Q0 XI2\|p1 VDD) gpdk090_pmos1v w=3e-07 l=1e-07 \
+        as=0.066p ad=0.102p ps=0.74u pd=1.28u m=(1)*(1) simM=(1)*(1)
+    XI4\|MMP2 (\4\:XI4\|p1 \10\:t05 \11\:wn VDD) gpdk090_pmos1v w=3.6e-07 \
+        l=1e-07 as=0.1224p ad=0.0792p ps=1.4u pd=0.8u m=(1)*(1) \
+        simM=(1)*(1)
+    XI4\|MMP1 (VDD \14\:n346 \4\:XI4\|p1 VDD) gpdk090_pmos1v w=3.6e-07 \
+        l=1e-07 as=0.0792p ad=0.0792p ps=0.8u pd=0.8u m=(1)*(1) \
+        simM=(1)*(1)
+    XI4\|MMP0 (\2\:XI4\|p1 \13\:n012 VDD VDD) gpdk090_pmos1v w=3.6e-07 \
+        l=1e-07 as=0.0792p ad=0.1224p ps=0.8u pd=1.4u m=(1)*(1) \
+        simM=(1)*(1)
+    XI5\|MMN2 (\1\:FB \5\:XI5\|An \3\:wn GND) gpdk090_nmos1v w=1.2e-07 \
+        l=1e-07 as=0.1992p ad=0.0468p ps=2.24u pd=0.68u m=(1)*(1) \
+        simM=(1)*(1)
+    XI5\|MMN1 (\6\:XI5\|An \7\:wn \1\:FB GND) gpdk090_nmos1v w=2.4e-07 \
+        l=1e-07 as=0.0468p ad=0.0528p ps=0.68u pd=0.68u m=(1)*(1) \
+        simM=(1)*(1)
+    XI5\|MMN0 (GND \19\:t67n \6\:XI5\|An GND) gpdk090_nmos1v w=2.4e-07 \
+        l=1e-07 as=0.0528p ad=0.0816p ps=0.68u pd=1.16u m=(1)*(1) \
+        simM=(1)*(1)
+    XI0\|MMN2 (\6\:t05 \5\:XI0\|An \10\:Q5 GND) gpdk090_nmos1v w=1.2e-07 \
+        l=1e-07 as=0.1992p ad=0.0468p ps=2.24u pd=0.68u m=(1)*(1) \
+        simM=(1)*(1)
+    XI0\|MMN1 (XI0\|An \9\:Q5 \6\:t05 GND) gpdk090_nmos1v w=2.4e-07 \
+        l=1e-07 as=0.0468p ad=0.0468p ps=0.68u pd=0.68u m=(1)*(1) \
+        simM=(1)*(1)
+    XI0\|MMN0 (GND \11\:Q0 XI0\|An GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0468p ad=0.0696p ps=0.68u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    XI1\|MMN2 (\5\:t67n \10\:Q6 \13\:Q7 GND) gpdk090_nmos1v w=1.2e-07 \
+        l=1e-07 as=0.0696p ad=0.0468p ps=1.16u pd=0.68u m=(1)*(1) \
+        simM=(1)*(1)
+    XI1\|MMN1 (\4\:Q6 \10\:Q7 \5\:t67n GND) gpdk090_nmos1v w=2.4e-07 \
+        l=1e-07 as=0.0468p ad=0.0816p ps=0.68u pd=1.16u m=(1)*(1) \
+        simM=(1)*(1)
+    XI1\|MMN0 (GND \3\:Q6 \2\:XI1\|An GND) gpdk090_nmos1v w=1.2e-07 \
+        l=1e-07 as=0.0696p ad=0.0696p ps=1.16u pd=1.16u m=(1)*(1) \
+        simM=(1)*(1)
+    XI3\|MMN2 (GND \16\:Q6 \3\:n346 GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0696p ad=0.0408p ps=1.16u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    XI3\|MMN1 (n346 \4\:Q4 GND GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0408p ad=0.0408p ps=0.68u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    XI3\|MMN0 (GND \4\:Q3 n346 GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0408p ad=0.0696p ps=0.68u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    XI2\|MMN2 (GND \6\:Q2 \6\:n012 GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0696p ad=0.0408p ps=1.16u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    XI2\|MMN1 (n012 \5\:Q1 GND GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0408p ad=0.0408p ps=0.68u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    XI2\|MMN0 (GND \7\:Q0 n012 GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0408p ad=0.0696p ps=0.68u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    XI4\|MMN2 (GND \12\:t05 \14\:wn GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0696p ad=0.0468p ps=1.16u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    XI4\|MMN1 (XI4\|n1 \16\:n346 GND GND) gpdk090_nmos1v w=2.4e-07 l=1e-07 \
+        as=0.0468p ad=0.0528p ps=0.68u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    XI4\|MMN0 (wn \15\:n012 XI4\|n1 GND) gpdk090_nmos1v w=2.4e-07 l=1e-07 \
+        as=0.0528p ad=0.0816p ps=0.68u pd=1.16u m=(1)*(1) simM=(1)*(1)
+ends CFSR_FB_OPT3_RCX
+
+subckt CFSR_FB_OPT3 Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 FB VDD GND
+    XR (FB GND Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 VDD) CFSR_FB_OPT3_RCX
+ends CFSR_FB_OPT3

@@ -1,0 +1,16 @@
+Starting Monte Carlo Sampling...
+
+Current time: Fri Dec 11 22:47:07 2026 
+Best design point: 1
+Design specs: 
+	MC_TSPC_DFF_R_OPT	corner	Nominal - 
+	tpcqHL		49.54p
+	tpcqLH		45.58p
+	t_pcq		49.54p
+Design parameters: 
+
+Ocean.0
+Number of points completed: 100
+Number of simulation errors: 0
+Ocean.0 completed. 
+Current time: Fri Dec 11 22:47:45 2026 

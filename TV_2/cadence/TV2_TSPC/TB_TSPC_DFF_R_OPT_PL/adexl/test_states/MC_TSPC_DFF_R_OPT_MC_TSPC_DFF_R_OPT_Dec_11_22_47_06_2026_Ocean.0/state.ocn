@@ -1,0 +1,9 @@
+design( "TV2_TSPC" "TB_TSPC_DFF_R_OPT_PL" "schematic")
+modelFile( 
+    '("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN")
+)
+analysis('tran ?stop "13n"  ?errpreset "moderate"  )
+option(	'temp  "27.0" 
+)
+saveOption( 'save "selected" )
+temp( 27.0 ) 

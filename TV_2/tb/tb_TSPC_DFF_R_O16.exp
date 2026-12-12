@@ -1,0 +1,39 @@
+# tb_TSPC_DFF_R_O16: trang thai Q0..Q7 (bit Q0 truoc) sau moi canh CLK (canh o k ns), lay mau cuoi chu ky
+T 1e-9
+MARGIN 1e-10
+STRICT 1
+OUT Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7
+V 0 0 00000000 ; sau RST
+V 1 0 10000000 ; canh 1n
+V 2 0 11000000 ; canh 2n
+V 3 0 11100000 ; canh 3n
+V 4 0 11110000 ; canh 4n
+V 5 0 11111000 ; canh 5n
+V 6 0 11111100 ; canh 6n
+V 7 0 01111110 ; canh 7n
+V 8 0 00111111 ; canh 8n
+V 9 0 10011111 ; canh 9n
+V 10 0 01001111 ; canh 10n
+V 11 0 10100111 ; canh 11n
+V 12 0 01010011 ; canh 12n
+V 13 0 00101001 ; canh 13n
+V 14 0 10010100 ; canh 14n
+V 15 0 01001010 ; canh 15n
+V 16 0 10100101 ; canh 16n
+V 17 0 11010010 ; canh 17n
+V 18 0 01101001 ; canh 18n
+V 19 0 10110100 ; canh 19n
+V 20 0 01011010 ; canh 20n
+V 21 0 10101101 ; canh 21n
+V 22 0 11010110 ; canh 22n
+V 23 0 11101011 ; canh 23n
+V 24 0 11110101 ; canh 24n
+V 25 0 11111010 ; canh 25n
+V 26 0 01111101 ; canh 26n
+V 27 0 00111110 ; canh 27n
+V 28 0 00011111 ; canh 28n
+V 29 0 10001111 ; canh 29n
+V 30 0 01000111 ; canh 30n
+V 31 0 10100011 ; canh 31n
+V 32 0 11010001 ; canh 32n
+V 33 0 01101000 ; canh 33n

@@ -1,0 +1,801 @@
+*WARNING* file /home/buet/CDS.log File is already locked by some other process.
+COPYRIGHT © 1992-2012  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
+          © 1992-2012  UNIX SYSTEMS Laboratories INC.,
+                         Reproduced with permission.
+This Cadence Design Systems program and online documentation are
+proprietary/confidential information and may be disclosed/used only
+as authorized in a license agreement controlling such use and disclosure.
+          RESTRICTED RIGHTS NOTICE (SHORT FORM)
+Use/reproduction/disclosure is subject to restriction
+set forth at FAR 1252.227-19 or its equivalent.
+Loading geView.cxt 
+Loading menuBuilder.cxt 
+Loading schView.cxt 
+Loading selectSv.cxt 
+Loading LVS.cxt 
+Loading layerProc.cxt 
+Loading xlUI.cxt 
+Loading auCore.cxt 
+Loading dcm.cxt 
+Loading vhdl.cxt 
+Loading seismic.cxt 
+Loading ci.cxt 
+Loading ams.cxt 
+Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.00s.
+LIB GHEP_THU from the same file (defined earlier.)
+> Loading oasis.cxt 
+Loading awv.cxt 
+Loading adexl.cxt 
+Loading asimenv.cxt 
+Loading analog.cxt 
+Loading par.cxt 
+Loading socket.cxt 
+Loading alvs.cxt 
+Loading simui.cxt 
+Loading spectrei.cxt 
+Loading relXpert.cxt 
+LIB GHEP_THU from the same file (defined earlier.)
+Loading gpdk090/libInit.il ...
+	Loading gpdk090/loadCxt.ile ... done!
+	Loading context 'gpdk090' from library 'gpdk090' ... done!
+	Loading context 'pdkUtils' from library 'gpdk090' ... done!
+	Loading gpdk090/display.drf ... done!
+	Loading gpdk090/gpdk090_customFilter.il ... *Error* axlRegisterCustomDeviceFilter: too few arguments (2 expected, 0 given) - nil
+failed!
+	Loading gpdk090/.simrc ... done!
+	Loading gpdk090/libInitCustomExit.il ... 	Loading Environment Settings ...
+*WARNING* envSetVal: Can't set the value of variable 'extractVerifySubstrate',
+	in tool[.partition] 'layout' - it has not been registered.
+	Loading Model Management File ...
+Loading hspiceD.cxt 
+Loading spectreinl.cxt 
+Loading UltraSim.cxt 
+Loading msgHandler.cxt 
+Loading AMSOSS.cxt 
+Loading AMS.cxt 
+	Loading gpdk090/gpdk090_PDKRegistrations.il ... done!
+  *************************************************************           
+  *              Cadence Design Systems, Inc.                 *           
+  *                                                           *           
+  *                    Generic 90nm PDK                       *           
+  *                        (gpdk090)                          *           
+  *                                                           *           
+  *************************************************************           
+	Version : 4.6
+	Build date: 10-FEB-2011
+done!
+Failed to load gpdk090/libInit.il successfully!-------------------------------
+Run Setup Summary: 
+-------------------------------
+Run Mode: "Monte Carlo Sampling"
+              1 Test
+(enabled)     1 Point Sweep
+(enabled)     0 Corner
+(enabled)       Nominal Corner
+-------------------------------
+Loading devCheck.cxt 
+Loading monte.cxt 
+Loading viva.cxt 
+1/100 completed.
+2/100 completed.
+3/100 completed.
+4/100 completed.
+5/100 completed.
+6/100 completed.
+7/100 completed.
+8/100 completed.
+9/100 completed.
+10/100 completed.
+11/100 completed.
+12/100 completed.
+13/100 completed.
+14/100 completed.
+15/100 completed.
+16/100 completed.
+17/100 completed.
+18/100 completed.
+19/100 completed.
+20/100 completed.
+21/100 completed.
+22/100 completed.
+23/100 completed.
+24/100 completed.
+25/100 completed.
+26/100 completed.
+27/100 completed.
+28/100 completed.
+29/100 completed.
+30/100 completed.
+31/100 completed.
+32/100 completed.
+33/100 completed.
+34/100 completed.
+35/100 completed.
+36/100 completed.
+37/100 completed.
+38/100 completed.
+39/100 completed.
+40/100 completed.
+41/100 completed.
+42/100 completed.
+43/100 completed.
+44/100 completed.
+45/100 completed.
+46/100 completed.
+47/100 completed.
+48/100 completed.
+49/100 completed.
+50/100 completed.
+51/100 completed.
+52/100 completed.
+53/100 completed.
+54/100 completed.
+55/100 completed.
+56/100 completed.
+57/100 completed.
+58/100 completed.
+59/100 completed.
+60/100 completed.
+61/100 completed.
+62/100 completed.
+63/100 completed.
+64/100 completed.
+65/100 completed.
+66/100 completed.
+67/100 completed.
+68/100 completed.
+69/100 completed.
+70/100 completed.
+71/100 completed.
+72/100 completed.
+73/100 completed.
+74/100 completed.
+75/100 completed.
+76/100 completed.
+77/100 completed.
+78/100 completed.
+79/100 completed.
+80/100 completed.
+81/100 completed.
+82/100 completed.
+83/100 completed.
+84/100 completed.
+85/100 completed.
+86/100 completed.
+87/100 completed.
+88/100 completed.
+89/100 completed.
+90/100 completed.
+91/100 completed.
+92/100 completed.
+93/100 completed.
+94/100 completed.
+95/100 completed.
+96/100 completed.
+97/100 completed.
+98/100 completed.
+99/100 completed.
+100/100 completed.
+Loading stats.cxt 
+*Info*    The history of this OCEAN XL run is saved as "Ocean.0".
+*Info*    The results of this run are saved in
+          "/home/buet/TV2_PROJ/cadence/TV2_TSPC/TB_TSPC_DFF_R_OPT_PL/adexl/results/data/Ocean.0.rdb".
+*Info*    The simulation data from this run are saved in
+          "/home/buet/TV2_PROJ/mc_adexl/sim/TV2_TSPC/TB_TSPC_DFF_R_OPT_PL/adexl/results/data/Ocean.0".
+Expression Summary:
+=================== 
+  Parameters: monteCarlo::param::sequence=1 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.95408e-11
+              tpcqLH   		4.557642e-11
+               t_pcq   		4.95408e-11
+  Parameters: monteCarlo::param::sequence=2 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.504319e-11
+              tpcqLH   		4.6927e-11
+               t_pcq   		4.6927e-11
+  Parameters: monteCarlo::param::sequence=3 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.576937e-11
+              tpcqLH   		4.712843e-11
+               t_pcq   		4.712843e-11
+  Parameters: monteCarlo::param::sequence=4 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.894431e-11
+              tpcqLH   		4.416835e-11
+               t_pcq   		4.894431e-11
+  Parameters: monteCarlo::param::sequence=5 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.359419e-11
+              tpcqLH   		4.428948e-11
+               t_pcq   		4.428948e-11
+  Parameters: monteCarlo::param::sequence=6 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.077443e-11
+              tpcqLH   		4.542682e-11
+               t_pcq   		5.077443e-11
+  Parameters: monteCarlo::param::sequence=7 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.909611e-11
+              tpcqLH   		4.443278e-11
+               t_pcq   		4.909611e-11
+  Parameters: monteCarlo::param::sequence=8 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.150792e-11
+              tpcqLH   		4.391548e-11
+               t_pcq   		5.150792e-11
+  Parameters: monteCarlo::param::sequence=9 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.297481e-11
+              tpcqLH   		4.485988e-11
+               t_pcq   		5.297481e-11
+  Parameters: monteCarlo::param::sequence=10 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.755319e-11
+              tpcqLH   		4.808028e-11
+               t_pcq   		4.808028e-11
+  Parameters: monteCarlo::param::sequence=11 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.743122e-11
+              tpcqLH   		5.267029e-11
+               t_pcq   		5.267029e-11
+  Parameters: monteCarlo::param::sequence=12 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.103825e-11
+              tpcqLH   		4.916638e-11
+               t_pcq   		5.103825e-11
+  Parameters: monteCarlo::param::sequence=13 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.128453e-11
+              tpcqLH   		4.683607e-11
+               t_pcq   		5.128453e-11
+  Parameters: monteCarlo::param::sequence=14 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.458002e-11
+              tpcqLH   		5.11504e-11
+               t_pcq   		5.11504e-11
+  Parameters: monteCarlo::param::sequence=15 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.558598e-11
+              tpcqLH   		4.978312e-11
+               t_pcq   		4.978312e-11
+  Parameters: monteCarlo::param::sequence=16 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.87297e-11
+              tpcqLH   		5.497079e-11
+               t_pcq   		5.497079e-11
+  Parameters: monteCarlo::param::sequence=17 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.835817e-11
+              tpcqLH   		4.837228e-11
+               t_pcq   		4.837228e-11
+  Parameters: monteCarlo::param::sequence=18 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.628073e-11
+              tpcqLH   		4.483454e-11
+               t_pcq   		4.628073e-11
+  Parameters: monteCarlo::param::sequence=19 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.640559e-11
+              tpcqLH   		4.528776e-11
+               t_pcq   		4.640559e-11
+  Parameters: monteCarlo::param::sequence=20 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.659082e-11
+              tpcqLH   		5.088192e-11
+               t_pcq   		5.088192e-11
+  Parameters: monteCarlo::param::sequence=21 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.915601e-11
+              tpcqLH   		4.53386e-11
+               t_pcq   		4.915601e-11
+  Parameters: monteCarlo::param::sequence=22 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.475195e-11
+              tpcqLH   		4.737566e-11
+               t_pcq   		4.737566e-11
+  Parameters: monteCarlo::param::sequence=23 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.713694e-11
+              tpcqLH   		4.801766e-11
+               t_pcq   		4.801766e-11
+  Parameters: monteCarlo::param::sequence=24 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.842719e-11
+              tpcqLH   		4.462142e-11
+               t_pcq   		4.842719e-11
+  Parameters: monteCarlo::param::sequence=25 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.584144e-11
+              tpcqLH   		4.719355e-11
+               t_pcq   		4.719355e-11
+  Parameters: monteCarlo::param::sequence=26 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.873306e-11
+              tpcqLH   		4.587584e-11
+               t_pcq   		4.873306e-11
+  Parameters: monteCarlo::param::sequence=27 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.577814e-11
+              tpcqLH   		4.233846e-11
+               t_pcq   		4.577814e-11
+  Parameters: monteCarlo::param::sequence=28 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.250187e-11
+              tpcqLH   		4.647817e-11
+               t_pcq   		5.250187e-11
+  Parameters: monteCarlo::param::sequence=29 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.829525e-11
+              tpcqLH   		4.769426e-11
+               t_pcq   		4.829525e-11
+  Parameters: monteCarlo::param::sequence=30 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.197292e-11
+              tpcqLH   		4.698191e-11
+               t_pcq   		5.197292e-11
+  Parameters: monteCarlo::param::sequence=31 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.08749e-11
+              tpcqLH   		4.656382e-11
+               t_pcq   		5.08749e-11
+  Parameters: monteCarlo::param::sequence=32 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.57793e-11
+              tpcqLH   		4.562497e-11
+               t_pcq   		4.57793e-11
+  Parameters: monteCarlo::param::sequence=33 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.725896e-11
+              tpcqLH   		4.385234e-11
+               t_pcq   		4.725896e-11
+  Parameters: monteCarlo::param::sequence=34 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.585924e-11
+              tpcqLH   		4.470933e-11
+               t_pcq   		4.585924e-11
+  Parameters: monteCarlo::param::sequence=35 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.015466e-11
+              tpcqLH   		4.069601e-11
+               t_pcq   		5.015466e-11
+  Parameters: monteCarlo::param::sequence=36 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.572534e-11
+              tpcqLH   		4.759676e-11
+               t_pcq   		4.759676e-11
+  Parameters: monteCarlo::param::sequence=37 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.948027e-11
+              tpcqLH   		5.723641e-11
+               t_pcq   		5.723641e-11
+  Parameters: monteCarlo::param::sequence=38 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.383207e-11
+              tpcqLH   		5.120825e-11
+               t_pcq   		5.120825e-11
+  Parameters: monteCarlo::param::sequence=39 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.687776e-11
+              tpcqLH   		4.522041e-11
+               t_pcq   		4.687776e-11
+  Parameters: monteCarlo::param::sequence=40 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.098531e-11
+              tpcqLH   		4.70141e-11
+               t_pcq   		5.098531e-11
+  Parameters: monteCarlo::param::sequence=41 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.050466e-11
+              tpcqLH   		4.252819e-11
+               t_pcq   		5.050466e-11
+  Parameters: monteCarlo::param::sequence=42 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.647841e-11
+              tpcqLH   		4.463397e-11
+               t_pcq   		4.647841e-11
+  Parameters: monteCarlo::param::sequence=43 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.516357e-11
+              tpcqLH   		4.606965e-11
+               t_pcq   		4.606965e-11
+  Parameters: monteCarlo::param::sequence=44 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.910389e-11
+              tpcqLH   		4.316157e-11
+               t_pcq   		4.910389e-11
+  Parameters: monteCarlo::param::sequence=45 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.997191e-11
+              tpcqLH   		4.435368e-11
+               t_pcq   		4.997191e-11
+  Parameters: monteCarlo::param::sequence=46 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.930469e-11
+              tpcqLH   		4.282866e-11
+               t_pcq   		4.930469e-11
+  Parameters: monteCarlo::param::sequence=47 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.314406e-11
+              tpcqLH   		4.309796e-11
+               t_pcq   		5.314406e-11
+  Parameters: monteCarlo::param::sequence=48 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.9517e-11
+              tpcqLH   		4.185214e-11
+               t_pcq   		4.9517e-11
+  Parameters: monteCarlo::param::sequence=49 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.062424e-11
+              tpcqLH   		4.536724e-11
+               t_pcq   		5.062424e-11
+  Parameters: monteCarlo::param::sequence=50 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.647371e-11
+              tpcqLH   		5.781099e-11
+               t_pcq   		5.781099e-11
+  Parameters: monteCarlo::param::sequence=51 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.633555e-11
+              tpcqLH   		4.884104e-11
+               t_pcq   		4.884104e-11
+  Parameters: monteCarlo::param::sequence=52 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.767414e-11
+              tpcqLH   		5.039915e-11
+               t_pcq   		5.039915e-11
+  Parameters: monteCarlo::param::sequence=53 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.804833e-11
+              tpcqLH   		4.679277e-11
+               t_pcq   		4.804833e-11
+  Parameters: monteCarlo::param::sequence=54 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.844442e-11
+              tpcqLH   		4.859966e-11
+               t_pcq   		4.859966e-11
+  Parameters: monteCarlo::param::sequence=55 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.674742e-11
+              tpcqLH   		5.031517e-11
+               t_pcq   		5.031517e-11
+  Parameters: monteCarlo::param::sequence=56 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.157321e-11
+              tpcqLH   		4.57005e-11
+               t_pcq   		5.157321e-11
+  Parameters: monteCarlo::param::sequence=57 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.8409e-11
+              tpcqLH   		5.226933e-11
+               t_pcq   		5.226933e-11
+  Parameters: monteCarlo::param::sequence=58 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.743716e-11
+              tpcqLH   		4.50384e-11
+               t_pcq   		4.743716e-11
+  Parameters: monteCarlo::param::sequence=59 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.704235e-11
+              tpcqLH   		5.109468e-11
+               t_pcq   		5.109468e-11
+  Parameters: monteCarlo::param::sequence=60 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.765945e-11
+              tpcqLH   		4.020622e-11
+               t_pcq   		4.765945e-11
+  Parameters: monteCarlo::param::sequence=61 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.94044e-11
+              tpcqLH   		5.091858e-11
+               t_pcq   		5.091858e-11
+  Parameters: monteCarlo::param::sequence=62 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.862395e-11
+              tpcqLH   		4.61161e-11
+               t_pcq   		4.862395e-11
+  Parameters: monteCarlo::param::sequence=63 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.865196e-11
+              tpcqLH   		4.216262e-11
+               t_pcq   		4.865196e-11
+  Parameters: monteCarlo::param::sequence=64 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.687549e-11
+              tpcqLH   		4.658048e-11
+               t_pcq   		4.687549e-11
+  Parameters: monteCarlo::param::sequence=65 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.76136e-11
+              tpcqLH   		4.711775e-11
+               t_pcq   		4.76136e-11
+  Parameters: monteCarlo::param::sequence=66 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.485205e-11
+              tpcqLH   		4.693982e-11
+               t_pcq   		4.693982e-11
+  Parameters: monteCarlo::param::sequence=67 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.809125e-11
+              tpcqLH   		4.604024e-11
+               t_pcq   		4.809125e-11
+  Parameters: monteCarlo::param::sequence=68 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.630032e-11
+              tpcqLH   		5.20781e-11
+               t_pcq   		5.20781e-11
+  Parameters: monteCarlo::param::sequence=69 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.563068e-11
+              tpcqLH   		4.910912e-11
+               t_pcq   		4.910912e-11
+  Parameters: monteCarlo::param::sequence=70 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.596043e-11
+              tpcqLH   		4.902453e-11
+               t_pcq   		4.902453e-11
+  Parameters: monteCarlo::param::sequence=71 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.717062e-11
+              tpcqLH   		5.360085e-11
+               t_pcq   		5.360085e-11
+  Parameters: monteCarlo::param::sequence=72 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.285808e-11
+              tpcqLH   		4.016116e-11
+               t_pcq   		5.285808e-11
+  Parameters: monteCarlo::param::sequence=73 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.973811e-11
+              tpcqLH   		4.212614e-11
+               t_pcq   		4.973811e-11
+  Parameters: monteCarlo::param::sequence=74 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.844369e-11
+              tpcqLH   		4.862065e-11
+               t_pcq   		4.862065e-11
+  Parameters: monteCarlo::param::sequence=75 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.624493e-11
+              tpcqLH   		5.232331e-11
+               t_pcq   		5.232331e-11
+  Parameters: monteCarlo::param::sequence=76 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.747668e-11
+              tpcqLH   		4.20674e-11
+               t_pcq   		4.747668e-11
+  Parameters: monteCarlo::param::sequence=77 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.994921e-11
+              tpcqLH   		4.629615e-11
+               t_pcq   		4.994921e-11
+  Parameters: monteCarlo::param::sequence=78 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.009051e-11
+              tpcqLH   		4.512691e-11
+               t_pcq   		5.009051e-11
+  Parameters: monteCarlo::param::sequence=79 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.683639e-11
+              tpcqLH   		4.535226e-11
+               t_pcq   		4.683639e-11
+  Parameters: monteCarlo::param::sequence=80 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.412473e-11
+              tpcqLH   		4.94036e-11
+               t_pcq   		5.412473e-11
+  Parameters: monteCarlo::param::sequence=81 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.708856e-11
+              tpcqLH   		4.725932e-11
+               t_pcq   		4.725932e-11
+  Parameters: monteCarlo::param::sequence=82 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.734288e-11
+              tpcqLH   		4.197811e-11
+               t_pcq   		4.734288e-11
+  Parameters: monteCarlo::param::sequence=83 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.681416e-11
+              tpcqLH   		4.856021e-11
+               t_pcq   		4.856021e-11
+  Parameters: monteCarlo::param::sequence=84 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.741413e-11
+              tpcqLH   		5.033289e-11
+               t_pcq   		5.033289e-11
+  Parameters: monteCarlo::param::sequence=85 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.847575e-11
+              tpcqLH   		4.791816e-11
+               t_pcq   		4.847575e-11
+  Parameters: monteCarlo::param::sequence=86 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.393577e-11
+              tpcqLH   		4.779353e-11
+               t_pcq   		4.779353e-11
+  Parameters: monteCarlo::param::sequence=87 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.849456e-11
+              tpcqLH   		4.450095e-11
+               t_pcq   		4.849456e-11
+  Parameters: monteCarlo::param::sequence=88 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.784753e-11
+              tpcqLH   		4.689451e-11
+               t_pcq   		4.784753e-11
+  Parameters: monteCarlo::param::sequence=89 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.483622e-11
+              tpcqLH   		4.235754e-11
+               t_pcq   		4.483622e-11
+  Parameters: monteCarlo::param::sequence=90 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.594633e-11
+              tpcqLH   		4.478745e-11
+               t_pcq   		4.594633e-11
+  Parameters: monteCarlo::param::sequence=91 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.928939e-11
+              tpcqLH   		4.16525e-11
+               t_pcq   		4.928939e-11
+  Parameters: monteCarlo::param::sequence=92 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.793063e-11
+              tpcqLH   		4.831197e-11
+               t_pcq   		4.831197e-11
+  Parameters: monteCarlo::param::sequence=93 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.784542e-11
+              tpcqLH   		4.67035e-11
+               t_pcq   		4.784542e-11
+  Parameters: monteCarlo::param::sequence=94 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.578377e-11
+              tpcqLH   		4.543639e-11
+               t_pcq   		4.578377e-11
+  Parameters: monteCarlo::param::sequence=95 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.003327e-11
+              tpcqLH   		4.7073e-11
+               t_pcq   		5.003327e-11
+  Parameters: monteCarlo::param::sequence=96 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.059579e-11
+              tpcqLH   		4.453373e-11
+               t_pcq   		5.059579e-11
+  Parameters: monteCarlo::param::sequence=97 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.406587e-11
+              tpcqLH   		4.633129e-11
+               t_pcq   		4.633129e-11
+  Parameters: monteCarlo::param::sequence=98 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		5.342519e-11
+              tpcqLH   		4.428718e-11
+               t_pcq   		5.342519e-11
+  Parameters: monteCarlo::param::sequence=99 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.824167e-11
+              tpcqLH   		4.280736e-11
+               t_pcq   		4.824167e-11
+  Parameters: monteCarlo::param::sequence=100 
+    Test: MC_TSPC_DFF_R_OPT
+		output   	value
+              tpcqHL   		4.615989e-11
+              tpcqLH   		4.390967e-11
+               t_pcq   		4.615989e-11
+*Info*    There are no specs. If you have defined specs for some
+          tests, ensure that some of those tests are enabled.
+Yield summary:
+==============
+  MC_TSPC_DFF_R_OPT:
+    Name            Yield  Min  Target     Max    Mean   sigma To Target   sigma   Errors
+       t_pcq(summary) 100 44.29p              57.81p 49.29p                     2.511p
+                t_pcq 100 44.29p         info 57.81p 49.29p                     2.511p       0
+      tpcqHL(summary) 100 43.59p              54.12p 48.07p                     2.314p
+               tpcqHL 100 43.59p         info 54.12p 48.07p                     2.314p       0
+      tpcqLH(summary) 100 40.16p              57.81p 46.66p                     3.411p
+               tpcqLH 100 40.16p         info 57.81p 46.66p                     3.411p       0
+Estimated yield = 100.000000% (100/100), 0 errors
+Estimated yield (No opregions) = 100.000000% (100/100)(t)
+> 

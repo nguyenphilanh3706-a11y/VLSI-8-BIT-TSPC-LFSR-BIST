@@ -1,0 +1,15 @@
+;; xuat_anh.il - xuat anh symbol/schematic thu vien tv4 tu cua so Virtuoso (nen den, tat luoi). Cat vua noi dung: python3 cat_anh.py <thu_muc>
+;; Dung trong CIW: load("xuat_anh.il")  vdExpD("TV1_NOR" "schematic" "/tmp/sch_TV1_NOR.png")
+procedure(vdExpD(cell view file)
+  let((w r bb wd ht ww hh)
+    w = geOpen(?lib "tv4" ?cell cell ?view view ?mode "r")
+    errset(hiResizeWindow(w list(0:0 1600:1000)))
+    errset(w~>drawGridOn = nil) errset(w~>drawDottedGridOn = nil)
+    bb = w~>cellView~>bBox
+    ww = caadr(bb) - caar(bb)  hh = cadadr(bb) - cadar(bb)
+    wd = if(view == "symbol" 1400 3200)
+    ht = max(500 fix(wd * hh / ww) + 120)
+    errset(hiRedraw(w))
+    r = errset(hiExportImage(?fileName file ?window w ?width wd ?height ht ?exportRegion 'entireDesign))
+    printf("export %s/%s %L\n" cell view r)
+    hiCloseWindow(w)))

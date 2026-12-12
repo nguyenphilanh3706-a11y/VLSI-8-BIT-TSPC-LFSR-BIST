@@ -1,0 +1,38 @@
+// Quet kich thuoc NOR2: wn = 0.12u*k, wp = 0.48u*k; tai 4 INV_X1
+// XDUT: lai that (2 INV_X1 noi tiep); XID: lai ly tuong (nguon PWL truc tiep)
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+subckt INV_X1 A Y VDD GND
+    MN0 (Y A GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP0 (Y A VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+ends INV_X1
+parameters vdd=1.2 k=1
+subckt NOR2_K A B Y VDD GND
+    MN0 (Y A GND GND) gpdk090_nmos1v w=0.12u*k l=0.1u as=((0.12u*k)<0.2u ? (0.12u*k)*0.58u : (0.12u*k)*0.28u) ad=((0.12u*k)<0.2u ? (0.12u*k)*0.58u : (0.12u*k)*0.28u) ps=((0.12u*k)<0.2u ? 1.16u : 2*((0.12u*k)+0.28u)) pd=((0.12u*k)<0.2u ? 1.16u : 2*((0.12u*k)+0.28u))
+    MN1 (Y B GND GND) gpdk090_nmos1v w=0.12u*k l=0.1u as=((0.12u*k)<0.2u ? (0.12u*k)*0.58u : (0.12u*k)*0.28u) ad=((0.12u*k)<0.2u ? (0.12u*k)*0.58u : (0.12u*k)*0.28u) ps=((0.12u*k)<0.2u ? 1.16u : 2*((0.12u*k)+0.28u)) pd=((0.12u*k)<0.2u ? 1.16u : 2*((0.12u*k)+0.28u))
+    MP0 (p1 A VDD VDD) gpdk090_pmos1v w=0.48u*k l=0.1u as=((0.48u*k)<0.2u ? (0.48u*k)*0.58u : (0.48u*k)*0.28u) ad=((0.48u*k)<0.2u ? (0.48u*k)*0.58u : (0.48u*k)*0.28u) ps=((0.48u*k)<0.2u ? 1.16u : 2*((0.48u*k)+0.28u)) pd=((0.48u*k)<0.2u ? 1.16u : 2*((0.48u*k)+0.28u))
+    MP1 (Y B p1 VDD) gpdk090_pmos1v w=0.48u*k l=0.1u as=((0.48u*k)<0.2u ? (0.48u*k)*0.58u : (0.48u*k)*0.28u) ad=((0.48u*k)<0.2u ? (0.48u*k)*0.58u : (0.48u*k)*0.28u) ps=((0.48u*k)<0.2u ? 1.16u : 2*((0.48u*k)+0.28u)) pd=((0.48u*k)<0.2u ? 1.16u : 2*((0.48u*k)+0.28u))
+ends NOR2_K
+Vvdd (VDD 0) vsource dc=vdd
+Vgnd (GND 0) vsource dc=0
+VA (Ain 0) vsource type=pwl wave=[ 0 0.0 500p 0.0 520p 1.2 1000p 1.2 1020p 0.0 2000p 0.0 2020p 1.2 3500p 1.2 3520p 0.0 ]
+VB (Bin 0) vsource type=pwl wave=[ 0 0.0 1500p 0.0 1520p 1.2 2500p 1.2 2520p 0.0 3000p 0.0 3020p 1.2 4000p 1.2 4020p 0.0 ]
+XA1 (Ain An VDD GND) INV_X1
+XA2 (An A VDD GND) INV_X1
+XB1 (Bin Bn VDD GND) INV_X1
+XB2 (Bn B VDD GND) INV_X1
+XDUT (A B Y VDD GND) NOR2_K
+XL0 (Y L0 VDD GND) INV_X1
+XL1 (Y L1 VDD GND) INV_X1
+XL2 (Y L2 VDD GND) INV_X1
+XL3 (Y L3 VDD GND) INV_X1
+XID (Ain Bin Yid VDD GND) NOR2_K
+XM0 (Yid M0 VDD GND) INV_X1
+XM1 (Yid M1 VDD GND) INV_X1
+XM2 (Yid M2 VDD GND) INV_X1
+XM3 (Yid M3 VDD GND) INV_X1
+save A B Y Ain Bin Yid
+sw sweep param=k values=[1 1.5 2 3 4 6 8 12 16] {
+  tr tran stop=4500p maxstep=1p errpreset=conservative
+}

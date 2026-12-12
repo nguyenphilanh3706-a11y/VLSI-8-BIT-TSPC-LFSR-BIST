@@ -1,0 +1,79 @@
+// XNOR2_TG6 sau layout: Assura RCX
+simulator lang=spectre
+subckt XNOR2_TG6 A B GND VDD Y
+    c1 (VDD GND) capacitor c=4.185e-16
+    c2 (A GND) capacitor c=9.316e-17
+    c3 (B GND) capacitor c=5.712e-17
+    c4 (An GND) capacitor c=3.672e-17
+    c5 (\3\:A GND) capacitor c=6.658e-17
+    c6 (\6\:B GND) capacitor c=5.982e-17
+    c7 (\6\:An GND) capacitor c=4.409e-17
+    c8 (\4\:A GND) capacitor c=5.973e-17
+    c9 (\8\:B GND) capacitor c=5.466e-17
+    c10 (\7\:A GND) capacitor c=6.137e-17
+    c11 (\3\:Y GND) capacitor c=5.618e-17
+    c12 (\6\:Y GND) capacitor c=8.496e-17
+    c13 (\1\:A GND) capacitor c=5.543e-17
+    c14 (\3\:B GND) capacitor c=5.619e-17
+    c15 (\5\:An GND) capacitor c=1.968e-16
+    c16 (\8\:A GND) capacitor c=4.344e-17
+    c17 (\2\:B GND) capacitor c=1.519e-16
+    c18 (\2\:A GND) capacitor c=9.592e-17
+    c19 (\2\:Y GND) capacitor c=1.356e-16
+    c20 (\2\:An GND) capacitor c=1.204e-16
+    c21 (\4\:B GND) capacitor c=1.693e-16
+    c22 (\5\:B GND) capacitor c=1.963e-16
+    c23 (\6\:A GND) capacitor c=2.804e-16
+    c24 (\4\:Y GND) capacitor c=2.592e-16
+    c25 (\3\:An GND) capacitor c=2.048e-16
+    c26 (\10\:B GND) capacitor c=1.726e-16
+    c27 (\9\:A GND) capacitor c=1.598e-16
+    c28 (\5\:Y GND) capacitor c=5.599e-18
+    c29 (\9\:B GND) capacitor c=4.719e-17
+    c30 (\1\:B GND) capacitor c=3.752e-17
+    c31 (\1\:Y GND) capacitor c=5.858e-17
+    c32 (\5\:A GND) capacitor c=8.443e-17
+    c33 (\4\:An GND) capacitor c=1.025e-16
+    rg1 (\6\:Y \3\:Y) resistor r=0.6535 c=0
+    rh1 (\2\:Y \3\:Y) resistor r=1.4 c=0
+    rh2 (\4\:B \2\:B) resistor r=0.324 c=0
+    rh3 (\4\:Y \6\:Y) resistor r=1.4 c=0
+    rh4 (\3\:An \2\:An) resistor r=1.724 c=0
+    rh5 (\10\:B \5\:B) resistor r=0.324 c=0
+    rh6 (\9\:A \6\:A) resistor r=0.324 c=0
+    rh7 (\6\:A \2\:A) resistor r=0.324 c=0
+    ri1 (\1\:B \2\:B) resistor r=16.6347 c=0
+    ri2 (\1\:A A) resistor r=10.024 c=0
+    ri3 (A \2\:A) resistor r=1.4027 c=0
+    ri4 (An \2\:An) resistor r=16.528 c=0
+    ri5 (\1\:Y \2\:Y) resistor r=16.48 c=0
+    ri6 (B \3\:B) resistor r=0.024 c=0
+    ri7 (\3\:B \4\:B) resistor r=1.528 c=0
+    ri8 (B \5\:B) resistor r=1.5573 c=0
+    ri9 (\4\:Y Y) resistor r=1.4187 c=0
+    ri10 (Y \5\:Y) resistor r=15.072 c=0
+    ri11 (\5\:A \6\:A) resistor r=16.7893 c=0
+    ri12 (\9\:B \10\:B) resistor r=16.5813 c=0
+    ri13 (\4\:An \5\:An) resistor r=15.4461 c=0
+    ri14 (\5\:An \3\:An) resistor r=0.4907 c=0
+    ri15 (\8\:A \9\:A) resistor r=1.4267 c=0
+    rj1 (\3\:A \1\:A) resistor r=48.5435 c=0
+    rj2 (\1\:A \4\:A) resistor r=54.5435 c=0
+    rj3 (\6\:B \7\:B) resistor r=36.5435 c=0
+    rj4 (\7\:B \8\:B) resistor r=48.5435 c=0
+    rj5 (\3\:B \7\:B) resistor r=10 c=0
+    rj6 (\6\:An \5\:An) resistor r=58.5435 c=0
+    rj7 (\7\:A \8\:A) resistor r=64.5435 c=0
+    MMP0 (An \3\:A VDD VDD) gpdk090_pmos1v w=2.4e-07 l=1e-07 as=0.0816p \
+        ad=0.0936p ps=1.16u pd=0.92u m=(1)*(1) simM=(1)*(1)
+    MMP1 (\5\:Y \6\:B An VDD) gpdk090_pmos1v w=4.8e-07 l=1e-07 as=0.0936p \
+        ad=0.0936p ps=0.92u pd=0.92u m=(1)*(1) simM=(1)*(1)
+    MMP2 (\9\:B \6\:An \5\:Y VDD) gpdk090_pmos1v w=2.4e-07 l=1e-07 \
+        as=0.0936p ad=0.0816p ps=0.92u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    MMN2 (\1\:Y \4\:A \1\:B GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0696p ad=0.0468p ps=1.16u pd=0.68u m=(1)*(1) simM=(1)*(1)
+    MMN1 (\5\:A \8\:B \1\:Y GND) gpdk090_nmos1v w=2.4e-07 l=1e-07 \
+        as=0.0468p ad=0.0816p ps=0.68u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    MMN0 (GND \7\:A \4\:An GND) gpdk090_nmos1v w=1.2e-07 l=1e-07 \
+        as=0.0696p ad=0.0696p ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+ends XNOR2_TG6

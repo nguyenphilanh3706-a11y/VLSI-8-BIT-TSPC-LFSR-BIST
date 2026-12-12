@@ -1,0 +1,8 @@
+.SUBCKT NAND3_O11 A B C Y GND VDD
+MMN5 Y A a1 GND nmos1v w=220n l=100n
+MMN6 a1 B a2 GND nmos1v w=240n l=100n
+MMN7 a2 C GND GND nmos1v w=260n l=100n
+MMP5 Y A VDD VDD pmos1v w=240n l=100n
+MMP6 Y B VDD VDD pmos1v w=240n l=100n
+MMP7 Y C VDD VDD pmos1v w=240n l=100n
+.ENDS NAND3_O11

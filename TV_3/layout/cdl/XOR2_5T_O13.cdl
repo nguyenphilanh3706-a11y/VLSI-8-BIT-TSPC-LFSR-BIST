@@ -1,0 +1,7 @@
+.SUBCKT XOR2_5T_O13 A An Bn Y GND VDD
+MMPE0 p0 An VDD VDD pmos1v w=840n l=100n
+MMP3 Y Bn p0 VDD pmos1v w=420n l=100n
+MMN3 Y Bn An GND nmos1v w=200n l=100n
+MMN4 Y An Bn GND nmos1v w=200n l=100n
+MMP4 Y A Bn VDD pmos1v w=200n l=100n
+.ENDS XOR2_5T_O13

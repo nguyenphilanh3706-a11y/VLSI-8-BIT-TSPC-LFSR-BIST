@@ -1,0 +1,9 @@
+RCA tplh_cout   | N=100 | Mean= 345.63 ps | Std=17.51 ps ( 5.07%) | Min= 312.30 | Max= 396.39 | Mu+3s= 398.17
+RCA tphl_cout   | N=100 | Mean= 351.21 ps | Std=17.65 ps ( 5.03%) | Min= 320.92 | Max= 404.64 | Mu+3s= 404.17
+RCA tp_cout     | N=100 | Mean= 348.42 ps | Std=10.89 ps ( 3.13%) | Min= 319.21 | Max= 382.15 | Mu+3s= 381.10
+RCA tphl_s3     | N=100 | Mean= 373.32 ps | Std=24.04 ps ( 6.44%) | Min= 324.74 | Max= 485.68 | Mu+3s= 445.43
+RCA tplh_s3     | N=100 | Mean= 388.06 ps | Std=16.99 ps ( 4.38%) | Min= 351.83 | Max= 435.46 | Mu+3s= 439.02
+RCA tp_s3       | N=100 | Mean= 380.69 ps | Std=12.28 ps ( 3.22%) | Min= 347.12 | Max= 431.00 | Mu+3s= 417.51
+TOP tcq_sig0    | N=100 | Mean=2165.10 ps | Std= 6.32 ps ( 0.29%) | Min=2152.62 | Max=2181.43 | Mu+3s=2184.05
+TOP tcq_sig2    | N=100 | Mean= 149.62 ps | Std= 5.78 ps ( 3.87%) | Min= 137.43 | Max= 165.15 | Mu+3s= 166.97
+TOP P_avg       | N=100 | Mean= 259.62 uW | Std= 1.53 uW ( 0.59%) | Min= 254.98 | Max= 262.57 | Mu+3s= 264.21

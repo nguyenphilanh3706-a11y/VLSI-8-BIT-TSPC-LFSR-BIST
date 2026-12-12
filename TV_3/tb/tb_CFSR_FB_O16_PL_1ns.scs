@@ -1,0 +1,555 @@
+simulator lang=spectre
+global 0
+parameters kxe=1.3
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+subckt INV_X1 A Y VDD GND
+    MN0 (Y A GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP0 (Y A VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+ends INV_X1
+subckt NAND2_X1 A B Y VDD GND
+    MN0 (Y A n1 GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN1 (n1 B GND GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MP0 (Y A VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MP1 (Y B VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+ends NAND2_X1
+subckt NOR2_X1 A B Y VDD GND
+    MN0 (Y A GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MN1 (Y B GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP0 (p1 A VDD VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+    MP1 (Y B p1 VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+ends NOR2_X1
+subckt NOR3_X1 A B C Y VDD GND
+    MN0 (Y A GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MN1 (Y B GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MN2 (Y C GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP0 (p1 A VDD VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+    MP1 (p2 B p1 VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+    MP2 (Y C p2 VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+ends NOR3_X1
+subckt AOI21_X1 A1 A2 B Y VDD GND
+    MN0 (Y A1 n1 GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN1 (n1 A2 GND GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN2 (Y B GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP0 (p1 A1 VDD VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+    MP1 (p1 A2 VDD VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+    MP2 (Y B p1 VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+ends AOI21_X1
+subckt XOR2_X1 A B Y VDD GND
+    MN0 (An A GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP0 (An A VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN1 (Bn B GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP1 (Bn B VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN2 (Y A n1 GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN3 (n1 B GND GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN4 (Y An n2 GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN5 (n2 Bn GND GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MP2 (p1 A VDD VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+    MP3 (p1 B VDD VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+    MP4 (Y An p1 VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+    MP5 (Y Bn p1 VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+ends XOR2_X1
+subckt XNOR2_X1 A B Y VDD GND
+    MN0 (An A GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP0 (An A VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN1 (Bn B GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP1 (Bn B VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN2 (Y A n1 GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN3 (n1 Bn GND GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN4 (Y An n2 GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN5 (n2 B GND GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MP2 (p1 An VDD VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+    MP3 (p1 B VDD VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+    MP4 (Y A p1 VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+    MP5 (Y Bn p1 VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+ends XNOR2_X1
+subckt XOR2_TG A B Y VDD GND
+    MN0 (An A GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP0 (An A VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN1 (Bn B GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP1 (Bn B VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN2 (Y An B GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MP2 (Y A B VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+    MN3 (Y A Bn GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MP3 (Y An Bn VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+ends XOR2_TG
+subckt XNOR2_TG A B Y VDD GND
+    MN0 (An A GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP0 (An A VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN1 (Bn B GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP1 (Bn B VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN2 (Y An Bn GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP2 (Y A Bn VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN3 (Y A B GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP3 (Y An B VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+ends XNOR2_TG
+subckt XOR2_TG6 A B Y VDD GND
+    MN0 (An A GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP0 (An A VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN1 (Y B An GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MP1 (Y B A VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+    MN2 (Y An B GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP2 (Y A B VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+ends XOR2_TG6
+subckt XNOR2_TG6 A B Y VDD GND
+    MN0 (An A GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP0 (An A VDD VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN1 (Y B A GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MP1 (Y B An VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+    MN2 (Y A B GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP2 (Y An B VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+ends XNOR2_TG6
+subckt NOR3_LP A B C Y VDD GND
+    MN0 (Y A GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MN1 (Y B GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MN2 (Y C GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP0 (p1 A VDD VDD) gpdk090_pmos1v w=0.36u l=0.1u as=((0.36u)<0.2u ? (0.36u)*0.58u : (0.36u)*0.28u) ad=((0.36u)<0.2u ? (0.36u)*0.58u : (0.36u)*0.28u) ps=((0.36u)<0.2u ? 1.16u : 2*((0.36u)+0.28u)) pd=((0.36u)<0.2u ? 1.16u : 2*((0.36u)+0.28u))
+    MP1 (p2 B p1 VDD) gpdk090_pmos1v w=0.36u l=0.1u as=((0.36u)<0.2u ? (0.36u)*0.58u : (0.36u)*0.28u) ad=((0.36u)<0.2u ? (0.36u)*0.58u : (0.36u)*0.28u) ps=((0.36u)<0.2u ? 1.16u : 2*((0.36u)+0.28u)) pd=((0.36u)<0.2u ? 1.16u : 2*((0.36u)+0.28u))
+    MP2 (Y C p2 VDD) gpdk090_pmos1v w=0.36u l=0.1u as=((0.36u)<0.2u ? (0.36u)*0.58u : (0.36u)*0.28u) ad=((0.36u)<0.2u ? (0.36u)*0.58u : (0.36u)*0.28u) ps=((0.36u)<0.2u ? 1.16u : 2*((0.36u)+0.28u)) pd=((0.36u)<0.2u ? 1.16u : 2*((0.36u)+0.28u))
+ends NOR3_LP
+subckt NOR3_LP30 A B C Y VDD GND
+    MN0 (Y A GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MN1 (Y B GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MN2 (Y C GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP0 (p1 A VDD VDD) gpdk090_pmos1v w=0.30u l=0.1u as=((0.30u)<0.2u ? (0.30u)*0.58u : (0.30u)*0.28u) ad=((0.30u)<0.2u ? (0.30u)*0.58u : (0.30u)*0.28u) ps=((0.30u)<0.2u ? 1.16u : 2*((0.30u)+0.28u)) pd=((0.30u)<0.2u ? 1.16u : 2*((0.30u)+0.28u))
+    MP1 (p2 B p1 VDD) gpdk090_pmos1v w=0.30u l=0.1u as=((0.30u)<0.2u ? (0.30u)*0.58u : (0.30u)*0.28u) ad=((0.30u)<0.2u ? (0.30u)*0.58u : (0.30u)*0.28u) ps=((0.30u)<0.2u ? 1.16u : 2*((0.30u)+0.28u)) pd=((0.30u)<0.2u ? 1.16u : 2*((0.30u)+0.28u))
+    MP2 (Y C p2 VDD) gpdk090_pmos1v w=0.30u l=0.1u as=((0.30u)<0.2u ? (0.30u)*0.58u : (0.30u)*0.28u) ad=((0.30u)<0.2u ? (0.30u)*0.58u : (0.30u)*0.28u) ps=((0.30u)<0.2u ? 1.16u : 2*((0.30u)+0.28u)) pd=((0.30u)<0.2u ? 1.16u : 2*((0.30u)+0.28u))
+ends NOR3_LP30
+subckt AOI21_LP A1 A2 B Y VDD GND
+    MN0 (Y A1 n1 GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN1 (n1 A2 GND GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MN2 (Y B GND GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP0 (p1 A1 VDD VDD) gpdk090_pmos1v w=0.36u l=0.1u as=((0.36u)<0.2u ? (0.36u)*0.58u : (0.36u)*0.28u) ad=((0.36u)<0.2u ? (0.36u)*0.58u : (0.36u)*0.28u) ps=((0.36u)<0.2u ? 1.16u : 2*((0.36u)+0.28u)) pd=((0.36u)<0.2u ? 1.16u : 2*((0.36u)+0.28u))
+    MP1 (p1 A2 VDD VDD) gpdk090_pmos1v w=0.36u l=0.1u as=((0.36u)<0.2u ? (0.36u)*0.58u : (0.36u)*0.28u) ad=((0.36u)<0.2u ? (0.36u)*0.58u : (0.36u)*0.28u) ps=((0.36u)<0.2u ? 1.16u : 2*((0.36u)+0.28u)) pd=((0.36u)<0.2u ? 1.16u : 2*((0.36u)+0.28u))
+    MP2 (Y B p1 VDD) gpdk090_pmos1v w=0.36u l=0.1u as=((0.36u)<0.2u ? (0.36u)*0.58u : (0.36u)*0.28u) ad=((0.36u)<0.2u ? (0.36u)*0.58u : (0.36u)*0.28u) ps=((0.36u)<0.2u ? 1.16u : 2*((0.36u)+0.28u)) pd=((0.36u)<0.2u ? 1.16u : 2*((0.36u)+0.28u))
+ends AOI21_LP
+subckt XOR2_TG6B A B Y VDD GND
+    MN0 (An A GND GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MP0 (An A VDD VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+    MN1 (Y B An GND) gpdk090_nmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+    MP1 (Y B A VDD) gpdk090_pmos1v w=0.48u l=0.1u as=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ad=((0.48u)<0.2u ? (0.48u)*0.58u : (0.48u)*0.28u) ps=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u)) pd=((0.48u)<0.2u ? 1.16u : 2*((0.48u)+0.28u))
+    MN2 (Y An B GND) gpdk090_nmos1v w=0.12u l=0.1u as=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ad=((0.12u)<0.2u ? (0.12u)*0.58u : (0.12u)*0.28u) ps=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u)) pd=((0.12u)<0.2u ? 1.16u : 2*((0.12u)+0.28u))
+    MP2 (Y A B VDD) gpdk090_pmos1v w=0.24u l=0.1u as=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ad=((0.24u)<0.2u ? (0.24u)*0.58u : (0.24u)*0.28u) ps=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u)) pd=((0.24u)<0.2u ? 1.16u : 2*((0.24u)+0.28u))
+ends XOR2_TG6B
+// CFSR_FB_O16 sau layout: Assura RCX (1 hang)
+subckt CFSR_FB_O16 FB Q0n Q1n Q2n Q3n Q4n Q5 Q5n Q6 Q6n Q7 Q7n VDD GND
+    I_MXXN2_MMN7 (XXN2_a2 Q4n_4 GND GND) gpdk090_nmos1v w=0.32u l=0.1u ad=0.0694p as=0.1088p pd=0.76u ps=1.32u
+    I_MXXN2_MMN6 (XXN2_a1 Q3n_4 XXN2_a2 GND) gpdk090_nmos1v w=0.3u l=0.1u ad=0.065p as=0.0694p pd=0.74u ps=0.76u
+    I_MXXN2_MMN5 (m346_13 Q6n_5 XXN2_a1 GND) gpdk090_nmos1v w=0.28u l=0.1u ad=0.0952p as=0.065p pd=1.24u ps=0.74u
+    I_MXXN1_MMN7 (XXN1_a2 Q2n_4 GND GND) gpdk090_nmos1v w=0.32u l=0.1u ad=0.0694p as=0.1088p pd=0.76u ps=1.32u
+    I_MXXN1_MMN6 (XXN1_a1 Q1n_4 XXN1_a2 GND) gpdk090_nmos1v w=0.3u l=0.1u ad=0.065p as=0.0694p pd=0.74u ps=0.76u
+    I_MXXN1_MMN5 (m012_10 Q5n_4 XXN1_a1 GND) gpdk090_nmos1v w=0.28u l=0.1u ad=0.0952p as=0.065p pd=1.24u ps=0.74u
+    I_MXXDPL_MMN0 (t56_5 Q5n_15 Q6_9 GND) gpdk090_nmos1v w=0.2u l=0.1u ad=0.0488p as=0.0776p pd=0.68u ps=1.16u
+    I_MXXDPL_MMN1 (Q6n_13 Q5_8 t56_5 GND) gpdk090_nmos1v w=0.2u l=0.1u ad=0.0776p as=0.0488p pd=1.16u ps=0.68u
+    I_MXXFB_MXMN2 (FB_1 Q7n_6 U_3 GND) gpdk090_nmos1v w=0.2u l=0.1u ad=0.0644p as=0.0776p pd=0.76u ps=1.16u
+    I_MXXFB_MXMN1 (XXFB_Xn1_2 U_5 FB_1 GND) gpdk090_nmos1v w=0.32u l=0.1u ad=0.0654p as=0.0644p pd=0.76u ps=0.76u
+    I_MXXFB_MXMNE (GND Q7_8 XXFB_Xn1_2 GND) gpdk090_nmos1v w=0.22u l=0.1u ad=0.0513p as=0.0654p pd=0.68u ps=0.76u
+    I_MXXFB_MXMNE_1 (XXFB_Xn1 Q7_4 GND GND) gpdk090_nmos1v w=0.23u l=0.1u ad=0.0806p as=0.0513p pd=1.16u ps=0.68u
+    I_MXXINV_MMN2 (t56n_11 t56_23 GND GND) gpdk090_nmos1v w=0.22u l=0.1u ad=0.0508p as=0.0796p pd=0.68u ps=1.16u
+    I_MXXINV_MMN2_1 (GND t56_18 t56n_11 GND) gpdk090_nmos1v w=0.22u l=0.1u ad=0.0796p as=0.0508p pd=1.16u ps=0.68u
+    I_MXXX5T_MMN4 (t056n_13 t56n_10 Q0n_8 GND) gpdk090_nmos1v w=0.2u l=0.1u ad=0.0488p as=0.0776p pd=0.68u ps=1.16u
+    I_MXXX5T_MMN3 (t56n Q0n_5 t056n_13 GND) gpdk090_nmos1v w=0.2u l=0.1u ad=0.0776p as=0.0488p pd=1.16u ps=0.68u
+    I_MXXOAI_MMN13 (XXOAI_n3_2 t056n_5 U_14 GND) gpdk090_nmos1v w=0.32u l=0.1u ad=0.0684p as=0.1088p pd=0.76u ps=1.32u
+    I_MXXOAI_MMN12 (GND m346_5 XXOAI_n3_2 GND) gpdk090_nmos1v w=0.28u l=0.1u ad=0.0616p as=0.0684p pd=0.72u ps=0.76u
+    I_MXXOAI_MMN11 (XXOAI_n3 m012_4 GND GND) gpdk090_nmos1v w=0.28u l=0.1u ad=0.0952p as=0.0616p pd=1.24u ps=0.72u
+    I_MXXN2_MMP7 (m346_10 Q4n_6 VDD VDD) gpdk090_pmos1v w=0.2u l=0.1u ad=0.078p as=0.0776p pd=0.84u ps=1.16u
+    I_MXXN2_MMP6 (m346_10 Q3n_6 VDD VDD) gpdk090_pmos1v w=0.4u l=0.1u ad=0.078p as=0.078p pd=0.84u ps=0.84u
+    I_MXXN2_MMP5 (m346_14 Q6n_7 VDD VDD) gpdk090_pmos1v w=0.2u l=0.1u ad=0.0776p as=0.078p pd=1.16u ps=0.84u
+    I_MXXN1_MMP7 (m012_7 Q2n_6 VDD VDD) gpdk090_pmos1v w=0.2u l=0.1u ad=0.078p as=0.0776p pd=0.84u ps=1.16u
+    I_MXXN1_MMP6 (m012_7 Q1n_6 VDD VDD) gpdk090_pmos1v w=0.4u l=0.1u ad=0.078p as=0.078p pd=0.84u ps=0.84u
+    I_MXXN1_MMP5 (m012_11 Q5n_6 VDD VDD) gpdk090_pmos1v w=0.2u l=0.1u ad=0.0776p as=0.078p pd=1.16u ps=0.84u
+    I_MXXDPL_MMP0 (t56_2 Q6_4 Q5_7 VDD) gpdk090_pmos1v w=0.24u l=0.1u ad=0.0528p as=0.0816p pd=0.68u ps=1.16u
+    I_MXXDPL_MMP1 (Q5n_9 Q6n_10 t56_2 VDD) gpdk090_pmos1v w=0.24u l=0.1u ad=0.0816p as=0.0528p pd=1.16u ps=0.68u
+    I_MXXFB_MXMPE (VDD Q7n_8 XXFB_Xp1_2 VDD) gpdk090_pmos1v w=0.3u l=0.1u ad=0.066p as=0.102p pd=0.74u ps=1.28u
+    I_MXXFB_MXMPE_1 (XXFB_Xp1 Q7n_9 VDD VDD) gpdk090_pmos1v w=0.3u l=0.1u ad=0.083p as=0.066p pd=0.84u ps=0.74u
+    I_MXXFB_MXMP1 (FB_5 U_7 XXFB_Xp1 VDD) gpdk090_pmos1v w=0.4u l=0.1u ad=0.078p as=0.083p pd=0.84u ps=0.84u
+    I_MXXFB_MXMP2 (U_8 Q7_7 FB_5 VDD) gpdk090_pmos1v w=0.2u l=0.1u ad=0.0776p as=0.078p pd=1.16u ps=0.84u
+    I_MXXINV_MMP2 (t56n_14 t56_22 VDD VDD) gpdk090_pmos1v w=0.18u l=0.1u ad=0.0468p as=0.0756p pd=0.68u ps=1.16u
+    I_MXXINV_MMP2_1 (VDD t56_21 t56n_14 VDD) gpdk090_pmos1v w=0.18u l=0.1u ad=0.0756p as=0.0468p pd=1.16u ps=0.68u
+    I_MXXX5T_MMPE0 (VDD t56n_8 XXX5T_p0 VDD) gpdk090_pmos1v w=0.45u l=0.1u ad=0.099p as=0.153p pd=0.89u ps=1.58u
+    I_MXXX5T_MMPE0_1 (XXX5T_p0_2 t56n_9 VDD VDD) gpdk090_pmos1v w=0.45u l=0.1u ad=0.0965p as=0.099p pd=0.89u ps=0.89u
+    I_MXXX5T_MMP3 (t056n_9 Q0n_7 XXX5T_p0_2 VDD) gpdk090_pmos1v w=0.4u l=0.1u ad=0.078p as=0.0965p pd=0.84u ps=0.89u
+    I_MXXX5T_MMP4 (Q0n_1 t56_11 t056n_9 VDD) gpdk090_pmos1v w=0.2u l=0.1u ad=0.0776p as=0.078p pd=1.16u ps=0.84u
+    I_MXXOAI_MMP13 (VDD t056n_7 U_15 VDD) gpdk090_pmos1v w=0.3u l=0.1u ad=0.064p as=0.102p pd=0.74u ps=1.28u
+    I_MXXOAI_MMP11 (XXOAI_p2 m346_7 VDD VDD) gpdk090_pmos1v w=0.26u l=0.1u ad=0.0572p as=0.064p pd=0.7u ps=0.74u
+    I_MXXOAI_MMP12 (U_11 m012_5 XXOAI_p2 VDD) gpdk090_pmos1v w=0.26u l=0.1u ad=0.0884p as=0.0572p pd=1.2u ps=0.7u
+    I_Rj1 (Q7n_6 Q7n_7) resistor r=49.4193
+    I_Rj2 (Q7n_7 Q7n_8) resistor r=96.1927
+    I_Rj3 (Q7n_7 Q7n_9) resistor r=44.4193
+    I_Rj4 (Q7n_1 Q7n_7) resistor r=10.0000
+    I_Rj5 (U_5 U_6) resistor r=40.5435
+    I_Rj6 (U_6 U_7) resistor r=40.5435
+    I_Rj7 (U U_6) resistor r=10.0000
+    I_Rj8 (Q7_4 Q7_5) resistor r=47.9193
+    I_Rj9 (Q7_5 Q7_6) resistor r=43.2031
+    I_Rj10 (Q7_6 Q7_7) resistor r=57.2345
+    I_Rj11 (Q7_6 Q7_8) resistor r=56.2345
+    I_Rj12 (Q7_2 Q7_5) resistor r=10.0000
+    I_Rj13 (t056n_5 t056n_6) resistor r=40.5435
+    I_Rj14 (t056n_6 t056n_7) resistor r=45.5435
+    I_Rj15 (t056n t056n_6) resistor r=10.0000
+    I_Rj16 (m346_5 m346_6) resistor r=44.5435
+    I_Rj17 (m346_6 m346_7) resistor r=47.5435
+    I_Rj18 (m346_2 m346_6) resistor r=10.0000
+    I_Rj19 (m012_4 m012) resistor r=44.5435
+    I_Rj20 (m012 m012_5) resistor r=47.5435
+    I_Rj21 (Q5n_4 Q5n_5) resistor r=44.5435
+    I_Rj22 (Q5n_5 Q5n_6) resistor r=50.5435
+    I_Rj23 (Q5n_1 Q5n_5) resistor r=10.0000
+    I_Rj24 (Q1n_4 Q1n_5) resistor r=42.5435
+    I_Rj25 (Q1n_5 Q1n_6) resistor r=40.5435
+    I_Rj26 (Q1n_1 Q1n_5) resistor r=10.0000
+    I_Rj27 (Q2n_4 Q2n_5) resistor r=40.5435
+    I_Rj28 (Q2n_5 Q2n_6) resistor r=50.5435
+    I_Rj29 (Q2n_2 Q2n_5) resistor r=10.0000
+    I_Rj30 (Q6n_5 Q6n_6) resistor r=44.5435
+    I_Rj31 (Q6n_6 Q6n_7) resistor r=50.5435
+    I_Rj32 (Q6n_1 Q6n_6) resistor r=10.0000
+    I_Rj33 (Q3n_4 Q3n_5) resistor r=42.5435
+    I_Rj34 (Q3n_5 Q3n_6) resistor r=40.5435
+    I_Rj35 (Q3n_1 Q3n_5) resistor r=10.0000
+    I_Rj36 (Q4n_4 Q4n_5) resistor r=40.5435
+    I_Rj37 (Q4n_5 Q4n_6) resistor r=50.5435
+    I_Rj38 (Q4n_1 Q4n_5) resistor r=10.0000
+    I_Rj39 (Q6n_10 Q6n_11) resistor r=58.5435
+    I_Rj40 (Q6_4 Q6_1) resistor r=48.5435
+    I_Rj41 (Q5_8 Q5_4) resistor r=60.5435
+    I_Rj42 (Q5n_15 Q5n_12) resistor r=50.5435
+    I_Rj43 (t56_11 t56_8) resistor r=60.5435
+    I_Rj44 (Q0n_5 Q0n_6) resistor r=50.5435
+    I_Rj45 (Q0n_6 Q0n_7) resistor r=40.5435
+    I_Rj46 (t56n_8 t56n_3) resistor r=88.6927
+    I_Rj47 (t56n_3 t56n_9) resistor r=36.9193
+    I_Rj48 (t56n_3 t56n_10) resistor r=49.4193
+    I_Rj49 (t56_18 t56_19) resistor r=56.6172
+    I_Rj50 (t56_19 t56_20) resistor r=43.0117
+    I_Rj51 (t56_19 t56_21) resistor r=58.6172
+    I_Rj52 (t56_20 t56_22) resistor r=50.4193
+    I_Rj53 (t56_20 t56_23) resistor r=48.4193
+    I_Rj54 (t56_14 t56_20) resistor r=10.0000
+    I_Ri2 (Q7n_1 Q7n_3) resistor r=5.000E-03
+    I_Ri3 (XXFB_Xp1 XXFB_Xp1_2) resistor r=31.0494
+    I_Ri4 (FB_1 FB_2) resistor r=16.4000
+    I_Ri6 (U U_3) resistor r=15.8827
+    I_Ri7 (U U_4) resistor r=1.9998
+    I_Ri8 (FB_3 FB_4) resistor r=0.3459
+    I_Ri9 (FB_4 FB_5) resistor r=15.0300
+    I_Ri10 (U_8 U_9) resistor r=16.5864
+    I_Ri11 (Q7_1 Q7_2) resistor r=5.023E-02
+    I_Ri13 (XXFB_Xn1 XXFB_Xn1_2) resistor r=31.0494
+    I_Ri15 (t056n t056n_3) resistor r=6.889E-02
+    I_Ri16 (m346 m346_2) resistor r=1.4067
+    I_Ri18 (m012 m012_2) resistor r=10.0000
+    I_Ri19 (m012_2 m012_3) resistor r=1.4311
+    I_Ri20 (XXOAI_n3 XXOAI_n3_2) resistor r=31.0494
+    I_Ri21 (U_11 U_12) resistor r=16.2135
+    I_Ri22 (U_12 U_13) resistor r=0.2472
+    I_Ri23 (U_13 U_10) resistor r=0.3977
+    I_Ri24 (U_10 U_14) resistor r=15.0320
+    I_Ri25 (U_12 U_15) resistor r=15.1939
+    I_Ri27 (Q5n_1 Q5n_3) resistor r=5.905E-02
+    I_Ri29 (Q1n_1 Q1n_3) resistor r=4.960E-02
+    I_Ri30 (m012_7 m012_8) resistor r=15.8535
+    I_Ri31 (m012_8 m012_9) resistor r=0.2472
+    I_Ri32 (m012_9 m012_6) resistor r=0.3977
+    I_Ri33 (m012_6 m012_10) resistor r=15.0320
+    I_Ri34 (m012_8 m012_11) resistor r=15.1939
+    I_Ri36 (Q2n_2 Q2n_1) resistor r=6.703E-02
+    I_Ri38 (Q6n_1 Q6n_3) resistor r=5.511E-02
+    I_Ri40 (Q3n_1 Q3n_3) resistor r=3.444E-02
+    I_Ri41 (m346_10 m346_11) resistor r=15.8535
+    I_Ri42 (m346_11 m346_12) resistor r=0.2472
+    I_Ri43 (m346_12 m346_8) resistor r=0.3977
+    I_Ri44 (m346_8 m346_13) resistor r=15.0320
+    I_Ri45 (m346_11 m346_14) resistor r=15.1939
+    I_Ri47 (Q4n_1 Q4n_3) resistor r=6.889E-02
+    I_Ri48 (Q5n_9 Q5n_10) resistor r=16.4000
+    I_Ri49 (t56 t56_3) resistor r=0.4172
+    I_Ri50 (t56_3 t56_4) resistor r=1.4000
+    I_Ri51 (t56_2 t56_3) resistor r=15.0000
+    I_Ri52 (Q6_1 Q6_2) resistor r=10.0000
+    I_Ri54 (Q6n_13 Q6n_9) resistor r=15.8516
+    I_Ri55 (Q6n_9 Q6n_11) resistor r=3.111E-02
+    I_Ri59 (Q5_4 Q5_7) resistor r=15.5227
+    I_Ri60 (Q5_2 Q5_4) resistor r=1.4000
+    I_Ri61 (t56_5 t56_6) resistor r=17.2587
+    I_Ri62 (Q5n_12 Q5n_13) resistor r=10.0000
+    I_Ri64 (Q6_9 Q6_5) resistor r=15.0000
+    I_Ri65 (Q0n_1 Q0n_2) resistor r=16.5864
+    I_Ri68 (t056n_8 t056n_10) resistor r=0.4326
+    I_Ri69 (t056n_10 t056n_11) resistor r=1.4000
+    I_Ri70 (t056n_9 t056n_10) resistor r=15.0000
+    I_Ri71 (t56n t56n_2) resistor r=16.4000
+    I_Ri72 (t056n_13 t056n_14) resistor r=16.4000
+    I_Ri73 (t56n_3 t56n_4) resistor r=10.0000
+    I_Ri75 (Q0n_8 Q0n_9) resistor r=15.8827
+    I_Ri77 (Q0n_9 Q0n_3) resistor r=0.5998
+    I_Ri78 (Q0n_6 Q0n_9) resistor r=10.0000
+    I_Ri79 (XXX5T_p0 XXX5T_p0_2) resistor r=31.0494
+    I_Ri80 (t56_13 t56_14) resistor r=7.200E-02
+    I_Ri82 (t56n_11 t56n_12) resistor r=15.4533
+    I_Ri83 (t56n_12 t56n_13) resistor r=0.3977
+    I_Ri84 (t56n_13 t56n_14) resistor r=15.0320
+    I_Rh1 (Q7n Q7n_4) resistor r=3.0053
+    I_Rh2 (Q7n_3 Q7n_5) resistor r=2.9019
+    I_Rh3 (FB FB_6) resistor r=1.4838
+    I_Rh4 (FB_6 FB_2) resistor r=0.1100
+    I_Rh5 (FB_6 FB_4) resistor r=1.9915
+    I_Rh6 (Q7 Q7_1) resistor r=3.1917
+    I_Rh7 (U_9 U_4) resistor r=0.3520
+    I_Rh8 (U_9 U_10) resistor r=2.4918
+    I_Rh9 (t056n_3 t056n_4) resistor r=3.0415
+    I_Rh10 (m346 m346_4) resistor r=1.6929
+    I_Rh11 (m012_6 m012_3) resistor r=1.9417
+    I_Rh12 (Q1n Q1n_3) resistor r=3.0582
+    I_Rh13 (Q5n_7 Q5n_3) resistor r=3.2560
+    I_Rh14 (Q2n Q2n_1) resistor r=3.0674
+    I_Rh15 (m346_8 m346_9) resistor r=3.3518
+    I_Rh16 (Q5n Q5n_8) resistor r=3.0754
+    I_Rh17 (Q6n_4 Q6n_3) resistor r=3.2901
+    I_Rh18 (Q3n Q3n_3) resistor r=3.0582
+    I_Rh19 (Q4n Q4n_3) resistor r=3.0582
+    I_Rh20 (Q6n_8 Q6n_9) resistor r=3.3265
+    I_Rh21 (Q5 Q5_1) resistor r=2.6854
+    I_Rh22 (Q5_2 Q5_3) resistor r=3.100E-02
+    I_Rh23 (t56_7 t56_6) resistor r=2.654E-02
+    I_Rh24 (t56_7 t56_4) resistor r=0.3764
+    I_Rh25 (Q5n_13 Q5n_11) resistor r=2.2480
+    I_Rh26 (Q5n_11 Q5n_10) resistor r=8.924E-02
+    I_Rh27 (Q6_5 Q6_6) resistor r=1.6599
+    I_Rh28 (Q6_6 Q6_2) resistor r=1.9214
+    I_Rh29 (Q6_6 Q6_7) resistor r=2.7619
+    I_Rh30 (t56_12 t56_8) resistor r=3.0177
+    I_Rh31 (Q0n_3 Q0n_4) resistor r=1.5319
+    I_Rh32 (Q0n_4 Q0n_2) resistor r=0.2159
+    I_Rh33 (Q0n_4 Q0n) resistor r=1.4072
+    I_Rh34 (t056n_14 t056n_12) resistor r=1.0123
+    I_Rh35 (t056n_12 t056n_11) resistor r=0.4108
+    I_Rh36 (t56n_2 t56n_6) resistor r=0.5347
+    I_Rh37 (t56n_6 t56n_7) resistor r=1.4042
+    I_Rh38 (t56n_4 t56n_6) resistor r=1.4000
+    I_Rh39 (t56_13 t56_16) resistor r=3.0222
+    I_Rh40 (t56n_15 t56n_13) resistor r=3.0008
+    I_Rg1 (Q7n_4 Q7n_5) resistor r=0.1684
+    I_Rg2 (m346_9 m346_4) resistor r=1.4522
+    I_Rg3 (Q5n_11 Q5n_8) resistor r=2.2629
+    I_Rg4 (Q5n_8 Q5n_7) resistor r=0.6144
+    I_Rg5 (Q6n_8 Q6n_12) resistor r=0.4579
+    I_Rg6 (Q6n_12 Q6n_4) resistor r=0.4279
+    I_Rg7 (Q5_1 Q5_3) resistor r=1.7505
+    I_Rg8 (Q6_7 Q6) resistor r=1.6415
+    I_Rg9 (t056n_12 t056n_4) resistor r=5.2678
+    I_Rg10 (t56_16 t56_17) resistor r=0.8942
+    I_Rg11 (t56_17 t56_7) resistor r=2.2642
+    I_Rg12 (t56_17 t56_12) resistor r=0.1936
+    I_Rg13 (t56n_15 t56n_7) resistor r=0.7835
+    I_Rf1 (Q6n Q6n_12) resistor r=2.5611
+    I_C1 (VDD GND) capacitor c=7.692E-15
+    I_C2 (FB GND) capacitor c=1.848E-16
+    I_C3 (Q0n GND) capacitor c=1.525E-16
+    I_C4 (Q1n GND) capacitor c=2.139E-16
+    I_C5 (Q2n GND) capacitor c=2.098E-16
+    I_C6 (Q3n GND) capacitor c=2.188E-16
+    I_C7 (Q4n GND) capacitor c=1.797E-16
+    I_C8 (Q5 GND) capacitor c=2.352E-16
+    I_C9 (Q5n GND) capacitor c=1.752E-16
+    I_C10 (Q6 GND) capacitor c=8.386E-17
+    I_C11 (Q6n GND) capacitor c=1.192E-16
+    I_C12 (Q7 GND) capacitor c=2.023E-16
+    I_C13 (Q7n GND) capacitor c=1.815E-16
+    I_C14 (m012 GND) capacitor c=5.802E-17
+    I_C15 (m346 GND) capacitor c=5.937E-17
+    I_C16 (t056n GND) capacitor c=1.664E-16
+    I_C17 (U GND) capacitor c=2.790E-16
+    I_C18 (t56 GND) capacitor c=1.474E-16
+    I_C19 (XXN2_a1 GND) capacitor c=3.824E-18
+    I_C20 (XXN2_a2 GND) capacitor c=5.565E-19
+    I_C21 (XXN1_a2 GND) capacitor c=4.725E-18
+    I_C22 (XXFB_Xp1 GND) capacitor c=1.597E-16
+    I_C23 (XXFB_Xn1 GND) capacitor c=1.337E-16
+    I_C24 (XXX5T_p0 GND) capacitor c=8.474E-17
+    I_C25 (XXOAI_p2 GND) capacitor c=5.025E-18
+    I_C26 (XXOAI_n3 GND) capacitor c=1.377E-16
+    I_C27 (t56_21 GND) capacitor c=6.344E-17
+    I_C28 (t56_22 GND) capacitor c=5.035E-17
+    I_C29 (t56n_8 GND) capacitor c=6.886E-17
+    I_C30 (t56n_9 GND) capacitor c=5.052E-17
+    I_C31 (Q0n_7 GND) capacitor c=4.836E-17
+    I_C32 (t56_11 GND) capacitor c=5.904E-17
+    I_C33 (Q6_4 GND) capacitor c=6.944E-17
+    I_C34 (Q6n_10 GND) capacitor c=6.436E-17
+    I_C35 (Q4n_6 GND) capacitor c=6.346E-17
+    I_C36 (Q3n_6 GND) capacitor c=6.656E-17
+    I_C37 (Q6n_7 GND) capacitor c=6.331E-17
+    I_C38 (Q2n_6 GND) capacitor c=6.824E-17
+    I_C39 (Q1n_6 GND) capacitor c=6.764E-17
+    I_C40 (Q5n_6 GND) capacitor c=6.714E-17
+    I_C41 (m012_5 GND) capacitor c=6.853E-17
+    I_C42 (m346_7 GND) capacitor c=6.947E-17
+    I_C43 (t056n_7 GND) capacitor c=6.681E-17
+    I_C44 (Q7_7 GND) capacitor c=5.964E-17
+    I_C45 (U_7 GND) capacitor c=5.011E-17
+    I_C46 (Q7n_9 GND) capacitor c=5.679E-17
+    I_C47 (Q7n_8 GND) capacitor c=7.897E-17
+    I_C48 (t56_18 GND) capacitor c=5.319E-17
+    I_C49 (t56_23 GND) capacitor c=5.036E-17
+    I_C50 (t56n_10 GND) capacitor c=5.912E-17
+    I_C51 (Q0n_5 GND) capacitor c=5.145E-17
+    I_C52 (Q5n_15 GND) capacitor c=5.117E-17
+    I_C53 (Q5_8 GND) capacitor c=4.678E-17
+    I_C54 (Q4n_4 GND) capacitor c=4.612E-17
+    I_C55 (Q3n_4 GND) capacitor c=3.760E-17
+    I_C56 (Q6n_5 GND) capacitor c=4.492E-17
+    I_C57 (Q2n_4 GND) capacitor c=4.861E-17
+    I_C58 (Q1n_4 GND) capacitor c=4.741E-17
+    I_C59 (Q5n_4 GND) capacitor c=5.043E-17
+    I_C60 (m012_4 GND) capacitor c=5.847E-17
+    I_C61 (m346_5 GND) capacitor c=6.285E-17
+    I_C62 (t056n_5 GND) capacitor c=5.385E-17
+    I_C63 (Q7_4 GND) capacitor c=5.236E-17
+    I_C64 (Q7_8 GND) capacitor c=5.416E-17
+    I_C65 (U_5 GND) capacitor c=5.106E-17
+    I_C66 (Q7n_6 GND) capacitor c=4.589E-17
+    I_C67 (t56n_15 GND) capacitor c=1.185E-16
+    I_C68 (t56_16 GND) capacitor c=1.585E-16
+    I_C69 (t56n_7 GND) capacitor c=8.952E-17
+    I_C70 (t56_12 GND) capacitor c=9.115E-17
+    I_C71 (t056n_12 GND) capacitor c=6.940E-16
+    I_C72 (Q6_7 GND) capacitor c=3.179E-16
+    I_C73 (t56_7 GND) capacitor c=1.842E-16
+    I_C74 (Q5_1 GND) capacitor c=3.104E-16
+    I_C75 (Q5_3 GND) capacitor c=1.471E-16
+    I_C76 (Q6n_8 GND) capacitor c=1.278E-16
+    I_C77 (Q5n_11 GND) capacitor c=3.249E-16
+    I_C78 (Q6n_4 GND) capacitor c=1.387E-16
+    I_C79 (Q5n_8 GND) capacitor c=4.674E-16
+    I_C80 (m346_9 GND) capacitor c=3.204E-16
+    I_C81 (Q5n_7 GND) capacitor c=2.420E-16
+    I_C82 (m346_4 GND) capacitor c=3.037E-16
+    I_C83 (t056n_4 GND) capacitor c=6.182E-16
+    I_C84 (Q7n_4 GND) capacitor c=2.279E-16
+    I_C85 (Q7n_5 GND) capacitor c=4.160E-17
+    I_C86 (t56_14 GND) capacitor c=1.146E-16
+    I_C87 (t56n_3 GND) capacitor c=8.706E-17
+    I_C88 (Q0n_6 GND) capacitor c=5.651E-17
+    I_C89 (t56_8 GND) capacitor c=1.952E-16
+    I_C90 (Q5n_12 GND) capacitor c=3.912E-17
+    I_C91 (Q5_4 GND) capacitor c=1.592E-16
+    I_C92 (Q6_1 GND) capacitor c=5.390E-17
+    I_C93 (Q6n_11 GND) capacitor c=1.841E-16
+    I_C94 (Q4n_1 GND) capacitor c=1.095E-16
+    I_C95 (Q3n_1 GND) capacitor c=5.971E-17
+    I_C96 (Q6n_1 GND) capacitor c=1.803E-16
+    I_C97 (Q2n_2 GND) capacitor c=5.883E-17
+    I_C98 (Q1n_1 GND) capacitor c=1.522E-16
+    I_C99 (Q5n_1 GND) capacitor c=1.653E-16
+    I_C100 (m346_2 GND) capacitor c=1.750E-16
+    I_C101 (Q7_2 GND) capacitor c=1.027E-16
+    I_C102 (Q7n_1 GND) capacitor c=1.745E-16
+    I_C103 (Q6n_12 GND) capacitor c=1.757E-16
+    I_C104 (t56n_13 GND) capacitor c=1.065E-16
+    I_C105 (t56_13 GND) capacitor c=9.609E-17
+    I_C106 (t56n_4 GND) capacitor c=1.879E-16
+    I_C107 (t056n_14 GND) capacitor c=2.480E-16
+    I_C108 (Q0n_3 GND) capacitor c=1.273E-16
+    I_C109 (t56n_2 GND) capacitor c=1.720E-16
+    I_C110 (t056n_11 GND) capacitor c=1.767E-16
+    I_C111 (Q0n_2 GND) capacitor c=1.205E-16
+    I_C112 (Q6_5 GND) capacitor c=9.885E-17
+    I_C113 (Q5n_13 GND) capacitor c=2.629E-16
+    I_C114 (t56_6 GND) capacitor c=1.473E-16
+    I_C115 (Q6_2 GND) capacitor c=2.319E-16
+    I_C116 (t56_4 GND) capacitor c=1.622E-16
+    I_C117 (Q6n_9 GND) capacitor c=7.936E-17
+    I_C118 (Q5n_10 GND) capacitor c=8.369E-17
+    I_C119 (Q4n_3 GND) capacitor c=1.891E-16
+    I_C120 (Q3n_3 GND) capacitor c=3.125E-16
+    I_C121 (Q6n_3 GND) capacitor c=1.030E-16
+    I_C122 (m346_8 GND) capacitor c=1.450E-16
+    I_C123 (Q2n_1 GND) capacitor c=2.988E-16
+    I_C124 (Q1n_3 GND) capacitor c=2.076E-16
+    I_C125 (Q5n_3 GND) capacitor c=7.202E-17
+    I_C126 (m012_6 GND) capacitor c=9.464E-17
+    I_C127 (m012_3 GND) capacitor c=8.099E-17
+    I_C128 (t056n_3 GND) capacitor c=4.151E-17
+    I_C129 (U_10 GND) capacitor c=1.796E-16
+    I_C130 (Q7_1 GND) capacitor c=2.488E-16
+    I_C131 (U_9 GND) capacitor c=1.692E-16
+    I_C132 (FB_4 GND) capacitor c=1.499E-16
+    I_C133 (U_4 GND) capacitor c=1.475E-16
+    I_C134 (FB_2 GND) capacitor c=1.163E-16
+    I_C135 (Q7n_3 GND) capacitor c=2.572E-17
+    I_C136 (t56n_14 GND) capacitor c=1.314E-18
+    I_C137 (XXX5T_p0_2 GND) capacitor c=1.537E-16
+    I_C138 (t056n_9 GND) capacitor c=2.711E-18
+    I_C139 (Q0n_1 GND) capacitor c=3.439E-17
+    I_C140 (Q5_7 GND) capacitor c=7.106E-17
+    I_C141 (m346_10 GND) capacitor c=1.074E-16
+    I_C142 (m346_14 GND) capacitor c=3.597E-17
+    I_C143 (m012_7 GND) capacitor c=1.228E-16
+    I_C144 (m012_11 GND) capacitor c=3.572E-17
+    I_C145 (U_11 GND) capacitor c=1.462E-16
+    I_C146 (U_15 GND) capacitor c=3.092E-17
+    I_C147 (U_8 GND) capacitor c=2.663E-17
+    I_C148 (FB_5 GND) capacitor c=2.532E-18
+    I_C149 (XXFB_Xp1_2 GND) capacitor c=9.657E-17
+    I_C150 (t56n_11 GND) capacitor c=4.549E-17
+    I_C151 (Q0n_8 GND) capacitor c=1.223E-16
+    I_C152 (t56_5 GND) capacitor c=1.203E-16
+    I_C153 (Q6n_13 GND) capacitor c=1.133E-16
+    I_C154 (XXOAI_n3_2 GND) capacitor c=1.374E-16
+    I_C155 (XXFB_Xn1_2 GND) capacitor c=1.334E-16
+    I_C156 (U_3 GND) capacitor c=1.186E-16
+    I_C157 (t56n_12 GND) capacitor c=1.008E-16
+    I_C158 (t056n_8 GND) capacitor c=1.500E-16
+    I_C159 (m346_12 GND) capacitor c=8.204E-17
+    I_C160 (m012_9 GND) capacitor c=8.349E-17
+    I_C161 (m012_2 GND) capacitor c=8.843E-17
+    I_C162 (U_13 GND) capacitor c=9.708E-17
+    I_C163 (FB_3 GND) capacitor c=9.544E-17
+    I_C164 (FB_6 GND) capacitor c=2.454E-16
+    I_C165 (Q7_6 GND) capacitor c=5.219E-17
+    I_C166 (U_12 GND) capacitor c=1.514E-16
+    I_C167 (m012_8 GND) capacitor c=8.731E-17
+    I_C168 (m346_11 GND) capacitor c=7.973E-17
+    I_C169 (Q6_6 GND) capacitor c=3.092E-16
+    I_C170 (Q0n_4 GND) capacitor c=1.783E-16
+    I_C171 (Q0n_9 GND) capacitor c=2.106E-16
+    I_C172 (t56_17 GND) capacitor c=1.427E-16
+    I_C173 (t56_19 GND) capacitor c=5.616E-17
+ends CFSR_FB_O16
+subckt DUT Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q0n Q1n Q2n Q3n Q4n Q5n Q6n Q7n FB VDD GND
+    XB (FB Q0n Q1n Q2n Q3n Q4n Q5 Q5n Q6 Q6n Q7 Q7n VDD GND) CFSR_FB_O16
+ends DUT
+VVDD (VDD 0) vsource dc=1.2
+VVDDD (VDDD 0) vsource dc=1.2
+VGND (GND 0) vsource dc=0
+VQ0 (Q0_s 0) vsource type=pwl wave=[ 0 0 1000p 0 1010p 1.2 2000p 1.2 2010p 0 3000p 0 3010p 1.2 4000p 1.2 4010p 0 5000p 0 5010p 1.2 6000p 1.2 6010p 0 7000p 0 7010p 1.2 8000p 1.2 8010p 0 9000p 0 9010p 1.2 10000p 1.2 10010p 0 11000p 0 11010p 1.2 12000p 1.2 12010p 0 13000p 0 13010p 1.2 14000p 1.2 14010p 0 15000p 0 15010p 1.2 16000p 1.2 16010p 0 17000p 0 17010p 1.2 18000p 1.2 18010p 0 19000p 0 19010p 1.2 20000p 1.2 20010p 0 21000p 0 21010p 1.2 22000p 1.2 22010p 0 23000p 0 23010p 1.2 24000p 1.2 24010p 0 25000p 0 25010p 1.2 26000p 1.2 26010p 0 27000p 0 27010p 1.2 28000p 1.2 28010p 0 29000p 0 29010p 1.2 30000p 1.2 30010p 0 31000p 0 31010p 1.2 32000p 1.2 32010p 0 33000p 0 33010p 1.2 34000p 1.2 34010p 0 35000p 0 35010p 1.2 36000p 1.2 36010p 0 37000p 0 37010p 1.2 38000p 1.2 38010p 0 39000p 0 39010p 1.2 40000p 1.2 40010p 0 41000p 0 41010p 1.2 42000p 1.2 42010p 0 43000p 0 43010p 1.2 44000p 1.2 44010p 0 45000p 0 45010p 1.2 46000p 1.2 46010p 0 47000p 0 47010p 1.2 48000p 1.2 48010p 0 49000p 0 49010p 1.2 50000p 1.2 50010p 0 51000p 0 51010p 1.2 52000p 1.2 52010p 0 53000p 0 53010p 1.2 54000p 1.2 54010p 0 55000p 0 55010p 1.2 56000p 1.2 56010p 0 57000p 0 57010p 1.2 58000p 1.2 58010p 0 59000p 0 59010p 1.2 60000p 1.2 60010p 0 61000p 0 61010p 1.2 62000p 1.2 62010p 0 63000p 0 63010p 1.2 64000p 1.2 64010p 0 65000p 0 65010p 1.2 66000p 1.2 66010p 0 67000p 0 67010p 1.2 68000p 1.2 68010p 0 69000p 0 69010p 1.2 70000p 1.2 70010p 0 71000p 0 71010p 1.2 72000p 1.2 72010p 0 73000p 0 73010p 1.2 74000p 1.2 74010p 0 75000p 0 75010p 1.2 76000p 1.2 76010p 0 77000p 0 77010p 1.2 78000p 1.2 78010p 0 79000p 0 79010p 1.2 80000p 1.2 80010p 0 81000p 0 81010p 1.2 82000p 1.2 82010p 0 83000p 0 83010p 1.2 84000p 1.2 84010p 0 85000p 0 85010p 1.2 86000p 1.2 86010p 0 87000p 0 87010p 1.2 88000p 1.2 88010p 0 89000p 0 89010p 1.2 90000p 1.2 90010p 0 91000p 0 91010p 1.2 92000p 1.2 92010p 0 93000p 0 93010p 1.2 94000p 1.2 94010p 0 95000p 0 95010p 1.2 96000p 1.2 96010p 0 97000p 0 97010p 1.2 98000p 1.2 98010p 0 99000p 0 99010p 1.2 100000p 1.2 100010p 0 101000p 0 101010p 1.2 102000p 1.2 102010p 0 103000p 0 103010p 1.2 104000p 1.2 104010p 0 105000p 0 105010p 1.2 106000p 1.2 106010p 0 107000p 0 107010p 1.2 108000p 1.2 108010p 0 109000p 0 109010p 1.2 110000p 1.2 110010p 0 111000p 0 111010p 1.2 112000p 1.2 112010p 0 113000p 0 113010p 1.2 114000p 1.2 114010p 0 115000p 0 115010p 1.2 116000p 1.2 116010p 0 117000p 0 117010p 1.2 118000p 1.2 118010p 0 119000p 0 119010p 1.2 120000p 1.2 120010p 0 121000p 0 121010p 1.2 122000p 1.2 122010p 0 123000p 0 123010p 1.2 124000p 1.2 124010p 0 125000p 0 125010p 1.2 126000p 1.2 126010p 0 127000p 0 127010p 1.2 128000p 1.2 128010p 0 129000p 0 129010p 1.2 130000p 1.2 130010p 0 131000p 0 131010p 1.2 132000p 1.2 132010p 0 133000p 0 133010p 1.2 134000p 1.2 134010p 0 135000p 0 135010p 1.2 136000p 1.2 136010p 0 137000p 0 137010p 1.2 138000p 1.2 138010p 0 139000p 0 139010p 1.2 140000p 1.2 140010p 0 141000p 0 141010p 1.2 142000p 1.2 142010p 0 143000p 0 143010p 1.2 144000p 1.2 144010p 0 145000p 0 145010p 1.2 146000p 1.2 146010p 0 147000p 0 147010p 1.2 148000p 1.2 148010p 0 149000p 0 149010p 1.2 150000p 1.2 150010p 0 151000p 0 151010p 1.2 152000p 1.2 152010p 0 153000p 0 153010p 1.2 154000p 1.2 154010p 0 155000p 0 155010p 1.2 156000p 1.2 156010p 0 157000p 0 157010p 1.2 158000p 1.2 158010p 0 159000p 0 159010p 1.2 160000p 1.2 160010p 0 161000p 0 161010p 1.2 162000p 1.2 162010p 0 163000p 0 163010p 1.2 164000p 1.2 164010p 0 165000p 0 165010p 1.2 166000p 1.2 166010p 0 167000p 0 167010p 1.2 168000p 1.2 168010p 0 169000p 0 169010p 1.2 170000p 1.2 170010p 0 171000p 0 171010p 1.2 172000p 1.2 172010p 0 173000p 0 173010p 1.2 174000p 1.2 174010p 0 175000p 0 175010p 1.2 176000p 1.2 176010p 0 177000p 0 177010p 1.2 178000p 1.2 178010p 0 179000p 0 179010p 1.2 180000p 1.2 180010p 0 181000p 0 181010p 1.2 182000p 1.2 182010p 0 183000p 0 183010p 1.2 184000p 1.2 184010p 0 185000p 0 185010p 1.2 186000p 1.2 186010p 0 187000p 0 187010p 1.2 188000p 1.2 188010p 0 189000p 0 189010p 1.2 190000p 1.2 190010p 0 191000p 0 191010p 1.2 192000p 1.2 192010p 0 193000p 0 193010p 1.2 194000p 1.2 194010p 0 195000p 0 195010p 1.2 196000p 1.2 196010p 0 197000p 0 197010p 1.2 198000p 1.2 198010p 0 199000p 0 199010p 1.2 200000p 1.2 200010p 0 201000p 0 201010p 1.2 202000p 1.2 202010p 0 203000p 0 203010p 1.2 204000p 1.2 204010p 0 205000p 0 205010p 1.2 206000p 1.2 206010p 0 207000p 0 207010p 1.2 208000p 1.2 208010p 0 209000p 0 209010p 1.2 210000p 1.2 210010p 0 211000p 0 211010p 1.2 212000p 1.2 212010p 0 213000p 0 213010p 1.2 214000p 1.2 214010p 0 215000p 0 215010p 1.2 216000p 1.2 216010p 0 217000p 0 217010p 1.2 218000p 1.2 218010p 0 219000p 0 219010p 1.2 220000p 1.2 220010p 0 221000p 0 221010p 1.2 222000p 1.2 222010p 0 223000p 0 223010p 1.2 224000p 1.2 224010p 0 225000p 0 225010p 1.2 226000p 1.2 226010p 0 227000p 0 227010p 1.2 228000p 1.2 228010p 0 229000p 0 229010p 1.2 230000p 1.2 230010p 0 231000p 0 231010p 1.2 232000p 1.2 232010p 0 233000p 0 233010p 1.2 234000p 1.2 234010p 0 235000p 0 235010p 1.2 236000p 1.2 236010p 0 237000p 0 237010p 1.2 238000p 1.2 238010p 0 239000p 0 239010p 1.2 240000p 1.2 240010p 0 241000p 0 241010p 1.2 242000p 1.2 242010p 0 243000p 0 243010p 1.2 244000p 1.2 244010p 0 245000p 0 245010p 1.2 246000p 1.2 246010p 0 247000p 0 247010p 1.2 248000p 1.2 248010p 0 249000p 0 249010p 1.2 250000p 1.2 250010p 0 251000p 0 251010p 1.2 252000p 1.2 252010p 0 253000p 0 253010p 1.2 254000p 1.2 254010p 0 255000p 0 255010p 1.2 ]
+XBQ01 (Q0_s Q0_b VDD GND) INV_X1
+XBQ02 (Q0_b Q0 VDD GND) INV_X1
+VQ1 (Q1_s 0) vsource type=pwl wave=[ 0 0 2000p 0 2010p 1.2 4000p 1.2 4010p 0 6000p 0 6010p 1.2 8000p 1.2 8010p 0 10000p 0 10010p 1.2 12000p 1.2 12010p 0 14000p 0 14010p 1.2 16000p 1.2 16010p 0 18000p 0 18010p 1.2 20000p 1.2 20010p 0 22000p 0 22010p 1.2 24000p 1.2 24010p 0 26000p 0 26010p 1.2 28000p 1.2 28010p 0 30000p 0 30010p 1.2 32000p 1.2 32010p 0 34000p 0 34010p 1.2 36000p 1.2 36010p 0 38000p 0 38010p 1.2 40000p 1.2 40010p 0 42000p 0 42010p 1.2 44000p 1.2 44010p 0 46000p 0 46010p 1.2 48000p 1.2 48010p 0 50000p 0 50010p 1.2 52000p 1.2 52010p 0 54000p 0 54010p 1.2 56000p 1.2 56010p 0 58000p 0 58010p 1.2 60000p 1.2 60010p 0 62000p 0 62010p 1.2 64000p 1.2 64010p 0 66000p 0 66010p 1.2 68000p 1.2 68010p 0 70000p 0 70010p 1.2 72000p 1.2 72010p 0 74000p 0 74010p 1.2 76000p 1.2 76010p 0 78000p 0 78010p 1.2 80000p 1.2 80010p 0 82000p 0 82010p 1.2 84000p 1.2 84010p 0 86000p 0 86010p 1.2 88000p 1.2 88010p 0 90000p 0 90010p 1.2 92000p 1.2 92010p 0 94000p 0 94010p 1.2 96000p 1.2 96010p 0 98000p 0 98010p 1.2 100000p 1.2 100010p 0 102000p 0 102010p 1.2 104000p 1.2 104010p 0 106000p 0 106010p 1.2 108000p 1.2 108010p 0 110000p 0 110010p 1.2 112000p 1.2 112010p 0 114000p 0 114010p 1.2 116000p 1.2 116010p 0 118000p 0 118010p 1.2 120000p 1.2 120010p 0 122000p 0 122010p 1.2 124000p 1.2 124010p 0 126000p 0 126010p 1.2 128000p 1.2 128010p 0 130000p 0 130010p 1.2 132000p 1.2 132010p 0 134000p 0 134010p 1.2 136000p 1.2 136010p 0 138000p 0 138010p 1.2 140000p 1.2 140010p 0 142000p 0 142010p 1.2 144000p 1.2 144010p 0 146000p 0 146010p 1.2 148000p 1.2 148010p 0 150000p 0 150010p 1.2 152000p 1.2 152010p 0 154000p 0 154010p 1.2 156000p 1.2 156010p 0 158000p 0 158010p 1.2 160000p 1.2 160010p 0 162000p 0 162010p 1.2 164000p 1.2 164010p 0 166000p 0 166010p 1.2 168000p 1.2 168010p 0 170000p 0 170010p 1.2 172000p 1.2 172010p 0 174000p 0 174010p 1.2 176000p 1.2 176010p 0 178000p 0 178010p 1.2 180000p 1.2 180010p 0 182000p 0 182010p 1.2 184000p 1.2 184010p 0 186000p 0 186010p 1.2 188000p 1.2 188010p 0 190000p 0 190010p 1.2 192000p 1.2 192010p 0 194000p 0 194010p 1.2 196000p 1.2 196010p 0 198000p 0 198010p 1.2 200000p 1.2 200010p 0 202000p 0 202010p 1.2 204000p 1.2 204010p 0 206000p 0 206010p 1.2 208000p 1.2 208010p 0 210000p 0 210010p 1.2 212000p 1.2 212010p 0 214000p 0 214010p 1.2 216000p 1.2 216010p 0 218000p 0 218010p 1.2 220000p 1.2 220010p 0 222000p 0 222010p 1.2 224000p 1.2 224010p 0 226000p 0 226010p 1.2 228000p 1.2 228010p 0 230000p 0 230010p 1.2 232000p 1.2 232010p 0 234000p 0 234010p 1.2 236000p 1.2 236010p 0 238000p 0 238010p 1.2 240000p 1.2 240010p 0 242000p 0 242010p 1.2 244000p 1.2 244010p 0 246000p 0 246010p 1.2 248000p 1.2 248010p 0 250000p 0 250010p 1.2 252000p 1.2 252010p 0 254000p 0 254010p 1.2 ]
+XBQ11 (Q1_s Q1_b VDD GND) INV_X1
+XBQ12 (Q1_b Q1 VDD GND) INV_X1
+VQ2 (Q2_s 0) vsource type=pwl wave=[ 0 0 4000p 0 4010p 1.2 8000p 1.2 8010p 0 12000p 0 12010p 1.2 16000p 1.2 16010p 0 20000p 0 20010p 1.2 24000p 1.2 24010p 0 28000p 0 28010p 1.2 32000p 1.2 32010p 0 36000p 0 36010p 1.2 40000p 1.2 40010p 0 44000p 0 44010p 1.2 48000p 1.2 48010p 0 52000p 0 52010p 1.2 56000p 1.2 56010p 0 60000p 0 60010p 1.2 64000p 1.2 64010p 0 68000p 0 68010p 1.2 72000p 1.2 72010p 0 76000p 0 76010p 1.2 80000p 1.2 80010p 0 84000p 0 84010p 1.2 88000p 1.2 88010p 0 92000p 0 92010p 1.2 96000p 1.2 96010p 0 100000p 0 100010p 1.2 104000p 1.2 104010p 0 108000p 0 108010p 1.2 112000p 1.2 112010p 0 116000p 0 116010p 1.2 120000p 1.2 120010p 0 124000p 0 124010p 1.2 128000p 1.2 128010p 0 132000p 0 132010p 1.2 136000p 1.2 136010p 0 140000p 0 140010p 1.2 144000p 1.2 144010p 0 148000p 0 148010p 1.2 152000p 1.2 152010p 0 156000p 0 156010p 1.2 160000p 1.2 160010p 0 164000p 0 164010p 1.2 168000p 1.2 168010p 0 172000p 0 172010p 1.2 176000p 1.2 176010p 0 180000p 0 180010p 1.2 184000p 1.2 184010p 0 188000p 0 188010p 1.2 192000p 1.2 192010p 0 196000p 0 196010p 1.2 200000p 1.2 200010p 0 204000p 0 204010p 1.2 208000p 1.2 208010p 0 212000p 0 212010p 1.2 216000p 1.2 216010p 0 220000p 0 220010p 1.2 224000p 1.2 224010p 0 228000p 0 228010p 1.2 232000p 1.2 232010p 0 236000p 0 236010p 1.2 240000p 1.2 240010p 0 244000p 0 244010p 1.2 248000p 1.2 248010p 0 252000p 0 252010p 1.2 ]
+XBQ21 (Q2_s Q2_b VDD GND) INV_X1
+XBQ22 (Q2_b Q2 VDD GND) INV_X1
+VQ3 (Q3_s 0) vsource type=pwl wave=[ 0 0 8000p 0 8010p 1.2 16000p 1.2 16010p 0 24000p 0 24010p 1.2 32000p 1.2 32010p 0 40000p 0 40010p 1.2 48000p 1.2 48010p 0 56000p 0 56010p 1.2 64000p 1.2 64010p 0 72000p 0 72010p 1.2 80000p 1.2 80010p 0 88000p 0 88010p 1.2 96000p 1.2 96010p 0 104000p 0 104010p 1.2 112000p 1.2 112010p 0 120000p 0 120010p 1.2 128000p 1.2 128010p 0 136000p 0 136010p 1.2 144000p 1.2 144010p 0 152000p 0 152010p 1.2 160000p 1.2 160010p 0 168000p 0 168010p 1.2 176000p 1.2 176010p 0 184000p 0 184010p 1.2 192000p 1.2 192010p 0 200000p 0 200010p 1.2 208000p 1.2 208010p 0 216000p 0 216010p 1.2 224000p 1.2 224010p 0 232000p 0 232010p 1.2 240000p 1.2 240010p 0 248000p 0 248010p 1.2 ]
+XBQ31 (Q3_s Q3_b VDD GND) INV_X1
+XBQ32 (Q3_b Q3 VDD GND) INV_X1
+VQ4 (Q4_s 0) vsource type=pwl wave=[ 0 0 16000p 0 16010p 1.2 32000p 1.2 32010p 0 48000p 0 48010p 1.2 64000p 1.2 64010p 0 80000p 0 80010p 1.2 96000p 1.2 96010p 0 112000p 0 112010p 1.2 128000p 1.2 128010p 0 144000p 0 144010p 1.2 160000p 1.2 160010p 0 176000p 0 176010p 1.2 192000p 1.2 192010p 0 208000p 0 208010p 1.2 224000p 1.2 224010p 0 240000p 0 240010p 1.2 ]
+XBQ41 (Q4_s Q4_b VDD GND) INV_X1
+XBQ42 (Q4_b Q4 VDD GND) INV_X1
+VQ5 (Q5_s 0) vsource type=pwl wave=[ 0 0 32000p 0 32010p 1.2 64000p 1.2 64010p 0 96000p 0 96010p 1.2 128000p 1.2 128010p 0 160000p 0 160010p 1.2 192000p 1.2 192010p 0 224000p 0 224010p 1.2 ]
+XBQ51 (Q5_s Q5_b VDD GND) INV_X1
+XBQ52 (Q5_b Q5 VDD GND) INV_X1
+VQ6 (Q6_s 0) vsource type=pwl wave=[ 0 0 64000p 0 64010p 1.2 128000p 1.2 128010p 0 192000p 0 192010p 1.2 ]
+XBQ61 (Q6_s Q6_b VDD GND) INV_X1
+XBQ62 (Q6_b Q6 VDD GND) INV_X1
+VQ7 (Q7_s 0) vsource type=pwl wave=[ 0 0 128000p 0 128010p 1.2 ]
+XBQ71 (Q7_s Q7_b VDD GND) INV_X1
+XBQ72 (Q7_b Q7 VDD GND) INV_X1
+XDUT (Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q0_b Q1_b Q2_b Q3_b Q4_b Q5_b Q6_b Q7_b FB VDDD GND) DUT
+XL_FB_0 (FB ld0 VDD GND) INV_X1
+XL_FB_1 (FB ld1 VDD GND) INV_X1
+save Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q0_s Q1_s Q2_s Q3_s Q4_s Q5_s Q6_s Q7_s FB VVDDD:p
+opts options save=selected temp=27 reltol=1e-4
+tran tran stop=256n maxstep=5p errpreset=conservative

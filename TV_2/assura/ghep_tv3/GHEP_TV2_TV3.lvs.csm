@@ -1,0 +1,10 @@
+Schematic           | Layout                              | Status
+-------------------------------------------------------------------------------
+INV_X1              | INV_X1 layout TV3_CELLS             | matched         
+TSPC_DFF_R          | TSPC_DFF_R layout TV2_TSPC          | matched         
+NAND2_X1            | NAND2_X1 layout TV3_CELLS           | matched         
+TSPC_DFF_S          | TSPC_DFF_S layout TV2_TSPC          | matched         
+XOR2_X1             | XOR2_X1 layout TV3_CELLS            | matched         
+GHEP_TV2_TV3        | GHEP_TV2_TV3 layout GHEP_THU        | matched         
+
+Schematic and Layout Match

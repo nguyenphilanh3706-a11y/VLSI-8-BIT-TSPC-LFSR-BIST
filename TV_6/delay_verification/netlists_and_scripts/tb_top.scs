@@ -1,0 +1,28 @@
+// Testbench: TOP_Level_BIST system timing (same stimulus as user's TB_TOP_Level_BIST)
+// Only change: RST is released mid-cycle (4.6*T_clk) so cycles can be aligned between runs
+simulator lang=spectre
+global 0
+parameters vdd_val=VDDVAL T_clk=TCLK
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=CORNER
+include "top_subckts.scs"
+
+I0 (C0 C1 CLK FAULT_SA0 FAULT_SA1_b 0 RST SIG0 SIG1 SIG2 SIG3 SIG4 SIG5 \
+        SIG6 SIG7 net3) TOP_Level_BIST
+V6 (FAULT_SA1_b 0) vsource dc=vdd_val type=dc
+V5 (FAULT_SA0 0) vsource dc=0 type=dc
+V4 (C0 0) vsource dc=0 type=dc
+V3 (C1 0) vsource dc=vdd_val type=dc
+V0 (net3 0) vsource dc=vdd_val type=dc
+V2 (RST 0) vsource type=pulse val0=vdd_val val1=0 period=20u delay=4.6*T_clk \
+        rise=20p fall=20p width=10u
+V1 (CLK 0) vsource type=pulse val0=0 val1=vdd_val period=T_clk delay=0 \
+        rise=20p fall=20p width=T_clk/2-20p
+
+simulatorOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=TEMPVAL \
+    tnom=27 gmin=1e-12
+tran tran stop=TSTOP maxstep=MAXSTEP errpreset=moderate
+save CLK RST SIG0 SIG1 SIG2 SIG3 SIG4 SIG5 SIG6 SIG7
+save I0.net33 I0.net31 I0.net30 I0.net29 I0.net28 I0.net27 I0.net26 I0.net25
+save I0.net20 I0.net22 I0.net23 I0.net21 I0.net24
+save I0.I2.K0.net17 I0.I2.K1.net17 I0.I2.K2.net17 I0.I2.K3.net17 I0.I2.K4.net17 \
+     I0.I2.K5.net17 I0.I2.K6.net17 I0.I2.K7.net17

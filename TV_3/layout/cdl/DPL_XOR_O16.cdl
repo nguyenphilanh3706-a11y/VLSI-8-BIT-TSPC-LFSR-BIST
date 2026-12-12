@@ -1,0 +1,6 @@
+.SUBCKT DPL_XOR_O16 A An B Bn Y GND VDD
+MMN0 Y An B GND nmos1v w=200n l=100n
+MMN1 Y A Bn GND nmos1v w=200n l=100n
+MMP0 Y B A VDD pmos1v w=240n l=100n
+MMP1 Y Bn An VDD pmos1v w=240n l=100n
+.ENDS DPL_XOR_O16

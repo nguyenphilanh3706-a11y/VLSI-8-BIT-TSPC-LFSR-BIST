@@ -1,0 +1,30 @@
+RESULT FA (NN)  VDD=1.2 V  (50%-50% delays)
+FA  CIN -> Cout         tpLH=   65.56 ps  tpHL=   66.31 ps  tp=   65.94 ps
+FA  CIN -> Sum          tpLH=   94.75 ps  tpHL=   86.54 ps  tp=   90.65 ps
+FA  A   -> Cout         tpLH=   65.38 ps  tpHL=   69.83 ps  tp=   67.60 ps
+FA  A   -> Sum          tpLH=   86.68 ps  tpHL=   85.91 ps  tp=   86.30 ps
+FA  B   -> Sum          tpLH=   49.02 ps  tpHL=   65.48 ps  tp=   57.25 ps
+RESULT RCA (NN)  VDD=1.2 V  (50%-50% delays)
+RCA CIN -> c1           tpLH=   65.56 ps  tpHL=   66.37 ps  tp=   65.97 ps
+RCA CIN -> c2           tpLH=  137.91 ps  tpHL=  140.46 ps  tp=  139.19 ps
+RCA CIN -> c3           tpLH=  205.26 ps  tpHL=  210.41 ps  tp=  207.83 ps
+RCA CIN -> Cout         tpLH=  262.32 ps  tpHL=  267.73 ps  tp=  265.03 ps
+RCA CIN -> S3           tpLH=  307.75 ps  tpHL=  292.58 ps  tp=  300.17 ps
+RCA A0  -> Cout         tpLH=  260.15 ps  tpHL=  263.21 ps  tp=  261.68 ps
+RCA A0  -> S3           tpLH=  303.24 ps  tpHL=  290.40 ps  tp=  296.82 ps
+
+RESULT FA (SS)  VDD=1.08 V  (50%-50% delays)
+FA  CIN -> Cout         tpLH=  149.50 ps  tpHL=  143.83 ps  tp=  146.67 ps
+FA  CIN -> Sum          tpLH=  208.76 ps  tpHL=  199.98 ps  tp=  204.37 ps
+FA  A   -> Cout         tpLH=  149.74 ps  tpHL=  149.67 ps  tp=  149.70 ps
+FA  A   -> Sum          tpLH=  189.70 ps  tpHL=  199.34 ps  tp=  194.52 ps
+FA  B   -> Sum          tpLH=  114.38 ps  tpHL=  143.81 ps  tp=  129.10 ps
+RESULT RCA (SS)  VDD=1.08 V  (50%-50% delays)
+RCA CIN -> c1           tpLH=  149.50 ps  tpHL=  144.02 ps  tp=  146.76 ps
+RCA CIN -> c2           tpLH=  316.17 ps  tpHL=  305.53 ps  tp=  310.85 ps
+RCA CIN -> c3           tpLH=  471.59 ps  tpHL=  457.94 ps  tp=  464.77 ps
+RCA CIN -> Cout         tpLH=  603.94 ps  tpHL=  582.83 ps  tp=  593.38 ps
+RCA CIN -> S3           tpLH=  672.51 ps  tpHL=  675.23 ps  tp=  673.87 ps
+RCA A0  -> Cout         tpLH=  599.56 ps  tpHL=  572.25 ps  tp=  585.90 ps
+RCA A0  -> S3           tpLH=  661.94 ps  tpHL=  670.85 ps  tp=  666.39 ps
+

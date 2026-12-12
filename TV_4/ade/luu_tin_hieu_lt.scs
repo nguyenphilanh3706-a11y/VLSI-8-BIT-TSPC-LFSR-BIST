@@ -1,0 +1,2 @@
+// luu_tin_hieu_lt.scs - nhu luu_tin_hieu.scs, them V0..V7 cua LT-RTPG
+save VVDD:p VVDDCK:p VVDDL:p CLK RST LP Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 V0 V1 V2 V3 V4 V5 V6 V7

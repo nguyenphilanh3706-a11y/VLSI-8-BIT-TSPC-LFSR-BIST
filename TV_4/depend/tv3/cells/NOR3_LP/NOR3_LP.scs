@@ -1,0 +1,12 @@
+// NOR3_LP.  Y = !(A | B | C)
+// Ban nang luong thap: pMOS 0,36 um (thay 0,48 um), chi dung o nhanh khong toi han cua CFSR_FB_OPT2.
+// Pins: A B C Y VDD GND
+simulator lang=spectre
+subckt NOR3_LP A B C Y VDD GND
+    MN0 (Y A GND GND) gpdk090_nmos1v w=0.12u l=0.1u
+    MN1 (Y B GND GND) gpdk090_nmos1v w=0.12u l=0.1u
+    MN2 (Y C GND GND) gpdk090_nmos1v w=0.12u l=0.1u
+    MP0 (p1 A VDD VDD) gpdk090_pmos1v w=0.36u l=0.1u
+    MP1 (p2 B p1 VDD) gpdk090_pmos1v w=0.36u l=0.1u
+    MP2 (Y C p2 VDD) gpdk090_pmos1v w=0.36u l=0.1u
+ends NOR3_LP

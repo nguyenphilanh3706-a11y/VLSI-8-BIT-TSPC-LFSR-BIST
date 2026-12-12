@@ -1,0 +1,13 @@
+Schematic                             | Layout                             | Status
+--------------------------------------------------------------------------------------
+NOR2_X1 schematic QUOC_ANH_BILBO      | NOR2_X1 layout QUOC_ANH_BILBO      | matched 
+BILBO_8BIT schematic QUOC_ANH_BILBO   | BILBO_8BIT layout QUOC_ANH_BILBO   | matched 
+TSPC_BIST_Lib schematic TSPC_BIST_Lib | TSPC_BIST_Lib layout TSPC_BIST_Lib | matched 
+CUT_RCA_4bit schematic TSPC_BIST_Lib  | CUT_RCA_4bit layout TSPC_BIST_Lib  | matched 
+TSPC_DFF_R schematic tv4              | TSPC_DFF_R layout tv4_lay          | matched 
+LT_RTPG_8bit schematic tv4            | LT_RTPG_8bit layout tv4_lay        | expanded
+TSPC_CFSR_8bit schematic tv4          | TSPC_CFSR_8bit layout tv4_lay      | matched 
+INV_CLK schematic tv4                 | INV_CLK layout tv4_lay             | matched 
+TOP_Level_BIST schematic TSPC_BIST_Lib| TOP_Level_BIST layout TSPC_BIST_Lib| matched 
+
+Schematic and Layout Match

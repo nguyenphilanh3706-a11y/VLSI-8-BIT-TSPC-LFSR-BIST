@@ -1,0 +1,11 @@
+# tb_TSPC_DFF_S_TPD: Q sau moi canh CLK (canh o 1n + kT, lay mau cuoi chu ky)
+T 2e-9
+MARGIN 1e-10
+STRICT 1
+OUT Q
+V 0 0 0 ; canh 1n: D = 0
+V 1 0 1 ; canh 3n: D = 1, Q len
+V 2 0 0 ; canh 5n: D = 0, Q xuong
+V 3 0 1 ; canh 7n: Q len
+V 4 0 0 ; canh 9n: Q xuong
+V 5 0 1 ; canh 11n: Q len

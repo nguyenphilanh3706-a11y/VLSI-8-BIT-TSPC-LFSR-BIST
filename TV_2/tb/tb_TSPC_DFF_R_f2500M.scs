@@ -1,0 +1,22 @@
+// tb_TSPC_DFF_R_f2500M: TSPC TSPC_DFF_R, CLK 2500MHz (T = 400ps), canh CLK, D 20 ps, D theo mau 16 chu ky, tai FO4 tren Q va QB. CLK len o (k+0.5)T, D doi o kT. RST=1 tu 0 den 0.2T.
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+include "../cells/INV_X1_tai.scs"
+include "../cells/TSPC_DFF_R/TSPC_DFF_R.scs"
+parameters vdd=1.2
+Vvdd (VDD 0) vsource dc=vdd
+Vgnd (GND 0) vsource dc=0
+VCLK (CLK 0) vsource type=pulse val0=0 val1=vdd delay=200p rise=20p fall=20p width=180p period=400p
+VD (D 0) vsource type=pwl wave=[ 0p 0 400p 0 420p 1.2 1200p 1.2 1220p 0 1600p 0 1620p 1.2 2000p 1.2 2020p 0 2800p 0 2820p 1.2 4000p 1.2 4020p 0 4800p 0 4820p 1.2 5200p 1.2 5220p 0 5600p 0 5620p 1.2 6000p 1.2 6020p 0 6400p 0 ]
+VRST (RST 0) vsource type=pwl wave=[ 0p 1.2 79.8p 1.2 97.8p 0 6400p 0 ]
+XDUT (D CLK RST Q QB VDD GND) TSPC_DFF_R
+XLQ0 (Q LQ0 VDD GND) INV_X1
+XLQ1 (Q LQ1 VDD GND) INV_X1
+XLQ2 (Q LQ2 VDD GND) INV_X1
+XLQ3 (Q LQ3 VDD GND) INV_X1
+XLB0 (QB LB0 VDD GND) INV_X1
+XLB1 (QB LB1 VDD GND) INV_X1
+XLB2 (QB LB2 VDD GND) INV_X1
+XLB3 (QB LB3 VDD GND) INV_X1
+tr tran stop=6400p maxstep=3p errpreset=conservative

@@ -1,0 +1,90 @@
+// Updated cells.scs matching the modified TSPC_BIST_Lib schematic
+// Changes vs original:
+//   1) 3-PMOS series stack (PM5, PM6, PM7): w = 240n -> 360n (1.5x stack compensation)
+//   2) 3-NMOS series stack (NM15, NM16, NM17): w = 120n -> 170n (~1.42x stack compensation)
+//   3) Sum output inverter PMOS (PM14): w = 240n -> 260n (mobility balance Wp/Wn = 2.17)
+simulator lang=spectre
+global 0
+
+subckt TSPC_BIST_Lib A B CIN Cout GND Sum VDD
+    PM9 (net033 B VDD VDD) gpdk090_pmos1v w=(240n) l=100n as=67.2f \
+        ad=67.2f ps=1.04u pd=1.04u m=(1)*(1) simM=(1)*(1)
+    PM15 (net18 B VDD VDD) gpdk090_pmos1v w=(240n) l=100n as=67.2f \
+        ad=67.2f ps=1.04u pd=1.04u m=(1)*(1) simM=(1)*(1)
+    PM14 (Sum Sumb VDD VDD) gpdk090_pmos1v w=(260n) l=100n as=72.8f \
+        ad=72.8f ps=1.08u pd=1.08u m=(1)*(1) simM=(1)*(1)
+    PM12 (Cout Coutb VDD VDD) gpdk090_pmos1v w=(240n) l=100n as=67.2f \
+        ad=67.2f ps=1.04u pd=1.04u m=(1)*(1) simM=(1)*(1)
+    PM11 (Sumb Coutb net033 VDD) gpdk090_pmos1v w=(240n) l=100n as=67.2f \
+        ad=67.2f ps=1.04u pd=1.04u m=(1)*(1) simM=(1)*(1)
+    PM10 (net033 CIN VDD VDD) gpdk090_pmos1v w=(240n) l=100n as=67.2f \
+        ad=67.2f ps=1.04u pd=1.04u m=(1)*(1) simM=(1)*(1)
+    PM8 (net033 A VDD VDD) gpdk090_pmos1v w=(240n) l=100n as=67.2f \
+        ad=67.2f ps=1.04u pd=1.04u m=(1)*(1) simM=(1)*(1)
+    PM7 (Sumb CIN net37 VDD) gpdk090_pmos1v w=(360n) l=100n as=100.8f \
+        ad=100.8f ps=1.28u pd=1.28u m=(1)*(1) simM=(1)*(1)
+    PM6 (net37 B net38 VDD) gpdk090_pmos1v w=(360n) l=100n as=100.8f \
+        ad=100.8f ps=1.28u pd=1.28u m=(1)*(1) simM=(1)*(1)
+    PM5 (net38 A VDD VDD) gpdk090_pmos1v w=(360n) l=100n as=100.8f ad=100.8f \
+        ps=1.28u pd=1.28u m=(1)*(1) simM=(1)*(1)
+    PM4 (Coutb CIN net18 VDD) gpdk090_pmos1v w=(240n) l=100n as=67.2f \
+        ad=67.2f ps=1.04u pd=1.04u m=(1)*(1) simM=(1)*(1)
+    PM2 (net18 A VDD VDD) gpdk090_pmos1v w=(240n) l=100n as=67.2f ad=67.2f \
+        ps=1.04u pd=1.04u m=(1)*(1) simM=(1)*(1)
+    PM1 (Coutb B net41 VDD) gpdk090_pmos1v w=(240n) l=100n as=67.2f \
+        ad=67.2f ps=1.04u pd=1.04u m=(1)*(1) simM=(1)*(1)
+    PM0 (net41 A VDD VDD) gpdk090_pmos1v w=(240n) l=100n as=67.2f ad=67.2f \
+        ps=1.04u pd=1.04u m=(1)*(1) simM=(1)*(1)
+    NM25 (Sum Sumb GND GND) gpdk090_nmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM24 (Cout Coutb GND GND) gpdk090_nmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM21 (Sumb Coutb net23 GND) gpdk090_nmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM20 (net23 CIN GND GND) gpdk090_nmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM19 (net23 B GND GND) gpdk090_nmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM18 (net23 A GND GND) gpdk090_nmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM17 (net40 B net39 GND) gpdk090_nmos1v w=(170n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM16 (Sumb A net40 GND) gpdk090_nmos1v w=(170n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM15 (net39 CIN GND GND) gpdk090_nmos1v w=(170n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM7 (net16 B GND GND) gpdk090_nmos1v w=(120n) l=100n as=69.6f ad=69.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM6 (Coutb CIN net16 GND) gpdk090_nmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM4 (net16 A GND GND) gpdk090_nmos1v w=(120n) l=100n as=69.6f ad=69.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM2 (net42 B GND GND) gpdk090_nmos1v w=(120n) l=100n as=69.6f ad=69.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM0 (Coutb A net42 GND) gpdk090_nmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+ends TSPC_BIST_Lib
+
+subckt CUT_RCA_4bit A0 A1 A2 A3 B0 B1 B2 B3 CIN Cout FAULT_SA0 FAULT_SA1_b \
+        GND S0 S1 S2 S3 VDD
+    I3 (A3 B3 c3 Cout GND S3 VDD) TSPC_BIST_Lib
+    I2 (A2 B2 c2 c3 GND S2 VDD) TSPC_BIST_Lib
+    I1 (A1 B1 c1 c2 GND S1 VDD) TSPC_BIST_Lib
+    I0 (A0 B0 CIN c1 GND S0 VDD) TSPC_BIST_Lib
+    NM0 (c2 FAULT_SA0 GND GND) gpdk090_nmos1v w=(1u) l=100n as=280f \
+        ad=280f ps=2.56u pd=2.56u m=(1)*(1) simM=(1)*(1)
+    PM0 (S2 FAULT_SA1_b VDD VDD) gpdk090_pmos1v w=(1u) l=100n as=280f \
+        ad=280f ps=2.56u pd=2.56u m=(1)*(1) simM=(1)*(1)
+ends CUT_RCA_4bit
+
+subckt INV_X1 A GND VDD Y
+    MN0 (Y A GND GND) gpdk090_nmos1v w=(120n) l=100n as=69.6f ad=69.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    MP0 (Y A VDD VDD) gpdk090_pmos1v w=(240n) l=100n as=69.6f ad=69.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+ends INV_X1
+
+subckt DRV IN OUT GND VDD
+    X1 (IN GND VDD mid) INV_X1
+    X2 (mid GND VDD OUT) INV_X1
+ends DRV

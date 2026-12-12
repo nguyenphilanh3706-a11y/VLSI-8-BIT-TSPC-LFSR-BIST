@@ -1,0 +1,11 @@
+Schematic           | Layout                              | Status
+-------------------------------------------------------------------------------
+DPL_XOR_O16         | DPL_XOR_O16                         | matched         
+INV_O16             | INV_O16                             | matched         
+XOR2_5T_O16         | XOR2_5T_O16                         | matched         
+NAND3_O16           | NAND3_O16                           | expanded        
+OAI21_O16           | OAI21_O16                           | matched         
+XOR2_C2TG_NOINV_O16 | XOR2_C2TG_NOINV_O16                 | matched         
+CFSR_FB_O16         | CFSR_FB_O16                         | matched         
+
+Schematic and Layout Match

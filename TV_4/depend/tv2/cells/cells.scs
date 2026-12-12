@@ -1,0 +1,6 @@
+// cells.scs - flip-flop TSPC cua TV2 (ban sao tu repo nhom, xem ../NGUON.md). Include sau file model.
+simulator lang=spectre
+include "TSPC_DFF_R/TSPC_DFF_R.scs"
+include "TSPC_DFF_S/TSPC_DFF_S.scs"
+include "TSPC_DFF_R_OPT/TSPC_DFF_R_OPT.scs"
+include "TSPC_DFF_S_OPT/TSPC_DFF_S_OPT.scs"

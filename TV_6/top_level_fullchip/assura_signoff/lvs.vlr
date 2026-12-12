@@ -1,0 +1,8 @@
+avSimName = "auLvs"
+avDisableWildcardPG = nil
+avLibName  = "TSPC_BIST_Lib"
+avCellName = "TOP_Level_BIST"
+avViewName = "schematic"
+avViewList = "auLvs schematic symbol"
+avStopList = "auLvs"
+avVldbFile = "/tmp/top_work/assura_top/lvs_run.sdb"

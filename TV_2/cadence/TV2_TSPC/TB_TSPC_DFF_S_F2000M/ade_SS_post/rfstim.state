@@ -1,0 +1,3 @@
+(
+ (nil name "1" fundName "" freqVar "1/(500p-0)" freq "1.99999999999999976158142089844G" signal "Moderate" srcId "VCLK" maxHarms "3" freqIndex "freq" oversample "1")
+)

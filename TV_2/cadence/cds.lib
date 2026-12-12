@@ -1,0 +1,16 @@
+-- Thu vien TV2 (Nguyen Phuoc An). Mo: cd Nguyen_Phuoc_An/cadence && virtuoso &
+-- PDK gpdk090 v4.6 khong kem theo: sua duong dan gpdk090, avTech neu cai o noi khac.
+DEFINE gpdk090 /home/buet/cadence/gpdk090_v4.6/libs.oa22/gpdk090
+DEFINE basic $CDSHOME/tools/dfII/etc/cdslib/basic
+DEFINE analogLib $CDSHOME/tools/dfII/etc/cdslib/artist/analogLib
+DEFINE avTech /home/buet/cadence/ASSURA41/tools/assura/etc/avtech/avTech
+DEFINE TV2_TSPC ./TV2_TSPC
+-- Testbench TB_SO_SANH_TV1 can them thu vien cua TV1 (nhanh cell/MS_DFF(1)); schematic TV1 goi cell con trong lib ten 24119080:
+-- DEFINE VLSI_TV1 <duong dan>/VLSI_TV1
+-- DEFINE 24119080 <duong dan>/24119080   (ban sao cua VLSI_TV1)
+-- O ghep thu TV2 + cell TV3 (GHEP_THU/GHEP_TV2_TV3) can them thu vien TV3_CELLS cua TV3 (nhanh cell/XOR-CFSR-LOGIC(3)):
+DEFINE GHEP_THU ./GHEP_THU
+-- DEFINE TV3_CELLS <duong dan>/TV3_CELLS
+-- O ghep thu GHEP_THU/GHEP_TV2_ALL can them layout cua TV1 (nhanh cell/MS_DFF(1), lib VLSI_TV1) va TV4 (nhanh module/LFSR-8BIT-PRPG(4), For_TV6/cadence/tv4_lay):
+-- DEFINE TV1_LAY <duong dan>/VLSI_TV1
+-- DEFINE tv4_lay <duong dan>/tv4_lay

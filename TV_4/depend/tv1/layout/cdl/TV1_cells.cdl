@@ -1,0 +1,18 @@
+* TV1 (branch cell/MS_DFF(1), commit 2d9711a): cell la khung 2,76 um, doi ten TV1_*
+.SUBCKT TV1_INV_QB Q_bar Q VDD GND
+MPM0 Q_bar Q VDD VDD pmos1v w=480n l=100n
+MNM0 Q_bar Q GND GND nmos1v w=240n l=100n
+.ENDS TV1_INV_QB
+
+.SUBCKT TV1_NOR A B VDD GND OUT
+MPM1 OUT B net012 VDD pmos1v w=960n l=100n
+MPM0 net012 A VDD VDD pmos1v w=960n l=100n
+MNM1 OUT B GND GND nmos1v w=240n l=100n
+MNM0 OUT A GND GND nmos1v w=240n l=100n
+.ENDS TV1_NOR
+
+.SUBCKT TV1_TG a b gn gp VDD GND
+MNM0 a gn b GND nmos1v w=120n l=100n
+MPM0 b gp a VDD pmos1v w=120n l=100n
+.ENDS TV1_TG
+

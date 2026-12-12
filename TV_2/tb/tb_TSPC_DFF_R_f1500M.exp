@@ -1,0 +1,21 @@
+# tb_TSPC_DFF_R_f1500M: Q = D chot o canh len (k+0.5)T, lay mau o (k+1)T - MARGIN
+T 6.66667e-10
+MARGIN 1e-11
+STRICT 1
+OUT Q QB
+V 0 0 01 ; D=0 chot o canh 0.3333n
+V 1 0 10 ; D=1 chot o canh 1n
+V 2 0 10 ; D=1 chot o canh 1.667n
+V 3 0 01 ; D=0 chot o canh 2.333n
+V 4 0 10 ; D=1 chot o canh 3n
+V 5 0 01 ; D=0 chot o canh 3.667n
+V 6 0 01 ; D=0 chot o canh 4.333n
+V 7 0 10 ; D=1 chot o canh 5n
+V 8 0 10 ; D=1 chot o canh 5.667n
+V 9 0 10 ; D=1 chot o canh 6.333n
+V 10 0 01 ; D=0 chot o canh 7n
+V 11 0 01 ; D=0 chot o canh 7.667n
+V 12 0 10 ; D=1 chot o canh 8.333n
+V 13 0 01 ; D=0 chot o canh 9n
+V 14 0 10 ; D=1 chot o canh 9.667n
+V 15 0 01 ; D=0 chot o canh 10.33n

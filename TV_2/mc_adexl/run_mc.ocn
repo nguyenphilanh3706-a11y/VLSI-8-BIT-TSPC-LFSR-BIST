@@ -1,0 +1,32 @@
+errset(progn(
+  load("/home/buet/TV2_PROJ/mc_adexl/mc_meas.il")
+  ocnSetXLMode()
+  ocnxlProjectDir("/home/buet/TV2_PROJ/mc_adexl/sim")
+  ocnxlTargetCellView("TV2_TSPC" "TB_TSPC_DFF_R_OPT_PL" "adexl")
+  ocnxlResultsLocation("")
+  ocnxlSimResultsLocation("")
+  ocnxlBeginTest("MC_TSPC_DFF_R_OPT")
+  simulator('spectre)
+  design("TV2_TSPC" "TB_TSPC_DFF_R_OPT_PL" "schematic")
+  modelFile('("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+  analysis('tran ?stop "13n" ?errpreset "moderate")
+  option('temp "27.0")
+  saveOption('save "selected")
+  save('v "/CLK" "/Q")
+  temp(27.0)
+  ocnxlOutputExpr("tv2McPcq(VT(\"/CLK\") VT(\"/Q\") \"falling\")" ?name "tpcqHL" ?plot t ?save t)
+  ocnxlOutputExpr("tv2McPcq(VT(\"/CLK\") VT(\"/Q\") \"rising\")" ?name "tpcqLH" ?plot t ?save t)
+  ocnxlOutputExpr("max(tpcqHL tpcqLH)" ?name "t_pcq" ?plot t ?save t)
+  ocnxlEndTest()
+  ocnxlMonteCarloOptions(?mcMethod "all" ?mcNumPoints "100" ?mcStopEarly "0" ?samplingMode "lds"
+    ?saveProcess "0" ?saveMismatch "0" ?useReference "0" ?donominal "0" ?saveAllPlots "1"
+    ?monteCarloSeed "12345" ?mcStartingRunNumber "1")
+  ocnxlJobSetup('("blockemail" "1" "configuretimeout" "300" "distributionmethod" "Local" "lingertimeout" "300"
+    "maxjobs" "2" "name" "ADE XL Default" "preemptivestart" "1" "reconfigureimmediately" "1" "runtimeout" "-1"
+    "showerrorwhenretrying" "1" "showoutputlogerror" "0" "startmaxjobsimmed" "1" "starttimeout" "300" "usesameprocess" "1"))
+  ocnxlRun(?mode 'monteCarlo ?nominalCornerEnabled t ?allCornersEnabled t ?allSweepsEnabled t)
+  ocnxlOutputSummary(?yieldSummary t ?exprSummary t ?specSummary t ?detailed nil)
+  ocnxlSaveSetupAs("TV2_TSPC" "TB_TSPC_DFF_R_OPT_PL" "adexl")
+  ocnxlEndXLMode()
+) t)
+exit()

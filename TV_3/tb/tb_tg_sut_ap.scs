@@ -1,0 +1,38 @@
+// Truyen muc qua nMOS, pMOS, cong truyen; tai = INV_X1 + 2 fF
+simulator lang=spectre
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+parameters vdd=1.2
+VD (vdd 0) vsource dc=vdd
+VZ (z 0) vsource dc=0
+VG (g 0) vsource type=pwl wave=[0 0 100p 0 120p vdd]
+VGB (gb 0) vsource type=pwl wave=[0 vdd 100p vdd 120p 0]
+// 1: nMOS truyen 1
+MN (vdd g y1 0) gpdk090_nmos1v w=0.24u l=0.1u
+// 2: pMOS truyen 0
+MP (z gb y2 vdd) gpdk090_pmos1v w=0.48u l=0.1u
+// 3: cong truyen truyen 1
+MT3N (vdd g y3 0) gpdk090_nmos1v w=0.24u l=0.1u
+MT3P (vdd gb y3 vdd) gpdk090_pmos1v w=0.48u l=0.1u
+// 4: cong truyen truyen 0
+MT4N (z g y4 0) gpdk090_nmos1v w=0.24u l=0.1u
+MT4P (z gb y4 vdd) gpdk090_pmos1v w=0.48u l=0.1u
+// tai: INV_X1 co nguon rieng de do dong tinh
+VI1 (s1 0) vsource dc=vdd
+VI2 (s2 0) vsource dc=vdd
+VI3 (s3 0) vsource dc=vdd
+VI4 (s4 0) vsource dc=vdd
+N1 (o1 y1 0 0) gpdk090_nmos1v w=0.12u l=0.1u
+P1 (o1 y1 s1 s1) gpdk090_pmos1v w=0.24u l=0.1u
+N2 (o2 y2 0 0) gpdk090_nmos1v w=0.12u l=0.1u
+P2 (o2 y2 s2 s2) gpdk090_pmos1v w=0.24u l=0.1u
+N3 (o3 y3 0 0) gpdk090_nmos1v w=0.12u l=0.1u
+P3 (o3 y3 s3 s3) gpdk090_pmos1v w=0.24u l=0.1u
+N4 (o4 y4 0 0) gpdk090_nmos1v w=0.12u l=0.1u
+P4 (o4 y4 s4 s4) gpdk090_pmos1v w=0.24u l=0.1u
+C1 (y1 0) capacitor c=2f
+C2 (y2 0) capacitor c=2f
+C3 (y3 0) capacitor c=2f
+C4 (y4 0) capacitor c=2f
+ic y1=0 y2=vdd y3=0 y4=vdd
+save y1 y2 y3 y4 o1 o2 o3 o4 VI1:p VI2:p VI3:p VI4:p MN:vth MP:vth
+tran tran stop=1u maxstep=5p

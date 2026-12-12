@@ -1,0 +1,23 @@
+// tb_TSPC_DFF_R_PL: nhu tb_TSPC_DFF_R_TPD, DUT = TSPC_DFF_R (W co dinh) de chay sau layout (view av_extracted).
+// CLK len o 1n,3n,...,11n (T = 2 ns, canh 50 ps); D doi o 2.5n, 4.5n,... -> Q doi moi canh (Q len, Q xuong xen ke).
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+include "../cells/INV_X1_tai.scs"
+include "../cells/TSPC_DFF_R/TSPC_DFF_R.scs"
+parameters vdd=1.2
+Vvdd (VDD 0) vsource dc=vdd
+Vgnd (GND 0) vsource dc=0
+VRST (RST 0) vsource dc=0
+VCLK (CLKin 0) vsource type=pulse val0=0 val1=vdd delay=1n rise=50p fall=50p width=0.95n period=2n
+VD (Din 0) vsource type=pwl wave=[ 0 0  2.5n 0  2.55n 1.2  4.5n 1.2  4.55n 0  6.5n 0  6.55n 1.2  8.5n 1.2  8.55n 0  10.5n 0  10.55n 1.2  13n 1.2 ]
+XBC0 (CLKin CLKb VDD GND) INV_X1
+XBC1 (CLKb CLK VDD GND) INV_X1
+XBD0 (Din Db VDD GND) INV_X1
+XBD1 (Db D VDD GND) INV_X1
+XDUT (D CLK RST Q QB VDD GND) TSPC_DFF_R
+XLQ0 (Q LQ0 VDD GND) INV_X1
+XLQ1 (Q LQ1 VDD GND) INV_X1
+XLQ2 (Q LQ2 VDD GND) INV_X1
+XLQ3 (Q LQ3 VDD GND) INV_X1
+tr tran stop=13n maxstep=1p errpreset=conservative

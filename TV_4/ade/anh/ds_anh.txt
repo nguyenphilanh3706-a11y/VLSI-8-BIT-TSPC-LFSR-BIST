@@ -1,0 +1,22 @@
+# ten | cell | view | exp | bien thiet ke | file luu | clk | tin hieu ViVA | t1 (s)
+TSPC_LFSR|tb_TSPC_LFSR_8bit|schematic|lfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
+TSPC_CFSR|tb_TSPC_CFSR_8bit|schematic|cfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
+MS_LFSR|tb_MS_LFSR_8bit|schematic|lfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
+MS_LFSR_ck|tb_MS_LFSR_ck|schematic|lfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
+TSPC_LFSR_CMOS|tb_TSPC_LFSR_8bit_CMOS|schematic|lfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
+LT_LP0|tb_LT_RTPG_8bit|schematic|lt_lp0|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2") list("lp" "0")|luu_tin_hieu_lt.scs|t|"CLK" "LP" "Q0" "Q1" "Q2" "V0" "V1" "V2" "V3" "V4" "V5" "V6" "V7"|42e-9
+LT_LP1|tb_LT_RTPG_8bit|schematic|lt_lp1|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2") list("lp" "1")|luu_tin_hieu_lt.scs|t|"CLK" "LP" "Q0" "Q1" "Q2" "V0" "V1" "V2" "V3" "V4" "V5" "V6" "V7"|42e-9
+TSPC_LFSR_post|tb_TSPC_LFSR_8bit|post|lfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
+TSPC_CFSR_post|tb_TSPC_CFSR_8bit|post|cfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
+MS_LFSR_post|tb_MS_LFSR_8bit|post|lfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
+LT_LP0_post|tb_LT_RTPG_clk2|post|lt_lp0|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2") list("lp" "0")|luu_tin_hieu_lt.scs|t|"CLK" "LP" "Q0" "Q1" "Q2" "V0" "V1" "V2" "V3" "V4" "V5" "V6" "V7"|42e-9
+LT_LP1_post|tb_LT_RTPG_clk2|post|lt_lp1|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2") list("lp" "1")|luu_tin_hieu_lt.scs|t|"CLK" "LP" "Q0" "Q1" "Q2" "V0" "V1" "V2" "V3" "V4" "V5" "V6" "V7"|42e-9
+# so sanh khoi hoi tiep CFSR
+cmp_CMOS|tb_cmp_CFSR_CMOS|schematic|cfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
+cmp_CMOS_rcx|tb_cmp_CFSR_CMOS|rcx|cfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
+cmp_FB|tb_cmp_CFSR_FB|schematic|cfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
+cmp_FB_rcx|tb_cmp_CFSR_FB|rcx|cfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
+cmp_OPT|tb_cmp_CFSR_OPT|schematic|cfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
+cmp_OPT_rcx|tb_cmp_CFSR_OPT|rcx|cfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
+cmp_OPT3|tb_cmp_CFSR_OPT3|schematic|cfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
+cmp_OPT3_rcx|tb_cmp_CFSR_OPT3|rcx|cfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9

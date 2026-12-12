@@ -1,0 +1,27 @@
+==== tb_BILBO_8BIT_4CD_NN_post: chu ky | t canh (ns) | RST C1 C0 | che do | Q[7:0] mong | Q[7:0] do | ket qua
+   1 |   2.0 | 1 1 0 | RST    | 00000000 | 00000000 | DUNG
+   2 |   4.0 | 1 1 0 | RST    | 00000000 | 00000000 | DUNG
+   3 |   6.0 | 0 1 0 | RESET  | 00000000 | 00000000 | DUNG
+   4 |   8.0 | 0 1 0 | RESET  | 00000000 | 00000000 | DUNG
+   5 |  10.0 | 0 1 0 | RESET  | 00000000 | 00000000 | DUNG
+   6 |  12.0 | 0 1 1 | NORMAL | 10101010 | 10101010 | DUNG
+   7 |  14.0 | 0 1 1 | NORMAL | 10101010 | 10101010 | DUNG
+   8 |  16.0 | 0 1 1 | NORMAL | 10101010 | 10101010 | DUNG
+   9 |  18.0 | 0 1 1 | NORMAL | 10101010 | 10101010 | DUNG
+  10 |  20.0 | 0 1 1 | NORMAL | 10101010 | 10101010 | DUNG
+  11 |  22.0 | 0 0 0 | SCAN   | 10101011 | 10101011 | DUNG
+  12 |  24.0 | 0 0 0 | SCAN   | 10101000 | 10101000 | DUNG
+  13 |  26.0 | 0 0 0 | SCAN   | 10101111 | 10101111 | DUNG
+  14 |  28.0 | 0 0 0 | SCAN   | 10100000 | 10100000 | DUNG
+  15 |  30.0 | 0 0 0 | SCAN   | 10111111 | 10111111 | DUNG
+  16 |  32.0 | 0 0 1 | TEST   | 00101010 | 00101010 | DUNG
+  17 |  34.0 | 0 0 1 | TEST   | 00000000 | 00000000 | DUNG
+  18 |  36.0 | 0 0 1 | TEST   | 01010101 | 01010101 | DUNG
+  19 |  38.0 | 0 0 1 | TEST   | 11111111 | 11111111 | DUNG
+  20 |  40.0 | 0 0 1 | TEST   | 10101011 | 10101011 | DUNG
+==== tb_BILBO_8BIT_4CD_NN_post: PASS 20/20 chu ky
+  SO CHU KY DUNG = 20
+  tong so chu ky = 20
+  tre CLK->Q lon nhat (ps) = 75.7
+  cong suat TB (uW) = 53.0
+  nang luong / chu ky (fJ) = 106.0

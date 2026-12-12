@@ -1,0 +1,13 @@
+// CFSR_FB_OPT3: cung ham voi CFSR_FB_OPT2, 36 transistor. FB = !(Q6 ^ Q7) ^ !W, !W = AOI21(n012, n346, Q0 ^ Q5).
+// Tai thuc te cua FB: ngo D cua mot flip-flop TSPC_DFF_R (TV2), khoang 2 cong INV_X1.
+// Khac CFSR_FB_OPT2: tang cuoi XNOR2_TG (8T) -> XOR2_TG6 (6T) va x2 = Q6 ^ Q7 -> !x2 bang XNOR2_TG6 (6T);
+// NOR3 pMOS 0,30 um (NOR3_LP30); XOR tang cuoi co cong dao trong co 2 (XOR2_TG6B). L = 100 nm o moi MOS (L lon hon deu cham hon).
+simulator lang=spectre
+subckt CFSR_FB_OPT3 Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 FB VDD GND
+I0 (Q0 Q5 t05 VDD GND) XOR2_TG6
+I1 (Q6 Q7 t67n VDD GND) XNOR2_TG6
+I2 (Q0 Q1 Q2 n012 VDD GND) NOR3_LP30
+I3 (Q3 Q4 Q6 n346 VDD GND) NOR3_LP30
+I4 (n012 n346 t05 wn VDD GND) AOI21_LP
+I5 (t67n wn FB VDD GND) XOR2_TG6B
+ends CFSR_FB_OPT3

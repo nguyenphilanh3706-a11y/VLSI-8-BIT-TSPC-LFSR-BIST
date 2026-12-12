@@ -1,0 +1,115 @@
+* GHEP_THU/GHEP_TV2_ALL: o ghep thu TV2 + cell TV1, TV3, TV4 (chan tin hieu de ho, moi chan mot net rieng)
+.SUBCKT INV_QB Q_bar Q VDD GND
+MPM0 Q_bar Q VDD VDD pmos1v w=480n l=100n
+MNM0 Q_bar Q GND GND nmos1v w=240n l=100n
+.ENDS INV_QB
+.SUBCKT NOR A B VDD GND OUT
+MPM1 OUT B net012 VDD pmos1v w=960n l=100n
+MPM0 net012 A VDD VDD pmos1v w=960n l=100n
+MNM1 OUT B GND GND nmos1v w=240n l=100n
+MNM0 OUT A GND GND nmos1v w=240n l=100n
+.ENDS NOR
+.SUBCKT TG a b gn gp VDD GND
+MNM0 a gn b GND nmos1v w=120n l=100n
+MPM0 b gp a VDD pmos1v w=120n l=100n
+.ENDS TG
+.SUBCKT NAND2_X1 GND VDD A Y B
+MMN1 n1 B GND GND nmos1v w=240n l=100n
+MMN0 Y A n1 GND nmos1v w=240n l=100n
+MMP1 Y B VDD VDD pmos1v w=240n l=100n
+MMP0 Y A VDD VDD pmos1v w=240n l=100n
+.ENDS NAND2_X1
+.SUBCKT INV_CLK A Y VDD GND
+MMN0 Y A GND GND nmos1v w=0.48u l=0.1u
+MMP0 Y A VDD VDD pmos1v w=0.96u l=0.1u
+.ENDS
+.SUBCKT DFF_MS_TMP D CLK CLKB SET RST Q VDD GND
+MMN1 n1 CLKB D GND nmos1v w=0.24u l=0.1u
+MMP1 n1 CLK D VDD pmos1v w=0.48u l=0.1u
+MI1_MN0 mb n1 GND GND nmos1v w=0.12u l=0.1u
+MI1_MN1 mb SET GND GND nmos1v w=0.12u l=0.1u
+MI1_MP0 I1_p1 n1 VDD VDD pmos1v w=0.48u l=0.1u
+MI1_MP1 mb SET I1_p1 VDD pmos1v w=0.48u l=0.1u
+MI2_MN0 n1f mb GND GND nmos1v w=0.12u l=0.1u
+MI2_MN1 n1f RST GND GND nmos1v w=0.12u l=0.1u
+MI2_MP0 I2_p1 mb VDD VDD pmos1v w=0.48u l=0.1u
+MI2_MP1 n1f RST I2_p1 VDD pmos1v w=0.48u l=0.1u
+MMN2 n1 CLK n1f GND nmos1v w=0.24u l=0.1u
+MMP2 n1 CLKB n1f VDD pmos1v w=0.48u l=0.1u
+MMN3 n2 CLK mb GND nmos1v w=0.24u l=0.1u
+MMP3 n2 CLKB mb VDD pmos1v w=0.48u l=0.1u
+MI3_MN0 Q n2 GND GND nmos1v w=0.12u l=0.1u
+MI3_MN1 Q RST GND GND nmos1v w=0.12u l=0.1u
+MI3_MP0 I3_p1 n2 VDD VDD pmos1v w=0.48u l=0.1u
+MI3_MP1 Q RST I3_p1 VDD pmos1v w=0.48u l=0.1u
+MI4_MN0 n2f Q GND GND nmos1v w=0.12u l=0.1u
+MI4_MN1 n2f SET GND GND nmos1v w=0.12u l=0.1u
+MI4_MP0 I4_p1 Q VDD VDD pmos1v w=0.48u l=0.1u
+MI4_MP1 n2f SET I4_p1 VDD pmos1v w=0.48u l=0.1u
+MMN4 n2 CLKB n2f GND nmos1v w=0.24u l=0.1u
+MMP4 n2 CLK n2f VDD pmos1v w=0.48u l=0.1u
+.ENDS
+* TV3_CELLS/XOR2_TG6: netlist from Virtuoso schematic
+.SUBCKT XOR2_TG6 A B GND VDD Y
+MMN2 Y An B GND nmos1v w=120n l=100n
+MMN1 Y B An GND nmos1v w=240n l=100n
+MMN0 An A GND GND nmos1v w=120n l=100n
+MMP2 Y A B VDD pmos1v w=240n l=100n
+MMP1 Y B A VDD pmos1v w=480n l=100n
+MMP0 An A VDD VDD pmos1v w=240n l=100n
+.ENDS XOR2_TG6
+
+.SUBCKT TSPC_DFF_R D CLK RST Q QB VDD GND
+MM1 pa D VDD VDD pmos1v w=480n l=100n
+MM2 X CLK pa VDD pmos1v w=480n l=100n
+MM3 X D GND GND nmos1v w=240n l=100n
+MM4 Y X n4 GND nmos1v w=480n l=100n
+MM5 n4 CLK GND GND nmos1v w=480n l=100n
+MM6 Y CLK pm VDD pmos1v w=480n l=100n
+MM7 QB CLK n7 GND nmos1v w=240n l=100n
+MM8 n7 Y GND GND nmos1v w=240n l=100n
+MM9 QB Y VDD VDD pmos1v w=480n l=100n
+MMKQ QB Q VDD VDD pmos1v w=120n l=400n
+MMKY Y QB VDD VDD pmos1v w=120n l=400n
+MMN Q QB GND GND nmos1v w=240n l=100n
+MMP Q QB VDD VDD pmos1v w=480n l=100n
+MMRN Y RST GND GND nmos1v w=240n l=100n
+MMRP pm RST VDD VDD pmos1v w=480n l=100n
+.ENDS TSPC_DFF_R
+.SUBCKT TSPC_DFF_S D CLK SET Q QB VDD GND
+MM1 pa D VDD VDD pmos1v w=480n l=100n
+MM2 X CLK pa VDD pmos1v w=480n l=100n
+MM3 X D GND GND nmos1v w=240n l=100n
+MM4 Y X n4 GND nmos1v w=480n l=100n
+MM5 n4 CLK GND GND nmos1v w=480n l=100n
+MM6 Y CLK VDD VDD pmos1v w=480n l=100n
+MM7 QB CLK n7 GND nmos1v w=240n l=100n
+MM8 n7 Y GND GND nmos1v w=240n l=100n
+MM9 QB Y ps VDD pmos1v w=480n l=100n
+MMKQ QB Q VDD VDD pmos1v w=120n l=400n
+MMKY Y QB VDD VDD pmos1v w=120n l=400n
+MMN Q QB GND GND nmos1v w=240n l=100n
+MMP Q QB VDD VDD pmos1v w=480n l=100n
+MMSN QB SET GND GND nmos1v w=240n l=100n
+MMSP ps SET VDD VDD pmos1v w=480n l=100n
+.ENDS TSPC_DFF_S
+.SUBCKT GHEP_TV2_ALL VDD GND
+XI1 qb1 q1 VDD GND INV_QB
+XI2 d2 ck2 r2 q2 qb2 VDD GND TSPC_DFF_R
+XI3 a3 b3 VDD GND o3 NOR
+XI4 d4 ck4 s4 q4 qb4 VDD GND TSPC_DFF_S
+XI5 a5 y5 VDD GND INV_CLK
+XI6 a6 b6 GND VDD y6 XOR2_TG6
+XI7 a7 b7 gn7 gp7 VDD GND TG
+XI8 d8 ck8 s8 q8 qb8 VDD GND TSPC_DFF_S
+XI9 a9 b9 gn9 gp9 VDD GND TG
+XI10 d10 ck10 r10 q10 qb10 VDD GND TSPC_DFF_R
+XI11 d11 ck11 ckb11 s11 r11 q11 VDD GND DFF_MS_TMP
+XI12 a12 b12 VDD GND o12 NOR
+XI13 a13 y13 VDD GND INV_CLK
+XI14 d14 ck14 r14 q14 qb14 VDD GND TSPC_DFF_R
+XI15 qb15 q15 VDD GND INV_QB
+XI16 d16 ck16 s16 q16 qb16 VDD GND TSPC_DFF_S
+XI17 GND VDD a17 y17 b17 NAND2_X1
+XI18 a18 b18 VDD GND o18 NOR
+.ENDS GHEP_TV2_ALL

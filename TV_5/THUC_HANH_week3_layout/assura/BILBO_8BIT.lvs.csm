@@ -1,0 +1,16 @@
+Schematic           | Layout                                     | Status
+-------------------------------------------------------------------------------
+TSPC_DFF_R_OPT      | TSPC_DFF_R_OPT layout QUOC_ANH_BILBO       | matched  
+NAND2_X1            | NAND2_X1 layout QUOC_ANH_BILBO             | matched  
+INV_X1              | INV_X1 layout QUOC_ANH_BILBO               | matched  
+XOR2_X1             | XOR2_X1 layout QUOC_ANH_BILBO              | matched  
+NOR2_X1             | NOR2_X1 layout QUOC_ANH_BILBO              | matched  
+DPL_XOR_O16         | DPL_XOR_O16 layout QUOC_ANH_BILBO          | matched  
+INV_O16             | INV_O16 layout QUOC_ANH_BILBO              | matched  
+XOR2_5T_O16         | XOR2_5T_O16 layout QUOC_ANH_BILBO          | matched  
+NAND3_O16           | NAND3_O16 layout QUOC_ANH_BILBO            | matched  
+OAI21_O16           | OAI21_O16 layout QUOC_ANH_BILBO            | matched  
+XOR2_C2TG_NOINV_O16 | XOR2_C2TG_NOINV_O16 layout QUOC_ANH_BILBO  | matched  
+BILBO_8BIT          | BILBO_8BIT layout QUOC_ANH_BILBO           | matched  
+
+Schematic and Layout Match

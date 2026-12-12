@@ -1,0 +1,31 @@
+> FINAL_CHECK=(0 0) FINAL_SAVE=t
+RESULT FA (NN)  VDD=1.2 V  (50%-50% delays)
+FA  CIN -> Cout         tpLH=   67.72 ps  tpHL=   69.34 ps  tp=   68.53 ps
+FA  CIN -> Sum          tpLH=   97.26 ps  tpHL=   90.80 ps  tp=   94.03 ps
+FA  A   -> Cout         tpLH=   67.42 ps  tpHL=   72.42 ps  tp=   69.92 ps
+FA  A   -> Sum          tpLH=   88.61 ps  tpHL=   89.73 ps  tp=   89.17 ps
+FA  B   -> Sum          tpLH=   55.71 ps  tpHL=   55.02 ps  tp=   55.37 ps
+RESULT RCA (NN)  VDD=1.2 V  (50%-50% delays)
+RCA CIN -> c1           tpLH=   67.72 ps  tpHL=   69.41 ps  tp=   68.56 ps
+RCA CIN -> c2           tpLH=  142.05 ps  tpHL=  146.30 ps  tp=  144.17 ps
+RCA CIN -> c3           tpLH=  211.48 ps  tpHL=  219.20 ps  tp=  215.34 ps
+RCA CIN -> Cout         tpLH=  268.95 ps  tpHL=  277.25 ps  tp=  273.10 ps
+RCA CIN -> S3           tpLH=  319.38 ps  tpHL=  303.07 ps  tp=  311.23 ps
+RCA A0  -> Cout         tpLH=  266.81 ps  tpHL=  272.23 ps  tp=  269.52 ps
+RCA A0  -> S3           tpLH=  314.36 ps  tpHL=  300.93 ps  tp=  307.65 ps
+
+RESULT FA (SS)  VDD=1.08 V  (50%-50% delays)
+FA  CIN -> Cout         tpLH=  154.20 ps  tpHL=  150.70 ps  tp=  152.45 ps
+FA  CIN -> Sum          tpLH=  213.94 ps  tpHL=  209.23 ps  tp=  211.59 ps
+FA  A   -> Cout         tpLH=  154.24 ps  tpHL=  155.52 ps  tp=  154.88 ps
+FA  A   -> Sum          tpLH=  194.53 ps  tpHL=  207.78 ps  tp=  201.16 ps
+FA  B   -> Sum          tpLH=  130.13 ps  tpHL=  120.94 ps  tp=  125.54 ps
+RESULT RCA (SS)  VDD=1.08 V  (50%-50% delays)
+RCA CIN -> c1           tpLH=  154.20 ps  tpHL=  150.90 ps  tp=  152.55 ps
+RCA CIN -> c2           tpLH=  325.07 ps  tpHL=  318.65 ps  tp=  321.86 ps
+RCA CIN -> c3           tpLH=  485.03 ps  tpHL=  477.61 ps  tp=  481.32 ps
+RCA CIN -> Cout         tpLH=  618.28 ps  tpHL=  604.27 ps  tp=  611.27 ps
+RCA CIN -> S3           tpLH=  698.03 ps  tpHL=  697.98 ps  tp=  698.00 ps
+RCA A0  -> Cout         tpLH=  613.88 ps  tpHL=  592.54 ps  tp=  603.21 ps
+RCA A0  -> S3           tpLH=  686.29 ps  tpHL=  693.58 ps  tp=  689.94 ps
+

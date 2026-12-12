@@ -1,0 +1,11 @@
+* TV3_CELLS/XNOR2_TG: netlist from Virtuoso schematic
+.SUBCKT XNOR2_TG A B GND VDD Y
+MMN0 An A GND GND nmos1v w=120n l=100n
+MMP0 An A VDD VDD pmos1v w=240n l=100n
+MMN1 Bn B GND GND nmos1v w=120n l=100n
+MMP1 Bn B VDD VDD pmos1v w=240n l=100n
+MMN2 Y An Bn GND nmos1v w=120n l=100n
+MMP2 Y A Bn VDD pmos1v w=240n l=100n
+MMN3 Y A B GND nmos1v w=120n l=100n
+MMP3 Y An B VDD pmos1v w=240n l=100n
+.ENDS XNOR2_TG

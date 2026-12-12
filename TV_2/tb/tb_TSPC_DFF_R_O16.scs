@@ -1,0 +1,22 @@
+// tb_TSPC_DFF_R_O16: 8 TSPC_DFF_R_W noi tiep (Q_i -> D_i+1, FB -> D0) voi khoi hoi tiep CFSR_FB_OPT16 cua TV3 lam tai that:
+// Q0..Q7 va QB (Q0n..Q7n) vao CFSR_FB_OPT16 (cong + khuech tan), Q_i them D cua DFF ke tiep. CLK 1 GHz canh 50 ps, RST len 0..0.7n.
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+include "../cells/TSPC_DFF_R/TSPC_DFF_R_W.scs"
+include "CFSR_FB_OPT16.scs"
+parameters vdd=1.2 k=1 s1=1 sPre=1 sA=1 sB=1 sC=1 sP=1 sN=1
+Vvdd (VDD 0) vsource dc=vdd
+Vgnd (GND 0) vsource dc=0
+VCLK (CLK 0) vsource type=pulse val0=0 val1=vdd delay=1n rise=50p fall=50p width=0.45n period=1n
+VRST (RST 0) vsource type=pwl wave=[ 0 1.2  0.7n 1.2  0.75n 0  34n 0 ]
+XFF0 (FB CLK RST Q0 Q0n VDD GND) TSPC_DFF_R_W
+XFF1 (Q0 CLK RST Q1 Q1n VDD GND) TSPC_DFF_R_W
+XFF2 (Q1 CLK RST Q2 Q2n VDD GND) TSPC_DFF_R_W
+XFF3 (Q2 CLK RST Q3 Q3n VDD GND) TSPC_DFF_R_W
+XFF4 (Q3 CLK RST Q4 Q4n VDD GND) TSPC_DFF_R_W
+XFF5 (Q4 CLK RST Q5 Q5n VDD GND) TSPC_DFF_R_W
+XFF6 (Q5 CLK RST Q6 Q6n VDD GND) TSPC_DFF_R_W
+XFF7 (Q6 CLK RST Q7 Q7n VDD GND) TSPC_DFF_R_W
+XFB (Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q0n Q1n Q2n Q3n Q4n Q5n Q6n Q7n FB VDD GND) CFSR_FB_OPT16
+tr tran stop=34n maxstep=2p errpreset=conservative

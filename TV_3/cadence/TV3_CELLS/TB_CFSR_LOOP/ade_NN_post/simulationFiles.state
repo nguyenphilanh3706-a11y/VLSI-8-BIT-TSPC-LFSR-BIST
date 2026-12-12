@@ -1,0 +1,13 @@
+EVcdFile ""
+EVcdInfoFile ""
+VcdFile ""
+VcdInfoFile ""
+VectorFile nil
+allDefinitionFiles ((t "/home/buet/TSPC_TV3/tb_ade/dff_mau.scs"))
+allIncludedPaths nil
+allStimulusFiles nil
+allVectorFiles nil
+definitionFiles ("/home/buet/TSPC_TV3/tb_ade/dff_mau.scs")
+hlcheck "off"
+includePath ""
+stimulusFile nil

@@ -1,0 +1,30 @@
+;; tv4_anh.il - mo phien ADE L, chay, xep cua so de chup anh minh chung (TV4)
+;; Buoc 1: tv4aShot1(...) dung phien ADE L + Run (chay nen). Buoc 2 (khi chay xong): tv4aShot2(...) xep cua so ADE toan man hinh.
+;; Buoc 3: tv4aShot3(...) mo ViVA che do strip, ve tin hieu trong khoang [t0, t1].
+unless(boundp('tv4aSess) && tv4aSess tv4aSess = makeTable("sess" nil))
+procedure(tv4aShot1(key cell view corner vars exp sigs @key (save "luu_tin_hieu.scs") (clk t))
+  let((s)
+    envSetVal("asimenv.startup" "projectDir" 'string "/home/buet/sim_ade_tv4/gui")
+    s = tv4aAde(cell corner vars tv4aOuts(exp nil ?clk clk) ?view view ?save save)
+    tv4aSess[key] = s
+    sevRun(s)
+    s))
+procedure(tv4aAdeWin(s) let((w) foreach(x hiGetWindowList() when(boundp('sevSession) && car(errset(x->sevSession)) == s w = x)) w))
+procedure(tv4aShot2(cell @key (view "schematic"))   ;; cua so ADE moi nhat cua testbench cell
+  let((w)
+    foreach(x hiGetWindowList()
+      when(index(hiGetWindowName(x) "Analog Design Environment") && index(hiGetWindowName(x) strcat(cell " " view)) w = x))
+    hiResizeWindow(w list(0:28 1440:900))
+    hiRaiseWindow(w)
+    w))
+procedure(tv4aShot3(cell view sigs t0 t1)   ;; ViVA strip, ket qua phien ADE L cua testbench cell/view
+  let((w)
+    openResults(sprintf(nil "/home/buet/sim_ade_tv4/gui/%s/spectre/%s/psf" cell view)) selectResult('tran)
+    foreach(x awvGetWindowList() errset(hiCloseWindow(x)))
+    w = awvCreatePlotWindow()
+    awvSetDisplayMode(w "strip")
+    evalstring(sprintf(nil "plot(%s)" buildString(mapcar(lambda((n) sprintf(nil "v(\"/%s\")" n)) sigs) " ")))
+    awvSetXLimit(w list(t0 t1))
+    hiResizeWindow(w list(0:28 1440:900))
+    hiRaiseWindow(w)
+    w))

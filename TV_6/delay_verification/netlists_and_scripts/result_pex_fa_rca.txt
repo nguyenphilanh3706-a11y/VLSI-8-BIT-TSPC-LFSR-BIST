@@ -1,0 +1,42 @@
+PEX line counts:
+  308 /home/buet/agy_pex/fa_pex.scs
+ 1417 /home/buet/agy_pex/rca_pex.scs
+ 1725 total
+// View name: av_extracted
+subckt TSPC_BIST_Lib A B CIN Cout GND Sum VDD
+    c1 (VDD GND) capacitor c=6.081e-16
+    c2 (A GND) capacitor c=1.71e-16
+    c3 (B GND) capacitor c=1.738e-16
+    c4 (CIN GND) capacitor c=2.469e-16
+// View name: av_extracted
+subckt CUT_RCA_4bit A0 A1 A2 A3 B0 B1 B2 B3 CIN Cout FAULT_SA0 FAULT_SA1_b \
+        GND S0 S1 S2 S3 VDD
+    c1 (VDD GND) capacitor c=2.676e-15
+    c2 (A0 GND) capacitor c=1.71e-16
+    c3 (A1 GND) capacitor c=1.662e-16
+spectre completes with 0 errors, 5 warnings, and 9 notices.
+spectre completes with 0 errors, 5 warnings, and 9 notices.
+RESULT PEX_FA (NN)  VDD=1.2 V  (50%-50% delays)
+FA  CIN -> Cout         tpLH=  135.35 ps  tpHL=  138.03 ps  tp=  136.69 ps
+FA  CIN -> Sum          tpLH=  179.24 ps  tpHL=  162.99 ps  tp=  171.11 ps
+FA  A   -> Cout         tpLH=  137.96 ps  tpHL=  144.41 ps  tp=  141.18 ps
+FA  A   -> Sum          tpLH=  168.93 ps  tpHL=  164.96 ps  tp=  166.95 ps
+FA  B   -> Sum          tpLH=   90.14 ps  tpHL=   89.19 ps  tp=   89.67 ps
+RESULT PEX_RCA (NN)  VDD=1.2 V  (50%-50% delays)
+RCA CIN -> Cout         tpLH=  548.49 ps  tpHL=  565.43 ps  tp=  556.96 ps
+RCA CIN -> S3           tpLH=  648.76 ps  tpHL=  614.00 ps  tp=  631.38 ps
+RCA A0  -> Cout         tpLH=  553.02 ps  tpHL=  563.83 ps  tp=  558.42 ps
+RCA A0  -> S3           tpLH=  647.16 ps  tpHL=  618.53 ps  tp=  632.85 ps
+spectre completes with 0 errors, 10 warnings, and 9 notices.
+spectre completes with 0 errors, 10 warnings, and 8 notices.
+RESULT PEX_FA (SS)  VDD=1.08 V  (50%-50% delays)
+FA  CIN -> Cout         tpLH=  308.45 ps  tpHL=  301.99 ps  tp=  305.22 ps
+FA  CIN -> Sum          tpLH=  397.54 ps  tpHL=  376.60 ps  tp=  387.07 ps
+FA  A   -> Cout         tpLH=  316.24 ps  tpHL=  312.64 ps  tp=  314.44 ps
+FA  A   -> Sum          tpLH=  372.12 ps  tpHL=  383.14 ps  tp=  377.63 ps
+FA  B   -> Sum          tpLH=  209.65 ps  tpHL=  195.98 ps  tp=  202.81 ps
+RESULT PEX_RCA (SS)  VDD=1.08 V  (50%-50% delays)
+RCA CIN -> Cout         tpLH= 1257.51 ps  tpHL= 1238.32 ps  tp= 1247.91 ps
+RCA CIN -> S3           tpLH= 1426.39 ps  tpHL= 1410.60 ps  tp= 1418.50 ps
+RCA A0  -> Cout         tpLH= 1269.62 ps  tpHL= 1233.08 ps  tp= 1251.35 ps
+RCA A0  -> S3           tpLH= 1421.15 ps  tpHL= 1422.72 ps  tp= 1421.94 ps

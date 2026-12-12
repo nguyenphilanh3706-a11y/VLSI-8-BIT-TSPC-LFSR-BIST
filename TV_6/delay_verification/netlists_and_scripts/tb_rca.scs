@@ -1,0 +1,39 @@
+// Testbench: 4-bit RCA (CUT_RCA_4bit) - worst-case carry ripple path
+simulator lang=spectre
+global 0
+parameters vdd=VDDVAL
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=CORNER
+include "cells.scs"
+
+VS (VDD 0) vsource dc=vdd type=dc
+VG (GND 0) vsource dc=0 type=dc
+
+VP1 (p1 0) vsource type=pulse val0=0 val1=vdd delay=1n rise=20p fall=20p width=3n period=6n
+VP2 (p2 0) vsource type=pulse val0=0 val1=vdd delay=1n rise=20p fall=20p width=3n period=6n
+D1 (p1 cin GND VDD) DRV
+D2 (p2 a0  GND VDD) DRV
+
+// R1: A=1111, B=0000, CIN 0->1->0 : 1111+0000+1 = 1_0000 -> carry ripples through all 4 FAs
+//     Critical path: CIN -> c1 -> c2 -> c3 -> Cout (and -> S3)
+//     Pins: A0 A1 A2 A3 B0 B1 B2 B3 CIN Cout FAULT_SA0 FAULT_SA1_b GND S0 S1 S2 S3 VDD
+R1 (VDD VDD VDD VDD GND GND GND GND cin co_r1 GND VDD GND s0_r1 s1_r1 s2_r1 s3_r1 VDD) CUT_RCA_4bit
+
+// R2: A0 toggles, B0=1, A1..A3=1, B1..B3=0, CIN=0 : generate in bit0 then ripple
+//     Path: A0 -> c1 -> c2 -> c3 -> Cout (and -> S3)
+R2 (a0 VDD VDD VDD VDD GND GND GND GND co_r2 GND VDD GND s0_r2 s1_r2 s2_r2 s3_r2 VDD) CUT_RCA_4bit
+
+// Output loads: one INV_X1 on every output (fan-out 1)
+LA0 (s0_r1 GND VDD n10) INV_X1
+LA1 (s1_r1 GND VDD n11) INV_X1
+LA2 (s2_r1 GND VDD n12) INV_X1
+LA3 (s3_r1 GND VDD n13) INV_X1
+LA4 (co_r1 GND VDD n14) INV_X1
+LB0 (s0_r2 GND VDD n20) INV_X1
+LB1 (s1_r2 GND VDD n21) INV_X1
+LB2 (s2_r2 GND VDD n22) INV_X1
+LB3 (s3_r2 GND VDD n23) INV_X1
+LB4 (co_r2 GND VDD n24) INV_X1
+
+simulatorOptions options reltol=1e-4 vabstol=1e-6 iabstol=1e-12 temp=TEMPVAL tnom=27 gmin=1e-12
+tran tran stop=13n step=1p maxstep=5p errpreset=conservative
+save cin a0 co_r1 s0_r1 s1_r1 s2_r1 s3_r1 R1.c1 R1.c2 R1.c3 co_r2 s3_r2

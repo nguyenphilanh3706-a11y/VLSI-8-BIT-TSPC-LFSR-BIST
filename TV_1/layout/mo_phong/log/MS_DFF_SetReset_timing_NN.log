@@ -1,0 +1,30 @@
+==== MS_DFF_SetReset_timing_NN: t (ns) | CLK D SET RESET | Q mong | Q do | Q_bar do | ket qua
+   1.92 | 1 0 0 0 | 0 | 0 | 1 | DUNG
+   2.93 | 0 1 0 0 | 0 | 0 | 1 | DUNG
+   3.93 | 1 1 0 0 | 1 | 1 | 0 | DUNG
+   4.92 | 0 0 0 0 | 1 | 1 | 0 | DUNG
+   5.92 | 1 0 0 0 | 0 | 0 | 1 | DUNG
+   6.93 | 0 1 0 0 | 0 | 0 | 1 | DUNG
+   7.93 | 1 1 0 0 | 1 | 1 | 0 | DUNG
+   8.93 | 0 0 0 0 | 1 | 1 | 0 | DUNG
+   9.93 | 1 0 0 0 | 0 | 0 | 1 | DUNG
+  10.93 | 0 0 0 0 | 0 | 0 | 1 | DUNG
+  11.93 | 1 0 0 0 | 0 | 0 | 1 | DUNG
+  12.93 | 0 0 0 0 | 0 | 0 | 1 | DUNG
+  13.93 | 1 0 0 0 | 0 | 0 | 1 | DUNG
+  14.93 | 0 0 0 0 | 0 | 0 | 1 | DUNG
+  15.93 | 1 0 0 0 | 0 | 0 | 1 | DUNG
+  16.93 | 0 0 0 0 | 0 | 0 | 1 | DUNG
+  17.93 | 1 0 0 0 | 0 | 0 | 1 | DUNG
+  18.93 | 0 0 0 0 | 0 | 0 | 1 | DUNG
+  19.93 | 1 0 0 0 | 0 | 0 | 1 | DUNG
+  20.93 | 0 0 0 0 | 0 | 0 | 1 | DUNG
+  21.93 | 1 0 0 0 | 0 | 0 | 1 | DUNG
+==== MS_DFF_SetReset_timing_NN: PASS 21/21 diem kiem
+  SO DIEM KIEM DUNG = 21
+  tong so diem kiem = 21
+  tCQ Q len (ps) = 68.4
+  tCQ Q xuong (ps) = 90.7
+  cong suat TB (uW) = 13.9
+  cong suat 5-21 ns (uW) = 5.3
+  nang luong / chu ky 5-21 ns (fJ) = 10.6

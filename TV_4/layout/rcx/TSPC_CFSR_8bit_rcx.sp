@@ -1,0 +1,2306 @@
+*
+*
+*
+*                       LINUX           Sat Dec 12 10:32:25 2026
+*
+*
+*
+*  PROGRAM  advgen
+*
+*  HSPICE LIBRARY
+*
+*
+*
+
+*
+.SUBCKT TSPC_CFSR_8bit VDD GND CLK Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 RST
+*
+*
+*  caps2d version: 10
+*
+*
+*       TRANSISTOR CARDS
+*
+*
+MavI15/avD1_1	avI15/avC7	avC15#25	GND#44	GND#2	nmos1v	L=0.1U
++ W=0.32U
++ AD=0.0694P	AS=0.1088P	PD=0.76U	PS=1.32U
++ simW=3.2e-07 fw=3.2e-07
+MavI15/avD1_2	avI15/avC8	avC19#8	avI15/avC7	GND#2	nmos1v
++ L=0.1U	W=0.3U
++ AD=0.065P	AS=0.0694P	PD=0.74U	PS=0.76U
++ simW=3e-07 fw=3e-07
+MavI15/avD1_3	avC18#4	avC17#25	avI15/avC8	GND#2	nmos1v
++ L=0.1U	W=0.28U
++ AD=0.0952P	AS=0.065P	PD=1.24U	PS=0.74U
++ simW=2.8e-07 fw=2.8e-07
+MavI14/avD1_1	avI14/avC7	avC13#25	GND#49	GND#2	nmos1v	L=0.1U
++ W=0.32U
++ AD=0.0694P	AS=0.1088P	PD=0.76U	PS=1.32U
++ simW=3.2e-07 fw=3.2e-07
+MavI14/avD1_2	avI14/avC8	avC14#25	avI14/avC7	GND#2	nmos1v
++ L=0.1U	W=0.3U
++ AD=0.065P	AS=0.0694P	PD=0.74U	PS=0.76U
++ simW=3e-07 fw=3e-07
+MavI14/avD1_3	avC16#4	avC20#8	avI14/avC8	GND#2	nmos1v
++ L=0.1U	W=0.28U
++ AD=0.0952P	AS=0.065P	PD=1.24U	PS=0.74U
++ simW=2.8e-07 fw=2.8e-07
+MavI13/avD1_1	avC22#9	avC25#25	avC24#11	GND#2	nmos1v
++ L=0.1U	W=0.2U
++ AD=0.0644P	AS=0.0776P	PD=0.76U	PS=1.16U
++ simW=2e-07 fw=2e-07
+MavI13/avD1_2	avI13/avC7#2	avC24#15	avC22#9	GND#2	nmos1v
++ L=0.1U	W=0.32U
++ AD=0.0654P	AS=0.0644P	PD=0.76U	PS=0.76U
++ simW=3.2e-07 fw=3.2e-07
+MavI13/avD1_3	GND#1	Q7#16	avI13/avC7#2	GND#2	nmos1v	L=0.1U	W=0.22U
++ AD=0.0513P	AS=0.0654P	PD=0.68U	PS=0.76U
++ simW=2.2e-07 fw=2.2e-07
+MavI13/avD1_4	avI13/avC7	Q7#13	GND#1	GND#2	nmos1v	L=0.1U	W=0.23U
++ AD=0.0806P	AS=0.0513P	PD=1.16U	PS=0.68U
++ simW=2.3e-07 fw=2.3e-07
+MavI12/avD1_1	avC26	avC17#31	Q6#10	GND#2	nmos1v	L=0.1U	W=0.2U
++ AD=0.0488P	AS=0.0776P	PD=0.68U	PS=1.16U
++ simW=2e-07 fw=2e-07
+MavI12/avD1_2	avC20#29	Q5#24	avC26	GND#2	nmos1v	L=0.1U	W=0.2U
++ AD=0.0776P	AS=0.0488P	PD=1.16U	PS=0.68U
++ simW=2e-07 fw=2e-07
+MavI11/avD1_1	avC21#4	avC26#18	GND#35	GND#2	nmos1v	L=0.1U
++ W=0.22U
++ AD=0.0508P	AS=0.0796P	PD=0.68U	PS=1.16U
++ simW=2.2e-07 fw=2.2e-07
+MavI11/avD1_2	GND#34	avC26#17	avC21#4	GND#2	nmos1v	L=0.1U
++ W=0.22U
++ AD=0.0796P	AS=0.0508P	PD=1.16U	PS=0.68U
++ simW=2.2e-07 fw=2.2e-07
+MavI10/avD1_1	GND#28	Q6#25	avI10/avC8#3	GND#2	nmos1v	L=0.1U	W=0.24U
++ AD=0.0696P	AS=0.0984P	PD=0.82U	PS=1.3U
++ simW=2.4e-07 fw=2.4e-07
+MavI10/avD1_2	avI10/avC9#7	RST#63	GND#28	GND#2	nmos1v	L=0.1U	W=0.24U
++ AD=0.0984P	AS=0.0696P	PD=1.3U	PS=0.82U
++ simW=2.4e-07 fw=2.4e-07
+MavI10/avD1_3	avI10/avC10	avI10/avC8#7	avI10/avC9#5	GND#2	nmos1v
++ L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1968P	PD=1.06U	PS=1.78U
++ simW=4.8e-07 fw=4.8e-07
+MavI10/avD1_4	GND#27	CLK#115	avI10/avC10	GND#2	nmos1v	L=0.1U
++ W=0.48U
++ AD=0.1968P	AS=0.1392P	PD=1.78U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI10/avD1_5	avI10/avC11	avI10/avC9#11	GND#26	GND#2	nmos1v	L=0.1U
++ W=0.29U
++ AD=0.0841P	AS=0.1189P	PD=0.87U	PS=1.4U
++ simW=2.9e-07 fw=2.9e-07
+MavI10/avD1_6	avC25#10	CLK#120	avI10/avC11	GND#2	nmos1v
++ L=0.1U	W=0.29U
++ AD=0.1189P	AS=0.0841P	PD=1.4U	PS=0.87U
++ simW=2.9e-07 fw=2.9e-07
+MavI10/avD1_7	Q7#7	avC25#17	GND#25	GND#2	nmos1v	L=0.1U	W=0.44U
++ AD=0.1804P	AS=0.1804P	PD=1.7U	PS=1.7U
++ simW=4.4e-07 fw=4.4e-07
+MavI9/avD1_1	GND#33	avC22#8	avI9/avC8#3	GND#2	nmos1v	L=0.1U
++ W=0.24U
++ AD=0.0696P	AS=0.0984P	PD=0.82U	PS=1.3U
++ simW=2.4e-07 fw=2.4e-07
+MavI9/avD1_2	avI9/avC9#7	RST#55	GND#33	GND#2	nmos1v	L=0.1U	W=0.24U
++ AD=0.0984P	AS=0.0696P	PD=1.3U	PS=0.82U
++ simW=2.4e-07 fw=2.4e-07
+MavI9/avD1_3	avI9/avC10	avI9/avC8#7	avI9/avC9#5	GND#2	nmos1v
++ L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1968P	PD=1.06U	PS=1.78U
++ simW=4.8e-07 fw=4.8e-07
+MavI9/avD1_4	GND#32	CLK#100	avI9/avC10	GND#2	nmos1v	L=0.1U
++ W=0.48U
++ AD=0.1968P	AS=0.1392P	PD=1.78U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI9/avD1_5	avI9/avC11	avI9/avC9#11	GND#31	GND#2	nmos1v	L=0.1U
++ W=0.29U
++ AD=0.0841P	AS=0.1189P	PD=0.87U	PS=1.4U
++ simW=2.9e-07 fw=2.9e-07
+MavI9/avD1_6	avC23#21	CLK#105	avI9/avC11	GND#2	nmos1v
++ L=0.1U	W=0.29U
++ AD=0.1189P	AS=0.0841P	PD=1.4U	PS=0.87U
++ simW=2.9e-07 fw=2.9e-07
+MavI9/avD1_7	Q0#15	avC23#28	GND#30	GND#2	nmos1v	L=0.1U	W=0.44U
++ AD=0.1804P	AS=0.1804P	PD=1.7U	PS=1.7U
++ simW=4.4e-07 fw=4.4e-07
+MavI8/avD1_1	GND#39	Q5#17	avI8/avC8#3	GND#2	nmos1v	L=0.1U	W=0.24U
++ AD=0.0696P	AS=0.0984P	PD=0.82U	PS=1.3U
++ simW=2.4e-07 fw=2.4e-07
+MavI8/avD1_2	avI8/avC9#7	RST#47	GND#39	GND#2	nmos1v	L=0.1U	W=0.24U
++ AD=0.0984P	AS=0.0696P	PD=1.3U	PS=0.82U
++ simW=2.4e-07 fw=2.4e-07
+MavI8/avD1_3	avI8/avC10	avI8/avC8#7	avI8/avC9#5	GND#2	nmos1v
++ L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1968P	PD=1.06U	PS=1.78U
++ simW=4.8e-07 fw=4.8e-07
+MavI8/avD1_4	GND#38	CLK#85	avI8/avC10	GND#2	nmos1v	L=0.1U	W=0.48U
++ AD=0.1968P	AS=0.1392P	PD=1.78U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI8/avD1_5	avI8/avC11	avI8/avC9#11	GND#37	GND#2	nmos1v	L=0.1U
++ W=0.29U
++ AD=0.0841P	AS=0.1189P	PD=0.87U	PS=1.4U
++ simW=2.9e-07 fw=2.9e-07
+MavI8/avD1_6	avC20#18	CLK#90	avI8/avC11	GND#2	nmos1v	L=0.1U
++ W=0.29U
++ AD=0.1189P	AS=0.0841P	PD=1.4U	PS=0.87U
++ simW=2.9e-07 fw=2.9e-07
+MavI8/avD1_7	Q6#7	avC20#25	GND#36	GND#2	nmos1v	L=0.1U	W=0.44U
++ AD=0.1804P	AS=0.1804P	PD=1.7U	PS=1.7U
++ simW=4.4e-07 fw=4.4e-07
+MavI7/avD1_1	GND#43	Q0#8	avI7/avC8#3	GND#2	nmos1v	L=0.1U	W=0.24U
++ AD=0.0696P	AS=0.0984P	PD=0.82U	PS=1.3U
++ simW=2.4e-07 fw=2.4e-07
+MavI7/avD1_2	avI7/avC9#7	RST#39	GND#43	GND#2	nmos1v	L=0.1U	W=0.24U
++ AD=0.0984P	AS=0.0696P	PD=1.3U	PS=0.82U
++ simW=2.4e-07 fw=2.4e-07
+MavI7/avD1_3	avI7/avC10	avI7/avC8#7	avI7/avC9#5	GND#2	nmos1v
++ L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1968P	PD=1.06U	PS=1.78U
++ simW=4.8e-07 fw=4.8e-07
+MavI7/avD1_4	GND#42	CLK#70	avI7/avC10	GND#2	nmos1v	L=0.1U	W=0.48U
++ AD=0.1968P	AS=0.1392P	PD=1.78U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI7/avD1_5	avI7/avC11	avI7/avC9#11	GND#41	GND#2	nmos1v	L=0.1U
++ W=0.29U
++ AD=0.0841P	AS=0.1189P	PD=0.87U	PS=1.4U
++ simW=2.9e-07 fw=2.9e-07
+MavI7/avD1_6	avC19#18	CLK#75	avI7/avC11	GND#2	nmos1v	L=0.1U
++ W=0.29U
++ AD=0.1189P	AS=0.0841P	PD=1.4U	PS=0.87U
++ simW=2.9e-07 fw=2.9e-07
+MavI7/avD1_7	Q1#15	avC19#25	GND#40	GND#2	nmos1v	L=0.1U	W=0.44U
++ AD=0.1804P	AS=0.1804P	PD=1.7U	PS=1.7U
++ simW=4.4e-07 fw=4.4e-07
+MavI6/avD1_1	GND#48	Q4#17	avI6/avC8#3	GND#2	nmos1v	L=0.1U	W=0.24U
++ AD=0.0696P	AS=0.0984P	PD=0.82U	PS=1.3U
++ simW=2.4e-07 fw=2.4e-07
+MavI6/avD1_2	avI6/avC9#7	RST#31	GND#48	GND#2	nmos1v	L=0.1U	W=0.24U
++ AD=0.0984P	AS=0.0696P	PD=1.3U	PS=0.82U
++ simW=2.4e-07 fw=2.4e-07
+MavI6/avD1_3	avI6/avC10	avI6/avC8#7	avI6/avC9#5	GND#2	nmos1v
++ L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1968P	PD=1.06U	PS=1.78U
++ simW=4.8e-07 fw=4.8e-07
+MavI6/avD1_4	GND#47	CLK#55	avI6/avC10	GND#2	nmos1v	L=0.1U	W=0.48U
++ AD=0.1968P	AS=0.1392P	PD=1.78U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI6/avD1_5	avI6/avC11	avI6/avC9#11	GND#46	GND#2	nmos1v	L=0.1U
++ W=0.29U
++ AD=0.0841P	AS=0.1189P	PD=0.87U	PS=1.4U
++ simW=2.9e-07 fw=2.9e-07
+MavI6/avD1_6	avC17#10	CLK#60	avI6/avC11	GND#2	nmos1v	L=0.1U
++ W=0.29U
++ AD=0.1189P	AS=0.0841P	PD=1.4U	PS=0.87U
++ simW=2.9e-07 fw=2.9e-07
+MavI6/avD1_7	Q5#7	avC17#17	GND#45	GND#2	nmos1v	L=0.1U	W=0.44U
++ AD=0.1804P	AS=0.1804P	PD=1.7U	PS=1.7U
++ simW=4.4e-07 fw=4.4e-07
+MavI5/avD1_1	GND#53	Q1#8	avI5/avC8#3	GND#2	nmos1v	L=0.1U	W=0.24U
++ AD=0.0696P	AS=0.0984P	PD=0.82U	PS=1.3U
++ simW=2.4e-07 fw=2.4e-07
+MavI5/avD1_2	avI5/avC9#7	RST#23	GND#53	GND#2	nmos1v	L=0.1U	W=0.24U
++ AD=0.0984P	AS=0.0696P	PD=1.3U	PS=0.82U
++ simW=2.4e-07 fw=2.4e-07
+MavI5/avD1_3	avI5/avC10	avI5/avC8#7	avI5/avC9#5	GND#2	nmos1v
++ L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1968P	PD=1.06U	PS=1.78U
++ simW=4.8e-07 fw=4.8e-07
+MavI5/avD1_4	GND#52	CLK#40	avI5/avC10	GND#2	nmos1v	L=0.1U	W=0.48U
++ AD=0.1968P	AS=0.1392P	PD=1.78U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI5/avD1_5	avI5/avC11	avI5/avC9#11	GND#51	GND#2	nmos1v	L=0.1U
++ W=0.29U
++ AD=0.0841P	AS=0.1189P	PD=0.87U	PS=1.4U
++ simW=2.9e-07 fw=2.9e-07
+MavI5/avD1_6	avC15#10	CLK#45	avI5/avC11	GND#2	nmos1v	L=0.1U
++ W=0.29U
++ AD=0.1189P	AS=0.0841P	PD=1.4U	PS=0.87U
++ simW=2.9e-07 fw=2.9e-07
+MavI5/avD1_7	Q2#15	avC15#17	GND#50	GND#2	nmos1v	L=0.1U	W=0.44U
++ AD=0.1804P	AS=0.1804P	PD=1.7U	PS=1.7U
++ simW=4.4e-07 fw=4.4e-07
+MavI4/avD1_1	GND#57	Q2#8	avI4/avC8#3	GND#2	nmos1v	L=0.1U	W=0.24U
++ AD=0.0696P	AS=0.0984P	PD=0.82U	PS=1.3U
++ simW=2.4e-07 fw=2.4e-07
+MavI4/avD1_2	avI4/avC9#7	RST#15	GND#57	GND#2	nmos1v	L=0.1U	W=0.24U
++ AD=0.0984P	AS=0.0696P	PD=1.3U	PS=0.82U
++ simW=2.4e-07 fw=2.4e-07
+MavI4/avD1_3	avI4/avC10	avI4/avC8#7	avI4/avC9#5	GND#2	nmos1v
++ L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1968P	PD=1.06U	PS=1.78U
++ simW=4.8e-07 fw=4.8e-07
+MavI4/avD1_4	GND#56	CLK#25	avI4/avC10	GND#2	nmos1v	L=0.1U	W=0.48U
++ AD=0.1968P	AS=0.1392P	PD=1.78U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI4/avD1_5	avI4/avC11	avI4/avC9#11	GND#55	GND#2	nmos1v	L=0.1U
++ W=0.29U
++ AD=0.0841P	AS=0.1189P	PD=0.87U	PS=1.4U
++ simW=2.9e-07 fw=2.9e-07
+MavI4/avD1_6	avC14#10	CLK#30	avI4/avC11	GND#2	nmos1v	L=0.1U
++ W=0.29U
++ AD=0.1189P	AS=0.0841P	PD=1.4U	PS=0.87U
++ simW=2.9e-07 fw=2.9e-07
+MavI4/avD1_7	Q3#16	avC14#17	GND#54	GND#2	nmos1v	L=0.1U	W=0.44U
++ AD=0.1804P	AS=0.1804P	PD=1.7U	PS=1.7U
++ simW=4.4e-07 fw=4.4e-07
+MavI3/avD1_1	GND#61	Q3#8	avI3/avC8#3	GND#2	nmos1v	L=0.1U	W=0.24U
++ AD=0.0696P	AS=0.0984P	PD=0.82U	PS=1.3U
++ simW=2.4e-07 fw=2.4e-07
+MavI3/avD1_2	avI3/avC9#7	RST#7	GND#61	GND#2	nmos1v	L=0.1U	W=0.24U
++ AD=0.0984P	AS=0.0696P	PD=1.3U	PS=0.82U
++ simW=2.4e-07 fw=2.4e-07
+MavI3/avD1_3	avI3/avC10	avI3/avC8#7	avI3/avC9#5	GND#2	nmos1v
++ L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1968P	PD=1.06U	PS=1.78U
++ simW=4.8e-07 fw=4.8e-07
+MavI3/avD1_4	GND#62	CLK#10	avI3/avC10	GND#2	nmos1v	L=0.1U	W=0.48U
++ AD=0.1968P	AS=0.1392P	PD=1.78U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI3/avD1_5	avI3/avC11	avI3/avC9#11	GND#59	GND#2	nmos1v	L=0.1U
++ W=0.29U
++ AD=0.0841P	AS=0.1189P	PD=0.87U	PS=1.4U
++ simW=2.9e-07 fw=2.9e-07
+MavI3/avD1_6	avC13#10	CLK#15	avI3/avC11	GND#2	nmos1v	L=0.1U
++ W=0.29U
++ AD=0.1189P	AS=0.0841P	PD=1.4U	PS=0.87U
++ simW=2.9e-07 fw=2.9e-07
+MavI3/avD1_7	Q4#7	avC13#17	GND#58	GND#2	nmos1v	L=0.1U	W=0.44U
++ AD=0.1804P	AS=0.1804P	PD=1.7U	PS=1.7U
++ simW=4.4e-07 fw=4.4e-07
+MavI2/avD1_1	avI2/avC7#2	avC27#16	avC24#8	GND#2	nmos1v
++ L=0.1U	W=0.32U
++ AD=0.0684P	AS=0.1088P	PD=0.76U	PS=1.32U
++ simW=3.2e-07 fw=3.2e-07
+MavI2/avD1_2	GND#29	avC16#16	avI2/avC7#2	GND#2	nmos1v	L=0.1U
++ W=0.28U
++ AD=0.0616P	AS=0.0684P	PD=0.72U	PS=0.76U
++ simW=2.8e-07 fw=2.8e-07
+MavI2/avD1_3	avI2/avC7	avC18#15	GND#29	GND#2	nmos1v	L=0.1U
++ W=0.28U
++ AD=0.0952P	AS=0.0616P	PD=1.24U	PS=0.72U
++ simW=2.8e-07 fw=2.8e-07
+MavI1/avD1_1	avC27	avC21#14	avC23#3	GND#2	nmos1v	L=0.1U
++ W=0.2U
++ AD=0.0488P	AS=0.0776P	PD=0.68U	PS=1.16U
++ simW=2e-07 fw=2e-07
+MavI1/avD1_2	avC21#15	avC23#7	avC27	GND#2	nmos1v	L=0.1U
++ W=0.2U
++ AD=0.0776P	AS=0.0488P	PD=1.16U	PS=0.68U
++ simW=2e-07 fw=2e-07
+MavI15/avD7_1	avC18#3	avC15#23	VDD#42	VDD#1	pmos1v	L=0.1U
++ W=0.2U
++ AD=0.078P	AS=0.0776P	PD=0.84U	PS=1.16U
++ simW=2e-07 fw=2e-07
+MavI15/avD7_2	VDD#41	avC19#6	avC18#3	VDD#1	pmos1v	L=0.1U
++ W=0.4U
++ AD=0.078P	AS=0.078P	PD=0.84U	PS=0.84U
++ simW=4e-07 fw=4e-07
+MavI15/avD7_3	avC18#6	avC17#23	VDD#41	VDD#1	pmos1v	L=0.1U
++ W=0.2U
++ AD=0.0776P	AS=0.078P	PD=1.16U	PS=0.84U
++ simW=2e-07 fw=2e-07
+MavI14/avD7_1	avC16#3	avC13#23	VDD#47	VDD#1	pmos1v	L=0.1U
++ W=0.2U
++ AD=0.078P	AS=0.0776P	PD=0.84U	PS=1.16U
++ simW=2e-07 fw=2e-07
+MavI14/avD7_2	VDD#46	avC14#23	avC16#3	VDD#1	pmos1v	L=0.1U
++ W=0.4U
++ AD=0.078P	AS=0.078P	PD=0.84U	PS=0.84U
++ simW=4e-07 fw=4e-07
+MavI14/avD7_3	avC16#6	avC20#6	VDD#46	VDD#1	pmos1v	L=0.1U
++ W=0.2U
++ AD=0.0776P	AS=0.078P	PD=1.16U	PS=0.84U
++ simW=2e-07 fw=2e-07
+MavI13/avD7_1	VDD#24	avC25#24	avI13/avC8#2	VDD#1	pmos1v	L=0.1U
++ W=0.3U
++ AD=0.066P	AS=0.102P	PD=0.74U	PS=1.28U
++ simW=3e-07 fw=3e-07
+MavI13/avD7_2	avI13/avC8	avC25#23	VDD#24	VDD#1	pmos1v	L=0.1U
++ W=0.3U
++ AD=0.083P	AS=0.066P	PD=0.84U	PS=0.74U
++ simW=3e-07 fw=3e-07
+MavI13/avD7_3	avC22#13	avC24#13	avI13/avC8	VDD#1	pmos1v
++ L=0.1U	W=0.4U
++ AD=0.078P	AS=0.083P	PD=0.84U	PS=0.84U
++ simW=4e-07 fw=4e-07
+MavI13/avD7_4	avC24#16	Q7#17	avC22#13	VDD#1	pmos1v	L=0.1U
++ W=0.2U
++ AD=0.0776P	AS=0.078P	PD=1.16U	PS=0.84U
++ simW=2e-07 fw=2e-07
+MavI12/avD7_1	avC26#4	Q6#17	Q5#18	VDD#1	pmos1v	L=0.1U	W=0.24U
++ AD=0.0528P	AS=0.0816P	PD=0.68U	PS=1.16U
++ simW=2.4e-07 fw=2.4e-07
+MavI12/avD7_2	avC17#32	avC20#32	avC26#4	VDD#1	pmos1v
++ L=0.1U	W=0.24U
++ AD=0.0816P	AS=0.0528P	PD=1.16U	PS=0.68U
++ simW=2.4e-07 fw=2.4e-07
+MavI11/avD7_1	avC21#3	avC26#19	VDD#34	VDD#1	pmos1v	L=0.1U
++ W=0.18U
++ AD=0.0468P	AS=0.0756P	PD=0.68U	PS=1.16U
++ simW=1.8e-07 fw=1.8e-07
+MavI11/avD7_2	VDD#33	avC26#14	avC21#3	VDD#1	pmos1v	L=0.1U
++ W=0.18U
++ AD=0.0756P	AS=0.0468P	PD=1.16U	PS=0.68U
++ simW=1.8e-07 fw=1.8e-07
+MavI10/avD7_1	avI10/avC12	CLK#108	avI10/avC8	VDD#1	pmos1v
++ L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1968P	PD=1.06U	PS=1.78U
++ simW=4.8e-07 fw=4.8e-07
+MavI10/avD7_2	VDD#27	Q6#23	avI10/avC12	VDD#1	pmos1v	L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1392P	PD=1.06U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI10/avD7_3	avI10/avC13	RST#61	VDD#27	VDD#1	pmos1v	L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1392P	PD=1.06U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI10/avD7_4	avI10/avC9#2	CLK#111	avI10/avC13	VDD#1	pmos1v
++ L=0.1U	W=0.48U
++ AD=0.1968P	AS=0.1392P	PD=1.78U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI10/avD7_5	VDD#26	avC25#3	avI10/avC9	VDD#1	pmos1v	L=0.4U
++ W=0.12U
++ AD=0.1332P	AS=0.078P	PD=1.18U	PS=1.3U
++ simW=1.2e-07 fw=1.2e-07
+MavI10/avD7_6	avC25#9	avI10/avC9#10	VDD#26	VDD#1	pmos1v	L=0.1U
++ W=0.6U
++ AD=0.246P	AS=0.1332P	PD=2.02U	PS=1.18U
++ simW=6e-07 fw=6e-07
+MavI10/avD7_7	VDD#25	Q7#3	avC25#7	VDD#1	pmos1v	L=0.4U	W=0.12U
++ AD=0.14345P	AS=0.078P	PD=1.23U	PS=1.3U
++ simW=1.2e-07 fw=1.2e-07
+MavI10/avD7_8	Q7#4	avC25#16	VDD#25	VDD#1	pmos1v	L=0.1U	W=0.65U
++ AD=0.2665P	AS=0.14345P	PD=2.12U	PS=1.23U
++ simW=6.5e-07 fw=6.5e-07
+MavI9/avD7_1	avI9/avC12	CLK#93	avI9/avC8	VDD#1	pmos1v	L=0.1U
++ W=0.48U
++ AD=0.1392P	AS=0.1968P	PD=1.06U	PS=1.78U
++ simW=4.8e-07 fw=4.8e-07
+MavI9/avD7_2	VDD#31	avC22#6	avI9/avC12	VDD#1	pmos1v	L=0.1U
++ W=0.48U
++ AD=0.1392P	AS=0.1392P	PD=1.06U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI9/avD7_3	avI9/avC13	RST#53	VDD#31	VDD#1	pmos1v	L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1392P	PD=1.06U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI9/avD7_4	avI9/avC9#2	CLK#96	avI9/avC13	VDD#1	pmos1v	L=0.1U
++ W=0.48U
++ AD=0.1968P	AS=0.1392P	PD=1.78U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI9/avD7_5	VDD#30	avC23#14	avI9/avC9	VDD#1	pmos1v	L=0.4U
++ W=0.12U
++ AD=0.1332P	AS=0.078P	PD=1.18U	PS=1.3U
++ simW=1.2e-07 fw=1.2e-07
+MavI9/avD7_6	avC23#20	avI9/avC9#10	VDD#30	VDD#1	pmos1v	L=0.1U
++ W=0.6U
++ AD=0.246P	AS=0.1332P	PD=2.02U	PS=1.18U
++ simW=6e-07 fw=6e-07
+MavI9/avD7_7	VDD#29	Q0#11	avC23#18	VDD#1	pmos1v	L=0.4U	W=0.12U
++ AD=0.14345P	AS=0.078P	PD=1.23U	PS=1.3U
++ simW=1.2e-07 fw=1.2e-07
+MavI9/avD7_8	Q0#12	avC23#27	VDD#29	VDD#1	pmos1v	L=0.1U	W=0.65U
++ AD=0.2665P	AS=0.14345P	PD=2.12U	PS=1.23U
++ simW=6.5e-07 fw=6.5e-07
+MavI8/avD7_1	avI8/avC12	CLK#78	avI8/avC8	VDD#1	pmos1v	L=0.1U
++ W=0.48U
++ AD=0.1392P	AS=0.1968P	PD=1.06U	PS=1.78U
++ simW=4.8e-07 fw=4.8e-07
+MavI8/avD7_2	VDD#37	Q5#15	avI8/avC12	VDD#1	pmos1v	L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1392P	PD=1.06U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI8/avD7_3	avI8/avC13	RST#45	VDD#37	VDD#1	pmos1v	L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1392P	PD=1.06U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI8/avD7_4	avI8/avC9#2	CLK#81	avI8/avC13	VDD#1	pmos1v	L=0.1U
++ W=0.48U
++ AD=0.1968P	AS=0.1392P	PD=1.78U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI8/avD7_5	VDD#36	avC20#11	avI8/avC9	VDD#1	pmos1v	L=0.4U
++ W=0.12U
++ AD=0.1332P	AS=0.078P	PD=1.18U	PS=1.3U
++ simW=1.2e-07 fw=1.2e-07
+MavI8/avD7_6	avC20#17	avI8/avC9#10	VDD#36	VDD#1	pmos1v	L=0.1U
++ W=0.6U
++ AD=0.246P	AS=0.1332P	PD=2.02U	PS=1.18U
++ simW=6e-07 fw=6e-07
+MavI8/avD7_7	VDD#35	Q6#3	avC20#15	VDD#1	pmos1v	L=0.4U	W=0.12U
++ AD=0.14345P	AS=0.078P	PD=1.23U	PS=1.3U
++ simW=1.2e-07 fw=1.2e-07
+MavI8/avD7_8	Q6#4	avC20#24	VDD#35	VDD#1	pmos1v	L=0.1U	W=0.65U
++ AD=0.2665P	AS=0.14345P	PD=2.12U	PS=1.23U
++ simW=6.5e-07 fw=6.5e-07
+MavI7/avD7_1	avI7/avC12	CLK#63	avI7/avC8	VDD#1	pmos1v	L=0.1U
++ W=0.48U
++ AD=0.1392P	AS=0.1968P	PD=1.06U	PS=1.78U
++ simW=4.8e-07 fw=4.8e-07
+MavI7/avD7_2	VDD#40	Q0#6	avI7/avC12	VDD#1	pmos1v	L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1392P	PD=1.06U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI7/avD7_3	avI7/avC13	RST#37	VDD#40	VDD#1	pmos1v	L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1392P	PD=1.06U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI7/avD7_4	avI7/avC9#2	CLK#66	avI7/avC13	VDD#1	pmos1v	L=0.1U
++ W=0.48U
++ AD=0.1968P	AS=0.1392P	PD=1.78U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI7/avD7_5	VDD#39	avC19#11	avI7/avC9	VDD#1	pmos1v	L=0.4U
++ W=0.12U
++ AD=0.1332P	AS=0.078P	PD=1.18U	PS=1.3U
++ simW=1.2e-07 fw=1.2e-07
+MavI7/avD7_6	avC19#17	avI7/avC9#10	VDD#39	VDD#1	pmos1v	L=0.1U
++ W=0.6U
++ AD=0.246P	AS=0.1332P	PD=2.02U	PS=1.18U
++ simW=6e-07 fw=6e-07
+MavI7/avD7_7	VDD#38	Q1#11	avC19#15	VDD#1	pmos1v	L=0.4U	W=0.12U
++ AD=0.14345P	AS=0.078P	PD=1.23U	PS=1.3U
++ simW=1.2e-07 fw=1.2e-07
+MavI7/avD7_8	Q1#12	avC19#24	VDD#38	VDD#1	pmos1v	L=0.1U	W=0.65U
++ AD=0.2665P	AS=0.14345P	PD=2.12U	PS=1.23U
++ simW=6.5e-07 fw=6.5e-07
+MavI6/avD7_1	avI6/avC12	CLK#48	avI6/avC8	VDD#1	pmos1v	L=0.1U
++ W=0.48U
++ AD=0.1392P	AS=0.1968P	PD=1.06U	PS=1.78U
++ simW=4.8e-07 fw=4.8e-07
+MavI6/avD7_2	VDD#45	Q4#15	avI6/avC12	VDD#1	pmos1v	L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1392P	PD=1.06U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI6/avD7_3	avI6/avC13	RST#29	VDD#45	VDD#1	pmos1v	L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1392P	PD=1.06U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI6/avD7_4	avI6/avC9#2	CLK#51	avI6/avC13	VDD#1	pmos1v	L=0.1U
++ W=0.48U
++ AD=0.1968P	AS=0.1392P	PD=1.78U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI6/avD7_5	VDD#44	avC17#3	avI6/avC9	VDD#1	pmos1v	L=0.4U
++ W=0.12U
++ AD=0.1332P	AS=0.078P	PD=1.18U	PS=1.3U
++ simW=1.2e-07 fw=1.2e-07
+MavI6/avD7_6	avC17#9	avI6/avC9#10	VDD#44	VDD#1	pmos1v	L=0.1U
++ W=0.6U
++ AD=0.246P	AS=0.1332P	PD=2.02U	PS=1.18U
++ simW=6e-07 fw=6e-07
+MavI6/avD7_7	VDD#43	Q5#3	avC17#7	VDD#1	pmos1v	L=0.4U	W=0.12U
++ AD=0.14345P	AS=0.078P	PD=1.23U	PS=1.3U
++ simW=1.2e-07 fw=1.2e-07
+MavI6/avD7_8	Q5#4	avC17#16	VDD#43	VDD#1	pmos1v	L=0.1U	W=0.65U
++ AD=0.2665P	AS=0.14345P	PD=2.12U	PS=1.23U
++ simW=6.5e-07 fw=6.5e-07
+MavI5/avD7_1	avI5/avC12	CLK#33	avI5/avC8	VDD#1	pmos1v	L=0.1U
++ W=0.48U
++ AD=0.1392P	AS=0.1968P	PD=1.06U	PS=1.78U
++ simW=4.8e-07 fw=4.8e-07
+MavI5/avD7_2	VDD#50	Q1#6	avI5/avC12	VDD#1	pmos1v	L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1392P	PD=1.06U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI5/avD7_3	avI5/avC13	RST#21	VDD#50	VDD#1	pmos1v	L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1392P	PD=1.06U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI5/avD7_4	avI5/avC9#2	CLK#36	avI5/avC13	VDD#1	pmos1v	L=0.1U
++ W=0.48U
++ AD=0.1968P	AS=0.1392P	PD=1.78U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI5/avD7_5	VDD#49	avC15#3	avI5/avC9	VDD#1	pmos1v	L=0.4U
++ W=0.12U
++ AD=0.1332P	AS=0.078P	PD=1.18U	PS=1.3U
++ simW=1.2e-07 fw=1.2e-07
+MavI5/avD7_6	avC15#9	avI5/avC9#10	VDD#49	VDD#1	pmos1v	L=0.1U
++ W=0.6U
++ AD=0.246P	AS=0.1332P	PD=2.02U	PS=1.18U
++ simW=6e-07 fw=6e-07
+MavI5/avD7_7	VDD#48	Q2#11	avC15#7	VDD#1	pmos1v	L=0.4U	W=0.12U
++ AD=0.14345P	AS=0.078P	PD=1.23U	PS=1.3U
++ simW=1.2e-07 fw=1.2e-07
+MavI5/avD7_8	Q2#12	avC15#16	VDD#48	VDD#1	pmos1v	L=0.1U	W=0.65U
++ AD=0.2665P	AS=0.14345P	PD=2.12U	PS=1.23U
++ simW=6.5e-07 fw=6.5e-07
+MavI4/avD7_1	avI4/avC12	CLK#18	avI4/avC8	VDD#1	pmos1v	L=0.1U
++ W=0.48U
++ AD=0.1392P	AS=0.1968P	PD=1.06U	PS=1.78U
++ simW=4.8e-07 fw=4.8e-07
+MavI4/avD7_2	VDD#53	Q2#6	avI4/avC12	VDD#1	pmos1v	L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1392P	PD=1.06U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI4/avD7_3	avI4/avC13	RST#13	VDD#53	VDD#1	pmos1v	L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1392P	PD=1.06U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI4/avD7_4	avI4/avC9#2	CLK#21	avI4/avC13	VDD#1	pmos1v	L=0.1U
++ W=0.48U
++ AD=0.1968P	AS=0.1392P	PD=1.78U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI4/avD7_5	VDD#52	avC14#3	avI4/avC9	VDD#1	pmos1v	L=0.4U
++ W=0.12U
++ AD=0.1332P	AS=0.078P	PD=1.18U	PS=1.3U
++ simW=1.2e-07 fw=1.2e-07
+MavI4/avD7_6	avC14#9	avI4/avC9#10	VDD#52	VDD#1	pmos1v	L=0.1U
++ W=0.6U
++ AD=0.246P	AS=0.1332P	PD=2.02U	PS=1.18U
++ simW=6e-07 fw=6e-07
+MavI4/avD7_7	VDD#51	Q3#11	avC14#7	VDD#1	pmos1v	L=0.4U	W=0.12U
++ AD=0.14345P	AS=0.078P	PD=1.23U	PS=1.3U
++ simW=1.2e-07 fw=1.2e-07
+MavI4/avD7_8	Q3#13	avC14#16	VDD#51	VDD#1	pmos1v	L=0.1U	W=0.65U
++ AD=0.2665P	AS=0.14345P	PD=2.12U	PS=1.23U
++ simW=6.5e-07 fw=6.5e-07
+MavI3/avD7_1	avI3/avC12	CLK#3	avI3/avC8	VDD#1	pmos1v	L=0.1U
++ W=0.48U
++ AD=0.1392P	AS=0.1968P	PD=1.06U	PS=1.78U
++ simW=4.8e-07 fw=4.8e-07
+MavI3/avD7_2	VDD#57	Q3#6	avI3/avC12	VDD#1	pmos1v	L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1392P	PD=1.06U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI3/avD7_3	avI3/avC13	RST#5	VDD#57	VDD#1	pmos1v	L=0.1U	W=0.48U
++ AD=0.1392P	AS=0.1392P	PD=1.06U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI3/avD7_4	avI3/avC9#2	CLK#6	avI3/avC13	VDD#1	pmos1v	L=0.1U
++ W=0.48U
++ AD=0.1968P	AS=0.1392P	PD=1.78U	PS=1.06U
++ simW=4.8e-07 fw=4.8e-07
+MavI3/avD7_5	VDD#55	avC13#3	avI3/avC9	VDD#1	pmos1v	L=0.4U
++ W=0.12U
++ AD=0.1332P	AS=0.078P	PD=1.18U	PS=1.3U
++ simW=1.2e-07 fw=1.2e-07
+MavI3/avD7_6	avC13#9	avI3/avC9#10	VDD#55	VDD#1	pmos1v	L=0.1U
++ W=0.6U
++ AD=0.246P	AS=0.1332P	PD=2.02U	PS=1.18U
++ simW=6e-07 fw=6e-07
+MavI3/avD7_7	VDD#54	Q4#3	avC13#7	VDD#1	pmos1v	L=0.4U	W=0.12U
++ AD=0.14345P	AS=0.078P	PD=1.23U	PS=1.3U
++ simW=1.2e-07 fw=1.2e-07
+MavI3/avD7_8	Q4#4	avC13#16	VDD#54	VDD#1	pmos1v	L=0.1U	W=0.65U
++ AD=0.2665P	AS=0.14345P	PD=2.12U	PS=1.23U
++ simW=6.5e-07 fw=6.5e-07
+MavI2/avD7_1	VDD#28	avC27#14	avC24#6	VDD#1	pmos1v	L=0.1U
++ W=0.3U
++ AD=0.064P	AS=0.102P	PD=0.74U	PS=1.28U
++ simW=3e-07 fw=3e-07
+MavI2/avD7_2	avI2/avC8	avC16#14	VDD#28	VDD#1	pmos1v	L=0.1U
++ W=0.26U
++ AD=0.0572P	AS=0.064P	PD=0.7U	PS=0.74U
++ simW=2.6e-07 fw=2.6e-07
+MavI2/avD7_3	avC24#4	avC18#13	avI2/avC8	VDD#1	pmos1v
++ L=0.1U	W=0.26U
++ AD=0.0884P	AS=0.0572P	PD=1.2U	PS=0.7U
++ simW=2.6e-07 fw=2.6e-07
+MavI1/avD7_1	VDD#32	avC21#13	avI1/avC7#2	VDD#1	pmos1v	L=0.1U
++ W=0.45U
++ AD=0.099P	AS=0.153P	PD=0.89U	PS=1.58U
++ simW=4.5e-07 fw=4.5e-07
+MavI1/avD7_2	avI1/avC7	avC21#12	VDD#32	VDD#1	pmos1v	L=0.1U
++ W=0.45U
++ AD=0.0965P	AS=0.099P	PD=0.89U	PS=0.89U
++ simW=4.5e-07 fw=4.5e-07
+MavI1/avD7_3	avC27#4	avC23#5	avI1/avC7	VDD#1	pmos1v
++ L=0.1U	W=0.4U
++ AD=0.078P	AS=0.0965P	PD=0.84U	PS=0.89U
++ simW=4e-07 fw=4e-07
+MavI1/avD7_4	avC23#8	avC26#25	avC27#4	VDD#1	pmos1v
++ L=0.1U	W=0.2U
++ AD=0.0776P	AS=0.078P	PD=1.16U	PS=0.84U
++ simW=2e-07 fw=2e-07
+*
+*
+*       RESISTOR AND CAP/DIODE CARDS
+*
+Rj1	CLK#3	CLK#2	   16.5435	$poly
+Rj2	Q3#6	Q3#7	   28.5435	$poly
+Rj3	Q3#7	Q3#8	   44.5435	$poly
+Rj4	Q3#2	Q3#7	   10.0000	$poly
+Rj5	RST#5	RST#6	   28.5435	$poly
+Rj6	RST#6	RST#7	   44.5435	$poly
+Rj7	RST#2	RST#6	   10.0000	$poly
+Rj8	CLK#6	CLK#5	   16.5435	$poly
+Rj9	avI3/avC8#7	avI3/avC8#5	   16.5435	$poly
+Rj10	CLK#10	CLK#8	   52.5435	$poly
+Rj11	avC13	avC13#3	   52.2934	$poly
+Rj12	avI3/avC9#10	avI3/avC9#9	   16.5435	$poly
+Rj13	avI3/avC9#9	avI3/avC9#11	   39.5435	$poly
+Rj14	CLK#15	CLK#12	   49.5435	$poly
+Rj15	Q4#2	Q4#3	   24.2934	$poly
+Rj16	avC13#16	avC13#13	   27.5435	$poly
+Rj17	avC13#13	avC13#17	   20.5435	$poly
+Rj18	CLK#18	CLK#17	   16.5435	$poly
+Rj19	Q2#6	Q2#7	   28.5435	$poly
+Rj20	Q2#7	Q2#8	   44.5435	$poly
+Rj21	Q2#2	Q2#7	   10.0000	$poly
+Rj22	RST#13	RST#14	   28.5435	$poly
+Rj23	RST#14	RST#15	   44.5435	$poly
+Rj24	RST#10	RST#14	   10.0000	$poly
+Rj25	CLK#21	CLK#20	   16.5435	$poly
+Rj26	avI4/avC8#7	avI4/avC8#5	   16.5435	$poly
+Rj27	CLK#25	CLK#23	   52.5435	$poly
+Rj28	avC14	avC14#3	   52.2934	$poly
+Rj29	avI4/avC9#10	avI4/avC9#9	   16.5435	$poly
+Rj30	avI4/avC9#9	avI4/avC9#11	   39.5435	$poly
+Rj31	CLK#30	CLK#27	   49.5435	$poly
+Rj32	Q3#10	Q3#11	   24.2934	$poly
+Rj33	avC14#16	avC14#13	   27.5435	$poly
+Rj34	avC14#13	avC14#17	   20.5435	$poly
+Rj35	CLK#33	CLK#32	   16.5435	$poly
+Rj36	Q1#6	Q1#7	   28.5435	$poly
+Rj37	Q1#7	Q1#8	   44.5435	$poly
+Rj38	Q1#2	Q1#7	   10.0000	$poly
+Rj39	RST#21	RST#22	   28.5435	$poly
+Rj40	RST#22	RST#23	   44.5435	$poly
+Rj41	RST#18	RST#22	   10.0000	$poly
+Rj42	CLK#36	CLK#35	   16.5435	$poly
+Rj43	avI5/avC8#7	avI5/avC8#5	   16.5435	$poly
+Rj44	CLK#40	CLK#38	   52.5435	$poly
+Rj45	avC15	avC15#3	   52.2934	$poly
+Rj46	avI5/avC9#10	avI5/avC9#9	   16.5435	$poly
+Rj47	avI5/avC9#9	avI5/avC9#11	   39.5435	$poly
+Rj48	CLK#45	CLK#42	   49.5435	$poly
+Rj49	Q2#10	Q2#11	   24.2934	$poly
+Rj50	avC15#16	avC15#13	   27.5435	$poly
+Rj51	avC15#13	avC15#17	   20.5435	$poly
+Rj52	avC13#23	avC13#24	   50.5435	$poly
+Rj53	avC13#24	avC13#25	   40.5435	$poly
+Rj54	avC13#19	avC13#24	   10.0000	$poly
+Rj55	avC14#23	avC14#24	   40.5435	$poly
+Rj56	avC14#24	avC14#25	   42.5435	$poly
+Rj57	avC14#19	avC14#24	   10.0000	$poly
+Rj58	avC20#6	avC20#7	   50.5435	$poly
+Rj59	avC20#7	avC20#8	   44.5435	$poly
+Rj60	avC20#4	avC20#7	   10.0000	$poly
+Rj61	CLK#48	CLK#47	   16.5435	$poly
+Rj62	Q4#15	Q4#16	   28.5435	$poly
+Rj63	Q4#16	Q4#17	   44.5435	$poly
+Rj64	Q4#11	Q4#16	   10.0000	$poly
+Rj65	RST#29	RST#30	   28.5435	$poly
+Rj66	RST#30	RST#31	   44.5435	$poly
+Rj67	RST#26	RST#30	   10.0000	$poly
+Rj68	CLK#51	CLK#50	   16.5435	$poly
+Rj69	avI6/avC8#7	avI6/avC8#5	   16.5435	$poly
+Rj70	CLK#55	CLK#53	   52.5435	$poly
+Rj71	avC17	avC17#3	   52.2934	$poly
+Rj72	avI6/avC9#10	avI6/avC9#9	   16.5435	$poly
+Rj73	avI6/avC9#9	avI6/avC9#11	   39.5435	$poly
+Rj74	CLK#60	CLK#59	   49.5435	$poly
+Rj75	Q5#2	Q5#3	   24.2934	$poly
+Rj76	avC17#16	avC17#13	   27.5435	$poly
+Rj77	avC17#13	avC17#17	   20.5435	$poly
+Rj78	avC15#23	avC15#24	   50.5435	$poly
+Rj79	avC15#24	avC15#25	   40.5435	$poly
+Rj80	avC15#19	avC15#24	   10.0000	$poly
+Rj81	avC19#6	avC19#7	   40.5435	$poly
+Rj82	avC19#7	avC19#8	   42.5435	$poly
+Rj83	avC19#2	avC19#7	   10.0000	$poly
+Rj84	avC17#23	avC17#24	   50.5435	$poly
+Rj85	avC17#24	avC17#25	   44.5435	$poly
+Rj86	avC17#21	avC17#24	   10.0000	$poly
+Rj87	CLK#63	CLK#62	   16.5435	$poly
+Rj88	Q0#6	Q0#7	   28.5435	$poly
+Rj89	Q0#7	Q0#8	   44.5435	$poly
+Rj90	Q0#2	Q0#7	   10.0000	$poly
+Rj91	RST#37	RST#38	   28.5435	$poly
+Rj92	RST#38	RST#39	   44.5435	$poly
+Rj93	RST#34	RST#38	   10.0000	$poly
+Rj94	CLK#66	CLK#65	   16.5435	$poly
+Rj95	avI7/avC8#7	avI7/avC8#5	   16.5435	$poly
+Rj96	CLK#70	CLK#68	   52.5435	$poly
+Rj97	avC19#9	avC19#11	   52.2934	$poly
+Rj98	avI7/avC9#10	avI7/avC9#9	   16.5435	$poly
+Rj99	avI7/avC9#9	avI7/avC9#11	   39.5435	$poly
+Rj100	CLK#75	CLK#72	   49.5435	$poly
+Rj101	Q1#10	Q1#11	   24.2934	$poly
+Rj102	avC19#24	avC19#21	   27.5435	$poly
+Rj103	avC19#21	avC19#25	   20.5435	$poly
+Rj104	CLK#78	CLK#77	   16.5435	$poly
+Rj105	Q5#15	Q5#16	   28.5435	$poly
+Rj106	Q5#16	Q5#17	   44.5435	$poly
+Rj107	Q5#11	Q5#16	   10.0000	$poly
+Rj108	RST#45	RST#46	   28.5435	$poly
+Rj109	RST#46	RST#47	   44.5435	$poly
+Rj110	RST#42	RST#46	   10.0000	$poly
+Rj111	CLK#81	CLK#80	   16.5435	$poly
+Rj112	avI8/avC8#7	avI8/avC8#5	   16.5435	$poly
+Rj113	CLK#85	CLK#83	   52.5435	$poly
+Rj114	avC20#9	avC20#11	   52.2934	$poly
+Rj115	avI8/avC9#10	avI8/avC9#9	   16.5435	$poly
+Rj116	avI8/avC9#9	avI8/avC9#11	   39.5435	$poly
+Rj117	CLK#90	CLK#89	   49.5435	$poly
+Rj118	Q6#2	Q6#3	   24.2934	$poly
+Rj119	avC20#24	avC20#21	   27.5435	$poly
+Rj120	avC20#21	avC20#25	   20.5435	$poly
+Rj121	avC17#31	avC17#26	   50.5435	$poly
+Rj122	Q5#24	Q5#19	   60.5435	$poly
+Rj123	Q6#17	Q6#14	   48.5435	$poly
+Rj124	avC20#32	avC20#26	   58.5435	$poly
+Rj125	avC26#14	avC26#15	   58.6172	$poly
+Rj126	avC26#15	avC26#16	   43.0117	$poly
+Rj127	avC26#15	avC26#17	   56.6172	$poly
+Rj128	avC26#16	avC26#18	   48.4193	$poly
+Rj129	avC26#16	avC26#19	   50.4193	$poly
+Rj130	avC26#12	avC26#16	   10.0000	$poly
+Rj131	avC21#12	avC21#9	   36.9193	$poly
+Rj132	avC21#9	avC21#13	   88.6927	$poly
+Rj133	avC21#9	avC21#14	   49.4193	$poly
+Rj134	avC23#5	avC23#6	   40.5435	$poly
+Rj135	avC23#6	avC23#7	   50.5435	$poly
+Rj136	avC23	avC23#6	   10.0000	$poly
+Rj137	avC26#25	avC26#23	   50.5435	$poly
+Rj138	CLK#93	CLK#92	   16.5435	$poly
+Rj139	avC22#6	avC22#7	   28.5435	$poly
+Rj140	avC22#7	avC22#8	   44.5435	$poly
+Rj141	avC22#2	avC22#7	   10.0000	$poly
+Rj142	RST#53	RST#54	   28.5435	$poly
+Rj143	RST#54	RST#55	   44.5435	$poly
+Rj144	RST#50	RST#54	   10.0000	$poly
+Rj145	CLK#96	CLK#95	   16.5435	$poly
+Rj146	avI9/avC8#7	avI9/avC8#5	   16.5435	$poly
+Rj147	CLK#100	CLK#98	   52.5435	$poly
+Rj148	avC23#12	avC23#14	   52.2934	$poly
+Rj149	avI9/avC9#10	avI9/avC9#9	   16.5435	$poly
+Rj150	avI9/avC9#9	avI9/avC9#11	   39.5435	$poly
+Rj151	CLK#105	CLK#102	   49.5435	$poly
+Rj152	Q0#10	Q0#11	   24.2934	$poly
+Rj153	avC23#27	avC23#24	   27.5435	$poly
+Rj154	avC23#24	avC23#28	   20.5435	$poly
+Rj155	avC27#14	avC27#15	   45.5435	$poly
+Rj156	avC27#15	avC27#16	   40.5435	$poly
+Rj157	avC27#10	avC27#15	   10.0000	$poly
+Rj158	avC16#14	avC16#15	   47.5435	$poly
+Rj159	avC16#15	avC16#16	   44.5435	$poly
+Rj160	avC16#10	avC16#15	   10.0000	$poly
+Rj161	avC18#13	avC18#14	   47.5435	$poly
+Rj162	avC18#14	avC18#15	   44.5435	$poly
+Rj163	avC18#10	avC18#14	   10.0000	$poly
+Rj164	CLK#108	CLK#107	   16.5435	$poly
+Rj165	Q6#23	Q6#24	   28.5435	$poly
+Rj166	Q6#24	Q6#25	   44.5435	$poly
+Rj167	Q6#19	Q6#24	   10.0000	$poly
+Rj168	RST#61	RST#62	   28.5435	$poly
+Rj169	RST#62	RST#63	   44.5435	$poly
+Rj170	RST#58	RST#62	   10.0000	$poly
+Rj171	CLK#111	CLK#110	   16.5435	$poly
+Rj172	avI10/avC8#7	avI10/avC8#5	   16.5435	$poly
+Rj173	CLK#115	CLK#113	   52.5435	$poly
+Rj174	avC25	avC25#3	   52.2934	$poly
+Rj175	avI10/avC9#10	avI10/avC9#9	   16.5435	$poly
+Rj176	avI10/avC9#9	avI10/avC9#11	   39.5435	$poly
+Rj177	CLK#120	CLK#117	   49.5435	$poly
+Rj178	Q7#2	Q7#3	   24.2934	$poly
+Rj179	avC25#16	avC25#13	   27.5435	$poly
+Rj180	avC25#13	avC25#17	   20.5435	$poly
+Rj181	avC25#23	avC25#21	   44.4193	$poly
+Rj182	avC25#21	avC25#24	   96.1927	$poly
+Rj183	avC25#21	avC25#25	   49.4193	$poly
+Rj184	avC24#13	avC24#14	   40.5435	$poly
+Rj185	avC24#14	avC24#15	   40.5435	$poly
+Rj186	avC24#9	avC24#14	   10.0000	$poly
+Rj187	Q7#13	Q7#14	   47.9193	$poly
+Rj188	Q7#14	Q7#15	   43.2031	$poly
+Rj189	Q7#15	Q7#16	   56.2345	$poly
+Rj190	Q7#15	Q7#17	   57.2345	$poly
+Rj191	Q7#11	Q7#14	   10.0000	$poly
+Ri1	avI3/avC8	avI3/avC8#2	   16.7081	$mt1
+Ri2	CLK#1	CLK#2	   11.6192	$mt1
+Ri3	avI3/avC8#3	avI3/avC8#4	   16.8414	$mt1
+Ri4	Q3#1	Q3#2	    1.9133	$mt1
+Ri5	Q3#2	Q3#3	7.778E-02	$mt1
+Ri6	RST#1	RST#2	    1.9133	$mt1
+Ri7	RST#2	RST#3	7.778E-02	$mt1
+Ri8	CLK#4	CLK#5	   11.6192	$mt1
+Ri9	avI3/avC8#5	avI3/avC8#6	   11.4913	$mt1
+Ri10	CLK#7	CLK#8	    1.6059	$mt1
+Ri12	avI3/avC9	avI3/avC9#3	   15.9152	$mt1
+Ri14	avI3/avC9#3	avI3/avC9#6	    0.7054	$mt1
+Ri15	avI3/avC9#6	avI3/avC9#7	   15.4200	$mt1
+Ri16	avI3/avC9#2	avI3/avC9#3	   15.0000	$mt1
+Ri17	avI3/avC9#5	avI3/avC9#6	   15.0000	$mt1
+Ri18	avC13	avC13#2	   11.4913	$mt1
+Ri19	avI3/avC9#8	avI3/avC9#9	   11.6592	$mt1
+Ri20	CLK#11	CLK#12	   11.6059	$mt1
+Ri21	avC13#4	avC13#5	    0.2814	$mt1
+Ri22	avC13#5	avC13#6	    0.2447	$mt1
+Ri23	avC13#6	avC13#8	3.733E-02	$mt1
+Ri24	avC13#6	avC13#9	   15.4181	$mt1
+Ri25	avC13#4	avC13#10	   15.1600	$mt1
+Ri26	avC13#7	avC13#8	   15.0000	$mt1
+Ri27	Q4#1	Q4#2	   11.6192	$mt1
+Ri28	avC13#13	avC13#14	   11.4913	$mt1
+Ri29	Q4#4	Q4#5	   15.5152	$mt1
+Ri30	Q4#5	Q4#6	3.333E-02	$mt1
+Ri31	Q4#6	Q4#7	   15.1600	$mt1
+Ri32	avI4/avC8	avI4/avC8#2	   16.7081	$mt1
+Ri33	CLK#16	CLK#17	   11.6192	$mt1
+Ri34	avI4/avC8#3	avI4/avC8#4	   16.8414	$mt1
+Ri35	Q2#1	Q2#2	    1.9133	$mt1
+Ri36	Q2#2	Q2#3	7.778E-02	$mt1
+Ri37	RST#9	RST#10	    1.9133	$mt1
+Ri38	RST#10	RST#11	7.778E-02	$mt1
+Ri39	CLK#19	CLK#20	   11.6192	$mt1
+Ri40	avI4/avC8#5	avI4/avC8#6	   11.4913	$mt1
+Ri41	CLK#22	CLK#23	    1.6059	$mt1
+Ri43	avI4/avC9	avI4/avC9#3	   15.9152	$mt1
+Ri45	avI4/avC9#3	avI4/avC9#6	    0.7054	$mt1
+Ri46	avI4/avC9#6	avI4/avC9#7	   15.4200	$mt1
+Ri47	avI4/avC9#2	avI4/avC9#3	   15.0000	$mt1
+Ri48	avI4/avC9#5	avI4/avC9#6	   15.0000	$mt1
+Ri49	avC14	avC14#2	   11.4913	$mt1
+Ri50	avI4/avC9#8	avI4/avC9#9	   11.6592	$mt1
+Ri51	CLK#26	CLK#27	   11.6059	$mt1
+Ri52	avC14#4	avC14#5	    0.2814	$mt1
+Ri53	avC14#5	avC14#6	    0.2447	$mt1
+Ri54	avC14#6	avC14#8	3.733E-02	$mt1
+Ri55	avC14#6	avC14#9	   15.4181	$mt1
+Ri56	avC14#4	avC14#10	   15.1600	$mt1
+Ri57	avC14#7	avC14#8	   15.0000	$mt1
+Ri58	Q3#9	Q3#10	   11.6192	$mt1
+Ri59	avC14#13	avC14#14	   11.4913	$mt1
+Ri60	Q3#13	Q3#14	   15.5152	$mt1
+Ri61	Q3#14	Q3#15	3.333E-02	$mt1
+Ri62	Q3#15	Q3#16	   15.1600	$mt1
+Ri63	avI5/avC8	avI5/avC8#2	   16.7081	$mt1
+Ri64	CLK#31	CLK#32	   11.6192	$mt1
+Ri65	avI5/avC8#3	avI5/avC8#4	   16.8414	$mt1
+Ri66	Q1#1	Q1#2	    1.9133	$mt1
+Ri67	Q1#2	Q1#3	7.778E-02	$mt1
+Ri68	RST#17	RST#18	    1.9133	$mt1
+Ri69	RST#18	RST#19	7.778E-02	$mt1
+Ri70	CLK#34	CLK#35	   11.6192	$mt1
+Ri71	avI5/avC8#5	avI5/avC8#6	   11.4913	$mt1
+Ri72	CLK#37	CLK#38	    1.6059	$mt1
+Ri74	avI5/avC9	avI5/avC9#3	   15.9152	$mt1
+Ri76	avI5/avC9#3	avI5/avC9#6	    0.7054	$mt1
+Ri77	avI5/avC9#6	avI5/avC9#7	   15.4200	$mt1
+Ri78	avI5/avC9#2	avI5/avC9#3	   15.0000	$mt1
+Ri79	avI5/avC9#5	avI5/avC9#6	   15.0000	$mt1
+Ri80	avC15	avC15#2	   11.4913	$mt1
+Ri81	avI5/avC9#8	avI5/avC9#9	   11.6592	$mt1
+Ri82	CLK#41	CLK#42	   11.6059	$mt1
+Ri83	avC15#4	avC15#5	    0.2814	$mt1
+Ri84	avC15#5	avC15#6	    0.2447	$mt1
+Ri85	avC15#6	avC15#8	3.733E-02	$mt1
+Ri86	avC15#6	avC15#9	   15.4181	$mt1
+Ri87	avC15#4	avC15#10	   15.1600	$mt1
+Ri88	avC15#7	avC15#8	   15.0000	$mt1
+Ri89	Q2#9	Q2#10	   11.6192	$mt1
+Ri90	avC15#13	avC15#14	   11.4913	$mt1
+Ri91	Q2#12	Q2#13	   15.5152	$mt1
+Ri92	Q2#13	Q2#14	3.333E-02	$mt1
+Ri93	Q2#14	Q2#15	   15.1600	$mt1
+Ri94	avC13#18	avC13#19	    1.4311	$mt1
+Ri96	avC14#18	avC14#19	    1.4311	$mt1
+Ri98	avC20	avC20#4	3.111E-02	$mt1
+Ri100	avC16	avC16#2	    0.2452	$mt1
+Ri101	avC16#2	avC16#3	   15.8361	$mt1
+Ri102	avC16	avC16#4	   15.4533	$mt1
+Ri103	avC16#2	avC16#5	    0.1225	$mt1
+Ri104	avC16#5	avC16#6	   15.0373	$mt1
+Ri105	avI6/avC8	avI6/avC8#2	   16.7081	$mt1
+Ri106	CLK#46	CLK#47	   11.6192	$mt1
+Ri107	avI6/avC8#3	avI6/avC8#4	   16.8414	$mt1
+Ri108	Q4#10	Q4#11	    1.9133	$mt1
+Ri109	Q4#11	Q4#12	7.778E-02	$mt1
+Ri110	RST#25	RST#26	    1.9133	$mt1
+Ri111	RST#26	RST#27	7.778E-02	$mt1
+Ri112	CLK#49	CLK#50	   11.6192	$mt1
+Ri113	avI6/avC8#5	avI6/avC8#6	   11.4913	$mt1
+Ri114	CLK#52	CLK#53	    1.6059	$mt1
+Ri116	avI6/avC9	avI6/avC9#3	   15.9152	$mt1
+Ri118	avI6/avC9#3	avI6/avC9#6	    0.7054	$mt1
+Ri119	avI6/avC9#6	avI6/avC9#7	   15.4200	$mt1
+Ri120	avI6/avC9#2	avI6/avC9#3	   15.0000	$mt1
+Ri121	avI6/avC9#5	avI6/avC9#6	   15.0000	$mt1
+Ri122	avC17	avC17#2	   11.4913	$mt1
+Ri123	avI6/avC9#8	avI6/avC9#9	   11.6592	$mt1
+Ri124	CLK#58	CLK#59	   11.6059	$mt1
+Ri125	avC17#4	avC17#5	    0.2814	$mt1
+Ri126	avC17#5	avC17#6	    0.2447	$mt1
+Ri127	avC17#6	avC17#8	3.733E-02	$mt1
+Ri128	avC17#6	avC17#9	   15.4181	$mt1
+Ri129	avC17#4	avC17#10	   15.1600	$mt1
+Ri130	avC17#7	avC17#8	   15.0000	$mt1
+Ri131	Q5#1	Q5#2	   11.6192	$mt1
+Ri132	avC17#13	avC17#14	   11.4913	$mt1
+Ri133	Q5#4	Q5#5	   15.5152	$mt1
+Ri134	Q5#5	Q5#6	3.333E-02	$mt1
+Ri135	Q5#6	Q5#7	   15.1600	$mt1
+Ri136	avC15#18	avC15#19	    1.4311	$mt1
+Ri138	avC19	avC19#2	    1.4311	$mt1
+Ri140	avC17#18	avC17#21	3.111E-02	$mt1
+Ri142	avC18	avC18#2	    0.2452	$mt1
+Ri143	avC18#2	avC18#3	   15.8361	$mt1
+Ri144	avC18	avC18#4	   15.4533	$mt1
+Ri145	avC18#2	avC18#5	    0.1225	$mt1
+Ri146	avC18#5	avC18#6	   15.0373	$mt1
+Ri147	avI7/avC8	avI7/avC8#2	   16.7081	$mt1
+Ri148	CLK#61	CLK#62	   11.6192	$mt1
+Ri149	avI7/avC8#3	avI7/avC8#4	   16.8414	$mt1
+Ri150	Q0#1	Q0#2	    1.9133	$mt1
+Ri151	Q0#2	Q0#3	7.778E-02	$mt1
+Ri152	RST#33	RST#34	    1.9133	$mt1
+Ri153	RST#34	RST#35	7.778E-02	$mt1
+Ri154	CLK#64	CLK#65	   11.6192	$mt1
+Ri155	avI7/avC8#5	avI7/avC8#6	   11.4913	$mt1
+Ri156	CLK#67	CLK#68	    1.6059	$mt1
+Ri158	avI7/avC9	avI7/avC9#3	   15.9152	$mt1
+Ri160	avI7/avC9#3	avI7/avC9#6	    0.7054	$mt1
+Ri161	avI7/avC9#6	avI7/avC9#7	   15.4200	$mt1
+Ri162	avI7/avC9#2	avI7/avC9#3	   15.0000	$mt1
+Ri163	avI7/avC9#5	avI7/avC9#6	   15.0000	$mt1
+Ri164	avC19#9	avC19#10	   11.4913	$mt1
+Ri165	avI7/avC9#8	avI7/avC9#9	   11.6592	$mt1
+Ri166	CLK#71	CLK#72	   11.6059	$mt1
+Ri167	avC19#12	avC19#13	    0.2814	$mt1
+Ri168	avC19#13	avC19#14	    0.2447	$mt1
+Ri169	avC19#14	avC19#16	3.733E-02	$mt1
+Ri170	avC19#14	avC19#17	   15.4181	$mt1
+Ri171	avC19#12	avC19#18	   15.1600	$mt1
+Ri172	avC19#15	avC19#16	   15.0000	$mt1
+Ri173	Q1#9	Q1#10	   11.6192	$mt1
+Ri174	avC19#21	avC19#22	   11.4913	$mt1
+Ri175	Q1#12	Q1#13	   15.5152	$mt1
+Ri176	Q1#13	Q1#14	3.333E-02	$mt1
+Ri177	Q1#14	Q1#15	   15.1600	$mt1
+Ri178	avI8/avC8	avI8/avC8#2	   16.7081	$mt1
+Ri179	CLK#76	CLK#77	   11.6192	$mt1
+Ri180	avI8/avC8#3	avI8/avC8#4	   16.8414	$mt1
+Ri181	Q5#10	Q5#11	    1.9133	$mt1
+Ri182	Q5#11	Q5#12	7.778E-02	$mt1
+Ri183	RST#41	RST#42	    1.9133	$mt1
+Ri184	RST#42	RST#43	7.778E-02	$mt1
+Ri185	CLK#79	CLK#80	   11.6192	$mt1
+Ri186	avI8/avC8#5	avI8/avC8#6	   11.4913	$mt1
+Ri187	CLK#82	CLK#83	    1.6059	$mt1
+Ri189	avI8/avC9	avI8/avC9#3	   15.9152	$mt1
+Ri191	avI8/avC9#3	avI8/avC9#6	    0.7054	$mt1
+Ri192	avI8/avC9#6	avI8/avC9#7	   15.4200	$mt1
+Ri193	avI8/avC9#2	avI8/avC9#3	   15.0000	$mt1
+Ri194	avI8/avC9#5	avI8/avC9#6	   15.0000	$mt1
+Ri195	avC20#9	avC20#10	   11.4913	$mt1
+Ri196	avI8/avC9#8	avI8/avC9#9	   11.6592	$mt1
+Ri197	CLK#88	CLK#89	   11.6059	$mt1
+Ri198	avC20#12	avC20#13	    0.2814	$mt1
+Ri199	avC20#13	avC20#14	    0.2447	$mt1
+Ri200	avC20#14	avC20#16	3.733E-02	$mt1
+Ri201	avC20#14	avC20#17	   15.4181	$mt1
+Ri202	avC20#12	avC20#18	   15.1600	$mt1
+Ri203	avC20#15	avC20#16	   15.0000	$mt1
+Ri204	Q6#1	Q6#2	   11.6192	$mt1
+Ri205	avC20#21	avC20#22	   11.4913	$mt1
+Ri206	Q6#4	Q6#5	   15.5152	$mt1
+Ri207	Q6#5	Q6#6	3.333E-02	$mt1
+Ri208	Q6#6	Q6#7	   15.1600	$mt1
+Ri209	Q6#10	Q6#11	   16.4000	$mt1
+Ri210	avC17#26	avC17#27	   10.0000	$mt1
+Ri212	avC26	avC26#2	   17.2587	$mt1
+Ri213	Q5#18	Q5#19	   15.5227	$mt1
+Ri215	Q5#19	Q5#21	    1.4311	$mt1
+Ri216	Q6#14	Q6#15	   10.0000	$mt1
+Ri218	avC26#3	avC26#5	    0.3706	$mt1
+Ri219	avC26#5	avC26#6	    1.4000	$mt1
+Ri220	avC26#4	avC26#5	   15.0000	$mt1
+Ri222	avC20#26	avC20#28	3.111E-02	$mt1
+Ri223	avC20#28	avC20#29	   15.8516	$mt1
+Ri224	avC17#32	avC17#33	   16.4000	$mt1
+Ri225	avC26#11	avC26#12	3.111E-02	$mt1
+Ri227	avC21	avC21#2	    0.3910	$mt1
+Ri228	avC21#2	avC21#3	   15.0373	$mt1
+Ri229	avC21	avC21#4	   15.4533	$mt1
+Ri230	avC21#9	avC21#10	   10.0000	$mt1
+Ri232	avI1/avC7	avI1/avC7#2	   31.0494	$mt1
+Ri233	avC27	avC27#2	   16.4000	$mt1
+Ri235	avC23	avC23#3	   15.8827	$mt1
+Ri236	avC23	avC23#4	    1.9998	$mt1
+Ri237	avC27#3	avC27#5	    0.3859	$mt1
+Ri238	avC27#5	avC27#6	    1.4000	$mt1
+Ri239	avC27#4	avC27#5	   15.0000	$mt1
+Ri240	avC21#15	avC21#16	   16.4000	$mt1
+Ri241	avC26#23	avC26#24	   10.0000	$mt1
+Ri242	avC26#24	avC26#22	3.111E-02	$mt1
+Ri243	avC23#8	avC23#9	   16.5864	$mt1
+Ri244	avI9/avC8	avI9/avC8#2	   16.7081	$mt1
+Ri245	CLK#91	CLK#92	   11.6192	$mt1
+Ri246	avI9/avC8#3	avI9/avC8#4	   16.8414	$mt1
+Ri247	avC22	avC22#2	    1.9133	$mt1
+Ri248	avC22#2	avC22#3	7.778E-02	$mt1
+Ri249	RST#49	RST#50	    1.9133	$mt1
+Ri250	RST#50	RST#51	7.778E-02	$mt1
+Ri251	CLK#94	CLK#95	   11.6192	$mt1
+Ri252	avI9/avC8#5	avI9/avC8#6	   11.4913	$mt1
+Ri253	CLK#97	CLK#98	    1.6059	$mt1
+Ri255	avI9/avC9	avI9/avC9#3	   15.9152	$mt1
+Ri257	avI9/avC9#3	avI9/avC9#6	    0.7054	$mt1
+Ri258	avI9/avC9#6	avI9/avC9#7	   15.4200	$mt1
+Ri259	avI9/avC9#2	avI9/avC9#3	   15.0000	$mt1
+Ri260	avI9/avC9#5	avI9/avC9#6	   15.0000	$mt1
+Ri261	avC23#12	avC23#13	   11.4913	$mt1
+Ri262	avI9/avC9#8	avI9/avC9#9	   11.6592	$mt1
+Ri263	CLK#101	CLK#102	   11.6059	$mt1
+Ri264	avC23#15	avC23#16	    0.2814	$mt1
+Ri265	avC23#16	avC23#17	    0.2447	$mt1
+Ri266	avC23#17	avC23#19	3.733E-02	$mt1
+Ri267	avC23#17	avC23#20	   15.4181	$mt1
+Ri268	avC23#15	avC23#21	   15.1600	$mt1
+Ri269	avC23#18	avC23#19	   15.0000	$mt1
+Ri270	Q0#9	Q0#10	   11.6192	$mt1
+Ri271	avC23#24	avC23#25	   11.4913	$mt1
+Ri272	Q0#12	Q0#13	   15.5152	$mt1
+Ri273	Q0#13	Q0#14	3.333E-02	$mt1
+Ri274	Q0#14	Q0#15	   15.1600	$mt1
+Ri275	avC27#9	avC27#10	    1.4311	$mt1
+Ri277	avC16#9	avC16#10	    1.4311	$mt1
+Ri279	avC18#9	avC18#10	    1.4311	$mt1
+Ri281	avC24#4	avC24#5	   16.2135	$mt1
+Ri282	avC24#5	avC24#3	    0.1333	$mt1
+Ri283	avC24#3	avC24#6	   15.0373	$mt1
+Ri284	avC24#5	avC24#7	    0.2472	$mt1
+Ri285	avC24#7	avC24#8	   15.4533	$mt1
+Ri286	avI2/avC7	avI2/avC7#2	   31.0494	$mt1
+Ri287	avI10/avC8	avI10/avC8#2	   16.7081	$mt1
+Ri288	CLK#106	CLK#107	   11.6192	$mt1
+Ri289	avI10/avC8#3	avI10/avC8#4	   16.8414	$mt1
+Ri290	Q6#18	Q6#19	    1.9133	$mt1
+Ri291	Q6#19	Q6#20	7.778E-02	$mt1
+Ri292	RST#57	RST#58	    1.9133	$mt1
+Ri293	RST#58	RST#59	7.778E-02	$mt1
+Ri294	CLK#109	CLK#110	   11.6192	$mt1
+Ri295	avI10/avC8#5	avI10/avC8#6	   11.4913	$mt1
+Ri296	CLK#112	CLK#113	    1.6059	$mt1
+Ri298	avI10/avC9	avI10/avC9#3	   15.9152	$mt1
+Ri300	avI10/avC9#3	avI10/avC9#6	    0.7054	$mt1
+Ri301	avI10/avC9#6	avI10/avC9#7	   15.4200	$mt1
+Ri302	avI10/avC9#2	avI10/avC9#3	   15.0000	$mt1
+Ri303	avI10/avC9#5	avI10/avC9#6	   15.0000	$mt1
+Ri304	avC25	avC25#2	   11.4913	$mt1
+Ri305	avI10/avC9#8	avI10/avC9#9	   11.6592	$mt1
+Ri306	CLK#116	CLK#117	   11.6059	$mt1
+Ri307	avC25#4	avC25#5	    0.2814	$mt1
+Ri308	avC25#5	avC25#6	    0.2447	$mt1
+Ri309	avC25#6	avC25#8	3.733E-02	$mt1
+Ri310	avC25#6	avC25#9	   15.4181	$mt1
+Ri311	avC25#4	avC25#10	   15.1600	$mt1
+Ri312	avC25#7	avC25#8	   15.0000	$mt1
+Ri313	Q7#1	Q7#2	   11.6192	$mt1
+Ri314	avC25#13	avC25#14	   11.4913	$mt1
+Ri315	Q7#4	Q7#5	   15.5152	$mt1
+Ri316	Q7#5	Q7#6	3.333E-02	$mt1
+Ri317	Q7#6	Q7#7	   15.1600	$mt1
+Ri318	avC25#21	avC25#22	   10.0000	$mt1
+Ri319	avC25#22	avC25#18	3.111E-02	$mt1
+Ri320	avI13/avC8	avI13/avC8#2	   31.0494	$mt1
+Ri321	avC22#9	avC22#10	   16.4000	$mt1
+Ri323	avC24#9	avC24#11	   15.8827	$mt1
+Ri324	avC24#9	avC24#12	    1.9998	$mt1
+Ri325	avC22#11	avC22#12	    0.3459	$mt1
+Ri326	avC22#12	avC22#13	   15.0300	$mt1
+Ri327	avC24#16	avC24#17	   16.5864	$mt1
+Ri328	Q7#10	Q7#11	    1.4311	$mt1
+Ri330	avI13/avC7	avI13/avC7#2	   31.0494	$mt1
+Ri331	GND#1	GND	   15.4248	$mt1
+Ri332	GND#3	GND	   11.3040	$mt1
+Ri333	GND#4	GND	   10.2600	$mt1
+Ri334	GND#5	GND	    9.1080	$mt1
+Ri335	GND#6	GND	    8.2080	$mt1
+Ri336	GND#7	GND	    7.3080	$mt1
+Ri337	GND#8	GND	    6.1560	$mt1
+Ri338	GND#9	GND	    0.6821	$mt1
+Ri339	GND#10	GND	    4.6080	$mt1
+Ri340	GND#11	GND	    0.5305	$mt1
+Ri341	GND#12	GND	    3.0600	$mt1
+Ri342	GND#13	GND	    1.9080	$mt1
+Ri343	GND#14	GND	    0.6840	$mt1
+Ri344	GND	GND#15	    0.4680	$mt1
+Ri345	GND	GND#16	    1.3680	$mt1
+Ri346	GND	GND#17	    2.2680	$mt1
+Ri347	GND	GND#18	    3.4200	$mt1
+Ri348	GND	GND#19	    4.3200	$mt1
+Ri349	GND	GND#20	    5.2200	$mt1
+Ri350	GND	GND#21	    6.3720	$mt1
+Ri351	GND	GND#22	    7.5960	$mt1
+Ri352	GND	GND#23	    8.7480	$mt1
+Ri353	GND	GND#24	    9.9720	$mt1
+Ri354	GND	GND#25	   15.5048	$mt1
+Ri355	GND	GND#26	   15.5048	$mt1
+Ri356	GND	GND#27	   15.5048	$mt1
+Ri357	GND	GND#28	   15.5048	$mt1
+Ri358	GND	GND#29	   15.4248	$mt1
+Ri359	GND	GND#30	   15.5048	$mt1
+Ri360	GND	GND#31	   15.5048	$mt1
+Ri361	GND	GND#32	   15.5048	$mt1
+Ri362	GND	GND#33	   15.5048	$mt1
+Ri363	GND	GND#34	   15.4248	$mt1
+Ri364	GND	GND#35	   15.4248	$mt1
+Ri365	GND	GND#36	   15.5048	$mt1
+Ri366	GND	GND#37	   15.5048	$mt1
+Ri367	GND	GND#38	   15.5048	$mt1
+Ri368	GND	GND#39	   15.5048	$mt1
+Ri369	GND	GND#40	   15.5048	$mt1
+Ri370	GND	GND#41	   15.5048	$mt1
+Ri371	GND	GND#42	   15.5048	$mt1
+Ri372	GND	GND#43	   15.5048	$mt1
+Ri373	GND	GND#44	   15.4248	$mt1
+Ri374	GND	GND#45	   15.5048	$mt1
+Ri375	GND	GND#46	   15.5048	$mt1
+Ri376	GND	GND#47	   15.5048	$mt1
+Ri377	GND	GND#48	   15.5048	$mt1
+Ri378	GND	GND#49	   15.4248	$mt1
+Ri379	GND	GND#50	   15.5048	$mt1
+Ri380	GND	GND#51	   15.5048	$mt1
+Ri381	GND	GND#52	   15.5048	$mt1
+Ri382	GND	GND#53	   15.5048	$mt1
+Ri383	GND	GND#54	   15.5048	$mt1
+Ri384	GND	GND#55	   15.5048	$mt1
+Ri385	GND	GND#56	   15.5048	$mt1
+Ri386	GND	GND#57	   15.5048	$mt1
+Ri387	GND	GND#58	   15.5048	$mt1
+Ri388	GND	GND#59	   15.5048	$mt1
+Ri389	GND	GND#60	   11.1240	$mt1
+Ri390	GND#60	GND	    0.5372	$mt1
+Ri391	GND	GND#61	   15.4303	$mt1
+Ri392	GND	GND#62	   15.5048	$mt1
+Ri393	GND#2	GND#3	    1.3636	$mt1
+Ri394	GND#2	GND#4	    0.9375	$mt1
+Ri395	GND#2	GND#5	    0.9375	$mt1
+Ri396	GND#2	GND#6	    2.1429	$mt1
+Ri397	GND#2	GND#7	    0.9375	$mt1
+Ri398	GND#2	GND#8	    0.9375	$mt1
+Ri399	GND#2	GND#9	    1.6667	$mt1
+Ri400	GND#2	GND#10	    3.0000	$mt1
+Ri401	GND#2	GND#11	    1.6667	$mt1
+Ri402	GND#2	GND#12	    0.9375	$mt1
+Ri403	GND#2	GND#13	    0.9375	$mt1
+Ri404	GND#2	GND#14	    0.9375	$mt1
+Ri405	GND#2	GND#15	    0.9375	$mt1
+Ri406	GND#2	GND#16	    2.1429	$mt1
+Ri407	GND#2	GND#17	    0.9375	$mt1
+Ri408	GND#2	GND#18	    0.9375	$mt1
+Ri409	GND#2	GND#19	    2.1429	$mt1
+Ri410	GND#2	GND#20	    0.9375	$mt1
+Ri411	GND#2	GND#21	    0.9375	$mt1
+Ri412	GND#2	GND#22	    0.9375	$mt1
+Ri413	GND#2	GND#23	    0.9375	$mt1
+Ri414	GND#2	GND#24	    0.9375	$mt1
+Ri415	GND#2	GND#60	    0.9375	$mt1
+Ri416	VDD#2	VDD	   11.3040	$mt1
+Ri417	VDD#3	VDD	   10.2600	$mt1
+Ri418	VDD#4	VDD	    9.1080	$mt1
+Ri419	VDD#5	VDD	    8.2080	$mt1
+Ri420	VDD#6	VDD	    7.3080	$mt1
+Ri421	VDD#7	VDD	    6.1560	$mt1
+Ri422	VDD#8	VDD	    5.1840	$mt1
+Ri423	VDD#9	VDD	    4.6080	$mt1
+Ri424	VDD#10	VDD	    0.5305	$mt1
+Ri425	VDD#11	VDD	    3.0600	$mt1
+Ri426	VDD#12	VDD	    1.9080	$mt1
+Ri427	VDD#13	VDD	    0.6840	$mt1
+Ri428	VDD	VDD#14	    0.4680	$mt1
+Ri429	VDD	VDD#15	    1.3680	$mt1
+Ri430	VDD	VDD#16	    2.2680	$mt1
+Ri431	VDD	VDD#17	    3.4200	$mt1
+Ri432	VDD	VDD#18	    4.3200	$mt1
+Ri433	VDD	VDD#19	    5.2200	$mt1
+Ri434	VDD	VDD#20	    6.3720	$mt1
+Ri435	VDD	VDD#21	    7.5960	$mt1
+Ri436	VDD	VDD#22	    8.7480	$mt1
+Ri437	VDD	VDD#23	    9.9720	$mt1
+Ri438	VDD	VDD#24	   15.5048	$mt1
+Ri439	VDD	VDD#25	   15.5048	$mt1
+Ri440	VDD	VDD#26	   15.5048	$mt1
+Ri441	VDD	VDD#27	   15.5048	$mt1
+Ri442	VDD	VDD#28	   15.5048	$mt1
+Ri443	VDD	VDD#29	   15.5048	$mt1
+Ri444	VDD	VDD#30	   15.5048	$mt1
+Ri445	VDD	VDD#31	   15.5048	$mt1
+Ri446	VDD	VDD#32	   15.5048	$mt1
+Ri447	VDD	VDD#33	   15.5048	$mt1
+Ri448	VDD	VDD#34	   15.5048	$mt1
+Ri449	VDD	VDD#35	   15.5048	$mt1
+Ri450	VDD	VDD#36	   15.5048	$mt1
+Ri451	VDD	VDD#37	   15.5048	$mt1
+Ri452	VDD	VDD#38	   15.5048	$mt1
+Ri453	VDD	VDD#39	   15.5048	$mt1
+Ri454	VDD	VDD#40	   15.5048	$mt1
+Ri455	VDD	VDD#41	   15.5048	$mt1
+Ri456	VDD	VDD#42	   15.5048	$mt1
+Ri457	VDD	VDD#43	   15.5048	$mt1
+Ri458	VDD	VDD#44	   15.5048	$mt1
+Ri459	VDD	VDD#45	   15.5048	$mt1
+Ri460	VDD	VDD#46	   15.5048	$mt1
+Ri461	VDD	VDD#47	   15.5048	$mt1
+Ri462	VDD	VDD#48	   15.5048	$mt1
+Ri463	VDD	VDD#49	   15.5048	$mt1
+Ri464	VDD	VDD#50	   15.5048	$mt1
+Ri465	VDD	VDD#51	   15.5048	$mt1
+Ri466	VDD	VDD#52	   15.5048	$mt1
+Ri467	VDD	VDD#53	   15.5048	$mt1
+Ri468	VDD	VDD#54	   15.5048	$mt1
+Ri469	VDD#23	VDD#55	   15.4865	$mt1
+Ri470	VDD#56	VDD	   11.1240	$mt1
+Ri471	VDD	VDD#57	   15.4351	$mt1
+Ri472	VDD#1	VDD#2	    1.3636	$mt1
+Ri473	VDD#1	VDD#3	    0.9375	$mt1
+Ri474	VDD#1	VDD#4	    0.9375	$mt1
+Ri475	VDD#1	VDD#5	    2.1429	$mt1
+Ri476	VDD#1	VDD#6	    0.9375	$mt1
+Ri477	VDD#1	VDD#7	    0.9375	$mt1
+Ri478	VDD#1	VDD#8	    1.6667	$mt1
+Ri479	VDD#1	VDD#9	    3.0000	$mt1
+Ri480	VDD#1	VDD#10	    1.6667	$mt1
+Ri481	VDD#1	VDD#11	    0.9375	$mt1
+Ri482	VDD#1	VDD#12	    0.9375	$mt1
+Ri483	VDD#1	VDD#13	    0.9375	$mt1
+Ri484	VDD#1	VDD#14	    0.9375	$mt1
+Ri485	VDD#1	VDD#15	    2.1429	$mt1
+Ri486	VDD#1	VDD#16	    0.9375	$mt1
+Ri487	VDD#1	VDD#17	    0.9375	$mt1
+Ri488	VDD#1	VDD#18	    2.1429	$mt1
+Ri489	VDD#1	VDD#19	    0.9375	$mt1
+Ri490	VDD#1	VDD#20	    0.9375	$mt1
+Ri491	VDD#1	VDD#21	    0.9375	$mt1
+Ri492	VDD#1	VDD#22	    0.9375	$mt1
+Ri493	VDD#1	VDD#23	    0.9375	$mt1
+Ri494	VDD#1	VDD#56	    0.9375	$mt1
+Rh2	RST#4	RST#1	    1.4000	$mt2
+Rh3	avI3/avC8#6	avI3/avC8#4	    0.9520	$mt2
+Rh4	avI3/avC8#4	avI3/avC8#2	    0.2720	$mt2
+Rh5	avI3/avC9#8	avI3/avC9#3	    2.4720	$mt2
+Rh6	CLK#11	CLK#7	    0.9360	$mt2
+Rh7	CLK#7	CLK#13	    0.2560	$mt2
+Rh8	CLK#13	CLK#4	    0.2880	$mt2
+Rh9	CLK#4	CLK#1	    0.8160	$mt2
+Rh10	avC13#6	avC13#11	    2.8000	$mt2
+Rh11	avC13#14	avC13#15	    0.5280	$mt2
+Rh12	avC13#15	avC13#2	    0.7400	$mt2
+Rh13	avC13#5	avC13#15	    1.4000	$mt2
+Rh14	Q4#5	Q4#8	    1.6320	$mt2
+Rh15	Q4#8	Q4#1	    0.2360	$mt2
+Rh17	RST#12	RST#9	    1.4000	$mt2
+Rh18	avI4/avC8#6	avI4/avC8#4	    0.9520	$mt2
+Rh19	avI4/avC8#4	avI4/avC8#2	    0.2720	$mt2
+Rh20	avI4/avC9#8	avI4/avC9#3	    2.4720	$mt2
+Rh21	CLK#26	CLK#22	    0.9360	$mt2
+Rh22	CLK#22	CLK#28	    0.2560	$mt2
+Rh23	CLK#28	CLK#19	    0.2880	$mt2
+Rh24	CLK#19	CLK#16	    0.8160	$mt2
+Rh25	avC14#6	avC14#11	    2.8000	$mt2
+Rh26	avC14#14	avC14#15	    0.5280	$mt2
+Rh27	avC14#15	avC14#2	    0.7400	$mt2
+Rh28	avC14#5	avC14#15	    1.4000	$mt2
+Rh29	Q3#14	Q3#17	    1.6320	$mt2
+Rh30	Q3#17	Q3#9	    0.2360	$mt2
+Rh32	RST#20	RST#17	    1.4000	$mt2
+Rh33	avI5/avC8#6	avI5/avC8#4	    0.9520	$mt2
+Rh34	avI5/avC8#4	avI5/avC8#2	    0.2720	$mt2
+Rh35	avI5/avC9#8	avI5/avC9#3	    2.4720	$mt2
+Rh36	CLK#41	CLK#37	    0.9360	$mt2
+Rh37	CLK#37	CLK#43	    0.2560	$mt2
+Rh38	CLK#43	CLK#34	    0.2880	$mt2
+Rh39	CLK#34	CLK#31	    0.8160	$mt2
+Rh40	avC15#6	avC15#11	    2.8000	$mt2
+Rh41	avC15#14	avC15#15	    0.5280	$mt2
+Rh42	avC15#15	avC15#2	    0.7400	$mt2
+Rh43	avC15#5	avC15#15	    1.4000	$mt2
+Rh44	Q2#13	Q2#16	    1.6320	$mt2
+Rh45	Q2#16	Q2#9	    0.2360	$mt2
+Rh46	avC13#18	avC13#21	    1.4000	$mt2
+Rh48	avC20	avC20#2	    2.8000	$mt2
+Rh49	avC16#7	avC16#5	    2.8000	$mt2
+Rh51	RST#28	RST#25	    1.4000	$mt2
+Rh52	avI6/avC8#6	avI6/avC8#4	    0.9520	$mt2
+Rh53	avI6/avC8#4	avI6/avC8#2	    0.2720	$mt2
+Rh54	avI6/avC9#8	avI6/avC9#3	    2.4720	$mt2
+Rh55	CLK#58	CLK#52	    0.9360	$mt2
+Rh56	CLK#52	CLK#56	    0.2560	$mt2
+Rh57	CLK#56	CLK#49	    0.2880	$mt2
+Rh58	CLK#49	CLK#46	    0.8160	$mt2
+Rh59	avC17#6	avC17#11	    2.8000	$mt2
+Rh60	avC17#14	avC17#15	    0.5280	$mt2
+Rh61	avC17#15	avC17#2	    0.7400	$mt2
+Rh62	avC17#5	avC17#15	    1.4000	$mt2
+Rh63	Q5#5	Q5#8	    1.6320	$mt2
+Rh64	Q5#8	Q5#1	    0.2360	$mt2
+Rh65	avC15#18	avC15#21	    1.4000	$mt2
+Rh67	avC17#18	avC17#19	    2.8000	$mt2
+Rh68	avC18#7	avC18#5	    2.8000	$mt2
+Rh70	RST#36	RST#33	    1.4000	$mt2
+Rh71	avI7/avC8#6	avI7/avC8#4	    0.9520	$mt2
+Rh72	avI7/avC8#4	avI7/avC8#2	    0.2720	$mt2
+Rh73	avI7/avC9#8	avI7/avC9#3	    2.4720	$mt2
+Rh74	CLK#71	CLK#67	    0.9360	$mt2
+Rh75	CLK#67	CLK#73	    0.2560	$mt2
+Rh76	CLK#73	CLK#64	    0.2880	$mt2
+Rh77	CLK#64	CLK#61	    0.8160	$mt2
+Rh78	avC19#14	avC19#19	    2.8000	$mt2
+Rh79	avC19#22	avC19#23	    0.5280	$mt2
+Rh80	avC19#23	avC19#10	    0.7400	$mt2
+Rh81	avC19#13	avC19#23	    1.4000	$mt2
+Rh82	Q1#13	Q1#16	    1.6320	$mt2
+Rh83	Q1#16	Q1#9	    0.2360	$mt2
+Rh85	RST#44	RST#41	    1.4000	$mt2
+Rh86	avI8/avC8#6	avI8/avC8#4	    0.9520	$mt2
+Rh87	avI8/avC8#4	avI8/avC8#2	    0.2720	$mt2
+Rh88	avI8/avC9#8	avI8/avC9#3	    2.4720	$mt2
+Rh89	CLK#88	CLK#82	    0.9360	$mt2
+Rh90	CLK#82	CLK#86	    0.2560	$mt2
+Rh91	CLK#86	CLK#79	    0.2880	$mt2
+Rh92	CLK#79	CLK#76	    0.8160	$mt2
+Rh93	avC20#14	avC20#19	    2.8000	$mt2
+Rh94	avC20#22	avC20#23	    0.5280	$mt2
+Rh95	avC20#23	avC20#10	    0.7400	$mt2
+Rh96	avC20#13	avC20#23	    1.4000	$mt2
+Rh97	Q6#5	Q6#8	    1.6320	$mt2
+Rh98	Q6#8	Q6#1	    0.2360	$mt2
+Rh100	Q6#15	Q6#11	    2.1855	$mt2
+Rh102	avC26#6	avC26#7	    0.1080	$mt2
+Rh103	avC26#7	avC26#2	    0.3240	$mt2
+Rh104	avC20#28	avC20#30	    2.8000	$mt2
+Rh105	avC17#33	avC17#29	    0.8035	$mt2
+Rh106	avC17#29	avC17#27	    1.5298	$mt2
+Rh107	avC26#11	avC26#9	    1.4000	$mt2
+Rh108	avC21#5	avC21#2	    2.8000	$mt2
+Rh109	avC21#16	avC21#8	    0.5350	$mt2
+Rh110	avC21#8	avC21#10	    1.4080	$mt2
+Rh111	avC26#22	avC26#20	    1.4040	$mt2
+Rh112	avC27#6	avC27#7	    1.3766	$mt2
+Rh113	avC27#7	avC27#2	5.600E-02	$mt2
+Rh115	avC23#9	avC23#4	    0.3520	$mt2
+Rh117	RST#52	RST#49	    1.4000	$mt2
+Rh118	avI9/avC8#6	avI9/avC8#4	    0.9520	$mt2
+Rh119	avI9/avC8#4	avI9/avC8#2	    0.2720	$mt2
+Rh120	avI9/avC9#8	avI9/avC9#3	    2.4720	$mt2
+Rh121	CLK#101	CLK#97	    0.9360	$mt2
+Rh122	CLK#97	CLK#103	    0.2560	$mt2
+Rh123	CLK#103	CLK#94	    0.2880	$mt2
+Rh124	CLK#94	CLK#91	    0.8160	$mt2
+Rh125	avC23#17	avC23#22	    2.8000	$mt2
+Rh126	avC23#25	avC23#26	    0.5280	$mt2
+Rh127	avC23#26	avC23#13	    0.7400	$mt2
+Rh128	avC23#16	avC23#26	    1.4000	$mt2
+Rh129	Q0#13	Q0#16	    1.6320	$mt2
+Rh130	Q0#16	Q0#9	    0.2360	$mt2
+Rh131	avC24#3	avC24#2	    1.4000	$mt2
+Rh132	avC27#12	avC27#9	    1.4000	$mt2
+Rh133	avC16#9	avC16#12	    1.4000	$mt2
+Rh134	avC18#12	avC18#9	    1.4000	$mt2
+Rh136	RST#60	RST#57	    1.4000	$mt2
+Rh137	avI10/avC8#6	avI10/avC8#4	    0.9520	$mt2
+Rh138	avI10/avC8#4	avI10/avC8#2	    0.2720	$mt2
+Rh139	avI10/avC9#8	avI10/avC9#3	    2.4720	$mt2
+Rh140	CLK#116	CLK#112	    0.9360	$mt2
+Rh141	CLK#112	CLK#118	    0.2560	$mt2
+Rh142	CLK#118	CLK#109	    0.2880	$mt2
+Rh143	CLK#109	CLK#106	    0.8160	$mt2
+Rh144	avC25#6	avC25#11	    2.8000	$mt2
+Rh145	avC25#14	avC25#15	    0.5280	$mt2
+Rh146	avC25#15	avC25#2	    0.7400	$mt2
+Rh147	avC25#5	avC25#15	    1.4000	$mt2
+Rh148	Q7#5	Q7#8	    1.6320	$mt2
+Rh149	Q7#8	Q7#1	    0.2360	$mt2
+Rh150	avC25#18	avC25#19	    2.8000	$mt2
+Rh151	avC22#12	avC22#10	    2.1095	$mt2
+Rh152	avC22#10	avC22#14	    1.4000	$mt2
+Rh154	avC24#17	avC24#12	    0.3520	$mt2
+Rh155	Q7#18	Q7#10	    1.4000	$mt2
+Rg1	Q3#4	Q3#1	    2.9780	$mt3
+Rg2	RST#8	RST#4	    1.4540	$mt3
+Rg3	CLK#13	CLK#14	    2.8540	$mt3
+Rg4	avC13#11	avC13#12	    1.5620	$mt3
+Rg5	Q4#8	Q4#9	    2.9780	$mt3
+Rg6	Q2#1	Q2#5	    2.9700	$mt3
+Rg7	RST#16	RST#12	    1.4540	$mt3
+Rg8	CLK#28	CLK#29	    2.8540	$mt3
+Rg9	avC14#12	avC14#11	    1.4460	$mt3
+Rg10	Q3#17	Q3#12	    1.4620	$mt3
+Rg11	Q1#4	Q1#1	    2.9780	$mt3
+Rg12	RST#24	RST#20	    1.4540	$mt3
+Rg13	CLK#43	CLK#44	    2.8540	$mt3
+Rg14	avC15#12	avC15#11	    1.4700	$mt3
+Rg15	Q2#16	Q2#17	    3.2100	$mt3
+Rg16	avC13#22	avC13#21	    1.5100	$mt3
+Rg17	avC14#21	avC14#18	    3.0260	$mt3
+Rg18	avC20#2	avC20#3	    1.8700	$mt3
+Rg19	avC16#8	avC16#7	    1.5860	$mt3
+Rg20	Q4#13	Q4#10	    2.8620	$mt3
+Rg21	RST#32	RST#28	    1.4540	$mt3
+Rg22	CLK#56	CLK#57	    2.8540	$mt3
+Rg23	avC17#11	avC17#12	    1.9100	$mt3
+Rg24	Q5#9	Q5#8	    2.9700	$mt3
+Rg25	avC15#22	avC15#21	    1.7420	$mt3
+Rg26	avC19#4	avC19	    3.0260	$mt3
+Rg27	avC17#19	avC17#20	    1.6380	$mt3
+Rg28	avC18#8	avC18#7	    1.4700	$mt3
+Rg29	Q0#4	Q0#1	    3.6740	$mt3
+Rg30	RST#40	RST#36	    1.4540	$mt3
+Rg31	CLK#73	CLK#74	    2.8540	$mt3
+Rg32	avC19#20	avC19#19	    1.4460	$mt3
+Rg33	Q1#16	Q1#17	    2.8620	$mt3
+Rg34	Q5#13	Q5#10	    3.2100	$mt3
+Rg35	RST#48	RST#44	    1.4540	$mt3
+Rg36	CLK#86	CLK#87	    2.8540	$mt3
+Rg37	avC20#19	avC20#20	    2.1420	$mt3
+Rg38	Q6#8	Q6#9	    2.8620	$mt3
+Rg39	Q6#12	Q6#11	    2.9220	$mt3
+Rg40	avC17#29	avC17#30	    3.2100	$mt3
+Rg41	Q5#22	Q5#21	    2.9100	$mt3
+Rg42	avC26#7	avC26#8	    3.3380	$mt3
+Rg43	avC20#30	avC20#31	    1.8700	$mt3
+Rg44	avC26#9	avC26#10	    3.0380	$mt3
+Rg45	avC21#6	avC21#5	    1.4460	$mt3
+Rg46	avC21#7	avC21#8	    3.0060	$mt3
+Rg47	avC27#7	avC27#8	    2.9700	$mt3
+Rg48	avC26#20	avC26#21	    3.0980	$mt3
+Rg49	avC23#9	avC23#11	    3.0020	$mt3
+Rg50	avC22#4	avC22	    2.8620	$mt3
+Rg51	RST#56	RST#52	    1.4540	$mt3
+Rg52	CLK#103	CLK#104	    2.8540	$mt3
+Rg53	avC23#23	avC23#22	    1.4460	$mt3
+Rg54	Q0#17	Q0#16	    3.4340	$mt3
+Rg55	avC24	avC24#2	    3.1020	$mt3
+Rg56	avC27#12	avC27#13	    1.8700	$mt3
+Rg57	avC16#13	avC16#12	    1.8580	$mt3
+Rg58	avC18#16	avC18#12	    1.7420	$mt3
+Rg59	Q6#21	Q6#18	    2.9780	$mt3
+Rg60	RST#64	RST#60	    1.4540	$mt3
+Rg61	CLK#118	CLK#119	    2.8540	$mt3
+Rg62	avC25#11	avC25#12	    1.5620	$mt3
+Rg63	Q7#8	Q7#9	    2.8540	$mt3
+Rg64	avC25#19	avC25#20	    1.4540	$mt3
+Rg65	avC22#14	avC22#15	    1.4060	$mt3
+Rg66	avC24#18	avC24#17	    2.9460	$mt3
+Rg67	Q7#19	Q7#18	    1.4060	$mt3
+Rf1	Q3#12	Q3	    4.4778	$mt4
+Rf2	Q3	Q3#4	    3.0780	$mt4
+Rf3	Q2#17	Q2	    3.0778	$mt4
+Rf4	Q2	Q2#5	    3.0780	$mt4
+Rf5	avC13#22	avC13#12	    8.2200	$mt4
+Rf6	avC14#21	avC14#12	    4.8720	$mt4
+Rf7	Q4#13	Q4	    4.4818	$mt4
+Rf8	Q4	Q4#9	    4.4820	$mt4
+Rf9	avC15#22	avC15#12	    5.5200	$mt4
+Rf10	avC19#20	avC19#4	    3.1200	$mt4
+Rf11	Q1#17	Q1	    5.7238	$mt4
+Rf12	Q1	Q1#4	    5.7240	$mt4
+Rf13	avC17#30	avC17#20	    7.6140	$mt4
+Rf14	avC17#20	avC17#12	    1.5240	$mt4
+Rf15	Q5#22	Q5#13	    3.4680	$mt4
+Rf16	Q5#13	Q5	    0.9658	$mt4
+Rf17	Q5	Q5#9	    4.4340	$mt4
+Rf18	avC20#31	avC20#20	    1.7400	$mt4
+Rf19	avC20#20	avC20#3	   10.8960	$mt4
+Rf20	avC21#7	avC21#6	    0.7560	$mt4
+Rf21	avC26#21	avC26#10	    1.2960	$mt4
+Rf22	avC26#10	avC26#8	    0.6480	$mt4
+Rf23	avC23#23	avC23#11	    2.7960	$mt4
+Rf24	Q0#17	Q0	    6.2638	$mt4
+Rf25	Q0	Q0#4	    6.2640	$mt4
+Rf26	avC27#13	avC27#8	    4.3200	$mt4
+Rf27	avC16#13	avC16#8	   18.4740	$mt4
+Rf28	avC18#16	avC18#8	   14.2620	$mt4
+Rf29	Q6#21	Q6	    4.1038	$mt4
+Rf30	Q6	Q6#12	    3.5520	$mt4
+Rf31	Q6#12	Q6#9	    0.5520	$mt4
+Rf32	RST#64	RST#56	    4.4280	$mt4
+Rf33	RST#56	RST#48	    6.3720	$mt4
+Rf34	RST#48	RST#40	    3.5640	$mt4
+Rf35	RST#40	RST	    0.8098	$mt4
+Rf36	RST	RST#32	    3.6180	$mt4
+Rf37	RST#32	RST#24	    4.4280	$mt4
+Rf38	RST#24	RST#16	    3.5640	$mt4
+Rf39	RST#16	RST#8	    3.5640	$mt4
+Rf40	CLK#119	CLK#104	    4.4280	$mt4
+Rf41	CLK#104	CLK#87	    6.3720	$mt4
+Rf42	CLK#87	CLK#74	    3.5640	$mt4
+Rf43	CLK#74	CLK	    0.8098	$mt4
+Rf44	CLK	CLK#57	    3.6180	$mt4
+Rf45	CLK#57	CLK#44	    4.4280	$mt4
+Rf46	CLK#44	CLK#29	    3.5640	$mt4
+Rf47	CLK#29	CLK#14	    3.5640	$mt4
+Rf48	avC25#20	avC25#12	    1.3080	$mt4
+Rf49	avC22#15	avC22#4	    8.0040	$mt4
+Rf50	avC24#18	avC24	    5.2980	$mt4
+Rf51	Q7#19	Q7	    0.7618	$mt4
+Rf52	Q7	Q7#9	    0.7620	$mt4
+*
+*       CAPACITOR CARDS
+*
+*
+C1	VDD	GND	4.121E-15
+C2	CLK	GND	1.128E-15
+C3	Q0	GND	2.106E-15
+C4	Q1	GND	2.686E-15
+C5	Q2	GND	1.045E-15
+C6	Q3	GND	1.433E-15
+C7	Q4	GND	2.177E-15
+C8	Q5	GND	1.277E-15
+C9	Q6	GND	1.877E-15
+C10	Q7	GND	2.517E-16
+C11	RST	GND	1.107E-15
+C12	avC26	GND	1.287E-16
+C13	avC21	GND	9.058E-17
+C14	avC23	GND	2.586E-16
+C15	avC27	GND	9.718E-19
+C16	avC18	GND	1.072E-16
+C17	avC16	GND	1.077E-16
+C18	avC24	GND	5.078E-16
+C19	avC13	GND	7.778E-17
+C20	avC14	GND	7.776E-17
+C21	avC15	GND	7.766E-17
+C22	avC17	GND	7.914E-17
+C23	avC19	GND	1.941E-16
+C24	avC20	GND	1.576E-16
+C25	avC22	GND	1.857E-16
+C26	avC25	GND	8.405E-17
+C27	avI15/avC8	GND	5.626E-18
+C28	avI15/avC7	GND	6.251E-18
+C29	avI14/avC8	GND	5.404E-18
+C30	avI14/avC7	GND	3.713E-18
+C31	avI13/avC8	GND	1.627E-16
+C32	avI13/avC7	GND	1.287E-16
+C33	avI10/avC13	GND	4.683E-18
+C34	avI10/avC12	GND	4.799E-18
+C35	avI10/avC11	GND	1.922E-18
+C36	avI10/avC10	GND	2.831E-17
+C37	avI10/avC9	GND	7.096E-17
+C38	avI10/avC8	GND	3.281E-17
+C39	avI9/avC13	GND	1.068E-17
+C40	avI9/avC12	GND	1.126E-17
+C41	avI9/avC11	GND	4.491E-18
+C42	avI9/avC10	GND	1.088E-17
+C43	avI9/avC9	GND	7.244E-17
+C44	avI9/avC8	GND	3.950E-17
+C45	avI8/avC13	GND	9.502E-18
+C46	avI8/avC12	GND	8.195E-18
+C47	avI8/avC11	GND	1.381E-18
+C48	avI8/avC10	GND	9.513E-18
+C49	avI8/avC9	GND	7.337E-17
+C50	avI8/avC8	GND	2.930E-17
+C51	avI7/avC13	GND	1.068E-17
+C52	avI7/avC12	GND	1.059E-17
+C53	avI7/avC11	GND	4.491E-18
+C54	avI7/avC10	GND	1.088E-17
+C55	avI7/avC9	GND	7.244E-17
+C56	avI7/avC8	GND	3.926E-17
+C57	avI6/avC13	GND	8.387E-18
+C58	avI6/avC12	GND	1.033E-17
+C59	avI6/avC11	GND	3.295E-18
+C60	avI6/avC10	GND	1.480E-17
+C61	avI6/avC9	GND	7.349E-17
+C62	avI6/avC8	GND	3.917E-17
+C63	avI5/avC13	GND	1.784E-17
+C64	avI5/avC12	GND	1.784E-17
+C65	avI5/avC11	GND	4.491E-18
+C66	avI5/avC10	GND	1.088E-17
+C67	avI5/avC9	GND	7.241E-17
+C68	avI5/avC8	GND	3.658E-17
+C69	avI4/avC13	GND	4.683E-18
+C70	avI4/avC12	GND	4.675E-18
+C71	avI4/avC11	GND	4.491E-18
+C72	avI4/avC10	GND	1.085E-17
+C73	avI4/avC9	GND	7.034E-17
+C74	avI4/avC8	GND	2.865E-17
+C75	avI3/avC13	GND	4.683E-18
+C76	avI3/avC12	GND	4.675E-18
+C77	avI3/avC11	GND	3.895E-18
+C78	avI3/avC10	GND	8.465E-18
+C79	avI3/avC9	GND	7.034E-17
+C80	avI3/avC8	GND	2.172E-17
+C81	avI2/avC8	GND	2.667E-18
+C82	avI2/avC7	GND	1.226E-16
+C83	avI1/avC7	GND	1.641E-16
+C84	CLK#3	GND	4.122E-17
+C85	Q3#6	GND	4.302E-17
+C86	RST#5	GND	4.309E-17
+C87	CLK#6	GND	4.235E-17
+C88	avC13#3	GND	7.555E-17
+C89	avI3/avC9#10	GND	6.143E-17
+C90	Q4#3	GND	5.613E-17
+C91	avC13#16	GND	6.855E-17
+C92	CLK#18	GND	4.210E-17
+C93	Q2#6	GND	4.280E-17
+C94	RST#13	GND	4.309E-17
+C95	CLK#21	GND	4.235E-17
+C96	avC14#3	GND	7.564E-17
+C97	avI4/avC9#10	GND	6.138E-17
+C98	Q3#11	GND	5.639E-17
+C99	avC14#16	GND	6.858E-17
+C100	CLK#33	GND	4.209E-17
+C101	Q1#6	GND	4.274E-17
+C102	RST#21	GND	4.300E-17
+C103	CLK#36	GND	4.210E-17
+C104	avC15#3	GND	7.062E-17
+C105	avI5/avC9#10	GND	5.753E-17
+C106	Q2#11	GND	6.218E-17
+C107	avC15#16	GND	6.706E-17
+C108	avC13#23	GND	6.150E-17
+C109	avC14#23	GND	6.950E-17
+C110	avC20#6	GND	6.594E-17
+C111	CLK#48	GND	4.487E-17
+C112	Q4#15	GND	4.471E-17
+C113	RST#29	GND	4.512E-17
+C114	CLK#51	GND	3.961E-17
+C115	avC17#3	GND	7.581E-17
+C116	avI6/avC9#10	GND	5.878E-17
+C117	Q5#3	GND	5.712E-17
+C118	avC17#16	GND	6.618E-17
+C119	avC15#23	GND	5.762E-17
+C120	avC19#6	GND	6.947E-17
+C121	avC17#23	GND	6.892E-17
+C122	CLK#63	GND	4.291E-17
+C123	Q0#6	GND	4.220E-17
+C124	RST#37	GND	4.419E-17
+C125	CLK#66	GND	3.923E-17
+C126	avC19#11	GND	6.945E-17
+C127	avI7/avC9#10	GND	5.791E-17
+C128	Q1#11	GND	5.794E-17
+C129	avC19#24	GND	6.490E-17
+C130	CLK#78	GND	3.841E-17
+C131	Q5#15	GND	4.392E-17
+C132	RST#45	GND	4.428E-17
+C133	CLK#81	GND	3.877E-17
+C134	avC20#11	GND	7.533E-17
+C135	avI8/avC9#10	GND	5.795E-17
+C136	Q6#3	GND	6.009E-17
+C137	avC20#24	GND	6.344E-17
+C138	Q6#17	GND	6.429E-17
+C139	avC20#32	GND	6.767E-17
+C140	avC26#19	GND	5.393E-17
+C141	avC26#14	GND	6.053E-17
+C142	avC21#13	GND	7.686E-17
+C143	avC21#12	GND	5.583E-17
+C144	avC23#5	GND	4.852E-17
+C145	avC26#25	GND	5.925E-17
+C146	CLK#93	GND	4.594E-17
+C147	avC22#6	GND	4.354E-17
+C148	RST#53	GND	4.419E-17
+C149	CLK#96	GND	3.914E-17
+C150	avC23#14	GND	6.945E-17
+C151	avI9/avC9#10	GND	5.962E-17
+C152	Q0#11	GND	5.624E-17
+C153	avC23#27	GND	5.694E-17
+C154	avC27#14	GND	5.537E-17
+C155	avC16#14	GND	6.826E-17
+C156	avC18#13	GND	6.575E-17
+C157	CLK#108	GND	4.984E-17
+C158	Q6#23	GND	4.274E-17
+C159	RST#61	GND	4.309E-17
+C160	CLK#111	GND	4.235E-17
+C161	avC25#3	GND	7.559E-17
+C162	avI10/avC9#10	GND	6.143E-17
+C163	Q7#3	GND	5.613E-17
+C164	avC25#16	GND	6.804E-17
+C165	avC25#24	GND	7.090E-17
+C166	avC25#23	GND	5.680E-17
+C167	avC24#13	GND	4.965E-17
+C168	Q7#17	GND	6.691E-17
+C169	Q3#8	GND	4.026E-17
+C170	RST#7	GND	3.663E-17
+C171	avI3/avC8#7	GND	5.047E-17
+C172	CLK#10	GND	4.861E-17
+C173	avI3/avC9#11	GND	4.698E-17
+C174	CLK#15	GND	4.757E-17
+C175	avC13#17	GND	5.155E-17
+C176	Q2#8	GND	3.626E-17
+C177	RST#15	GND	3.663E-17
+C178	avI4/avC8#7	GND	4.586E-17
+C179	CLK#25	GND	4.858E-17
+C180	avI4/avC9#11	GND	4.709E-17
+C181	CLK#30	GND	4.112E-17
+C182	avC14#17	GND	6.362E-17
+C183	Q1#8	GND	3.614E-17
+C184	RST#23	GND	3.659E-17
+C185	avI5/avC8#7	GND	4.642E-17
+C186	CLK#40	GND	4.858E-17
+C187	avI5/avC9#11	GND	4.709E-17
+C188	CLK#45	GND	4.328E-17
+C189	avC15#17	GND	5.173E-17
+C190	avC13#25	GND	5.275E-17
+C191	avC14#25	GND	4.942E-17
+C192	avC20#8	GND	4.222E-17
+C193	Q4#17	GND	3.708E-17
+C194	RST#31	GND	3.665E-17
+C195	avI6/avC8#7	GND	5.109E-17
+C196	CLK#55	GND	4.812E-17
+C197	avI6/avC9#11	GND	4.688E-17
+C198	CLK#60	GND	4.071E-17
+C199	avC17#17	GND	5.069E-17
+C200	avC15#25	GND	5.276E-17
+C201	avC19#8	GND	5.032E-17
+C202	avC17#25	GND	4.628E-17
+C203	Q0#8	GND	3.703E-17
+C204	RST#39	GND	3.660E-17
+C205	avI7/avC8#7	GND	4.642E-17
+C206	CLK#70	GND	4.858E-17
+C207	avI7/avC9#11	GND	4.709E-17
+C208	CLK#75	GND	4.112E-17
+C209	avC19#25	GND	5.039E-17
+C210	Q5#17	GND	3.614E-17
+C211	RST#47	GND	3.667E-17
+C212	avI8/avC8#7	GND	4.719E-17
+C213	CLK#85	GND	4.777E-17
+C214	avI8/avC9#11	GND	4.789E-17
+C215	CLK#90	GND	3.539E-17
+C216	avC20#25	GND	5.264E-17
+C217	avC17#31	GND	5.415E-17
+C218	Q5#24	GND	4.704E-17
+C219	avC26#18	GND	4.695E-17
+C220	avC26#17	GND	4.885E-17
+C221	avC21#14	GND	5.397E-17
+C222	avC23#7	GND	5.116E-17
+C223	avC22#8	GND	3.615E-17
+C224	RST#55	GND	3.661E-17
+C225	avI9/avC8#7	GND	4.642E-17
+C226	CLK#100	GND	4.858E-17
+C227	avI9/avC9#11	GND	4.709E-17
+C228	CLK#105	GND	4.105E-17
+C229	avC23#28	GND	5.183E-17
+C230	avC27#16	GND	5.036E-17
+C231	avC16#16	GND	5.758E-17
+C232	avC18#15	GND	5.843E-17
+C233	Q6#25	GND	3.703E-17
+C234	RST#63	GND	3.668E-17
+C235	avI10/avC8#7	GND	5.123E-17
+C236	CLK#115	GND	4.846E-17
+C237	avI10/avC9#11	GND	4.885E-17
+C238	CLK#120	GND	4.030E-17
+C239	avC25#17	GND	5.366E-17
+C240	avC25#25	GND	5.593E-17
+C241	avC24#15	GND	5.365E-17
+C242	Q7#16	GND	5.388E-17
+C243	Q7#13	GND	5.393E-17
+C244	RST#4	GND	5.530E-17
+C245	CLK#13	GND	1.119E-16
+C246	avC13#11	GND	1.957E-17
+C247	Q4#8	GND	9.375E-17
+C248	RST#12	GND	5.640E-17
+C249	CLK#28	GND	1.139E-16
+C250	Q3#17	GND	8.367E-17
+C251	RST#20	GND	5.647E-17
+C252	CLK#43	GND	1.193E-16
+C253	avC15#11	GND	2.633E-17
+C254	Q2#16	GND	1.138E-16
+C255	avC13#21	GND	3.159E-17
+C256	avC20#2	GND	6.091E-17
+C257	avC16#7	GND	7.418E-17
+C258	RST#28	GND	5.699E-17
+C259	CLK#56	GND	1.107E-16
+C260	avC17#11	GND	4.619E-17
+C261	Q5#8	GND	9.947E-17
+C262	avC15#21	GND	5.933E-17
+C263	avC17#19	GND	4.881E-17
+C264	avC18#7	GND	7.758E-17
+C265	RST#36	GND	5.647E-17
+C266	CLK#73	GND	1.232E-16
+C267	Q1#16	GND	8.536E-17
+C268	RST#44	GND	5.669E-17
+C269	CLK#86	GND	1.136E-16
+C270	avC20#19	GND	7.749E-17
+C271	Q6#8	GND	9.073E-17
+C272	avC17#29	GND	2.552E-16
+C273	avC26#7	GND	1.435E-16
+C274	avC20#30	GND	8.199E-17
+C275	avC26#9	GND	4.628E-17
+C276	avC21#5	GND	3.892E-17
+C277	avC21#8	GND	1.200E-16
+C278	avC27#7	GND	2.341E-16
+C279	avC26#20	GND	4.984E-17
+C280	RST#52	GND	5.646E-17
+C281	CLK#103	GND	1.183E-16
+C282	Q0#16	GND	1.401E-16
+C283	avC24#2	GND	3.935E-17
+C284	avC27#12	GND	1.281E-16
+C285	avC16#12	GND	8.031E-17
+C286	avC18#12	GND	1.168E-16
+C287	RST#60	GND	5.556E-17
+C288	CLK#118	GND	1.032E-16
+C289	avC25#11	GND	1.714E-17
+C290	Q7#8	GND	1.117E-16
+C291	avC25#19	GND	4.484E-17
+C292	avC22#14	GND	3.860E-17
+C293	Q7#18	GND	4.408E-17
+C294	CLK#2	GND	1.137E-16
+C295	Q3#2	GND	2.010E-16
+C296	RST#2	GND	1.586E-16
+C297	CLK#5	GND	7.478E-17
+C298	avI3/avC8#5	GND	6.961E-17
+C299	CLK#8	GND	8.284E-17
+C300	avI3/avC9#9	GND	8.958E-17
+C301	CLK#12	GND	1.039E-16
+C302	Q4#2	GND	8.961E-17
+C303	avC13#13	GND	7.983E-17
+C304	CLK#17	GND	1.141E-16
+C305	Q2#2	GND	1.946E-16
+C306	RST#10	GND	1.536E-16
+C307	CLK#20	GND	7.492E-17
+C308	avI4/avC8#5	GND	6.997E-17
+C309	CLK#23	GND	8.602E-17
+C310	avI4/avC9#9	GND	8.749E-17
+C311	CLK#27	GND	1.012E-16
+C312	Q3#10	GND	8.509E-17
+C313	avC14#13	GND	7.976E-17
+C314	CLK#32	GND	1.119E-16
+C315	Q1#2	GND	1.946E-16
+C316	RST#18	GND	1.560E-16
+C317	CLK#35	GND	7.266E-17
+C318	avI5/avC8#5	GND	6.997E-17
+C319	CLK#38	GND	8.564E-17
+C320	avI5/avC9#9	GND	8.682E-17
+C321	CLK#42	GND	1.008E-16
+C322	Q2#10	GND	8.494E-17
+C323	avC15#13	GND	7.656E-17
+C324	avC13#19	GND	5.200E-17
+C325	avC14#19	GND	6.170E-17
+C326	avC20#4	GND	6.365E-17
+C327	CLK#47	GND	1.141E-16
+C328	Q4#11	GND	1.962E-16
+C329	RST#26	GND	1.517E-16
+C330	CLK#50	GND	7.462E-17
+C331	avI6/avC8#5	GND	6.987E-17
+C332	CLK#53	GND	8.267E-17
+C333	avI6/avC9#9	GND	8.805E-17
+C334	CLK#59	GND	1.023E-16
+C335	Q5#2	GND	8.736E-17
+C336	avC17#13	GND	7.548E-17
+C337	avC15#19	GND	5.200E-17
+C338	avC19#2	GND	6.154E-17
+C339	avC17#21	GND	6.420E-17
+C340	CLK#62	GND	1.128E-16
+C341	Q0#2	GND	1.916E-16
+C342	RST#34	GND	1.542E-16
+C343	CLK#65	GND	7.272E-17
+C344	avI7/avC8#5	GND	7.110E-17
+C345	CLK#68	GND	8.548E-17
+C346	avC19#9	GND	7.766E-17
+C347	avI7/avC9#9	GND	8.682E-17
+C348	CLK#72	GND	1.007E-16
+C349	Q1#10	GND	8.674E-17
+C350	avC19#21	GND	7.979E-17
+C351	CLK#77	GND	1.123E-16
+C352	Q5#11	GND	1.893E-16
+C353	RST#42	GND	1.506E-16
+C354	CLK#80	GND	7.293E-17
+C355	avI8/avC8#5	GND	7.110E-17
+C356	CLK#83	GND	8.334E-17
+C357	avC20#9	GND	7.912E-17
+C358	avI8/avC9#9	GND	8.670E-17
+C359	CLK#89	GND	1.020E-16
+C360	Q6#2	GND	8.716E-17
+C361	avC20#21	GND	7.637E-17
+C362	avC17#26	GND	4.935E-17
+C363	Q5#19	GND	4.969E-17
+C364	Q6#14	GND	5.192E-17
+C365	avC20#26	GND	5.142E-17
+C366	avC26#12	GND	5.671E-17
+C367	avC21#9	GND	8.493E-17
+C368	avC26#23	GND	5.735E-17
+C369	CLK#92	GND	1.137E-16
+C370	avC22#2	GND	1.968E-16
+C371	RST#50	GND	1.545E-16
+C372	CLK#95	GND	7.402E-17
+C373	avI9/avC8#5	GND	6.987E-17
+C374	CLK#98	GND	8.499E-17
+C375	avC23#12	GND	7.768E-17
+C376	avI9/avC9#9	GND	8.693E-17
+C377	CLK#102	GND	1.009E-16
+C378	Q0#10	GND	8.625E-17
+C379	avC23#24	GND	7.627E-17
+C380	avC27#10	GND	5.924E-17
+C381	avC16#10	GND	7.042E-17
+C382	avC18#10	GND	7.209E-17
+C383	CLK#107	GND	1.157E-16
+C384	Q6#19	GND	1.933E-16
+C385	RST#58	GND	1.519E-16
+C386	CLK#110	GND	7.596E-17
+C387	avI10/avC8#5	GND	6.997E-17
+C388	CLK#113	GND	8.286E-17
+C389	avI10/avC9#9	GND	9.042E-17
+C390	CLK#117	GND	1.030E-16
+C391	Q7#2	GND	8.752E-17
+C392	avC25#13	GND	7.546E-17
+C393	avC25#21	GND	8.912E-17
+C394	avC24#9	GND	2.784E-16
+C395	Q7#11	GND	4.539E-17
+C396	Q3#4	GND	4.652E-16
+C397	RST#8	GND	4.260E-16
+C398	CLK#14	GND	6.207E-16
+C399	avC13#12	GND	1.446E-15
+C400	Q4#9	GND	1.180E-15
+C401	Q2#5	GND	5.878E-16
+C402	RST#16	GND	1.516E-15
+C403	CLK#29	GND	1.750E-15
+C404	avC14#12	GND	8.627E-16
+C405	Q3#12	GND	8.339E-16
+C406	Q1#4	GND	1.523E-15
+C407	RST#24	GND	2.055E-15
+C408	CLK#44	GND	1.854E-15
+C409	avC15#12	GND	9.574E-16
+C410	Q2#17	GND	5.936E-16
+C411	avC13#22	GND	2.160E-15
+C412	avC14#21	GND	1.097E-15
+C413	avC20#3	GND	1.944E-15
+C414	avC16#8	GND	3.784E-15
+C415	Q4#13	GND	1.230E-15
+C416	RST#32	GND	1.642E-15
+C417	CLK#57	GND	1.408E-15
+C418	avC17#12	GND	4.866E-16
+C419	Q5#9	GND	1.087E-15
+C420	avC15#22	GND	1.077E-15
+C421	avC19#4	GND	8.555E-16
+C422	avC17#20	GND	2.306E-15
+C423	avC18#8	GND	3.146E-15
+C424	Q0#4	GND	1.168E-15
+C425	RST#40	GND	1.154E-15
+C426	CLK#74	GND	1.062E-15
+C427	avC19#20	GND	8.772E-16
+C428	Q1#17	GND	1.505E-15
+C429	Q5#13	GND	8.804E-16
+C430	RST#48	GND	2.544E-15
+C431	CLK#87	GND	1.938E-15
+C432	avC20#20	GND	2.202E-15
+C433	Q6#9	GND	1.900E-16
+C434	Q6#12	GND	1.052E-15
+C435	avC17#30	GND	1.675E-15
+C436	Q5#22	GND	7.246E-16
+C437	avC26#8	GND	3.150E-16
+C438	avC20#31	GND	3.907E-16
+C439	avC26#10	GND	5.197E-16
+C440	avC21#6	GND	2.056E-16
+C441	avC21#7	GND	2.021E-16
+C442	avC27#8	GND	7.811E-16
+C443	avC26#21	GND	4.420E-16
+C444	avC23#11	GND	5.940E-16
+C445	avC22#4	GND	2.107E-15
+C446	RST#56	GND	2.464E-15
+C447	CLK#104	GND	1.965E-15
+C448	avC23#23	GND	5.773E-16
+C449	Q0#17	GND	1.147E-15
+C450	avC27#13	GND	8.106E-16
+C451	avC16#13	GND	4.652E-15
+C452	avC18#16	GND	3.208E-15
+C453	Q6#21	GND	1.123E-15
+C454	RST#64	GND	9.643E-16
+C455	CLK#119	GND	6.137E-16
+C456	avC25#12	GND	1.733E-16
+C457	Q7#9	GND	1.663E-16
+C458	avC25#20	GND	2.276E-16
+C459	avC22#15	GND	9.071E-16
+C460	avC24#18	GND	4.026E-16
+C461	Q7#19	GND	8.995E-17
+C462	avI3/avC8#2	GND	1.216E-16
+C463	CLK#1	GND	2.351E-16
+C464	avI3/avC8#4	GND	3.085E-16
+C465	Q3#1	GND	2.022E-16
+C466	RST#1	GND	1.079E-16
+C467	CLK#4	GND	2.553E-16
+C468	avI3/avC8#6	GND	2.536E-16
+C469	CLK#7	GND	1.671E-16
+C470	avC13#2	GND	1.939E-16
+C471	avI3/avC9#8	GND	2.181E-16
+C472	CLK#11	GND	2.039E-16
+C473	avC13#5	GND	2.088E-16
+C474	avC13#6	GND	7.968E-17
+C475	Q4#1	GND	1.114E-16
+C476	avC13#14	GND	1.326E-16
+C477	Q4#5	GND	2.944E-17
+C478	avI4/avC8#2	GND	1.272E-16
+C479	CLK#16	GND	2.091E-16
+C480	avI4/avC8#4	GND	3.036E-16
+C481	Q2#1	GND	2.007E-16
+C482	RST#9	GND	1.082E-16
+C483	CLK#19	GND	2.378E-16
+C484	avI4/avC8#6	GND	2.429E-16
+C485	CLK#22	GND	1.742E-16
+C486	avC14#2	GND	1.890E-16
+C487	avI4/avC9#8	GND	2.164E-16
+C488	CLK#26	GND	2.084E-16
+C489	avC14#5	GND	2.102E-16
+C490	avC14#6	GND	7.354E-17
+C491	Q3#9	GND	1.044E-16
+C492	avC14#14	GND	1.368E-16
+C493	Q3#14	GND	3.204E-17
+C494	avI5/avC8#2	GND	1.285E-16
+C495	CLK#31	GND	2.134E-16
+C496	avI5/avC8#4	GND	2.982E-16
+C497	Q1#1	GND	1.997E-16
+C498	RST#17	GND	1.079E-16
+C499	CLK#34	GND	2.346E-16
+C500	avI5/avC8#6	GND	2.409E-16
+C501	CLK#37	GND	1.730E-16
+C502	avC15#2	GND	1.887E-16
+C503	avI5/avC9#8	GND	2.232E-16
+C504	CLK#41	GND	2.073E-16
+C505	avC15#5	GND	2.199E-16
+C506	avC15#6	GND	7.172E-17
+C507	Q2#9	GND	1.079E-16
+C508	avC15#14	GND	1.460E-16
+C509	Q2#13	GND	4.071E-17
+C510	avC13#18	GND	9.203E-17
+C511	avC14#18	GND	1.910E-16
+C512	avC16#5	GND	3.001E-17
+C513	avI6/avC8#2	GND	1.386E-16
+C514	CLK#46	GND	2.110E-16
+C515	avI6/avC8#4	GND	3.035E-16
+C516	Q4#10	GND	1.818E-16
+C517	RST#25	GND	1.080E-16
+C518	CLK#49	GND	2.332E-16
+C519	avI6/avC8#6	GND	2.472E-16
+C520	CLK#52	GND	1.704E-16
+C521	avC17#2	GND	1.921E-16
+C522	avI6/avC9#8	GND	2.214E-16
+C523	CLK#58	GND	2.069E-16
+C524	avC17#5	GND	2.132E-16
+C525	avC17#6	GND	8.329E-17
+C526	Q5#1	GND	1.071E-16
+C527	avC17#14	GND	1.506E-16
+C528	Q5#5	GND	4.010E-17
+C529	avC15#18	GND	9.782E-17
+C530	avC17#18	GND	1.643E-16
+C531	avC18#5	GND	3.075E-17
+C532	avI7/avC8#2	GND	1.406E-16
+C533	CLK#61	GND	2.173E-16
+C534	avI7/avC8#4	GND	3.086E-16
+C535	Q0#1	GND	2.805E-16
+C536	RST#33	GND	1.079E-16
+C537	CLK#64	GND	2.345E-16
+C538	avI7/avC8#6	GND	2.416E-16
+C539	CLK#67	GND	1.727E-16
+C540	avC19#10	GND	1.860E-16
+C541	avI7/avC9#8	GND	2.189E-16
+C542	CLK#71	GND	2.067E-16
+C543	avC19#13	GND	2.130E-16
+C544	avC19#14	GND	7.227E-17
+C545	Q1#9	GND	1.040E-16
+C546	avC19#22	GND	1.448E-16
+C547	Q1#13	GND	3.418E-17
+C548	avI8/avC8#2	GND	1.289E-16
+C549	CLK#76	GND	2.094E-16
+C550	avI8/avC8#4	GND	3.064E-16
+C551	Q5#10	GND	2.061E-16
+C552	RST#41	GND	1.076E-16
+C553	CLK#79	GND	2.288E-16
+C554	avI8/avC8#6	GND	2.404E-16
+C555	CLK#82	GND	1.701E-16
+C556	avC20#10	GND	1.880E-16
+C557	avI8/avC9#8	GND	2.193E-16
+C558	CLK#88	GND	2.031E-16
+C559	avC20#13	GND	2.122E-16
+C560	avC20#14	GND	7.973E-17
+C561	Q6#1	GND	1.059E-16
+C562	avC20#22	GND	1.478E-16
+C563	Q6#5	GND	3.336E-17
+C564	Q6#11	GND	1.735E-16
+C565	avC17#27	GND	1.082E-16
+C566	avC26#2	GND	2.353E-16
+C567	Q5#21	GND	2.364E-16
+C568	Q6#15	GND	2.517E-16
+C569	avC26#6	GND	1.088E-16
+C570	avC20#28	GND	1.968E-16
+C571	avC17#33	GND	2.268E-16
+C572	avC26#11	GND	1.120E-16
+C573	avC21#2	GND	4.658E-17
+C574	avC21#10	GND	8.541E-17
+C575	avC27#2	GND	9.733E-17
+C576	avC23#4	GND	1.640E-16
+C577	avC21#16	GND	1.797E-16
+C578	avC27#6	GND	3.765E-16
+C579	avC26#22	GND	1.106E-16
+C580	avC23#9	GND	1.628E-16
+C581	avI9/avC8#2	GND	1.448E-16
+C582	CLK#91	GND	2.110E-16
+C583	avI9/avC8#4	GND	3.122E-16
+C584	RST#49	GND	1.081E-16
+C585	CLK#94	GND	2.330E-16
+C586	avI9/avC8#6	GND	2.522E-16
+C587	CLK#97	GND	1.707E-16
+C588	avC23#13	GND	1.828E-16
+C589	avI9/avC9#8	GND	2.157E-16
+C590	CLK#101	GND	2.045E-16
+C591	avC23#16	GND	2.125E-16
+C592	avC23#17	GND	7.830E-17
+C593	Q0#9	GND	1.079E-16
+C594	avC23#25	GND	1.512E-16
+C595	Q0#13	GND	3.638E-17
+C596	avC24#3	GND	6.540E-17
+C597	avC27#9	GND	9.550E-17
+C598	avC16#9	GND	1.630E-16
+C599	avC18#9	GND	9.295E-17
+C600	avI10/avC8#2	GND	1.399E-16
+C601	CLK#106	GND	2.237E-16
+C602	avI10/avC8#4	GND	3.017E-16
+C603	Q6#18	GND	1.912E-16
+C604	RST#57	GND	1.076E-16
+C605	CLK#109	GND	2.259E-16
+C606	avI10/avC8#6	GND	2.490E-16
+C607	CLK#112	GND	1.807E-16
+C608	avC25#2	GND	1.970E-16
+C609	avI10/avC9#8	GND	2.225E-16
+C610	CLK#116	GND	2.147E-16
+C611	avC25#5	GND	2.130E-16
+C612	avC25#6	GND	7.932E-17
+C613	Q7#1	GND	1.074E-16
+C614	avC25#14	GND	1.423E-16
+C615	Q7#5	GND	3.329E-17
+C616	avC25#18	GND	4.882E-17
+C617	avC22#10	GND	1.558E-16
+C618	avC24#12	GND	1.394E-16
+C619	avC22#12	GND	1.706E-16
+C620	avC24#17	GND	1.061E-16
+C621	Q7#10	GND	6.072E-17
+C622	VDD#1	GND	6.362E-15
+C623	VDD#57	GND	6.607E-17
+C624	avI3/avC9#2	GND	8.711E-19
+C625	VDD#55	GND	6.282E-17
+C626	avC13#9	GND	6.633E-17
+C627	VDD#54	GND	4.491E-17
+C628	Q4#4	GND	5.580E-17
+C629	VDD#53	GND	6.565E-17
+C630	avI4/avC9#2	GND	8.711E-19
+C631	VDD#52	GND	6.200E-17
+C632	avC14#9	GND	6.623E-17
+C633	VDD#51	GND	5.630E-17
+C634	Q3#13	GND	6.193E-17
+C635	VDD#50	GND	7.295E-17
+C636	avI5/avC9#2	GND	4.779E-18
+C637	VDD#49	GND	6.175E-17
+C638	avC15#9	GND	7.338E-17
+C639	VDD#48	GND	6.054E-17
+C640	Q2#12	GND	7.011E-17
+C641	VDD#47	GND	3.994E-17
+C642	avC16#3	GND	1.329E-16
+C643	VDD#46	GND	6.209E-17
+C644	avC16#6	GND	8.191E-20
+C645	VDD#45	GND	7.023E-17
+C646	avI6/avC9#2	GND	2.287E-18
+C647	VDD#44	GND	6.595E-17
+C648	avC17#9	GND	6.874E-17
+C649	avC17#7	GND	3.456E-20
+C650	VDD#43	GND	4.638E-17
+C651	Q5#4	GND	5.565E-17
+C652	VDD#42	GND	3.739E-17
+C653	avC18#3	GND	1.192E-16
+C654	VDD#41	GND	5.636E-17
+C655	avC18#6	GND	1.565E-20
+C656	VDD#40	GND	6.705E-17
+C657	avI7/avC9#2	GND	2.887E-18
+C658	VDD#39	GND	6.222E-17
+C659	avC19#17	GND	6.822E-17
+C660	avC19#15	GND	7.529E-19
+C661	VDD#38	GND	4.712E-17
+C662	Q1#12	GND	5.404E-17
+C663	VDD#37	GND	6.764E-17
+C664	avI8/avC9#2	GND	2.342E-18
+C665	VDD#36	GND	6.391E-17
+C666	avC20#17	GND	6.932E-17
+C667	avC20#15	GND	7.529E-19
+C668	VDD#35	GND	4.243E-17
+C669	Q6#4	GND	5.471E-17
+C670	Q5#18	GND	7.325E-17
+C671	avC17#32	GND	8.942E-20
+C672	VDD#34	GND	4.456E-17
+C673	avC21#3	GND	2.994E-19
+C674	VDD#33	GND	3.839E-17
+C675	avI1/avC7#2	GND	8.327E-17
+C676	VDD#32	GND	6.034E-17
+C677	avC27#4	GND	2.793E-18
+C678	avC23#8	GND	3.238E-17
+C679	VDD#31	GND	6.685E-17
+C680	avI9/avC9#2	GND	2.880E-18
+C681	VDD#30	GND	6.110E-17
+C682	avC23#20	GND	6.823E-17
+C683	avC23#18	GND	3.456E-20
+C684	VDD#29	GND	4.320E-17
+C685	Q0#12	GND	5.350E-17
+C686	avC24#6	GND	1.622E-19
+C687	VDD#28	GND	6.019E-17
+C688	avC24#4	GND	1.415E-16
+C689	VDD#27	GND	6.748E-17
+C690	avI10/avC9#2	GND	8.711E-19
+C691	VDD#26	GND	5.870E-17
+C692	avC25#9	GND	6.658E-17
+C693	VDD#25	GND	3.813E-17
+C694	Q7#4	GND	5.643E-17
+C695	avI13/avC8#2	GND	7.601E-17
+C696	VDD#24	GND	5.703E-17
+C697	avC22#13	GND	1.445E-18
+C698	avC24#16	GND	2.521E-17
+C699	avI3/avC8#3	GND	7.838E-17
+C700	avI3/avC9#7	GND	6.900E-17
+C701	avI3/avC9#5	GND	1.152E-16
+C702	avC13#10	GND	2.585E-17
+C703	Q4#7	GND	2.079E-17
+C704	avI4/avC8#3	GND	6.386E-17
+C705	avI4/avC9#7	GND	6.976E-17
+C706	avI4/avC9#5	GND	1.144E-16
+C707	avC14#10	GND	2.510E-17
+C708	Q3#16	GND	2.245E-17
+C709	avI5/avC8#3	GND	6.520E-17
+C710	avI5/avC9#7	GND	7.004E-17
+C711	avI5/avC9#5	GND	1.147E-16
+C712	avC15#10	GND	2.519E-17
+C713	Q2#15	GND	3.194E-17
+C714	avC16#4	GND	3.918E-17
+C715	avI6/avC8#3	GND	6.893E-17
+C716	avI6/avC9#7	GND	6.875E-17
+C717	avI6/avC9#5	GND	1.131E-16
+C718	avC17#10	GND	1.890E-17
+C719	Q5#7	GND	3.410E-17
+C720	avC18#4	GND	4.128E-17
+C721	avI7/avC8#3	GND	6.984E-17
+C722	avI7/avC9#7	GND	7.018E-17
+C723	avI7/avC9#5	GND	1.148E-16
+C724	avC19#18	GND	2.510E-17
+C725	Q1#15	GND	2.235E-17
+C726	avI8/avC8#3	GND	6.488E-17
+C727	avI8/avC9#7	GND	6.959E-17
+C728	avI8/avC9#5	GND	1.124E-16
+C729	avC20#18	GND	2.033E-17
+C730	Q6#7	GND	2.394E-17
+C731	Q6#10	GND	1.632E-19
+C732	avC20#29	GND	1.167E-16
+C733	avC21#4	GND	4.797E-17
+C734	avC23#3	GND	1.140E-16
+C735	avC21#15	GND	4.859E-19
+C736	avI9/avC8#3	GND	6.962E-17
+C737	avI9/avC9#7	GND	7.018E-17
+C738	avI9/avC9#5	GND	1.145E-16
+C739	avC23#21	GND	2.429E-17
+C740	Q0#15	GND	3.259E-17
+C741	avC24#8	GND	4.645E-17
+C742	avI2/avC7#2	GND	1.353E-16
+C743	avI10/avC8#3	GND	6.732E-17
+C744	avI10/avC9#7	GND	6.936E-17
+C745	avI10/avC9#5	GND	1.211E-16
+C746	avC25#10	GND	2.271E-17
+C747	Q7#7	GND	3.223E-17
+C748	avC24#11	GND	1.123E-16
+C749	avI13/avC7#2	GND	1.283E-16
+C750	avC13#4	GND	5.073E-17
+C751	Q4#6	GND	1.126E-16
+C752	avC14#4	GND	4.979E-17
+C753	Q3#15	GND	1.092E-16
+C754	avC15#4	GND	4.990E-17
+C755	Q2#14	GND	1.181E-16
+C756	avC17#4	GND	4.708E-17
+C757	Q5#6	GND	1.146E-16
+C758	avC19#12	GND	4.979E-17
+C759	Q1#14	GND	1.093E-16
+C760	avC20#12	GND	4.721E-17
+C761	Q6#6	GND	1.067E-16
+C762	avC26#3	GND	1.467E-16
+C763	avC27#3	GND	1.442E-16
+C764	avC26#24	GND	7.679E-17
+C765	avC23#15	GND	4.968E-17
+C766	Q0#14	GND	1.127E-16
+C767	avC24#7	GND	1.048E-16
+C768	avC25#4	GND	4.985E-17
+C769	Q7#6	GND	9.918E-17
+C770	avC25#22	GND	8.372E-17
+C771	avC22#11	GND	9.400E-17
+C772	avI3/avC9#3	GND	2.679E-16
+C773	avI4/avC9#3	GND	2.651E-16
+C774	avI5/avC9#3	GND	2.811E-16
+C775	avC16#2	GND	8.012E-17
+C776	avI6/avC9#3	GND	2.763E-16
+C777	avC18#2	GND	8.163E-17
+C778	avI7/avC9#3	GND	2.892E-16
+C779	avI8/avC9#3	GND	2.743E-16
+C780	avC26#15	GND	4.876E-17
+C781	avI9/avC9#3	GND	2.839E-16
+C782	avC24#5	GND	1.474E-16
+C783	avI10/avC9#3	GND	2.826E-16
+C784	Q7#15	GND	6.043E-17
+*
+*
+.ENDS TSPC_CFSR_8bit
+*

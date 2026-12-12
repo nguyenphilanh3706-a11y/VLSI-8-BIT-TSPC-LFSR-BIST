@@ -1,0 +1,10 @@
+Schematic           | Layout                              | Status
+-------------------------------------------------------------------------------
+TSPC_DFF_R_OPT      | TSPC_DFF_R_OPT layout QUOC_ANH_BILBO| matched         
+NAND2_X1            | NAND2_X1 layout QUOC_ANH_BILBO      | matched         
+INV_X1              | INV_X1 layout QUOC_ANH_BILBO        | matched         
+XOR2_X1             | XOR2_X1 layout QUOC_ANH_BILBO       | matched         
+NOR2_X1             | NOR2_X1 layout QUOC_ANH_BILBO       | matched         
+BILBO_CELL          | BILBO_CELL layout QUOC_ANH_BILBO    | matched         
+
+Schematic and Layout Match

@@ -1,0 +1,59 @@
+; Ocean script: TOP_Level_BIST timing
+; Prepended variables: RAWDIR VDD T N OUTF DOPATH
+VH = VDD / 2.0
+T0 = 5 * T              ; first active clock edge after reset release
+TE = 10e-12             ; 50% point of the 20 ps clock edge
+
+openResults(RAWDIR)
+selectResult('tran)
+fp = outfile(OUTF "w")
+
+; ---------- 1) signature sampling: SIG7..SIG0 just before every next edge ----------
+sigs = list("SIG7" "SIG6" "SIG5" "SIG4" "SIG3" "SIG2" "SIG1" "SIG0")
+for( k 0 N-1
+  ts = T0 + k*T + 0.95*T
+  word = ""
+  foreach( s sigs
+    word = strcat(word if( value(v(s) ts) > VH then "1" else "0"))
+  )
+  fprintf(fp "CYC %d %s\n" k word)
+)
+
+; ---------- 2) path delays (only for the slow reference run) ----------
+; for every transition of a node: delay from the preceding CLK rising edge
+procedure( maxarr(node)
+  let( (n tc d best e)
+    n = 1  best = 0.0
+    tc = cross(v(node) VH n "either")
+    while( tc
+      when( tc > T0
+        e = floor((tc - TE) / T) * T + TE
+        d = tc - e
+        when( d > best best = d)
+      )
+      n = n + 1
+      tc = cross(v(node) VH n "either")
+    )
+    best
+  )
+)
+
+when( DOPATH
+  groups = list(
+    list("tcq   LFSR CLK->Q0..Q7" list("I0.net33" "I0.net31" "I0.net30" "I0.net29" "I0.net28" "I0.net27" "I0.net26" "I0.net25"))
+    list("arr   RCA S0..S3,Cout"  list("I0.net22" "I0.net23" "I0.net21" "I0.net24" "I0.net20"))
+    list("arr   BILBO D (K0..K7)" list("I0.I2.K0.net17" "I0.I2.K1.net17" "I0.I2.K2.net17" "I0.I2.K3.net17" "I0.I2.K4.net17" "I0.I2.K5.net17" "I0.I2.K6.net17" "I0.I2.K7.net17"))
+    list("tcq   BILBO CLK->SIG"   list("SIG0" "SIG1" "SIG2" "SIG3" "SIG4" "SIG5" "SIG6" "SIG7"))
+  )
+  foreach( g groups
+    gbest = 0.0  gname = ""
+    foreach( nd cadr(g)
+      a = maxarr(nd)
+      fprintf(fp "NODE %-16s max=%8.2f ps\n" nd a*1e12)
+      when( a > gbest gbest = a gname = nd)
+    )
+    fprintf(fp "PATH %-24s max=%8.2f ps  (%s)\n" car(g) gbest*1e12 gname)
+  )
+)
+close(fp)
+exit()
