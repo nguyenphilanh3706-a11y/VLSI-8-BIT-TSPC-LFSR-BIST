@@ -4,7 +4,7 @@
 
 **Điều kiện:** ADE L (Virtuoso IC 6.1.5, Spectre MMSIM 12.1), gpdk090, 27 °C, VDD 1,2 V, T = 2 ns (500 MHz), 300 cạnh clock (301 vector, qua trọn chu kỳ 255). Mỗi Q tải 1 INV_X1; trong LT-RTPG mỗi V_i tải 4 INV_X1. Clock `vpulse` sườn 20 ps đi qua 2 INV_CLK đệm, cấp từ nguồn riêng. Cách đo ở [3. Mô phỏng](3_mo_phong.md).
 **Trễ** = trễ CLK→Q lớn nhất trên mọi vector, tính từ giữa sườn clock lý tưởng (đã gồm 2 tầng đệm).
-Cell TV3 commit `435f6f0`; TSPC_CFSR_8bit dùng V34 (`CFSR_FB_O16`, thư viện `TV3_L4` commit `6ce0f07`) và `TSPC_DFF_R_OPT` của TV2 (commit `eb113b4`). Bản TSPC dùng flip-flop của TV2 (TSPC_DFF_R/S, commit `25fc686`). Bản MS dùng flip-flop của TV1 (MS_DFF_SetReset 26T, commit `fa999e9`, thân pMOS NOR nối VDD theo commit `069a482`).
+Cell TV3 commit `435f6f0`; TSPC_CFSR_8bit dùng V34 (`CFSR_FB_O16`, thư viện `TV3_L4` commit `6ce0f07`) và `TSPC_DFF_R_OPT` của TV2 (commit `eb113b4`). Bản TSPC (LFSR, LT-RTPG) dùng flip-flop tối ưu của TV2 từ 12/12/2026: FF0 `TSPC_DFF_S_OPT`, các FF khác `TSPC_DFF_R_OPT` (commit `eb113b4`); trước đó là TSPC_DFF_R/S (`25fc686`), số liệu bản cũ lưu ngoài repo. Bản MS dùng flip-flop của TV1 (MS_DFF_SetReset 26T, commit `fa999e9`, thân pMOS NOR nối VDD theo commit `069a482`).
 
 Số liệu gốc: [`ade/so_lieu/`](../ade/so_lieu/) (CSV mỗi lượt chạy, bảng gộp [`TONG_HOP.md`](../ade/so_lieu/TONG_HOP.md)). Ảnh ADE L và ViVA của mọi testbench: [`images/ade/`](images/ade/).
 
@@ -14,13 +14,13 @@ Số liệu gốc: [`ade/so_lieu/`](../ade/so_lieu/) (CSV mỗi lượt chạy, 
 |---|---:|---|---|---:|---|
 | MS_LFSR_8bit (cell TV1) | 234 | 126,4 / 177,0 / 99,4 | 63,6 / 59,4 / 69,2 | 11,2 | PASS ×3 |
 | MS_LFSR_8bit, CLKB tính vào clock (`tb_MS_LFSR_ck`) | 234 | 126,4 / 177,0 / 99,4 | 58,6 / 54,6 / 63,8 | 16,3 | PASS ×3 |
-| TSPC_LFSR_8bit (cell TV2) | 144 | 132,8 / 185,1 / 105,0 | 37,9 / 34,9 / 41,7 | 22,2 | PASS ×3 |
-| TSPC_LFSR_8bit_CMOS | 156 | 126,7 / 176,9 / 100,0 | 39,7 / 36,6 / 43,7 | 22,2 | PASS ×3 |
+| TSPC_LFSR_8bit (S_OPT + R_OPT của TV2) | 144 | 118,1 / 164,8 / 93,3 | 42,5 / 39,2 / 46,8 | 22,6 | PASS ×3 |
+| TSPC_LFSR_8bit_CMOS | 156 | 116,9 / 163,5 / 92,3 | 44,2 / 40,8 / 48,6 | 22,6 | PASS ×3 |
 | TSPC_CFSR_8bit (V34 của TV3 + TSPC_DFF_R_OPT của TV2) | 155 | 126,2 / 175,2 / 100,7 | 45,5 / 42,0 / 50,0 | 22,6 | PASS ×3 |
-| LFSR + LT_RTPG, LP = 0 | 144 + 362 | 229,4 / 320,0 / 181,5 | 109,6 / 98,2 / 124,7 | 39,1 | PASS ×3 |
-| LFSR + LT_RTPG, LP = 1 | 144 + 362 | 200,4 / 281,0 / 158,0 | 104,6 / 93,5 / 119,3 | 39,1 | PASS ×3 |
+| LFSR + LT_RTPG, LP = 0 | 144 + 362 | 215,7 / 303,3 / 169,5 | 117,8 / 105,7 / 134,1 | 39,8 | PASS ×3 |
+| LFSR + LT_RTPG, LP = 1 | 144 + 362 | 200,1 / 280,6 / 157,8 | 112,9 / 101,1 / 128,9 | 39,8 | PASS ×3 |
 
-ADE L của `tb_TSPC_LFSR_8bit` ở NN: cột Outputs cho 301 vector đúng, trễ lớn nhất 132,8 ps, P_DUT 37,9 µW, P_clk 22,2 µW, P_tải 1,4 µW.
+ADE L của `tb_TSPC_LFSR_8bit` ở NN: cột Outputs cho 301 vector đúng, trễ lớn nhất 118,1 ps, P_DUT 42,5 µW, P_clk 22,6 µW, P_tải 1,3 µW.
 
 ![ADE L tb_TSPC_LFSR_8bit NN](images/ade/ade_TSPC_LFSR.png)
 
@@ -48,31 +48,33 @@ LT-RTPG tắt và bật (ngõ ra V[7:0] tới CUT): khi LP = 1 các bit lật th
 
 ## 4.2. So sánh ở NN
 
-| Trước layout, NN, 500 MHz | MS_LFSR_8bit (TV1) | TSPC_LFSR_8bit (TV2) | TSPC so với MS |
+| Trước layout, NN, 500 MHz | MS_LFSR_8bit (TV1) | TSPC_LFSR_8bit (S_OPT/R_OPT, TV2) | TSPC so với MS |
 |---|---:|---:|---:|
 | Transistor khối / mỗi flip-flop | 234 / 26 | 144 / 15 | −38,5 % / −42,3 % |
 | MOS nối CLK/CLKB (gồm inverter tạo CLKB) | 66 | 32 | −51,5 % |
-| Trễ CLK→Q lớn nhất | 126,4 ps | 132,8 ps | +5,1 % |
-| P_DUT (logic, không gồm tạo CLKB) | 58,6 µW | 37,9 µW | −35,3 % |
-| P mạng clock (2 INV_CLK đệm + inverter tạo CLKB) | 16,3 µW | 22,2 µW | +36,5 % |
-| **P_DUT + P_clock** | **74,8 µW** | **60,1 µW** | **−19,7 %** |
-| Năng lượng mỗi chu kỳ (DUT + clock) | 0,150 pJ | 0,120 pJ | −19,7 % |
+| Trễ CLK→Q lớn nhất | 126,4 ps | 118,1 ps | −6,6 % |
+| P_DUT (logic, không gồm tạo CLKB) | 58,6 µW | 42,5 µW | −27,4 % |
+| P mạng clock (2 INV_CLK đệm + inverter tạo CLKB) | 16,3 µW | 22,6 µW | +38,8 % |
+| **P_DUT + P_clock** | **74,8 µW** | **65,1 µW** | **−13,0 %** |
+| Năng lượng mỗi chu kỳ (DUT + clock) | 0,150 pJ | 0,130 pJ | −13,0 % |
 | f_max NN / SS | 4,17 / 2,94 GHz | 5,26 / 3,85 GHz | ×1,26 / ×1,31 |
 
-Ở SS và FF tỉ lệ gần như giữ nguyên: tổng công suất −19,8 % (SS) và −19,7 % (FF), trễ +4,6 % và +5,6 %.
+Ở SS và FF tỉ lệ gần như giữ nguyên: tổng công suất −13,1 % (SS) và −13,0 % (FF), trễ −6,9 % và −6,1 %.
+
+So với bản dùng flip-flop gốc TSPC_DFF_S/R của TV2 (đo cùng cách trước khi đổi, 12/12/2026: 132,8 ps; 37,9 + 22,2 = 60,1 µW): bản S_OPT/R_OPT giảm trễ 11,1 % nhưng P_DUT tăng 12,2 % và P_clock tăng 1,7 % (tổng +8,3 %), vì TV2 làm rộng M9, M7, M8 và tầng ra để giảm tpd; f_max trước layout không đổi (mục 4.3).
 
 Nhận xét:
 - **Transistor và công suất logic:** TSPC thắng rõ. Mỗi flip-flop TV2 có 15T so với 26T của TV1 (4 NOR2 + 4 cổng truyền + inverter Q_bar).
-- **Trễ gần ngang** (TSPC chậm hơn 5 %): cổng truyền của TV1 nhỏ (120 nm) nên nút trong nhẹ; Q của TV1 lấy thẳng từ NOR2.
-- **Mạng clock:** TSPC có ít MOS nối clock hơn một nửa nhưng mỗi MOS rộng 240–480 nm, tổng độ rộng cổng nối clock khoảng 13,4 µm (8 × 1,68 µm) so với 7,7 µm của MS (8 × 4 cổng truyền × 0,24 µm), nên tốn công suất clock hơn. Muốn giảm công suất clock cần thu nhỏ các MOS nối clock của cell TSPC (việc của TV2).
+- **Trễ:** với flip-flop tối ưu, TSPC nhanh hơn MS 6,6 % (bản TSPC_DFF_S/R gốc chậm hơn MS 5 %): cổng truyền của TV1 nhỏ (120 nm) nên nút trong nhẹ, Q của TV1 lấy thẳng từ NOR2; bản S_OPT/R_OPT bù lại bằng tầng ra và nhánh kéo xuống rộng hơn.
+- **Mạng clock:** TSPC có ít MOS nối clock hơn một nửa nhưng mỗi MOS rộng 290–480 nm, tổng độ rộng cổng nối clock khoảng 13,8 µm (8 × 1,73 µm) so với 7,7 µm của MS (8 × 4 cổng truyền × 0,24 µm), nên tốn công suất clock hơn. Muốn giảm công suất clock cần thu nhỏ các MOS nối clock của cell TSPC (việc của TV2).
 
 Các so sánh khác (cùng flip-flop TV2):
 
 | So sánh | Kết quả (NN) |
 |---|---|
-| **XORTAP8 (24T) so với XORTAP8_CMOS (36T)**, cùng TSPC | P_DUT −4,5 % (37,9 so với 39,7 µW), nhưng trễ CLK→Q +4,8 % (132,8 so với 126,7 ps): XOR2_TG6 lấy tín hiệu thẳng từ Q nên Q0, Q5, Q6, Q7 tải nặng hơn |
-| **CFSR so với LFSR** (TSPC) | thêm 11 transistor (V34 35T thay XORTAP8 24T), P_DUT +20,0 % (45,5 so với 37,9 µW; flip-flop R_OPT rộng hơn và V34 nhận thêm 8 net QB), đổi lại có đủ 256 trạng thái. Trễ lớn nhất của CFSR thấp hơn (−5,0 %) vì ở LFSR trễ lớn nhất nằm ở Q0 xuống 0, mà FF0 là TSPC_DFF_S (Q xuống chậm hơn cell R); CFSR dùng toàn cell R_OPT |
-| **LT-RTPG bật (LP = 1)** | công suất tải ngõ vào CUT 7,03 → 4,10 µW (**−41,7 %**; SS −44,9 %, FF −37,8 %); golden model dự đoán −50 % số bit lật; trễ lớn nhất đến V giảm 12,6 % |
+| **XORTAP8 (24T) so với XORTAP8_CMOS (36T)**, cùng TSPC | P_DUT −3,8 % (42,5 so với 44,2 µW), nhưng trễ CLK→Q +1,0 % (118,1 so với 116,9 ps): XOR2_TG6 lấy tín hiệu thẳng từ Q nên Q0, Q5, Q6, Q7 tải nặng hơn |
+| **CFSR so với LFSR** (TSPC, cùng flip-flop tối ưu) | thêm 11 transistor (V34 35T thay XORTAP8 24T), P_DUT +7,0 % (45,5 so với 42,5 µW), trễ +6,9 % (126,2 so với 118,1 ps): V34 nhận thêm 8 net QB nên tải đặt lên nút QB bên trong flip-flop; đổi lại có đủ 256 trạng thái |
+| **LT-RTPG bật (LP = 1)** | công suất tải ngõ vào CUT 7,00 → 4,09 µW (**−41,6 %**; SS −44,8 %, FF −37,7 %); golden model dự đoán −50 % số bit lật; trễ lớn nhất đến V giảm 7,2 % |
 
 ## 4.3. Tần số tối đa
 
@@ -81,17 +83,17 @@ Mỗi điểm chạy đủ 300 chu kỳ; f_max là chu kỳ nhỏ nhất mà nó
 | Mạch | NN | SS | FF |
 |---|---|---|---|
 | MS_LFSR_8bit (cell TV1) | **4,17 GHz** (240 ps đúng, 230 ps sai) | **2,94 GHz** (340 ps đúng, 330 ps sai) | – |
-| TSPC_LFSR_8bit (cell TV2) | **5,26 GHz** (190 ps đúng, 180 ps sai) | **3,85 GHz** (260 ps đúng, 250 ps sai) | **6,67 GHz** (150 ps đúng, 140 ps sai) |
+| TSPC_LFSR_8bit (S_OPT/R_OPT) | **5,26 GHz** (190 ps đúng, 180 ps sai) | **3,85 GHz** (260 ps đúng, 250 ps sai) | **6,67 GHz** (150 ps đúng, 140 ps sai) |
 | TSPC_CFSR_8bit (V34 + TSPC_DFF_R_OPT) | **4,00 GHz** (250 ps đúng, 240 ps sai) | **2,78 GHz** (360 ps đúng, 350 ps sai) | – |
-| LFSR + LT_RTPG, LP = 0 / LP = 1 | 3,85 / 4,17 GHz | 2,78 / 2,94 GHz | – |
+| LFSR + LT_RTPG, LP = 0 / LP = 1 | 3,85 / 4,17 GHz | 2,78 / 3,03 GHz | – |
 | MS_LFSR_8bit, sau layout | **1,32 GHz** (760 ps đúng, 740 ps sai) | **0,93 GHz** (1080 ps đúng, 1060 ps sai) | – |
-| TSPC_LFSR_8bit, sau layout | **2,63 GHz** (380 ps đúng, 370 ps sai) | **1,85 GHz** (540 ps đúng, 530 ps sai) | – |
+| TSPC_LFSR_8bit, sau layout | **2,63 GHz** (380 ps đúng, 370 ps sai) | **1,82 GHz** (550 ps đúng, 540 ps sai) | – |
 | TSPC_CFSR_8bit, sau layout | **1,96 GHz** (510 ps đúng, 500 ps sai) | **1,37 GHz** (730 ps đúng, 720 ps sai) | – |
-| **LFSR + LT_RTPG, sau layout**, LP = 0 và LP = 1 | **2,27 GHz** (440 ps đúng, 420 ps sai) | **1,61 GHz** (620 ps đúng, 600 ps sai) | – |
+| **LFSR + LT_RTPG, sau layout**, LP = 0 / LP = 1 | **2,27 / 2,27 GHz** (440 ps đúng, 420 ps sai) | **1,61 / 1,61 GHz** (620 ps đúng, 600 ps sai) | – |
 
 ![f_max trước layout](images/ade/bd_fmax_truoc_layout.png)
 
-Trước layout, TSPC (TV2) đạt **1,26 lần** (NN) và **1,31 lần** (SS) tần số của MS (TV1); sau layout khoảng **2 lần** ở cả NN và SS ([5.5](5_layout.md#55-mô-phỏng-hậu-layout)). Khối sinh mẫu LFSR + LT_RTPG sau layout (đường giao cho TV6) chạy đúng ở cả dải mục tiêu 1,2–1,5 GHz ở mọi corner; dải TSPC_CFSR_8bit sau layout chỉ tới 1,37 GHz ở SS ([5.6](5_layout.md#56-dải-tspc_cfsr_8bit-và-lt_rtpg_8bit-04122026)).
+Trước layout, TSPC (TV2) đạt **1,26 lần** (NN) và **1,31 lần** (SS) tần số của MS (TV1). Đổi sang flip-flop S_OPT/R_OPT không làm f_max trước layout thay đổi (190 / 260 ps như bản TSPC_DFF_S/R gốc) dù trễ CLK→Q ở 500 MHz giảm 11 %: f_max bị giới hạn ở chỗ khác trong chu kỳ (thời gian lập của FF0 qua mạng XOR hồi tiếp), không chỉ ở trễ CLK→Q; sau layout ở SS còn giảm một bước quét (540 → 550 ps) vì dải dài thêm 3 µm; sau layout khoảng **2 lần** ở cả NN và SS ([5.5](5_layout.md#55-mô-phỏng-hậu-layout)). Khối sinh mẫu LFSR + LT_RTPG sau layout (đường giao cho TV6) chạy đúng ở cả dải mục tiêu 1,2–1,5 GHz ở mọi corner; dải TSPC_CFSR_8bit sau layout chỉ tới 1,37 GHz ở SS ([5.6](5_layout.md#56-dải-tspc_cfsr_8bit-và-lt_rtpg_8bit-04122026)).
 
 ## 4.4. So sánh khối hồi tiếp CFSR của TV3 trong thanh ghi TSPC
 
@@ -155,7 +157,7 @@ TV3 chốt khối hồi tiếp V34 (`CFSR_FB_O16`, 35T, dùng cả Q và QB củ
 |---|---:|---:|
 | MS_DFF_SetReset (TV1) | 26 | 8 |
 | DFF_TSPC_TMP (tạm, không còn dùng) | 17 | 4 |
-| TSPC_DFF_R / TSPC_DFF_S / TSPC_DFF_R_OPT (TV2) | 15 / 15 / 15 | 4 / 4 / 4 |
+| TSPC_DFF_S_OPT / TSPC_DFF_R_OPT (TV2, đang dùng) / TSPC_DFF_R, TSPC_DFF_S (bản gốc) | 15 / 15 / 15 / 15 | 4 / 4 / 4 / 4 |
 | XORTAP8 / XORTAP8_CMOS / CFSR_FB_O16 (V34) (CFSR_FB_OPT3, CFSR_FB_OPT, CFSR_FB) | 24 / 36 / 35 (36, 42, 56) | 0 |
 | AND2_T / MUX2_N | 6 / 12 | 0 |
 | MS_LFSR_8bit (cell TV1) / TSPC_LFSR_8bit | 234 / 144 | 66 / 32 |
@@ -169,11 +171,11 @@ Testbench `tb_TSPC_LFSR_slew`, `tb_MS_LFSR_slew`: CLK là `vpulse` nối thẳng
 | Sườn lên/xuống | 20 ps | 100 ps | 200 ps | 300 ps | 400 ps | 600 ps | 800 ps | 1000 ps |
 |---|---|---|---|---|---|---|---|---|
 | MS_LFSR_8bit (cell TV1) | đúng | đúng | đúng | đúng | đúng | đúng | đúng | đúng |
-| TSPC_LFSR_8bit (cell TV2) | đúng | đúng | đúng | **sai** (6/301) | sai | sai | sai | – |
+| TSPC_LFSR_8bit (S_OPT/R_OPT, TV2) | đúng | đúng | đúng | **sai** (6/301) | sai (5/301) | sai (1/301) | sai (2/301) | – |
 
 ![Độ dốc sườn clock](images/ade/bd_suon_clock.png)
 
-TSPC dùng chung một pha clock cho cả ba tầng; khi sườn chậm, có khoảng thời gian các tầng kế tiếp cùng mở nên dữ liệu có thể chạy xuyên qua (race), đây là giới hạn đã biết của TSPC. Dải LFSR với flip-flop TV2 đúng tới sườn 200 ps và sai từ 300 ps; MS của TV1 đúng tới 1000 ps. Cây clock nên giữ sườn ≤ 200 ps; 2 tầng INV_CLK đệm trong testbench cho sườn tại chân CLK nhỏ hơn mức này nên đạt.
+TSPC dùng chung một pha clock cho cả ba tầng; khi sườn chậm, có khoảng thời gian các tầng kế tiếp cùng mở nên dữ liệu có thể chạy xuyên qua (race), đây là giới hạn đã biết của TSPC. Dải LFSR với flip-flop TV2 (bản tối ưu, giống bản gốc) đúng tới sườn 200 ps và sai từ 300 ps; MS của TV1 đúng tới 1000 ps. Cây clock nên giữ sườn ≤ 200 ps; 2 tầng INV_CLK đệm trong testbench cho sườn tại chân CLK nhỏ hơn mức này nên đạt.
 
 ## 4.7. PVT
 
@@ -182,15 +184,15 @@ TSPC dùng chung một pha clock cho cả ba tầng; khi sườn chậm, có kho
 | Mạch | Điểm PASS | Trễ nhỏ nhất (FF, 1,2 V, 0 °C) | Trễ lớn nhất (SS, 0,8 V, 125 °C) | P_DUT + P_clock ở 0,8 / 1,2 V (NN, 27 °C) |
 |---|---:|---:|---:|---|
 | MS_LFSR_8bit (cell TV1), trước layout | **27/27** | 91,0 ps | 420,1 ps | 28,9 / 74,8 µW |
-| TSPC_LFSR_8bit (cell TV2), trước layout | **27/27** | 97,2 ps | 437,4 ps | 23,7 / 60,1 µW |
-| TSPC_LFSR_8bit, sau layout | **27/27** | 169,7 ps | 758,7 ps | 39,5 / 100,1 µW |
+| TSPC_LFSR_8bit (S_OPT/R_OPT), trước layout | **27/27** | 86,6 ps | 396,6 ps | 25,6 / 65,1 µW |
+| TSPC_LFSR_8bit, sau layout | **27/27** | 156,3 ps | 711,1 ps | 41,9 / 106,4 µW |
 
 ![PVT TSPC_LFSR_8bit sau layout](images/ade/bd_pvt_TSPC_LFSR_post.png)
 
 Nhận xét:
-- Cả 81 điểm đúng 301/301: hai bản đều làm việc ở 500 MHz trên toàn dải VDD 0,8–1,2 V và 0–125 °C, kể cả TSPC sau layout ở góc xấu nhất (758,7 ps, lề khoảng 1,2 ns so với chu kỳ 2 ns).
-- Trễ của TSPC trước layout cao hơn MS từ 0,3 % đến 11 % tùy điểm; tổng công suất DUT + clock của TSPC thấp hơn ở mọi điểm (−17,5 % đến −22,3 %).
-- Nhiệt độ 125 °C làm trễ tăng 28–42 % so với 27 °C; VDD 0,8 V làm trễ tăng 51–76 % so với 1,2 V.
+- Cả 81 điểm đúng 301/301: hai bản đều làm việc ở 500 MHz trên toàn dải VDD 0,8–1,2 V và 0–125 °C, kể cả TSPC sau layout ở góc xấu nhất (711,1 ps, lề khoảng 1,3 ns so với chu kỳ 2 ns).
+- Trễ của TSPC trước layout so với MS từ −11,3 % đến +0,9 % tùy điểm (thấp hơn ở hầu hết các điểm); tổng công suất DUT + clock của TSPC thấp hơn ở mọi điểm (−10,9 % đến −15,7 %).
+- Nhiệt độ 125 °C làm trễ tăng 23–42 % so với 27 °C; VDD 0,8 V làm trễ tăng 51–80 % so với 1,2 V.
 
 Đồ thị PVT của hai bản trước layout: [`bd_pvt_TSPC_LFSR.png`](images/ade/bd_pvt_TSPC_LFSR.png), [`bd_pvt_MS_LFSR.png`](images/ade/bd_pvt_MS_LFSR.png).
 

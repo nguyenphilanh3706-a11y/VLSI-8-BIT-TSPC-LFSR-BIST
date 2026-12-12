@@ -19,7 +19,7 @@ Phần riêng cho TV5 (quy ước LFSR, chữ ký MISR theo `BILBO_8BIT`) nằm 
 
 | Khối (thư viện `tv4`) | Chân, theo thứ tự subckt | Chức năng |
 |---|---|---|
-| **`TSPC_LFSR_8bit`** | `CLK RST Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 VDD GND` | LFSR 8 bit, P(x) = 1 + x + x⁶ + x⁷ + x⁸, dịch Q0 → Q7, D0 = Q0 ⊕ Q5 ⊕ Q6 ⊕ Q7. Flip-flop TSPC của TV2, XOR của TV3. 144 transistor |
+| **`TSPC_LFSR_8bit`** | `CLK RST Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 VDD GND` | LFSR 8 bit, P(x) = 1 + x + x⁶ + x⁷ + x⁸, dịch Q0 → Q7, D0 = Q0 ⊕ Q5 ⊕ Q6 ⊕ Q7. Flip-flop TSPC tối ưu của TV2 (FF0 `TSPC_DFF_S_OPT`, FF1–FF7 `TSPC_DFF_R_OPT`, từ 12/12/2026), XOR của TV3. 144 transistor |
 | **`LT_RTPG_8bit`** | `Q0..Q7 CLK RST LP V0..V7 VDD GND` | Nhận Q0..Q7 từ LFSR, xuất V0..V7 tới CUT. `LP = 0`: V = Q (255 vector khác nhau). `LP = 1`: chế độ ít chuyển mạch k = 2 (số bit lật giảm 50 %, 101 vector khác nhau). 362 transistor |
 
 Cách nối đề xuất cho top BIST:
@@ -38,7 +38,7 @@ CLK, RST ──┬────────────────────�
 | `RST = 1` thì LFSR nạp seed **0x01**, T-flip-flop của LT_RTPG về 0. **Chỉ nhả RST (1 → 0) khi CLK = 0** | Quy tắc của cell TSPC (TV2). Testbench của TV4 nhả RST ở giữa chu kỳ đầu (0,5T) |
 | **Sườn clock ≤ 200 ps** | TSPC sai từ sườn 300 ps. Testbench của TV4 cho clock qua 2 inverter `INV_CLK`. Cây clock của top BIST cần giữ sườn cỡ này hoặc nhanh hơn |
 | **Mỗi dải TSPC một nhánh đệm clock riêng** | Sau layout, một cặp `INV_CLK` kéo cả `TSPC_LFSR_8bit` lẫn `LT_RTPG_8bit` (16 flip-flop) làm sườn chậm, corner FF sai. Thêm một `INV_CLK` riêng cho `LT_RTPG_8bit` thì PASS cả 3 corner (xem testbench `tv4/tb_LT_RTPG_clk2`, instance `XCK3`) |
-| Không nối tải vào chân `QB` của `TSPC_DFF_R/S` | `QB` là nút động bên trong cell |
+| Không nối tải vào chân `QB` của `TSPC_DFF_S_OPT/R_OPT` | `QB` là nút động bên trong cell |
 | Tải đã kiểm tra: mỗi Q một INV_X1, mỗi V bốn INV_X1 | Tải CUT nặng hơn thì chạy lại để kiểm trễ |
 | Một nguồn clock chung cho LFSR, LT_RTPG và BILBO; `LP` chỉ đổi khi RST = 1 hoặc giữa hai lần chạy | Tránh làm lệch chuỗi vector so với golden model |
 
@@ -46,19 +46,19 @@ CLK, RST ──┬────────────────────�
 
 | Khối | Kết quả | Trễ CLK→ra lớn nhất NN / SS / FF | Công suất NN |
 |---|---|---|---|
-| `TSPC_LFSR_8bit` trước layout | 301/301 ở NN, SS, FF | 132,8 / 185,1 / 105,0 ps | P_DUT 37,9 µW, P_clock 22,2 µW |
-| `TSPC_LFSR_8bit` sau layout | 301/301 ở NN, SS, FF; PVT 27/27 điểm | 233,9 / 328,7 / 183,1 ps | 61,1 + 38,9 µW |
-| `TSPC_LFSR_8bit` + `LT_RTPG_8bit`, LP = 0 | 301/301 ở NN, SS, FF | 229,4 / 320,0 / 181,5 ps | P_tải CUT 7,03 µW |
-| `TSPC_LFSR_8bit` + `LT_RTPG_8bit`, LP = 1 | 301/301 ở NN, SS, FF | 200,4 / 281,0 / 158,0 ps | P_tải CUT 4,10 µW (**−41,7 %**) |
+| `TSPC_LFSR_8bit` trước layout | 301/301 ở NN, SS, FF | 118,1 / 164,8 / 93,3 ps | P_DUT 42,5 µW, P_clock 22,6 µW |
+| `TSPC_LFSR_8bit` sau layout | 301/301 ở NN, SS, FF; PVT 27/27 điểm | 214,8 / 304,7 / 167,1 ps | 66,8 + 39,6 µW |
+| `TSPC_LFSR_8bit` + `LT_RTPG_8bit`, LP = 0 | 301/301 ở NN, SS, FF | 215,7 / 303,3 / 169,5 ps | P_tải CUT 7,00 µW |
+| `TSPC_LFSR_8bit` + `LT_RTPG_8bit`, LP = 1 | 301/301 ở NN, SS, FF | 200,1 / 280,6 / 157,8 ps | P_tải CUT 4,09 µW (**−41,6 %**) |
 | `TSPC_CFSR_8bit` sau layout | 301/301 ở NN, SS, FF | 247,6 / 350,0 / 193,7 ps | 76,8 + 40,1 µW |
-| `TSPC_LFSR_8bit` + `LT_RTPG_8bit` sau layout, LP = 0 | 301/301 ở NN, SS, FF | 351,7 / 495,1 / 275,0 ps | P_tải CUT 8,30 µW |
-| `TSPC_LFSR_8bit` + `LT_RTPG_8bit` sau layout, LP = 1 | 301/301 ở NN, SS, FF | 279,1 / 397,6 / 216,3 ps | P_tải CUT 4,60 µW (**−44,6 %**) |
+| `TSPC_LFSR_8bit` + `LT_RTPG_8bit` sau layout, LP = 0 | 301/301 ở NN, SS, FF | 324,1 / 462,8 / 250,6 ps | P_tải CUT 8,20 µW |
+| `TSPC_LFSR_8bit` + `LT_RTPG_8bit` sau layout, LP = 1 | 301/301 ở NN, SS, FF | 269,8 / 384,2 / 209,2 ps | P_tải CUT 4,58 µW (**−44,1 %**) |
 
-- Dải `TSPC_LFSR_8bit` sau layout đúng tới 2,63 GHz (NN) và 1,85 GHz (SS).
-- Layout: 79,02 × 2,76 µm = 218,10 µm², một hàng, ray VDD/GND Metal1 dùng khuôn cell của TV3. Assura cho DRC 0 lỗi và LVS khớp.
+- Dải `TSPC_LFSR_8bit` sau layout đúng tới 2,63 GHz (NN) và 1,82 GHz (SS).
+- Layout (12/12/2026, flip-flop S_OPT/R_OPT của TV2): 82,08 × 2,76 µm = 226,54 µm², một hàng, ray VDD/GND Metal1 dùng khuôn cell của TV3. Assura cho DRC 0 lỗi và LVS khớp.
 - Chân ra ở Metal4: `CLK`, `RST`, `Q0..Q7`; nhãn nguồn `VDD`, `GND` ở Metal1.
-- **Layout `LT_RTPG_8bit`** (06/12/2026): 169,88 × 2,76 µm = 468,9 µm², một hàng cùng khuôn, DRC 0 lỗi, LVS khớp. Chân Metal4: `Q0..Q7`, `CLK`, `RST`, `LP`, `V0..V7`; thứ tự subckt như bảng mục 2. Lát bit đặt từ trái sang phải theo thứ tự 2, 1, 0, 7, 6, 5, 4, 3, nên chân Q, V không xếp theo thứ tự số. Đặt ngay sau `TSPC_LFSR_8bit` trong cùng hàng hoặc hàng kế tiếp, nối Q0..Q7 bằng Metal4 ngắn nhất có thể, nhất là **Q0** (tải nặng nhất: vào XOR hồi tiếp của LFSR và hai lát bit 0, 7).
-- **Tần số của khối sinh mẫu (LFSR + LT_RTPG) sau layout:** 2,27 GHz ở NN, **1,61 GHz ở SS** (cả LP = 0 và LP = 1), tức dùng được cả dải 1,2–1,5 GHz ở mọi corner. Lề ở SS so với 1,5 GHz chỉ khoảng 7 %: dây và tải thêm khi ghép top có thể kéo giới hạn xuống, nên kiểm lại sau khi ghép.
+- **Layout `LT_RTPG_8bit`** (12/12/2026, T-FF là `TSPC_DFF_R_OPT`): 171,72 × 2,76 µm = 474,0 µm², một hàng cùng khuôn, DRC 0 lỗi, LVS khớp. Chân Metal4: `Q0..Q7`, `CLK`, `RST`, `LP`, `V0..V7`; thứ tự subckt như bảng mục 2. Lát bit đặt từ trái sang phải theo thứ tự 2, 1, 0, 7, 6, 5, 4, 3, nên chân Q, V không xếp theo thứ tự số. Đặt ngay sau `TSPC_LFSR_8bit` trong cùng hàng hoặc hàng kế tiếp, nối Q0..Q7 bằng Metal4 ngắn nhất có thể, nhất là **Q0** (tải nặng nhất: vào XOR hồi tiếp của LFSR và hai lát bit 0, 7).
+- **Tần số của khối sinh mẫu (LFSR + LT_RTPG) sau layout:** 2,27 GHz ở NN, **1,61 GHz ở SS** (cả LP = 0 và LP = 1), tức dùng được cả dải 1,2–1,5 GHz ở mọi corner. Lề ở SS so với 1,5 GHz chỉ vài phần trăm: dây và tải thêm khi ghép top có thể kéo giới hạn xuống, nên kiểm lại sau khi ghép.
 - **Layout `TSPC_CFSR_8bit`** (12/12/2026, V34 của TV3 + `TSPC_DFF_R_OPT` của TV2): 88,02 × 2,76 µm = 242,9 µm², DRC 0 lỗi, LVS khớp; sau layout đúng tới 1,96 GHz (NN) và 1,37 GHz (SS). Chân giống `TSPC_LFSR_8bit`. Chỉ cần khi top BIST dùng chuỗi 256 trạng thái.
 - Ảnh Virtuoso: `hinh/virtuoso_layout_TSPC_CFSR_8bit_hoi_tiep.png`, `hinh/virtuoso_layout_LT_RTPG_8bit_dau.png`; hình toàn dải `hinh/layout_*.png`.
 

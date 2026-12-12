@@ -26,8 +26,9 @@ SET/RST tích cực mức cao, bất đồng bộ. Từ 22/11/2026 các khối T
 |---|---|---|---:|
 | `TSPC_DFF_R` | D CLK RST Q QB VDD GND | TSPC kích cạnh lên, Reset bất đồng bộ (RST = 1 → Q = 0); tầng 2 có pMOS/nMOS reset; 2 keeper yếu (L 0,4 µm) giữ QB và Y | 15 |
 | `TSPC_DFF_S` | D CLK SET Q QB VDD GND | như trên nhưng Set bất đồng bộ (SET = 1 → Q = 1), đặt ở tầng 3 | 15 |
+| **`TSPC_DFF_R_OPT`**, **`TSPC_DFF_S_OPT`** | như hai cell trên | bản tối ưu tpd của TV2 (commit `eb113b4`): M9 (và MSP ở S_OPT) rộng hơn, M7, M8 0,29 µm, tầng ra MP/MN rộng hơn; cùng chân, cùng 15T. **Đang dùng** từ 12/12/2026 trong TSPC_LFSR_8bit, LT_RTPG_8bit, TSPC_CFSR_8bit | 15 |
 
-Bản sao lấy từ branch `cell/TSPC_DFF(2)`, commit `25fc686` (22/11/2026), không sửa ([`depend/tv2/NGUON.md`](../depend/tv2/NGUON.md)). Quy tắc của TV2: chỉ nhả SET khi CLK = 0 (testbench của TV4 nhả RST ở 0,5T, trước cạnh clock đầu tiên); QB là nút động bên trong, để hở.
+Bản sao lấy từ branch `cell/TSPC_DFF(2)`, commit `25fc686` (22/11/2026; bản OPT: `eb113b4`, 12/12/2026), không sửa ([`depend/tv2/NGUON.md`](../depend/tv2/NGUON.md)). Quy tắc của TV2: chỉ nhả SET khi CLK = 0 (testbench của TV4 nhả RST ở 0,5T, trước cạnh clock đầu tiên); QB là nút động bên trong, để hở.
 
 ## 2.3. Cell của TV3 dùng lại (`depend/tv3/`)
 
@@ -49,10 +50,10 @@ Bản sao lấy từ branch `cell/XOR-CFSR-LOGIC(3)`, commit `435f6f0` (PR #2, c
 | Khối | Chân | Cấu tạo | T | MOS nối clock |
 |---|---|---|---:|---:|
 | `MS_LFSR_8bit` | CLK RST Q0..Q7 VDD GND | 8 DFF_MS (MS_DFF_SetReset của TV1) + XORTAP8 + INV_CLK tạo CLKB dùng chung | 234 | 66 |
-| `TSPC_LFSR_8bit` | CLK RST Q0..Q7 VDD GND | 1 TSPC_DFF_S + 7 TSPC_DFF_R (TV2) + XORTAP8, chỉ một pha clock | 144 | 32 |
+| `TSPC_LFSR_8bit` | CLK RST Q0..Q7 VDD GND | 1 TSPC_DFF_S_OPT + 7 TSPC_DFF_R_OPT (TV2) + XORTAP8, chỉ một pha clock | 144 | 32 |
 | `TSPC_LFSR_8bit_CMOS` | như trên | như trên nhưng XORTAP8_CMOS (đối chứng mạng hồi tiếp) | 156 | 32 |
 | `TSPC_CFSR_8bit` | như trên | 8 TSPC_DFF_R_OPT (TV2) + CFSR_FB_O16 (V34 của TV3, lấy cả Q và QB), reset về 0x00, 256 trạng thái | 155 | 32 |
-| `LT_RTPG_8bit` | Q0..Q7 CLK RST LP V0..V7 VDD GND | mỗi bit: AND2_T + XOR2_X1 + TSPC_DFF_R (T-FF) + MUX2_N; 1 INV_X1 tạo LPB | 362 | 32 |
+| `LT_RTPG_8bit` | Q0..Q7 CLK RST LP V0..V7 VDD GND | mỗi bit: AND2_T + XOR2_X1 + TSPC_DFF_R_OPT (T-FF) + MUX2_N; 1 INV_X1 tạo LPB | 362 | 32 |
 
 Nối dây LFSR (giống nhau ở cả 4 khối):
 
@@ -64,7 +65,7 @@ FF7: D = Q6,               SET = GND, RST = RST   → nạp 0
 XORTAP8: (Q0, Q5, Q6, Q7) → D0
 ```
 
-Seed 0x01 nạp bằng chân SET của FF0 (TSPC_DFF_S ở bản TSPC, MS_DFF_SetReset ở bản MS), nên không cần mạch nạp seed riêng. CFSR không cần seed: reset cả 8 FF về 0, nhánh phát hiện 0 trong CFSR_FB_OPT3 tự đưa chuỗi ra khỏi 0x00.
+Seed 0x01 nạp bằng chân SET của FF0 (TSPC_DFF_S_OPT ở bản TSPC, MS_DFF_SetReset ở bản MS), nên không cần mạch nạp seed riêng. CFSR không cần seed: reset cả 8 FF về 0, nhánh phát hiện 0 trong CFSR_FB_OPT3 tự đưa chuỗi ra khỏi 0x00.
 
 LT-RTPG: T-FF reset về 0 cùng RST của LFSR. LP = 0 thì V = Q (LFSR thường), LP = 1 thì V = tq (chuỗi ít lật). Ngõ ra V[7:0] đi tới CUT của TV6.
 
@@ -72,7 +73,7 @@ Số transistor và MOS nối clock đếm tự động từ netlist: `python3 s
 
 ## 2.5. Thay flip-flop tạm
 
-**TSPC (TV2) – đã thay ngày 22/11/2026.** TV2 nộp hai cell riêng (chỉ Reset, chỉ Set) thay vì một cell có cả SET/RST, nên các khối gọi thẳng `TSPC_DFF_S` (FF0) và `TSPC_DFF_R` (các FF còn lại), bỏ lớp chuyển đổi `DFF_TSPC`. Layout của TV2 (commit `ac228bf`) đã thay vào dải `TSPC_LFSR_8bit` cùng ngày ([5. Layout](5_layout.md)). Khi TV2 cập nhật: chép lại `depend/tv2/`, chạy lại mô phỏng, `build_layout.py`, Assura và mô phỏng hậu layout.
+**TSPC (TV2) – đã thay ngày 22/11/2026.** TV2 nộp hai cell riêng (chỉ Reset, chỉ Set) thay vì một cell có cả SET/RST, nên các khối gọi thẳng `TSPC_DFF_S` (FF0) và `TSPC_DFF_R` (các FF còn lại), bỏ lớp chuyển đổi `DFF_TSPC`. Layout của TV2 (commit `ac228bf`) đã thay vào dải `TSPC_LFSR_8bit` cùng ngày ([5. Layout](5_layout.md)). Khi TV2 cập nhật: chép lại `depend/tv2/`, chạy lại mô phỏng, `build_layout.py`, Assura và mô phỏng hậu layout. Ngày 12/12/2026 đã làm như vậy để đổi sang `TSPC_DFF_S_OPT` / `TSPC_DFF_R_OPT` (`eb113b4`): trong thư viện `tv4` đổi master của các instance flip-flop, netlist khối sửa tên cell, layout sinh lại (`FF_S`, `FF_R`, `FF_LT` trong `build_layout*.py` chọn cell).
 
 **MS (TV1) – đã thay netlist ngày 24/11/2026, layout ngày 06/12/2026.** TV1 nộp `MS_DFF_SetReset` (branch `cell/MS_DFF(1)`, commit `fa999e9`, chỉ có thư viện Virtuoso). TV4 xuất netlist từ schematic bằng OCEAN, chép vào [`depend/tv1/`](../depend/tv1/NGUON.md) và đổi dòng `X0` của [`cells/DFF_MS/DFF_MS.scs`](../cells/DFF_MS/DFF_MS.scs) sang cell này (RESET của TV1 tích cực cao, nối thẳng RST; Q_bar để hở). Khối MS, testbench và golden model không đổi. Ngày 06/12/2026 cập nhật thân pMOS `PM1` của NOR nối VDD (schematic TV1 sửa ở commit `069a482`) và thay dải layout MS bằng các cell con trong layout của TV1 (commit `2d9711a`, [5. Layout](5_layout.md)).
 
@@ -90,7 +91,7 @@ Khối, testbench và golden model giữ nguyên.
 
 Toàn bộ schematic và symbol của TV4 vẽ lại ngày 07/12/2026 bằng [`scripts/cadence/ve_dep/`](../scripts/cadence/ve_dep/README.md) (Python đọc netlist gốc → SKILL `ve_dep.il`). Cổng logic dùng ký hiệu chuẩn (INV, AND, NOR, cổng truyền TG, MUX), khối dùng hình chữ nhật, chân clock có tam giác, CLKB có vòng tròn. Instance xếp thành hàng; nguồn VDD/GND là ray ngang; mỗi chân đi ra bằng đoạn ngắn rồi xuống kênh dây giữa các hàng; mọi kết nối là dây thật (không nối bằng nhãn), tên net được giữ. Kết quả: 15 cell và 3 testbench schCheck 0 lỗi 0 cảnh báo; netlist xuất từ Virtuoso khớp netlist gốc. Ảnh xuất trực tiếp từ cửa sổ Virtuoso bằng `hiExportImage` (tắt lưới, cắt vừa nội dung), giữ nguyên nền đen như trên màn hình.
 
-**TSPC_LFSR_8bit** (1 TSPC_DFF_S + 7 TSPC_DFF_R của TV2, XORTAP8 của TV3):
+**TSPC_LFSR_8bit** (1 TSPC_DFF_S_OPT + 7 TSPC_DFF_R_OPT của TV2, XORTAP8 của TV3):
 
 ![TSPC_LFSR_8bit](images/sch_TSPC_LFSR_8bit.png)
 
@@ -118,7 +119,7 @@ Toàn bộ schematic và symbol của TV4 vẽ lại ngày 07/12/2026 bằng [`s
 
 </details>
 
-**LT_RTPG_8bit** (mỗi cột một bit: AND2_T, XOR2_X1, TSPC_DFF_R làm T-FF, MUX2_N; INV_X1 tạo LPB):
+**LT_RTPG_8bit** (mỗi cột một bit: AND2_T, XOR2_X1, TSPC_DFF_R_OPT làm T-FF, MUX2_N; INV_X1 tạo LPB):
 
 ![LT_RTPG_8bit](images/sch_LT_RTPG_8bit.png)
 
