@@ -9,7 +9,7 @@ Huỳnh Anh Tuấn (TV4). Cập nhật 12/12/2026. Trang này tóm tắt kết q
 | 1 | Golden model, bảng giá trị chuẩn | **Xong** (MATLAB) |
 | 2 | Ghép MS_LFSR_8bit, TSPC_LFSR_8bit; so khớp golden model; dạng sóng; bảng định thời MS và TSPC | **Xong**: TSPC dùng flip-flop TV2, MS dùng flip-flop TV1; thêm PVT 81 điểm |
 | 3 | Layout dải LFSR 8 bit (pitch-matching), DRC/LVS | **Xong**: DRC 0 lỗi, LVS khớp, trích RC ra `av_extracted`, hậu layout PASS |
-| 4 | Phần viết Chương 1 + Chương 4 | **Xong**: [`report1,4.docx`](report1,4.docx) |
+| 4 | Phần viết Chương 1 + Chương 4 | **Xong**: [`docs/report1,4.docx`](docs/report1%2C4.docx) |
 
 **Trạng thái phần TV4: Hoàn thành.** Mọi số liệu đo bằng ADE L trong Virtuoso (testbench schematic, trước layout và sau layout qua view config), cùng cách với các thành viên khác.
 
@@ -71,6 +71,31 @@ P mạng clock của MS gồm cả inverter tạo CLKB nằm trong khối (`tb_M
 - LT-RTPG sau layout, LP = 1 so với LP = 0: công suất tải CUT 8,30 → 4,60 µW (**−44,6 %** ở NN).
 - Mỗi dải TSPC có nhánh đệm clock riêng (`tb_LT_RTPG_clk2`), giữ sườn clock trong giới hạn của TSPC.
 - Chi tiết: [docs/5_layout.md, mục 5.6](docs/5_layout.md#56-dải-tspc_cfsr_8bit-và-lt_rtpg_8bit-04122026).
+
+## Đối chiếu mục tiêu đề tài
+
+TSPC (TV2) so với MS (TV1), NN, 500 MHz, đo bằng ADE L.
+
+| Chỉ tiêu | Mục tiêu | Kết quả (ADE L) | Đánh giá |
+|---|---|---|---|
+| Đúng chức năng, 255 trạng thái | khớp golden model | 301/301 ở mọi lần chạy, 3 corner, trước và sau layout | **Đạt** |
+| PVT (3 corner × VDD 0,8/1,0/1,2 V × 0/27/125 °C) | chạy đúng ở 500 MHz | 81/81 điểm | **Đạt** |
+| Transistor mỗi flip-flop | giảm 45–50 % | −42,3 % (15T so với 26T) | **Chưa đạt** (thiếu khoảng 3 điểm %) |
+| Công suất động (DUT + clock), trước layout | giảm 40–45 % | −19,7 % (60,1 so với 74,8 µW) | **Chưa đạt** |
+| Công suất động (DUT + clock), sau layout | giảm 40–45 % | −52,0 % (100,1 so với 208,3 µW) | **Đạt** |
+| Công suất clock, trước layout | giảm | +36,5 % (22,2 so với 16,3 µW) | **Chưa đạt** |
+| Công suất clock, sau layout | giảm | −9,9 % (38,9 so với 43,2 µW) | Giảm ít |
+| Trễ CLK→Q, trước layout | (so sánh) | +5,1 % (132,8 so với 126,4 ps) | Gần ngang |
+| Trễ CLK→Q, sau layout | (so sánh) | −47,8 % (233,9 so với 448,3 ps) | TSPC hơn |
+| Diện tích dải, sau layout | (so sánh) | −55,1 % (218,10 so với 485,87 µm²) | TSPC hơn |
+| f_max TSPC_LFSR sau layout, NN / SS | 1,2–1,5 GHz | 2,63 / 1,85 GHz | **Đạt** |
+| f_max LFSR + LT_RTPG sau layout, NN / SS | 1,2–1,5 GHz | 2,27 / 1,61 GHz | **Đạt** |
+| f_max TSPC_CFSR sau layout, NN / SS | 1,2–1,5 GHz | 2,27 / 1,59 GHz | **Đạt** |
+| f_max trước layout, NN / SS | (so sánh) | TSPC 5,26 / 3,85 GHz, MS 4,17 / 2,94 GHz (×1,26 / ×1,31) | TSPC hơn |
+| LT-RTPG bật LP = 1: công suất tải CUT | golden model: −50 % số bit lật | −41,7 % trước layout, −44,6 % sau layout | Đạt về xu hướng; thấp hơn 50 % một chút |
+| Sườn clock chịu được (TSPC) | ≥ sườn của cây clock | ≤ 200 ps | Đạt với 2 tầng đệm |
+
+Hai mục chưa đạt nằm ở cell flip-flop: flip-flop TV2 có 15T (cần ≤ 14T để giảm ≥ 45 % so với 26T), và MOS nối clock của cell TV2 rộng 240–480 nm so với cổng truyền 120 nm của TV1. Hướng cải thiện: thu nhỏ các MOS nối clock của cell TSPC (việc của TV2) và đưa dây CLK của dải lên ray Metal4 riêng, xa các dây tín hiệu dài.
 
 ## Kết luận cho báo cáo
 
