@@ -100,7 +100,7 @@ Mỗi dòng CSV: `nhan, cell, corner, T_ps, VDD, temp_C, trf_ps, ket_qua, dung, 
 
 ## 3.5. Ảnh minh chứng
 
-`ade/chup_anh.sh` mở từng testbench trong ADE L (NN, 500 MHz), chạy, chụp cửa sổ ADE (cột Outputs có giá trị) rồi mở kết quả trong ViVA dạng strip (0–42 ns) và chụp toàn màn hình. Ảnh nằm ở `docs/images/ade/` (`ade_<mạch>.png`, `viva_<mạch>.png`). `ade/tv4_bieu_do.il` vẽ các đường quét từ CSV thành đồ thị ViVA (`bd_*.png`).
+`ade/anh/chup_anh.sh` mở từng testbench trong ADE L (NN, 500 MHz), chạy, chụp cửa sổ ADE (cột Outputs có giá trị) rồi mở kết quả trong ViVA dạng strip (0–42 ns) và chụp toàn màn hình; `ade/anh/cat_vung_do_thi.py` cắt ảnh ViVA chỉ giữ vùng đồ thị. Ảnh nằm ở `docs/images/ade/` (`ade_<mạch>.png`, `viva_<mạch>.png`). `ade/anh/tv4_bieu_do.il` vẽ các đường quét từ CSV thành đồ thị ViVA (`bd_*.png`).
 
 ## 3.6. Virtuoso: thư viện `tv4`
 
@@ -116,4 +116,4 @@ Trong CIW (cần thư viện `tv4` gắn gpdk090 và thư viện của TV2, TV3 
 ```lisp
 load("<thu muc>/scripts/cadence/ve_dep/ve_dep.il")   ; chep cell TV2/TV3, ve symbol + schematic + testbench, chay schCheck
 ```
-Config sau layout: `ade/rcx_dfii.sh` chạy Assura LVS + RCX xuất `av_extracted`, rồi `load("ade/tv4_cfg.il")` chép `av_extracted` vào `tv4` và tạo các view config ở 3.2.
+Config sau layout: `ade/sau_layout/rcx_dfii.sh` chạy Assura LVS + RCX xuất `av_extracted`, rồi `load("ade/sau_layout/tv4_cfg.il")` chép `av_extracted` vào `tv4` và tạo các view config ở 3.2.

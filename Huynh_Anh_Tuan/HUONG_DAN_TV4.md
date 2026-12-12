@@ -69,7 +69,7 @@ Netlist trích RC sau layout của các dải (HSPICE): `layout/rcx/<dải>_rcx.
 | Cả bảng (500 MHz, f_max, PVT, sườn clock) | `ocean -nograph < ade/batch/<file>.il`, rồi `python3 ade/tong_hop.py` | máy ảo Cadence |
 | Layout (GDS, CDL, hình) | `python3 scripts/layout/build_layout.py`, `build_layout_2.py` | bất kỳ (Python 3 + gdstk, matplotlib) |
 | DRC / LVS | `bash scripts/layout/assura.sh drc\|lvs TSPC_LFSR_8bit` | máy ảo Cadence (Assura 4.1) |
-| RCX ra `av_extracted`, config sau layout | `bash ade/rcx_dfii.sh`, rồi CIW: `load("ade/tv4_cfg.il")` | máy ảo Cadence |
+| RCX ra `av_extracted`, config sau layout | `bash ade/sau_layout/rcx_dfii.sh`, rồi CIW: `load("ade/sau_layout/tv4_cfg.il")` | máy ảo Cadence |
 
 Chi tiết từng bước: [docs/3_mo_phong.md](docs/3_mo_phong.md), [docs/5_layout.md](docs/5_layout.md) mục 5.7.
 

@@ -1,8 +1,0 @@
-# so sanh khoi hoi tiep CFSR
-cmp_CMOS|tb_cmp_CFSR_CMOS|schematic|cfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
-cmp_CMOS_rcx|tb_cmp_CFSR_CMOS|rcx|cfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
-cmp_FB|tb_cmp_CFSR_FB|schematic|cfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
-cmp_FB_rcx|tb_cmp_CFSR_FB|rcx|cfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
-cmp_OPT|tb_cmp_CFSR_OPT|schematic|cfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
-cmp_OPT_rcx|tb_cmp_CFSR_OPT|rcx|cfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9
-cmp_OPT3_rcx|tb_TSPC_CFSR_8bit|rcxfb|cfsr|list("tclk" "2n") list("trf" "20p") list("vdd" "1.2")|luu_tin_hieu.scs|t|"CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7"|42e-9

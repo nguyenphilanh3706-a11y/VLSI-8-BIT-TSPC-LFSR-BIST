@@ -127,7 +127,7 @@ Lần DRC đầu của dải với cell TV2 báo 16 lỗi METAL2.A.1 (đệm Met
 
 Ảnh trên là terminal trong máy ảo Cadence in tóm tắt file báo cáo Assura (`.sum`, `.err`, `.csm`) của lần chạy cuối; dòng LVS lấy từ bước LVS trong `assura.sh rcx`. Báo cáo LVS gốc: [`layout/assura/`](../layout/assura/). Netlist so sánh `layout/cdl/*.cdl` sinh thẳng từ netlist Spectre đã mô phỏng (`scs2cdl.py`), nên LVS khớp nghĩa là layout đúng với mạch đã kiểm chứng bằng golden model.
 
-Trích RC (Assura RCX, R + C nối đất) xuất thẳng thành view **`av_extracted`** trong Virtuoso (`ade/rcx_dfii.sh`: GDS nhập vào thư viện `tv4_post` bằng `strmin`, Assura LVS + RCX ở chế độ DFII). View này chép vào thư viện `tv4` (`ade/tv4_cfg.il`), và testbench sau layout chạy trong ADE L qua view config ([3.2](3_mo_phong.md#32-testbench-schematic-trong-thư-viện-tv4)). LVS ở bước này cũng khớp cho cả 4 dải (TSPC_LFSR_8bit, TSPC_CFSR_8bit, MS_LFSR_8bit, LT_RTPG_8bit) và khối CFSR_FB_OPT3 của TV3.
+Trích RC (Assura RCX, R + C nối đất) xuất thẳng thành view **`av_extracted`** trong Virtuoso (`ade/sau_layout/rcx_dfii.sh`: GDS nhập vào thư viện `tv4_post` bằng `strmin`, Assura LVS + RCX ở chế độ DFII). View này chép vào thư viện `tv4` (`ade/sau_layout/tv4_cfg.il`), và testbench sau layout chạy trong ADE L qua view config ([3.2](3_mo_phong.md#32-testbench-schematic-trong-thư-viện-tv4)). LVS ở bước này cũng khớp cho cả 4 dải (TSPC_LFSR_8bit, TSPC_CFSR_8bit, MS_LFSR_8bit, LT_RTPG_8bit) và khối CFSR_FB_OPT3 của TV3.
 
 Dải MS có 364 MOS trong layout so với 234 của netlist vì INV_CLK vẽ 2 ngón và trong layout TV1 mỗi MOS của NOR (pMOS 960 nm, nMOS 240 nm) chia 2 ngón (234 + 2 + 32 × 4 = 364); LVS gộp ngón nên vẫn khớp. 40 net nội bộ của 8 flip-flop MS (m1, m2, m3, s1, s2) đều đi qua Metal3/Metal4 giữa các cell con, nên dải MS có nhiều R, C dây hơn hẳn dải TSPC.
 
@@ -279,12 +279,12 @@ python3 scripts/layout/build_layout_2.py            # TSPC_CFSR_8bit, LT_RTPG_8b
 bash scripts/layout/assura.sh drc TSPC_LFSR_8bit
 
 # 3. Nhập GDS vào thư viện tv4_post, Assura LVS + RCX xuất view av_extracted
-bash ade/rcx_dfii.sh
+bash ade/sau_layout/rcx_dfii.sh
 ```
 
 ```lisp
 ; 4. Trong CIW: chép av_extracted vào tv4, tạo view config, rồi mở ADE L với view "post"
-load("<repo>/Huynh_Anh_Tuan/ade/tv4_cfg.il")
+load("<repo>/Huynh_Anh_Tuan/ade/sau_layout/tv4_cfg.il")
 load("<repo>/Huynh_Anh_Tuan/ade/tv4_ade.il")
 ```
 
@@ -303,4 +303,4 @@ Chạy cả bảng sau layout bằng OCEAN: `ocean -nograph < ade/batch/b_500MHz
 | `scripts/layout/build_layout_2.py` | dải `TSPC_CFSR_8bit`, `LT_RTPG_8bit` (mục 5.6) và `MS_LFSR_8bit` (cell con layout TV1), ghép cell của TV1/TV2/TV3, cập nhật `dien_tich.json` |
 | `scripts/layout/tv3access.py` | điểm nối Via1 + đệm Metal2 cho chân chỉ có Metal1 trong cell của TV3 |
 | `scripts/layout/assura.sh` | DRC / LVS trên GDS |
-| `ade/rcx_dfii.sh`, `ade/tv4_cfg.il` | LVS + RCX ra `av_extracted`, config sau layout cho ADE L |
+| `ade/sau_layout/rcx_dfii.sh`, `tv4_cfg.il` | LVS + RCX ra `av_extracted`, config sau layout cho ADE L |

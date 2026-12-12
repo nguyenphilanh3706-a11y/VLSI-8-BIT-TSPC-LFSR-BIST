@@ -131,7 +131,7 @@ Nhận xét:
 - **Công suất chỉ giảm vài phần trăm**: P_DUT chủ yếu do 8 flip-flop TSPC được clock mỗi chu kỳ, còn khối hồi tiếp chỉ chiếm phần nhỏ. Mức giảm năng lượng mà TV3 báo là con số **của riêng khối**, không phải của cả thanh ghi.
 - OPT3 so với OPT: ít transistor hơn, P_DUT −3,6 %, trễ −1,4 %; f_max NN như nhau ở cả hai bản. Ở SS schematic OPT3 chậm hơn một bước quét (280 so với 270 ps), sau layout khối hai bản như nhau.
 
-## 4.5. Số transistor ([`results/so_transistor.md`](../results/so_transistor.md))
+## 4.5. Số transistor ([`so_transistor.md`](so_transistor.md))
 
 | Cell / khối | T | MOS nối CLK/CLKB |
 |---|---:|---:|

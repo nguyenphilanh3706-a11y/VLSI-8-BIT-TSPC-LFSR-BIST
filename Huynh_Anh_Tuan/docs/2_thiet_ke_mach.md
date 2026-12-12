@@ -67,7 +67,7 @@ Seed 0x01 nạp bằng chân SET của FF0 (TSPC_DFF_S ở bản TSPC, MS_DFF_Se
 
 LT-RTPG: T-FF reset về 0 cùng RST của LFSR. LP = 0 thì V = Q (LFSR thường), LP = 1 thì V = tq (chuỗi ít lật). Ngõ ra V[7:0] đi tới CUT của TV6.
 
-Số transistor và MOS nối clock đếm tự động từ netlist: `python3 scripts/count_tx.py` → [`results/so_transistor.md`](../results/so_transistor.md).
+Số transistor và MOS nối clock đếm tự động từ netlist: `python3 scripts/count_tx.py` → [`docs/so_transistor.md`](so_transistor.md).
 
 ## 2.5. Thay flip-flop tạm
 

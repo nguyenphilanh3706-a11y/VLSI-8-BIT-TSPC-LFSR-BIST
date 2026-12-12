@@ -19,5 +19,5 @@ while IFS='|' read -r K C V E VARS S CK SIG T1; do
   ciw "$L tv4aShot3(\"$C\" \"$V\" list($SIG) 0 $T1)"; sleep 4
   DISPLAY=:0.0 python $B/in/goi/vmax.py "Visualization & Analysis" > /dev/null 2>&1; sleep 3; shot viva_$K
   echo "$(date +%T) xong $K $(grep -o 'spectre completes.*' $R/spectre.out)" >> $LOG
-done < /home/buet/sim_ade_tv4/ds_anh_cmp.txt
+done < "${1:-/home/buet/sim_ade_tv4/ds_anh.txt}"   # danh sach testbench: ade/anh/ds_anh.txt
 echo "HET" >> $LOG

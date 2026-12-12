@@ -17,7 +17,7 @@ Bộ sinh mẫu giả ngẫu nhiên 8 bit (PRPG) với đa thức nguyên thủy
 
 > **Trạng thái phần TV4: Hoàn thành.** Mọi số liệu đo bằng **ADE L trong Virtuoso** (testbench schematic, cột Outputs so với golden model), cùng cách với các thành viên khác; cách đo ở [3. Mô phỏng](docs/3_mo_phong.md). Bản MS chỉ dùng để so sánh.
 
-> **Đọc nhanh:** [KET_QUA_TV4.md](KET_QUA_TV4.md) (tóm tắt kết quả 1 trang) · [HUONG_DAN_TV4.md](HUONG_DAN_TV4.md) (chân khối, quy tắc dùng, cách chạy lại) · [Delay_Q/](Delay_Q/README.md) (đo trễ theo chuẩn nhóm) · [cadence/](cadence/README.md) (thư viện Virtuoso `tv4`, `tv4_lay`) · [`report1,4.docx`](report1,4.docx) (Chương 1 + Chương 4) · [Gói cho TV5](For_TV5/README_TV5.md) · [Gói cho TV6](For_TV6/README_TV6.md).
+> **Đọc nhanh:** [KET_QUA_TV4.md](KET_QUA_TV4.md) (tóm tắt kết quả, đối chiếu mục tiêu) · [HUONG_DAN_TV4.md](HUONG_DAN_TV4.md) (chân khối, quy tắc dùng, cách chạy lại) · [Delay_Q/](Delay_Q/README.md) (đo trễ theo chuẩn nhóm) · [cadence/](cadence/README.md) (thư viện Virtuoso `tv4`, `tv4_lay`) · [`report1,4.docx`](docs/report1%2C4.docx) (Chương 1 + Chương 4) · [Gói cho TV5](For_TV5/README_TV5.md) · [Gói cho TV6](For_TV6/README_TV6.md).
 
 > **Flip-flop đang dùng:** bản TSPC dùng **cell thật của TV2** (TSPC_DFF_R/S 15T, có keeper) cả ở netlist (commit `25fc686`) lẫn layout (commit `ac228bf`). Bản MS dùng **cell thật của TV1** (`MS_DFF_SetReset` 26T) ở netlist (commit `fa999e9`, thân pMOS NOR nối VDD theo commit `069a482`) và layout (cell con NOR/TG/INV_QB, commit `2d9711a`). Cách thay: [Thiết kế mạch, 2.5](docs/2_thiet_ke_mach.md#25-thay-flip-flop-tạm).
 
@@ -93,49 +93,22 @@ Schematic TSPC_LFSR_8bit trong Virtuoso (thêm ảnh khối, symbol, testbench �
 ```text
 Huynh_Anh_Tuan/
 ├── README.md                 trang này
-├── KET_QUA_TV4.md            tóm tắt kết quả 1 trang
+├── KET_QUA_TV4.md            tóm tắt kết quả, đối chiếu mục tiêu
 ├── HUONG_DAN_TV4.md          hướng dẫn dùng khối, quy tắc, chạy lại
-├── report1,4.docx            Chương 1 + Chương 4
 ├── docs/                     tài liệu kỹ thuật
-│   ├── 1_golden_model.md     kiểm chứng toán học
-│   ├── 2_thiet_ke_mach.md    cell, khối, chân, cách thay flip-flop
-│   ├── 3_mo_phong.md         testbench schematic, cách đo bằng ADE L / OCEAN
-│   ├── 4_ket_qua.md          toàn bộ bảng kết quả và dạng sóng
-│   ├── 5_layout.md           layout dải LFSR, CFSR, LT-RTPG 8 bit, DRC/LVS/RCX, hậu layout
+│   ├── 1_golden_model.md … 5_layout.md
+│   ├── so_transistor.md      số transistor từng cell, khối (scripts/count_tx.py)
+│   ├── report1,4.docx        Chương 1 + Chương 4 của báo cáo
 │   └── images/               ảnh; images/ade/: ảnh ADE L, ViVA, đồ thị quét, schematic testbench
-├── golden_model/
-│   ├── lfsr_golden_tv4.m     golden model MATLAB (R2019b trở lên)
-│   └── out/                  bảng giá trị chuẩn (CSV/HEX), từ điển lỗi, báo cáo kiểm chứng
-├── ade/                      đo bằng ADE L
-│   ├── tv4_ade.il            hàm cho cột Outputs (so golden model, trễ, công suất), chạy OCEAN, quét f_max
-│   ├── gen_exp.py            sinh exp/*.exp từ golden_model/out
-│   ├── exp/                  bảng giá trị mong đợi (LFSR, CFSR, LT-RTPG LP = 0/1)
-│   ├── batch/                file OCEAN: 500 MHz trước/sau layout, so sánh CFSR, f_max, PVT, sườn clock
-│   ├── so_lieu/              kết quả (CSV) và bảng gộp TONG_HOP.md
-│   ├── tong_hop.py           gộp CSV thành TONG_HOP.md
-│   ├── tv4_cfg.il, rcx_dfii.sh   av_extracted (Assura LVS + RCX) và view config sau layout
-│   └── tv4_anh.il, chup_anh*.sh, tv4_bieu_do.il, ve_bieu_do.sh   chụp ảnh ADE L / ViVA, vẽ đồ thị quét
-├── cells/                    cell của TV4: INV_CLK, AND2_T, MUX2_N, lớp chuyển đổi DFF_MS, flip-flop tạm DFF_MS_TMP, DFF_TSPC_TMP (không còn dùng)
-├── blocks/                   LFSR_8bit.scs, LT_RTPG_8bit.scs (netlist khối)
-├── layout/
-│   ├── gds/                  GDS cell lá của TV4 (INV_CLK, DFF_*_TMP) và bốn dải 8 bit
-│   ├── cdl/                  netlist so sánh LVS
-│   ├── assura/               báo cáo LVS
-│   ├── rcx/                  netlist trích RC (HSPICE) của bốn dải, để ghép ở mức netlist
-│   └── dien_tich.json        kích thước, diện tích, rãnh Metal4
+├── golden_model/             golden model MATLAB và bảng giá trị chuẩn (out/)
+├── ade/                      đo bằng ADE L: hàm Outputs, OCEAN, số liệu (so_lieu/), sau layout, chụp ảnh (README riêng)
 ├── cadence/                  thư viện Virtuoso tv4 (cell, khối, testbench, config, av_extracted) và tv4_lay
-├── scripts/
-│   ├── count_tx.py           đếm transistor, cổng nối clock
-│   ├── cadence/              SKILL: tạo thư viện tv4, ve_dep/ vẽ schematic + symbol + testbench từ netlist
-│   └── layout/               sinh layout (Python + gdstk), Assura DRC/LVS/RCX
-├── results/so_transistor.md  số transistor từng cell, khối
+├── cells/, blocks/           netlist Spectre: cell của TV4 và các khối 8 bit
+├── layout/                   GDS, CDL, báo cáo LVS, netlist RCX của bốn dải, dien_tich.json
+├── scripts/                  count_tx.py; cadence/ (vẽ schematic, symbol, testbench từ netlist); layout/ (sinh layout, Assura)
 ├── Delay_Q/                  đo trễ theo chuẩn nhóm
-├── For_TV5/                  gói gửi TV5: quy ước LFSR, chuỗi vector và chữ ký MISR chuẩn theo BILBO_8BIT
-├── For_TV6/                  gói gửi TV6: thư viện Virtuoso, netlist, layout, golden, ảnh để ghép top BIST
-└── depend/                  bản sao phần của thành viên khác mà mạch TV4 dùng (dependencies), chỉ đọc
-    ├── tv1/                  bản sao flip-flop MS của TV1: netlist MS_DFF_SetReset (fa999e9, 069a482), GDS/CDL cell con layout (2d9711a)
-    ├── tv2/                  bản sao flip-flop TSPC của TV2 (branch TV2): netlist TSPC_DFF_R/S (25fc686), layout GDS/CDL/RCX (ac228bf)
-    └── tv3/                  bản sao cell TV3 (branch TV3, commit 435f6f0; CFSR_FB_OPT3 và cell mới lấy từ 9e64f25) mà khối LFSR dùng, kèm GDS và RCX khối CFSR
+├── For_TV5/, For_TV6/        gói bàn giao cho TV5 (MISR) và TV6 (top BIST)
+└── depend/                   bản sao phần của TV1, TV2, TV3 mà mạch TV4 dùng, chỉ đọc (nguồn ghi trong NGUON.md)
 ```
 
 ## Chạy nhanh

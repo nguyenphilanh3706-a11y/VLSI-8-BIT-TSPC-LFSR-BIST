@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """count_tx.py - dem so transistor (phang hoa) va so cong MOS noi vao CLK cua tung cell TV4 tu netlist Spectre.
-    python3 scripts/count_tx.py  ->  in bang + ghi results/so_transistor.md"""
+    python3 scripts/count_tx.py  ->  in bang + ghi docs/so_transistor.md"""
 import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "cadence"))
@@ -39,6 +39,6 @@ out += ["| %s | %d | %d |" % r for r in rows]
 txt = "\n".join(out)
 print(txt)
 os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-open(os.path.join(ROOT, "results", "so_transistor.md"), "w").write(
+open(os.path.join(ROOT, "docs", "so_transistor.md"), "w").write(
     "# So transistor va tai clock (dem tu netlist)\n\n" + txt +
     "\n\nMS_LFSR_8bit dung MS_DFF_SetReset cua TV1, cac khoi TSPC dung TSPC_DFF_R/S cua TV2. DFF_*_TMP la flip-flop tam cua TV4 (DFF_MS_TMP chi con dung cho dai layout MS).\n")
