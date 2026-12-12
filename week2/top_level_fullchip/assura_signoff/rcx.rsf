@@ -1,0 +1,40 @@
+avParameters(
+  ?workingDirectory "/tmp/top_work/assura_top"
+  ?runName "lvs_run"
+  ?inputLayout ( "df2" "TSPC_BIST_Lib" )
+  ?cellName "TOP_Level_BIST"
+  ?viewName "layout"
+  ?techLib "/home/buet/cadence/gpdk090_v4.6/assura_tech.lib"
+)
+rcxParameters(
+  ?rcxSetupDir "/home/buet/cadence/gpdk090_v4.6/assura/rcx"
+  ?outputFormat   "dfII"
+  ?extractedView  "av_extracted"
+  ?checkCellView  nil
+  ?resistor       "presistor"
+  ?resPropName    "r"
+  ?capacitor      "pcapacitor"
+  ?capPropName    "c"
+  ?extract        "both"
+  ?netNameSpace   "schematic"
+  ?maxFractureLength  "infinite"
+  ?fractureLengthUnits "microns"
+  ?temperature    25.0
+  ?capExtractMode "decoupled"
+  ?capGround      "GND"
+  ?capCouplingFactor 1.0
+  ?type           "full"
+  ?rcxfsType      "none"
+  ?minR           0.001
+  ?maxMergedViaSize  "auto"
+  ?arrayViasSpacing  "auto"
+  ?capModels      "no"
+  ?parasiticCapModels "no"
+  ?resModels      "no"
+  ?parasiticResModels "comment"
+  ?parasiticResWidth  nil
+  ?parasiticResWidthDrawn nil
+  ?runName        "lvs_run"
+)
+setShellEnvVar("CDS_AUTO_CKOUT=all")
+avRCX()

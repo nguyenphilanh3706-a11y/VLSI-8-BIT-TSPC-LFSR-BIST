@@ -1,0 +1,18 @@
+avParameters(
+  ?inputLayout ( "df2" "TSPC_BIST_Lib" )
+  ?cellName "TOP_Level_BIST"
+  ?viewName "layout"
+  ?runName "drc_run"
+  ?workingDirectory "/tmp/top_work/assura_top"
+  ?technology "gpdk090"
+  ?techLib "/home/buet/cadence/gpdk090_v4.6/assura_tech.lib"
+  ?rulesFile "/home/buet/cadence/gpdk090_v4.6/assura/drc.rul"
+  ?avrpt t
+  ?dbuPerUU 2000.0
+  ?flagNon45 t
+  ?flagOffGrid (0.005 1.0)
+  ?joinPins top
+  ?overwrite t
+  ?textPriOnly nil
+  ?userUnits "micron"
+)
