@@ -18,7 +18,7 @@ Layout (thêm 22/11/2026), từ commit `ac228bf` ("Week 3 - summary"), thư mụ
 | `layout/cdl/TSPC_DFF_S.cdl`, `TSPC_DFF_R.cdl` | Netlist LVS của TV2 | Ghép vào `layout/cdl/TSPC_LFSR_8bit.cdl` |
 | `layout/rcx/TSPC_DFF_S_rcx.scs`, `TSPC_DFF_R_rcx.scs` | Netlist trích RC của từng cell (TV2) | Đối chiếu; testbench hậu layout của TV4 dùng RCX của cả dải |
 
-Netlist cell trong `cells/` ở `ac228bf` giống hệt `25fc686`. Cell TV2 chỉ có pad Metal1 ở chân D, SET, RST; TV4 nối các chân này ở mức dải (không sửa cell), xem [docs/5_layout.md](../../docs/5_layout.md).
+Netlist cell trong `cells/` ở `ac228bf` giống hệt `25fc686`. Cell TV2 chỉ có pad Metal1 ở chân D, SET, RST; TV4 nối các chân này ở mức dải (không sửa cell), xem `docs/5_layout.md` trong repo TV4.
 
 Không sửa các file này. Khi TV2 cập nhật: chép lại đè rồi chạy lại mô phỏng.
 

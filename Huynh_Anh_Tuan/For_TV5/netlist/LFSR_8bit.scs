@@ -1,8 +1,8 @@
 // LFSR_8bit.scs - loi PRNG 8 bit cua TV4 (Huynh Anh Tuan).
 // Da thuc 1 + x + x^6 + x^7 + x^8 (W&H Bang 11.8): dich Q0 -> Q7, D0 = Q0 ^ Q5 ^ Q6 ^ Q7 (XORTAP8 cua TV3).
 // Nap seed 0x01 khi RST = 1: FF0 la TSPC_DFF_S (SET = RST), FF1..FF7 la TSPC_DFF_R (flip-flop TSPC cua TV2, depend/tv2).
-// Ban MS van dung flip-flop tam DFF_MS_TMP (qua DFF_MS) cho den khi TV1 nop cell. QB cua cell TV2 de ho (nut dong).
-// Can: cell TV3 commit 435f6f0 (INV_X1 NAND2_X1 NOR2_X1 NOR3_X1 XOR2_X1 XOR2_TG6 AOI21_X1 XNOR2_X1), XORTAP8/XORTAP8_CMOS, CFSR_FB_OPT, cells/cells.scs cua TV4 (INV_CLK, DFF_MS), depend/tv2 (TSPC_DFF_R, TSPC_DFF_S commit 25fc686).
+// Ban MS dung MS_DFF_SetReset cua TV1 (qua lop DFF_MS, depend/tv1). QB cua cell TV2 de ho (nut dong).
+// Can: cell TV3 commit 435f6f0 (INV_X1 NAND2_X1 NOR2_X1 NOR3_X1 XOR2_X1 XOR2_TG6 AOI21_X1 XNOR2_X1), XORTAP8/XORTAP8_CMOS, CFSR_FB_OPT3 (9e64f25, them NOR3_LP30 AOI21_LP XNOR2_TG6 XOR2_TG6B), cells/cells.scs cua TV4 (INV_CLK, DFF_MS), depend/tv2 (TSPC_DFF_R, TSPC_DFF_S commit 25fc686).; tu 12/12/2026 TSPC_CFSR_8bit dung CFSR_FB_O16 (V34, TV3 6ce0f07) + TSPC_DFF_R_OPT (TV2 eb113b4).
 // Nguon: VDD, GND (quy uoc nhom, giong TV3).
 simulator lang=spectre
 
@@ -46,9 +46,23 @@ subckt TSPC_LFSR_8bit_CMOS CLK RST Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 VDD GND
     IF7 (Q6 CLK RST Q7 qb_F7 VDD GND) TSPC_DFF_R
 ends TSPC_LFSR_8bit_CMOS
 
-// CFSR 256 trang thai (CFSR_FB_OPT 42T cua TV3, ban toi uu cua CFSR_FB 56T): reset ve 00000000, khong can seed
+// CFSR 256 trang thai (tu 12/12/2026): 8 TSPC_DFF_R_OPT cua TV2 (eb113b4) + khoi hoi tiep V34 = CFSR_FB_O16 cua TV3 (35T),
+// V34 dung ca Q va QB cua flip-flop. Reset ve 00000000, khong can seed. 155 transistor.
 subckt TSPC_CFSR_8bit CLK RST Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 VDD GND
-    IFB (Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 D0 VDD GND) CFSR_FB_OPT
+    IFB (Q0n Q1n Q2n Q3n Q4n Q5 Q5n Q6 Q6n Q7 Q7n D0 VDD GND) CFSR_FB_O16
+    IF0 (D0 CLK RST Q0 Q0n VDD GND) TSPC_DFF_R_OPT
+    IF1 (Q0 CLK RST Q1 Q1n VDD GND) TSPC_DFF_R_OPT
+    IF2 (Q1 CLK RST Q2 Q2n VDD GND) TSPC_DFF_R_OPT
+    IF3 (Q2 CLK RST Q3 Q3n VDD GND) TSPC_DFF_R_OPT
+    IF4 (Q3 CLK RST Q4 Q4n VDD GND) TSPC_DFF_R_OPT
+    IF5 (Q4 CLK RST Q5 Q5n VDD GND) TSPC_DFF_R_OPT
+    IF6 (Q5 CLK RST Q6 Q6n VDD GND) TSPC_DFF_R_OPT
+    IF7 (Q6 CLK RST Q7 Q7n VDD GND) TSPC_DFF_R_OPT
+ends TSPC_CFSR_8bit
+
+// Ban CFSR dung toi 11/12/2026, giu de so sanh khoi hoi tiep (muc 4.4): CFSR 256 trang thai (CFSR_FB_OPT3 36T cua TV3, commit 9e64f25, toi uu theo tai that = ngo D cua TSPC_DFF_R): reset ve 00000000, khong can seed
+subckt TSPC_CFSR_8bit_OPT3 CLK RST Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 VDD GND
+    IFB (Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 D0 VDD GND) CFSR_FB_OPT3
     IF0 (D0 CLK RST Q0 qb_F0 VDD GND) TSPC_DFF_R
     IF1 (Q0 CLK RST Q1 qb_F1 VDD GND) TSPC_DFF_R
     IF2 (Q1 CLK RST Q2 qb_F2 VDD GND) TSPC_DFF_R
@@ -57,4 +71,4 @@ subckt TSPC_CFSR_8bit CLK RST Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 VDD GND
     IF5 (Q4 CLK RST Q5 qb_F5 VDD GND) TSPC_DFF_R
     IF6 (Q5 CLK RST Q6 qb_F6 VDD GND) TSPC_DFF_R
     IF7 (Q6 CLK RST Q7 qb_F7 VDD GND) TSPC_DFF_R
-ends TSPC_CFSR_8bit
+ends TSPC_CFSR_8bit_OPT3
