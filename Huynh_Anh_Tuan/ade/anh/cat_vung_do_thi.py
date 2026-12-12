@@ -5,7 +5,7 @@
 viva_*.png: cua so ViVA mo ket qua ADE L (khong co panel Browser); bd_*.png: do thi quet ve tu CSV (co panel Browser)."""
 import glob, os, sys
 from PIL import Image
-VUNG = {"viva_": (8, 186, 1432, 824), "bd_": (286, 186, 1432, 826)}
+VUNG = {"viva_": (8, 186, 1432, 824), "bd_": (8, 186, 1432, 824)}   # tu 12/2026 ViVA khong mo panel Browser nen bd_ cat nhu viva_
 src, dst = sys.argv[1], sys.argv[2]
 os.makedirs(dst, exist_ok=True)
 for tien_to, hop in VUNG.items():
