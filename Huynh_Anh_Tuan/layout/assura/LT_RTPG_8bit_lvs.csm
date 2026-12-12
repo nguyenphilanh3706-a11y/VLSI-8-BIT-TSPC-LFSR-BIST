@@ -3,7 +3,7 @@ Schematic           | Layout                              | Status
 INV_X1              | INV_X1                              | matched         
 NAND2_X1            | NAND2_X1                            | matched         
 XOR2_X1             | XOR2_X1                             | matched         
-TSPC_DFF_R          | TSPC_DFF_R                          | matched         
+TSPC_DFF_R_OPT      | TSPC_DFF_R_OPT                      | matched         
 LT_RTPG_8bit        | LT_RTPG_8bit                        | matched         
 
 Schematic and Layout Match

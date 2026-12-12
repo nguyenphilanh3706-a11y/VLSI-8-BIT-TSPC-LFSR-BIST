@@ -4,9 +4,10 @@ Bản sao **chỉ đọc** từ repo nhóm `nguyenphilanh3706-a11y/VLSI-8-BIT-TS
 
 | File | Cell | Chân | TV4 dùng để |
 |---|---|---|---|
-| `cells/TSPC_DFF_R/TSPC_DFF_R.scs` | TSPC DFF kích cạnh lên, Reset bất đồng bộ (RST = 1 → Q = 0), 15T có 2 keeper | `D CLK RST Q QB VDD GND` | FF1..FF7 của các LFSR TSPC, 8 T-FF của LT_RTPG_8bit, thanh ghi so sánh khối hồi tiếp |
-| `cells/TSPC_DFF_R_OPT/TSPC_DFF_R_OPT.scs`, `layout/gds/TSPC_DFF_R_OPT.gds`, `layout/cdl/TSPC_DFF_R_OPT.cdl` | bản tối ưu tpd của TSPC_DFF_R (commit `eb113b4`, 12/12/2026): M9 0,60; M7, M8 0,29; MP 0,65; MN 0,44 µm; layout rộng 8,91 µm. GDS xuất từ thư viện `TV2_TSPC` bằng `strmout`, CDL từ `assura/` của TV2 | `D CLK RST Q QB VDD GND` | 8 FF của TSPC_CFSR_8bit |
-| `cells/TSPC_DFF_S/TSPC_DFF_S.scs` | TSPC DFF kích cạnh lên, Set bất đồng bộ (SET = 1 → Q = 1), 15T có 2 keeper | `D CLK SET Q QB VDD GND` | FF0 của các LFSR TSPC (nạp seed 0x01) |
+| `cells/TSPC_DFF_R/TSPC_DFF_R.scs` | TSPC DFF kích cạnh lên, Reset bất đồng bộ (RST = 1 → Q = 0), 15T có 2 keeper | `D CLK RST Q QB VDD GND` | thanh ghi so sánh khối hồi tiếp (mục 4.4); trước 12/12/2026 cũng là FF1..FF7 của LFSR và T-FF của LT_RTPG_8bit |
+| `cells/TSPC_DFF_R_OPT/TSPC_DFF_R_OPT.scs`, `layout/gds/TSPC_DFF_R_OPT.gds`, `layout/cdl/TSPC_DFF_R_OPT.cdl` | bản tối ưu tpd của TSPC_DFF_R (commit `eb113b4`, 12/12/2026): M9 0,60; M7, M8 0,29; MP 0,65; MN 0,44 µm; layout rộng 8,91 µm. GDS xuất từ thư viện `TV2_TSPC` bằng `strmout`, CDL từ `assura/` của TV2 | `D CLK RST Q QB VDD GND` | từ 12/12/2026: 8 FF của TSPC_CFSR_8bit, FF1..FF7 của TSPC_LFSR_8bit (và `_CMOS`), 8 T-FF của LT_RTPG_8bit |
+| `cells/TSPC_DFF_S_OPT/TSPC_DFF_S_OPT.scs`, `layout/gds/TSPC_DFF_S_OPT.gds`, `layout/cdl/TSPC_DFF_S_OPT.cdl` | bản tối ưu tpd của TSPC_DFF_S (commit `eb113b4`): M9, MSP 0,98; M7, M8 0,29; MN 0,36 µm; layout rộng 9,45 µm (chân Q dời sang x 7,88–9,05 µm). GDS xuất từ `TV2_TSPC` bằng `strmout`, CDL từ `assura/` của TV2 | `D CLK SET Q QB VDD GND` | từ 12/12/2026: FF0 của TSPC_LFSR_8bit (nạp seed 0x01) |
+| `cells/TSPC_DFF_S/TSPC_DFF_S.scs` | TSPC DFF kích cạnh lên, Set bất đồng bộ (SET = 1 → Q = 1), 15T có 2 keeper | `D CLK SET Q QB VDD GND` | FF0 của các LFSR TSPC đến 11/12/2026 (bản cũ, lưu ngoài repo) |
 
 Quy tắc của TV2 được giữ: chỉ nhả `SET` khi `CLK = 0` (testbench của TV4 nhả RST/SET ở 0,5T, trước cạnh clock đầu tiên ở T); `QB` là nút động bên trong, để hở, không nối tải.
 

@@ -10,7 +10,8 @@ Ket qua:
   out/hinh_layout/layout_<ten>.png                            hinh xem nhanh (anh trong docs/images
                                                               chup tu Virtuoso, khong ghi de)
 Can: Python 3, gdstk, matplotlib. Cell XOR cua TV3 lay tu depend/tv3/layout/gds/,
-flip-flop TSPC_DFF_S / TSPC_DFF_R cua TV2 lay tu depend/tv2/layout/gds/TV2_TSPC.gds.
+flip-flop cua TV2: TSPC_DFF_S_OPT / TSPC_DFF_R_OPT (tu 12/12/2026, depend/tv2/layout/gds/*_OPT.gds);
+ban cu TSPC_DFF_S / TSPC_DFF_R (TV2_TSPC.gds) sinh lai bang FF_S=TSPC_DFF_S FF_R=TSPC_DFF_R.
 """
 import os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -37,8 +38,15 @@ ACC = {
     # (Metal2 cua net khac chay ngang phia tren) nen keo Metal1 xuong y 0,50 roi len Via1 + dem Metal2 (DROP)
     "TSPC_DFF_S": {"D": (1.32, 0.50), "SET": (4.34, 0.50), "CLK": (3.20, 1.10), "Q": (7.10, 1.10)},
     "TSPC_DFF_R": {"D": (1.32, 0.50), "RST": (2.00, 0.50), "CLK": (3.40, 1.10), "Q": (7.80, 1.10)},
+    # ban toi uu cua TV2 (eb113b4, 12/12/2026): R_OPT giu nguyen Metal1/Metal2/Via1 cua TSPC_DFF_R; S_OPT rong 9,45 um,
+    # D, SET, CLK giu cho cu, Q doi sang Metal2 x 7,88..9,05 (pinaccess.access)
+    "TSPC_DFF_S_OPT": {"D": (1.32, 0.50), "SET": (4.34, 0.50), "CLK": (3.20, 1.10), "Q": (8.45, 1.10)},
+    "TSPC_DFF_R_OPT": {"D": (1.32, 0.50), "RST": (2.00, 0.50), "CLK": (3.40, 1.10), "Q": (7.80, 1.10)},
 }
-DROP = {"TSPC_DFF_S": ("D", "SET"), "TSPC_DFF_R": ("D", "RST")}
+DROP = {"TSPC_DFF_S": ("D", "SET"), "TSPC_DFF_R": ("D", "RST"), "TSPC_DFF_S_OPT": ("D", "SET"), "TSPC_DFF_R_OPT": ("D", "RST")}
+# flip-flop cua dai TSPC_LFSR_8bit: tu 12/12/2026 dung ban toi uu cua TV2; FF_S=TSPC_DFF_S FF_R=TSPC_DFF_R de sinh lai ban cu
+FFS = os.environ.get("FF_S", "TSPC_DFF_S_OPT")
+FFR = os.environ.get("FF_R", "TSPC_DFF_R_OPT")
 # vi tri khoi XORTAP8 trong hang (xem lfsr_row); doi bang bien moi truong TSPC_XOR de so sanh
 XOR_POS = {"TSPC": int(os.environ.get("TSPC_XOR", "7")), "MS": 7}
 
@@ -90,7 +98,7 @@ def lfsr_row(kind, cells, wid, xor_after=7):
     Tra ve (Row da di day, dong CDL muc tren)."""
     name = "%s_LFSR_8bit" % kind
     ff = "DFF_%s_TMP" % kind
-    ffk = (lambda k: ff) if kind == "MS" else (lambda k: "TSPC_DFF_S" if k == 0 else "TSPC_DFF_R")
+    ffk = (lambda k: ff) if kind == "MS" else (lambda k: FFS if k == 0 else FFR)
     row = rowgen.Row(name)
     if kind == "MS":
         row.place("CK", cells["INV_CLK"], wid["INV_CLK"], ACC["INV_CLK"])
@@ -138,9 +146,9 @@ def lfsr_row(kind, cells, wid, xor_after=7):
         for k in range(1, 8):
             cdl.append("XF%d Q%d %s GND RST Q%d VDD GND %s" % (k, k - 1, ck, k, ff))
     else:  # cell TV2: D CLK SET|RST Q QB VDD GND, QB de ho
-        cdl.append("XF0 D0 CLK RST Q0 qb0 VDD GND TSPC_DFF_S")
+        cdl.append("XF0 D0 CLK RST Q0 qb0 VDD GND %s" % FFS)
         for k in range(1, 8):
-            cdl.append("XF%d Q%d CLK RST Q%d qb%d VDD GND TSPC_DFF_R" % (k, k - 1, k, k))
+            cdl.append("XF%d Q%d CLK RST Q%d qb%d VDD GND %s" % (k, k - 1, k, k, FFR))
     cdl += ["XX0 Q0 Q5 t05 VDD GND XOR2_TG6", "XX1 Q6 Q7 t67 VDD GND XOR2_TG6", "XX2 t05 t67 D0 VDD GND XOR2_X1", ".ENDS"]
     return row, "\n".join(cdl) + "\n"
 
@@ -153,11 +161,14 @@ def main():
     cells, wid = {}, {}
     for n, g in gen.items():
         cells[n] = g.build(); wid[n] = round(g.width, 3)
-    for c in gdstk.read_gds(TV2G).cells:  # TSPC_DFF_S, TSPC_DFF_R (TV2); rong = prBoundary
+    tv2 = list(gdstk.read_gds(TV2G).cells)  # TSPC_DFF_S, TSPC_DFF_R (TV2)
+    for n in ("TSPC_DFF_S_OPT", "TSPC_DFF_R_OPT"):  # ban toi uu (TV2 eb113b4), GDS xuat bang strmout
+        tv2 += [c for c in gdstk.read_gds(os.path.join(os.path.dirname(TV2G), n + ".gds")).cells if c.name == n]
+    for c in tv2:  # rong = prBoundary
         cells[c.name] = c
         wid[c.name] = round([p for p in c.polygons if (p.layer, p.datatype) == (99, 0)][0].bounding_box()[1][0], 3)
     tv2cdl = "".join(open(os.path.join(TV2C, n + ".cdl")).read().replace("* CDL\n", "")
-                     for n in ("TSPC_DFF_S", "TSPC_DFF_R"))
+                     for n in (FFS, FFR))
     for n in ("XOR2_TG6", "XOR2_X1"):
         cells[n] = gdstk.read_gds(os.path.join(TV3G, n + ".gds")).top_level()[0]
         wid[n] = round(cells[n].bounding_box()[1][0] - 0.12, 3)
@@ -176,8 +187,10 @@ def main():
             used, ext = ["DFF_MS_TMP", "XOR2_TG6", "XOR2_X1", "INV_CLK"], ""
         else:
             used, ext = ["XOR2_TG6", "XOR2_X1"], tv2cdl
-        for u in used + ([] if kind == "MS" else ["TSPC_DFF_S", "TSPC_DFF_R"]):
-            lib.add(cells[u])
+        for u in used + ([] if kind == "MS" else [FFS, FFR]):
+            for d in [cells[u]] + list(cells[u].dependencies(True)):
+                if d.name not in [x.name for x in lib.cells]:
+                    lib.add(d)
         lib.add(row.cell)
         lib.write_gds(os.path.join(GDS, row.name + ".gds"))
         open(os.path.join(CDL, row.name + ".cdl"), "w").write(ext + cdl_text(subs, used) + "\n" + top)

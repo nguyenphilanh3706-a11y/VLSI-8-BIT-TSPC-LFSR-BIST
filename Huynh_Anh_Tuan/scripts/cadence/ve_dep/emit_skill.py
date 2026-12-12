@@ -189,6 +189,8 @@ def main(out):
         parts.append('vdCopy("TV3_NEW" "%s")' % c)
     for c in TV2:
         parts.append('vdCopy("TV2_NEW" "%s")' % c)
+    for c in ("TSPC_DFF_R_OPT", "TSPC_DFF_S_OPT"):   # ban toi uu cua TV2 (eb113b4): LFSR, CFSR, LT-RTPG tu 12/12/2026
+        parts.append('vdCopy("TV2_E" "%s")' % c)
     parts.append(";; ===== 2. symbol cua TV4 (va ban sao cell TV1)")
     for n, d in SD.items():
         parts.append(sym_skill(n, d))

@@ -20,7 +20,7 @@ FILES = [  # thu tu phu thuoc: cell con truoc
     "cells/INV_CLK/INV_CLK.scs", "cells/AND2_T/AND2_T.scs", "cells/MUX2_N/MUX2_N.scs",
     "cells/DFF_MS_TMP/DFF_MS_TMP.scs", "cells/DFF_TSPC_TMP/DFF_TSPC_TMP.scs",
     "depend/tv1/cells/MS_DFF_SetReset/MS_DFF_SetReset.scs", "cells/DFF_MS/DFF_MS.scs",
-    "depend/tv2/cells/TSPC_DFF_R/TSPC_DFF_R.scs", "depend/tv2/cells/TSPC_DFF_S/TSPC_DFF_S.scs", "depend/tv2/cells/TSPC_DFF_R_OPT/TSPC_DFF_R_OPT.scs",
+    "depend/tv2/cells/TSPC_DFF_R/TSPC_DFF_R.scs", "depend/tv2/cells/TSPC_DFF_S/TSPC_DFF_S.scs", "depend/tv2/cells/TSPC_DFF_R_OPT/TSPC_DFF_R_OPT.scs", "depend/tv2/cells/TSPC_DFF_S_OPT/TSPC_DFF_S_OPT.scs",
     "blocks/LFSR_8bit.scs", "blocks/LT_RTPG_8bit.scs",
 ]
 OUTPUTS = {"Y", "FB", "Z", "Q", "QB", "Q0", "Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7",

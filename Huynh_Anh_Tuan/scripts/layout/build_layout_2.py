@@ -276,8 +276,11 @@ def ms(s, order):
     return ["CLK", "RST"] + ["Q%d" % i for i in range(8)]
 
 
+FFLT = os.environ.get("FF_LT", "TSPC_DFF_R_OPT")   # T-FF cua LT_RTPG_8bit: TSPC_DFF_R_OPT tu 12/12/2026 (truoc do TSPC_DFF_R)
+
+
 def lt(s, order):
-    """order: thu tu lat bit; moi lat: AND2_T (NAND2 + INV), MUX2_N (3 NAND2), XOR2_X1, TSPC_DFF_R (T-FF)."""
+    """order: thu tu lat bit; moi lat: AND2_T (NAND2 + INV), MUX2_N (3 NAND2), XOR2_X1, FFLT (T-FF)."""
     # INV tao LPB: chan A (LP) va Y (LPB) cach nhau 0,27 um, ca hai la net toan cuc -> dua diem noi chan A
     # sang trai 0,29 um bang dem Metal2 de Metal3 cua hai net khong cham nhau
     s.ovr = {"L": {"A": (-0.29, [("M2", -0.42, -0.16, 0.13, 0.16)])}}
@@ -295,7 +298,7 @@ def lt(s, order):
         s.put("M%db" % i, "NAND2_X1", {"A": "tq%d" % i, "B": "LP", "Y": "nb%d" % i})
         s.put("M%dc" % i, "NAND2_X1", {"A": "na%d" % i, "B": "nb%d" % i, "Y": "V%d" % i})
         s.put("X%d" % i, "XOR2_X1", {"A": "tq%d" % i, "B": "a%d" % i, "Y": "dt%d" % i})
-        s.put("T%d" % i, "TSPC_DFF_R", {"D": "dt%d" % i, "CLK": "CLK", "RST": "RST", "Q": "tq%d" % i, "QB": None})
+        s.put("T%d" % i, FFLT, {"D": "dt%d" % i, "CLK": "CLK", "RST": "RST", "Q": "tq%d" % i, "QB": None})
     return ["Q%d" % i for i in range(8)] + ["CLK", "RST", "LP"] + ["V%d" % i for i in range(8)]
 
 

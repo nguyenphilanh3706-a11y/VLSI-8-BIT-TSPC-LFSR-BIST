@@ -15,9 +15,9 @@
   "area": 4.47
  },
  "TSPC_LFSR_8bit": {
-  "width": 79.02,
+  "width": 82.08,
   "height": 2.76,
-  "area": 218.1,
+  "area": 226.54,
   "metal4_tracks": {
    "D0": 1,
    "CLK": 2,
@@ -128,9 +128,9 @@
   }
  },
  "LT_RTPG_8bit": {
-  "width": 169.88,
+  "width": 171.72,
   "height": 2.76,
-  "area": 468.87,
+  "area": 473.95,
   "metal4_tracks": {
    "LP": 3,
    "LPB": 2,
@@ -193,7 +193,7 @@
    "nb4": 9,
    "V4": 8,
    "dt4": 7,
-   "an3": 4,
+   "an3": 1,
    "a3": 7,
    "na3": 8,
    "tq3": 4,
