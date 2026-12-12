@@ -1,9 +1,0 @@
-# tb_LT_RTPG_post_LP1 corner SS  Sun Dec  6 18:52:32 BDT 2026  (thu tu lat bit 2 1 0 7 6 5 4 3)
-T=833ps f=1200MHz  RESULT fx_tb_LT_RTPG_post_LP1_833ps_SS PASS 301/301 T=8.33e-10 tre_ps=393.0 P_dut_uW=339.653 P_clk_uW=201.965 P_tai_uW=15.107 E_dut_pJ=0.2829 E_clk_pJ=0.1682
-T=760ps f=1316MHz  RESULT fx_tb_LT_RTPG_post_LP1_760ps_SS PASS 301/301 T=7.6e-10 tre_ps=389.3 P_dut_uW=372.555 P_clk_uW=216.208 P_tai_uW=16.525 E_dut_pJ=0.2831 E_clk_pJ=0.1643
-T=700ps f=1429MHz  RESULT fx_tb_LT_RTPG_post_LP1_700ps_SS PASS 301/301 T=7e-10 tre_ps=384.9 P_dut_uW=404.948 P_clk_uW=228.292 P_tai_uW=17.879 E_dut_pJ=0.2835 E_clk_pJ=0.1598
-T=667ps f=1499MHz  RESULT fx_tb_LT_RTPG_post_LP1_667ps_SS PASS 301/301 T=6.67e-10 tre_ps=382.5 P_dut_uW=425.232 P_clk_uW=235.001 P_tai_uW=18.746 E_dut_pJ=0.2836 E_clk_pJ=0.1567
-T=640ps f=1562MHz  RESULT fx_tb_LT_RTPG_post_LP1_640ps_SS PASS 301/301 T=6.4e-10 tre_ps=380.5 P_dut_uW=443.362 P_clk_uW=240.450 P_tai_uW=19.523 E_dut_pJ=0.2838 E_clk_pJ=0.1539
-T=610ps f=1639MHz  RESULT fx_tb_LT_RTPG_post_LP1_610ps_SS FAIL 300/301 T=6.1e-10 tre_ps=378.4 P_dut_uW=465.823 P_clk_uW=246.464 P_tai_uW=20.467 E_dut_pJ=0.2842 E_clk_pJ=0.1503
-T=580ps f=1724MHz  RESULT fx_tb_LT_RTPG_post_LP1_580ps_SS FAIL 9/301 T=5.8e-10 tre_ps=484.1 P_dut_uW=492.505 P_clk_uW=252.836 P_tai_uW=18.905 E_dut_pJ=0.2857 E_clk_pJ=0.1466
-T=550ps f=1818MHz  RESULT fx_tb_LT_RTPG_post_LP1_550ps_SS FAIL 9/301 T=5.5e-10 tre_ps=373.9 P_dut_uW=569.552 P_clk_uW=256.513 P_tai_uW=58.821 E_dut_pJ=0.3133 E_clk_pJ=0.1411

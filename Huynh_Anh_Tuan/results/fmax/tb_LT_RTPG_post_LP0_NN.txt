@@ -1,5 +1,0 @@
-# tb_LT_RTPG_post_LP0 corner NN  Sun Dec  6 19:19:07 BDT 2026  (thu tu lat bit 2 1 0 7 6 5 4 3)
-T=600ps f=1667MHz  RESULT fx_tb_LT_RTPG_post_LP0_600ps_NN PASS 301/301 T=6e-10 tre_ps=354.7 P_dut_uW=528.629 P_clk_uW=286.692 P_tai_uW=43.238 E_dut_pJ=0.3172 E_clk_pJ=0.1720
-T=560ps f=1786MHz  RESULT fx_tb_LT_RTPG_post_LP0_560ps_NN PASS 301/301 T=5.6e-10 tre_ps=354.1 P_dut_uW=566.508 P_clk_uW=302.366 P_tai_uW=46.257 E_dut_pJ=0.3172 E_clk_pJ=0.1693
-T=520ps f=1923MHz  RESULT fx_tb_LT_RTPG_post_LP0_520ps_NN PASS 301/301 T=5.2e-10 tre_ps=353.1 P_dut_uW=610.508 P_clk_uW=318.581 P_tai_uW=49.730 E_dut_pJ=0.3175 E_clk_pJ=0.1657
-T=500ps f=2000MHz  RESULT fx_tb_LT_RTPG_post_LP0_500ps_NN PASS 301/301 T=5e-10 tre_ps=352.3 P_dut_uW=635.244 P_clk_uW=326.753 P_tai_uW=51.687 E_dut_pJ=0.3176 E_clk_pJ=0.1634

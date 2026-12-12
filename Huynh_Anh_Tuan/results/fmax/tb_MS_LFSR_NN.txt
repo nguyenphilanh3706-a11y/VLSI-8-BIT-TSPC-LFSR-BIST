@@ -1,9 +1,0 @@
-# tb_MS_LFSR corner NN  Sun Dec  6 20:24:34 BDT 2026
-T=340ps f=2941MHz  RESULT fx_tb_MS_LFSR_340ps_NN PASS 301/301 T=3.4e-10 tre_ps=140.9 P_dut_uW=392.481 P_clk_uW=75.899 P_tai_uW=19.921 E_dut_pJ=0.1334 E_clk_pJ=0.0258
-T=320ps f=3125MHz  RESULT fx_tb_MS_LFSR_320ps_NN PASS 301/301 T=3.2e-10 tre_ps=141.0 P_dut_uW=416.930 P_clk_uW=80.630 P_tai_uW=21.163 E_dut_pJ=0.1334 E_clk_pJ=0.0258
-T=310ps f=3226MHz  RESULT fx_tb_MS_LFSR_310ps_NN PASS 301/301 T=3.1e-10 tre_ps=141.1 P_dut_uW=430.417 P_clk_uW=83.236 P_tai_uW=21.847 E_dut_pJ=0.1334 E_clk_pJ=0.0258
-T=300ps f=3333MHz  RESULT fx_tb_MS_LFSR_300ps_NN FAIL 161/301 T=3e-10 tre_ps=141.4 P_dut_uW=419.812 P_clk_uW=85.979 P_tai_uW=20.889 E_dut_pJ=0.1259 E_clk_pJ=0.0258
-T=290ps f=3448MHz  RESULT fx_tb_MS_LFSR_290ps_NN FAIL 10/301 T=2.9e-10 tre_ps=141.7 P_dut_uW=347.495 P_clk_uW=88.981 P_tai_uW=16.194 E_dut_pJ=0.1008 E_clk_pJ=0.0258
-T=280ps f=3571MHz  RESULT fx_tb_MS_LFSR_280ps_NN FAIL 10/301 T=2.8e-10 tre_ps=151.1 P_dut_uW=359.311 P_clk_uW=92.173 P_tai_uW=16.782 E_dut_pJ=0.1006 E_clk_pJ=0.0258
-T=270ps f=3704MHz  RESULT fx_tb_MS_LFSR_270ps_NN FAIL 9/301 T=2.7e-10 tre_ps=145.8 P_dut_uW=362.947 P_clk_uW=95.635 P_tai_uW=16.764 E_dut_pJ=0.0980 E_clk_pJ=0.0258
-T=260ps f=3846MHz  RESULT fx_tb_MS_LFSR_260ps_NN FAIL 8/301 T=2.6e-10 tre_ps=157.2 P_dut_uW=379.078 P_clk_uW=99.287 P_tai_uW=17.413 E_dut_pJ=0.0986 E_clk_pJ=0.0258

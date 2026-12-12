@@ -1,8 +1,0 @@
-# tb_MS_LFSR_post corner SS, 06/12/2026, cell con layout MS_DFF_SetReset cua TV1 (2d9711a)
-T=1600ps f=625MHz  RESULT fx_tb_MS_LFSR_post_1600ps_SS PASS 301/301 T=1.6e-09 tre_ps=643.7 P_dut_uW=195.423 P_clk_uW=55.672 P_tai_uW=5.537 E_dut_pJ=0.3127 E_clk_pJ=0.0891
-T=1400ps f=714MHz  RESULT fx_tb_MS_LFSR_post_1400ps_SS PASS 301/301 T=1.4e-09 tre_ps=643.4 P_dut_uW=222.861 P_clk_uW=63.566 P_tai_uW=6.316 E_dut_pJ=0.3120 E_clk_pJ=0.0890
-T=1300ps f=769MHz  RESULT fx_tb_MS_LFSR_post_1300ps_SS PASS 301/301 T=1.3e-09 tre_ps=643.1 P_dut_uW=239.686 P_clk_uW=68.382 P_tai_uW=6.799 E_dut_pJ=0.3116 E_clk_pJ=0.0889
-T=1200ps f=833MHz  RESULT fx_tb_MS_LFSR_post_1200ps_SS PASS 301/301 T=1.2e-09 tre_ps=642.5 P_dut_uW=259.218 P_clk_uW=73.946 P_tai_uW=7.369 E_dut_pJ=0.3111 E_clk_pJ=0.0887
-T=1150ps f=870MHz  RESULT fx_tb_MS_LFSR_post_1150ps_SS PASS 301/301 T=1.15e-09 tre_ps=642.1 P_dut_uW=270.239 P_clk_uW=77.045 P_tai_uW=7.695 E_dut_pJ=0.3108 E_clk_pJ=0.0886
-T=1100ps f=909MHz  RESULT fx_tb_MS_LFSR_post_1100ps_SS PASS 301/301 T=1.1e-09 tre_ps=641.8 P_dut_uW=282.405 P_clk_uW=80.392 P_tai_uW=8.056 E_dut_pJ=0.3106 E_clk_pJ=0.0884
-T=1050ps f=952MHz  RESULT fx_tb_MS_LFSR_post_1050ps_SS FAIL 10/301 T=1.05e-09 tre_ps=641.7 P_dut_uW=278.898 P_clk_uW=83.994 P_tai_uW=7.796 E_dut_pJ=0.2928 E_clk_pJ=0.0882
