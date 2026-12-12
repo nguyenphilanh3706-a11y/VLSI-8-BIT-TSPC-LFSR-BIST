@@ -36,8 +36,22 @@ for f in ["cells/INV_CLK/INV_CLK.scs", "cells/AND2_T/AND2_T.scs", "cells/MUX2_N/
           "depend/tv3/cells/INV_X1/INV_X1.scs", "depend/tv3/cells/NAND2_X1/NAND2_X1.scs", "depend/tv3/cells/NOR2_X1/NOR2_X1.scs",
           "depend/tv3/cells/XOR2_X1/XOR2_X1.scs",
           "depend/tv3/blocks/XORTAP8.scs", "depend/tv3/blocks/CFSR_FB_OPT3.scs",
+          "depend/tv3/blocks/CFSR_FB.scs", "depend/tv3/blocks/CFSR_FB_OPT.scs",
           "blocks/LFSR_8bit.scs", "blocks/LT_RTPG_8bit.scs"]:
     NET.update(parse_scs(os.path.join(HAT, f)))
+
+# --- cell phu cho testbench ADE L (11/12/2026), dung chung netlist voi cell goc:
+import copy as _copy
+# MS_LFSR_8bit_ck: giong MS_LFSR_8bit, inverter tao CLKB lay nguon VDDCK (do cong suat mang clock MS cong bang voi TSPC)
+_c = _copy.deepcopy(NET["MS_LFSR_8bit"]); _c["name"] = "MS_LFSR_8bit_ck"; _c["pins"] = _c["pins"][:-2] + ["VDD", "VDDCK", "GND"]
+_c["inst"] = [(n, ["CLK", "CLKB", "VDDCK", "GND"] if n == "ICKB" else nd, m, kv) for (n, nd, m, kv) in _c["inst"]]
+NET["MS_LFSR_8bit_ck"] = _c
+# TSPC_CFSR_8bit_<V>: thanh ghi TSPC_CFSR_8bit voi khoi hoi tiep khac cua TV3 (so sanh khoi hoi tiep)
+CMP_FB = {"CMOS": "CFSR_FB_CMOS", "FB": "CFSR_FB", "OPT": "CFSR_FB_OPT"}
+for _v, _fb in CMP_FB.items():
+    _c = _copy.deepcopy(NET["TSPC_CFSR_8bit"]); _c["name"] = "TSPC_CFSR_8bit_" + _v
+    _c["inst"] = [(n, nd, _fb if n == "IFB" else m, kv) for (n, nd, m, kv) in _c["inst"]]
+    NET[_c["name"]] = _c
 
 # ----------------------------------------------------------------------------- symbol cho router
 SYMS = {}
@@ -185,7 +199,7 @@ def cell_mos(name, syms, porder=None, norder=None, extra_rows=None, offset=None)
 def port_list(c):
     out = []
     for p in c["pins"]:
-        if p in ("VDD", "GND") or (c["name"] == "TV1_TG" and p in ("a", "b")):
+        if p in ("VDD", "GND", "VDDCK") or (c["name"] == "TV1_TG" and p in ("a", "b")):
             out.append((p, "inputOutput"))
         else:
             out.append((p, "output" if p in OUTS.get(c["name"], ()) else "input"))
@@ -195,7 +209,8 @@ def port_list(c):
 OUTS = {"INV_CLK": ("Y",), "AND2_T": ("Y",), "MUX2_N": ("Y",), "DFF_MS_TMP": ("Q",), "DFF_TSPC_TMP": ("Q",),
         "TV1_NOR": ("OUT",), "TV1_INV_QB": ("Q_bar",), "MS_DFF_SetReset": ("Q", "Q_bar"), "DFF_MS": ("Q",),
         "TV1_TG": (), "LT_RTPG_8bit": tuple("V%d" % k for k in range(8))}
-for nm_ in ("TSPC_LFSR_8bit", "TSPC_LFSR_8bit_CMOS", "TSPC_CFSR_8bit", "MS_LFSR_8bit"):
+for nm_ in ("TSPC_LFSR_8bit", "TSPC_LFSR_8bit_CMOS", "TSPC_CFSR_8bit", "MS_LFSR_8bit", "MS_LFSR_8bit_ck",
+            "TSPC_CFSR_8bit_CMOS", "TSPC_CFSR_8bit_FB", "TSPC_CFSR_8bit_OPT"):
     OUTS[nm_] = tuple("Q%d" % k for k in range(8))
 
 
@@ -228,6 +243,9 @@ def all_layouts(syms):
     L["DFF_MS"] = cell_gate("DFF_MS", syms)
     for nm_ in ("TSPC_LFSR_8bit", "TSPC_LFSR_8bit_CMOS", "TSPC_CFSR_8bit"):
         L[nm_] = cell_gate(nm_, syms, rows_spec=[["IF%d" % k for k in range(4)], ["IF%d" % k for k in range(4, 8)] + ["IFB"]])
+    for nm_ in ("TSPC_CFSR_8bit_CMOS", "TSPC_CFSR_8bit_FB", "TSPC_CFSR_8bit_OPT"):
+        L[nm_] = cell_gate(nm_, syms, rows_spec=[["IF%d" % k for k in range(4)], ["IF%d" % k for k in range(4, 8)] + ["IFB"]])
+    L["MS_LFSR_8bit_ck"] = cell_gate("MS_LFSR_8bit_ck", syms, rows_spec=[["ICKB"] + ["IF%d" % k for k in range(4)], ["IF%d" % k for k in range(4, 8)] + ["IFB"]])
     L["MS_LFSR_8bit"] = cell_gate("MS_LFSR_8bit", syms, rows_spec=[["ICKB"] + ["IF%d" % k for k in range(4)], ["IF%d" % k for k in range(4, 8)] + ["IFB"]])
     P = 3.75
     L["LT_RTPG_8bit"] = cell_gate("LT_RTPG_8bit", syms, cols=[[-P + 0.5] + [P * k for k in range(8)]] + [[P * k for k in range(8)]] * 3, rows_spec=[
@@ -237,27 +255,40 @@ def all_layouts(syms):
 
 
 # ----------------------------------------------------------------------------- testbench
-SRC = [("VVDD", "vdc", "VDD", [("vdc", "1.2")]), ("VVDDCK", "vdc", "VDDCK", [("vdc", "1.2")]),
-       ("VVDDL", "vdc", "VDDL", [("vdc", "1.2")]), ("VGND", "vdc", "GND", [("vdc", "0")]),
-       ("VCK", "vpulse", "ck0", [("v1", "0"), ("v2", "1.2"), ("td", "tclk"), ("tr", "trf"), ("tf", "trf"), ("pw", "tclk/2-trf"), ("per", "tclk")]),
-       ("VRST", "vpulse", "RST", [("v1", "1.2"), ("v2", "0"), ("td", "tclk/2"), ("tr", "20p"), ("tf", "20p"), ("pw", "1"), ("per", "2")])]
+SRC = [("VVDD", "vdc", "VDD", [("vdc", "vdd")]), ("VVDDCK", "vdc", "VDDCK", [("vdc", "vdd")]),
+       ("VVDDL", "vdc", "VDDL", [("vdc", "vdd")]), ("VGND", "vdc", "GND", [("vdc", "0")]),
+       ("VCK", "vpulse", "ck0", [("v1", "0"), ("v2", "vdd"), ("td", "tclk"), ("tr", "trf"), ("tf", "trf"), ("pw", "tclk/2-trf"), ("per", "tclk")]),
+       ("VRST", "vpulse", "RST", [("v1", "vdd"), ("v2", "0"), ("td", "tclk/2"), ("tr", "20p"), ("tf", "20p"), ("pw", "1"), ("per", "2")])]
 
 
-def tb_layout(tbname, dut, syms):
+def tb_layout(tbname, dut, syms, direct=False, clk2=False):
+    """testbench giong testbench netlist kieu cu (scripts/gen_tb.py): nguon VDD/VDDCK/VDDL rieng, CLK qua 2 INV_CLK
+    (direct: CLK lay thang tu vpulse de quet suon trf), moi ngo ra 1 INV_X1 (LT: moi V 4 INV_X1).
+    clk2: (LT sau layout) them nhanh INV_CLK rieng ckb -> CLKT cho dai LT_RTPG_8bit."""
     srcs = list(SRC)
+    if direct:
+        srcs = [x for x in srcs if x[0] != "VVDDCK"]
+        srcs = [("VCK", "vpulse", "CLK", x[3]) if x[0] == "VCK" else x for x in srcs]
     if dut == "LT":
-        srcs.append(("VLP", "vdc", "LP", [("vdc", "lp")]))
+        srcs.append(("VLP", "vdc", "LP", [("vdc", "lp*vdd")]))
     row0 = [Inst(n, cell, {"PLUS": plus, "MINUS": "gnd!"}, params=dict(p)) for (n, cell, plus, p) in srcs]
     ck1 = Inst("XCK1", "INV_CLK", {"A": "ck0", "Y": "ckb", "VDD": "VDDCK", "GND": "GND"})
     ck2 = Inst("XCK2", "INV_CLK", {"A": "ckb", "Y": "CLK", "VDD": "VDDCK", "GND": "GND"})
     qs = {"Q%d" % k: "Q%d" % k for k in range(8)}
-    du = Inst("XDUT", "TSPC_LFSR_8bit" if dut == "LT" else dut, dict(CLK="CLK", RST="RST", VDD="VDD", GND="GND", **qs))
-    row1 = [ck1, ck2, du]
+    pw = dict(VDD="VDD", GND="GND")
+    if dut == "MS_LFSR_8bit_ck":
+        pw["VDDCK"] = "VDDCK"
+    du = Inst("XDUT", "TSPC_LFSR_8bit" if dut == "LT" else dut, dict(CLK="CLK", RST="RST", **pw, **qs))
+    row1 = ([] if direct else [ck1, ck2]) + [du]
+    ckt = "CLK"
+    if clk2:
+        row1.insert(2, Inst("XCK3", "INV_CLK", {"A": "ckb", "Y": "CLKT", "VDD": "VDDCK", "GND": "GND"}))
+        ckt = "CLKT"
     rows = [dict(items=row0, side_chan="below", noalign=True), dict(items=row1, side_chan="below")]
     bands = [("chan", 0), ("row", 0), ("rail", "gnd!"), ("chan", 1), ("row", 1), ("chan", 2)]
     if dut == "LT":
         vs = {"V%d" % k: "V%d" % k for k in range(8)}
-        lt = Inst("XLT", "LT_RTPG_8bit", dict(CLK="CLK", RST="RST", LP="LP", VDD="VDD", GND="GND", **qs, **vs))
+        lt = Inst("XLT", "LT_RTPG_8bit", dict(CLK=ckt, RST="RST", LP="LP", VDD="VDD", GND="GND", **qs, **vs))
         row1.append(lt)
         for j in range(4):
             rows.append(dict(items=[Inst("XL_V%d_%d" % (k, j), "INV_X1", {"A": "V%d" % k, "Y": None if False else "nc_V%d_%d" % (k, j), "VDD": "VDDL", "GND": "GND"})
@@ -302,6 +333,16 @@ def tb_do_layouts(syms):
 
 
 def tb_layouts(syms):
-    return {"tb_TSPC_LFSR_8bit": tb_layout("tb_TSPC_LFSR_8bit", "TSPC_LFSR_8bit", syms),
-            "tb_TSPC_CFSR_8bit": tb_layout("tb_TSPC_CFSR_8bit", "TSPC_CFSR_8bit", syms),
-            "tb_LT_RTPG_8bit": tb_layout("tb_LT_RTPG_8bit", "LT", syms)}
+    d = {"tb_TSPC_LFSR_8bit": tb_layout("tb_TSPC_LFSR_8bit", "TSPC_LFSR_8bit", syms),
+         "tb_TSPC_CFSR_8bit": tb_layout("tb_TSPC_CFSR_8bit", "TSPC_CFSR_8bit", syms),
+         "tb_LT_RTPG_8bit": tb_layout("tb_LT_RTPG_8bit", "LT", syms),
+         # them 11/12/2026 cho ADE L (thay testbench netlist kieu cu)
+         "tb_MS_LFSR_8bit": tb_layout("tb_MS_LFSR_8bit", "MS_LFSR_8bit", syms),
+         "tb_MS_LFSR_ck": tb_layout("tb_MS_LFSR_ck", "MS_LFSR_8bit_ck", syms),
+         "tb_TSPC_LFSR_8bit_CMOS": tb_layout("tb_TSPC_LFSR_8bit_CMOS", "TSPC_LFSR_8bit_CMOS", syms),
+         "tb_TSPC_LFSR_slew": tb_layout("tb_TSPC_LFSR_slew", "TSPC_LFSR_8bit", syms, direct=True),
+         "tb_MS_LFSR_slew": tb_layout("tb_MS_LFSR_slew", "MS_LFSR_8bit", syms, direct=True),
+         "tb_LT_RTPG_clk2": tb_layout("tb_LT_RTPG_clk2", "LT", syms, clk2=True)}
+    for v in CMP_FB:
+        d["tb_cmp_CFSR_" + v] = tb_layout("tb_cmp_CFSR_" + v, "TSPC_CFSR_8bit_" + v, syms)
+    return d

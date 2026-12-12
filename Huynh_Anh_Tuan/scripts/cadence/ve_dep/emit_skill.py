@@ -32,7 +32,7 @@ procedure(vdCopy(srcLib cell)
         when(dst dbClose(dst))
         dst = dbOpenCellViewByType(vdLib cell v nil "a")
         foreach(ih dst~>instHeaders
-          when(member(ih~>libName '("TV3_CELLS" "TV3_NEW" "TV2_TSPC" "TV2_NEW"))
+          when(member(ih~>libName '("TV3_CELLS" "TV3_CELLS37" "TV3_NEW" "TV2_TSPC" "TV2_NEW"))
             dbSetInstHeaderMasterName(ih vdLib ih~>cellName ih~>viewName)
             n = n + 1))
         when(v == "schematic" vdOut("  %s schCheck %L\n" cell schCheck(dst)))
@@ -202,12 +202,25 @@ def main(out):
         if errs:
             raise SystemExit("%s: %s" % (n, errs[:3]))
         parts.append(sch_skill(lay))
-    if os.environ.get("ONLY_TB"):
+    if os.environ.get("ONLY_TB") == "ADE":
+        # 11/12/2026: chi ve them cell va testbench cho ADE L (khong ve lai cell cu)
+        new = ["TSPC_CFSR_8bit_CMOS", "TSPC_CFSR_8bit_FB", "TSPC_CFSR_8bit_OPT", "MS_LFSR_8bit_ck"]
+        parts = [HEAD, 'vdCopy("TV3_CELLS37" "CFSR_FB_CMOS")']
+        for n in new:
+            parts.append(sym_skill(n, SD[n]))
+        for n in new:
+            lay = lays[n]; lay.build(); errs = lay.check()
+            if errs:
+                raise SystemExit("%s: %s" % (n, errs[:3]))
+            parts.append(sch_skill(lay))
+    elif os.environ.get("ONLY_TB"):
         parts = [HEAD]
     tbl = dict(cells.tb_layouts(syms))
     tbl.update(cells.tb_do_layouts(syms))
     if os.environ.get("ONLY_TB") == "DO":
         tbl = cells.tb_do_layouts(syms)
+    if os.environ.get("ONLY_TB") == "ADE":
+        tbl = dict(cells.tb_layouts(syms))
     for n, lay in tbl.items():
         lay.build()
         errs = lay.check()

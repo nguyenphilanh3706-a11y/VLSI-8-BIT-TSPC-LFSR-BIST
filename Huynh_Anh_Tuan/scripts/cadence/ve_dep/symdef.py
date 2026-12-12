@@ -128,10 +128,11 @@ def sym_block(name, left, right, top=("VDD",), bottom=("GND",), W=None, clk=(), 
         pins.append((p[0], p[1], (W + 0.25, y), "R"))
         texts.append(((W - 0.08, y), p[0], "centerRight"))
     xs = [0.25]
-    for p in top:
-        sh.append(stub([(0.25, H), (0.25, H + 0.25)]))
-        pins.append((p, "inputOutput", (0.25, H + 0.25), "T"))
-        texts.append(((0.25, H - 0.07), p, "upperCenter"))
+    for kt, p in enumerate(top):
+        xt = 0.25 + 0.75 * kt
+        sh.append(stub([(xt, H), (xt, H + 0.25)]))
+        pins.append((p, "inputOutput", (xt, H + 0.25), "T"))
+        texts.append(((xt, H - 0.07), p, "upperCenter"))
     bx = [0.25] + [0.25 + 0.25 * (k + 1) for k in range(len(bottom_sig))]
     for p, x in zip(list(bottom) + [q[0] for q in bottom_sig], bx):
         sh.append(stub([(x, 0.0), (x, -0.25)]))
@@ -158,8 +159,10 @@ def all_symbols():
     S["DFF_TSPC_TMP"] = sym_block("DFF_TSPC_TMP", [("D", i), ("CLK", i)], [("Q", o)], clk=("CLK",),
                                   bottom_sig=[("SET", i), ("RST", i)], W=2.0)
     q = [("Q%d" % k, o) for k in range(8)]
-    for nm in ("TSPC_LFSR_8bit", "TSPC_LFSR_8bit_CMOS", "TSPC_CFSR_8bit", "MS_LFSR_8bit"):
+    for nm in ("TSPC_LFSR_8bit", "TSPC_LFSR_8bit_CMOS", "TSPC_CFSR_8bit", "MS_LFSR_8bit",
+               "TSPC_CFSR_8bit_CMOS", "TSPC_CFSR_8bit_FB", "TSPC_CFSR_8bit_OPT"):
         S[nm] = sym_block(nm, [("CLK", i), ("RST", i)], q, clk=("CLK",), W=2.0)
+    S["MS_LFSR_8bit_ck"] = sym_block("MS_LFSR_8bit_ck", [("CLK", i), ("RST", i)], q, top=("VDD", "VDDCK"), clk=("CLK",), W=2.0)
     S["LT_RTPG_8bit"] = sym_block("LT_RTPG_8bit", [("Q%d" % k, i) for k in range(8)] + [("CLK", i), ("RST", i), ("LP", i)],
                                   [("V%d" % k, o) for k in range(8)], clk=("CLK",), W=2.0)
     return S

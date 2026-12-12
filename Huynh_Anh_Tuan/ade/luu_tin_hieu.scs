@@ -1,0 +1,2 @@
+// luu_tin_hieu.scs - them vao ADE L (Model Libraries) de luu dong 3 nguon va cac net can do (save=selected)
+save VVDD:p VVDDCK:p VVDDL:p CLK RST Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7
