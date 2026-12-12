@@ -79,7 +79,7 @@ Khi TV1 cập nhật cell (hoặc có layout):
 
 1. Xuất lại netlist, chép đè `depend/tv1/cells/MS_DFF_SetReset/MS_DFF_SetReset.scs`.
 2. Nếu đổi thứ tự hay tên chân, sửa dòng `X0` trong `cells/DFF_MS/DFF_MS.scs`.
-3. Chạy lại `scripts/ngspice/precheck_ngspice.py`, `scripts/run_tv4.sh`, `run_fmax.sh`, `run_slew.sh`, `count_tx.py`; cập nhật [`4_ket_qua.md`](4_ket_qua.md).
+3. Chạy lại `count_tx.py` và các file OCEAN trong `ade/batch/` ([3. Mô phỏng](3_mo_phong.md#34-chạy-hàng-loạt-bằng-ocean)); cập nhật [`4_ket_qua.md`](4_ket_qua.md).
 4. Chạy lại `scripts/cadence/ve_dep/` và vẽ lại thư viện `tv4`.
 5. Layout: chép GDS cell con của TV1 (đổi tên `TV1_*`) và CDL vào `depend/tv1/layout/`, chạy `python3 scripts/layout/build_layout_2.py MS` (hàm `ms`, vị trí chân trong bảng `M1PINS`), rồi chạy lại Assura và mô phỏng hậu layout.
 
@@ -135,7 +135,7 @@ Toàn bộ schematic và symbol của TV4 vẽ lại ngày 07/12/2026 bằng [`s
 |---|---|---|---|
 | ![](images/sym_TV1_NOR.png) | ![](images/sym_TV1_TG.png) | ![](images/sym_TV1_INV_QB.png) | ![](images/sym_MS_DFF_SetReset.png) |
 
-**Testbench schematic** (giống testbench netlist `tb/*.scs`, netlist xuất ra trùng từng instance, tham số và tên net: nguồn riêng cho DUT `VDD`, clock `VDDCK`, tải `VDDL`; clock qua 2 INV_CLK; mỗi Q tải 1 INV_X1, mỗi V tải 4 INV_X1; biến thiết kế `tclk`, `trf`, `lp`):
+**Testbench schematic** (dùng để đo bằng ADE L, [3. Mô phỏng](3_mo_phong.md): nguồn riêng cho DUT `VDD`, clock `VDDCK`, tải `VDDL`; clock qua 2 INV_CLK; mỗi Q tải 1 INV_X1, mỗi V tải 4 INV_X1; biến thiết kế `tclk`, `trf`, `lp`):
 
 ![tb_TSPC_LFSR_8bit](images/sch_tb_TSPC_LFSR_8bit.png)
 
@@ -150,4 +150,4 @@ Toàn bộ schematic và symbol của TV4 vẽ lại ngày 07/12/2026 bằng [`s
 
 ## 2.7. Thư viện Virtuoso `tv4`
 
-Thư viện `tv4` (gắn gpdk090) có 35 cell (bản sao cell TV1, TV2, TV3; cell TV4; 5 khối trên) và 3 testbench schematic. Cell của TV4 và bản sao cell TV1 vẽ tự động từ chính các netlist đã mô phỏng (mục 2.6, [3. Mô phỏng, mục 3.5](3_mo_phong.md#35-virtuoso-thư-viện-tv4)); cell của TV2, TV3 chép nguyên từ thư viện của hai bạn. Kết quả 07/12/2026: 15 cell của TV4 và 3 testbench schCheck 0 lỗi 0 cảnh báo, netlist khớp netlist gốc.
+Thư viện `tv4` (gắn gpdk090) có 40 cell (bản sao cell TV1, TV2, TV3; cell TV4; các khối trên và biến thể dùng để so sánh) và 14 testbench schematic dùng cho ADE L. Cell của TV4 và bản sao cell TV1 vẽ tự động từ chính các netlist đã mô phỏng (mục 2.6, [3. Mô phỏng, mục 3.6](3_mo_phong.md#36-virtuoso-thư-viện-tv4)); cell của TV2, TV3 chép nguyên từ thư viện của hai bạn. Kết quả 07/12/2026: 15 cell của TV4 và 3 testbench schCheck 0 lỗi 0 cảnh báo, netlist khớp netlist gốc.

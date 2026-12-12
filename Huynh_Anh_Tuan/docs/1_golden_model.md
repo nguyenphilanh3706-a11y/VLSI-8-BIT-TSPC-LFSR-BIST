@@ -4,7 +4,7 @@
 
 Golden model là mô hình phần mềm của đúng phần cứng TV4 làm: cùng đa thức, cùng chiều dịch, cùng seed. Nó dùng cho hai việc:
 1. chứng minh đa thức chọn đúng (chu kỳ tối đa, nguyên thủy, tính giả ngẫu nhiên);
-2. sinh **bảng giá trị chuẩn** cho testbench: mỗi trạng thái Q[7:0] ở mỗi chu kỳ mà mạch Spectre phải ra đúng.
+2. sinh **bảng giá trị chuẩn** cho testbench: mỗi trạng thái Q[7:0] ở mỗi chu kỳ mà mạch mô phỏng phải ra đúng.
 
 File: [`golden_model/lfsr_golden_tv4.m`](../golden_model/lfsr_golden_tv4.m) (MATLAB R2019b trở lên, không cần toolbox).
 
@@ -79,4 +79,4 @@ Chạy đúng 255 chu kỳ thì SA0 và SA1 trên cùng một dây cho **cùng c
 | `bao_cao_golden_matlab.txt` | toàn bộ kết quả kiểm chứng ở trên | – |
 | `hinh_*.png` | hình trong trang này (không đưa lên git, sinh lại khi chạy) | – |
 
-`scripts/gen_tb.py` đọc trực tiếp các file CSV này để viết file `.exp` cho testbench, nên mạch Spectre được so với đúng golden model MATLAB.
+`ade/gen_exp.py` đọc trực tiếp các file CSV này để viết bảng mong đợi `ade/exp/*.exp` cho cột Outputs của ADE L, nên mạch được so với đúng golden model MATLAB.

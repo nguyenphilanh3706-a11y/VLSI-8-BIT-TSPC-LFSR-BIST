@@ -35,42 +35,41 @@ Công nghệ gpdk090, VDD 1,2 V, L = 0,1 µm. Chân nguồn thống nhất của
 | Quy tắc | Lý do |
 |---|---|
 | Chỉ nhả `RST` (1 → 0) khi `CLK = 0` | quy tắc của cell TSPC của TV2; testbench của TV4 nhả ở 0,5T, cạnh clock đầu tiên ở T |
-| Sườn clock ≤ 200 ps (testbench của TV4 dùng 2 tầng INV_CLK đệm: sườn tại chân CLK khoảng 85–95 ps (10–90 %) ở bản TSPC, 35–40 ps ở bản MS) | Với netlist TV2 có `as/ad`, TSPC sai từ sườn 300 ps (netlist gốc: từ 600 ps), do race qua các tầng cùng mở |
+| Sườn clock ≤ 200 ps (testbench của TV4 cho clock qua 2 tầng INV_CLK đệm) | TSPC sai từ sườn 300 ps, do race qua các tầng cùng mở ([docs/4_ket_qua.md, 4.6](docs/4_ket_qua.md#46-độ-dốc-sườn-clock-nn-t--2-ns-clock-nối-thẳng-nguồn)) |
 | Không nối tải vào chân `QB` của TSPC_DFF_R/S | `QB` là nút động bên trong cell TV2 |
 | Tải đã kiểm: mỗi Q 1 INV_X1, mỗi V 4 INV_X1 | tải nặng hơn thì chạy lại để kiểm trễ |
-| Tần số: 500 MHz là điểm đo chính của mọi khối; riêng dải TSPC_LFSR_8bit sau layout đã kiểm đúng tới 2,63 GHz (NN) và 1,85 GHz (SS) | dải TSPC_CFSR_8bit sau layout đúng tới 2,22 GHz (NN) và 1,54 GHz (SS); LFSR + LT_RTPG_8bit sau layout đúng tới ≥ 2,00 GHz (NN) và 1,56 GHz (SS), nên cả dải 1,2–1,5 GHz dùng được ở mọi corner; xem [docs/5_layout.md](docs/5_layout.md) |
+| Tần số: 500 MHz là điểm đo chính của mọi khối; sau layout dải TSPC_LFSR_8bit đúng tới 2,63 GHz (NN) và 1,85 GHz (SS) | dải TSPC_CFSR_8bit sau layout đúng tới 2,27 GHz (NN) và 1,59 GHz (SS); LFSR + LT_RTPG_8bit sau layout đúng tới 2,27 GHz (NN) và 1,61 GHz (SS), nên cả dải 1,2–1,5 GHz dùng được ở mọi corner; xem [docs/5_layout.md](docs/5_layout.md) |
 
-## 4. Mô phỏng bằng netlist Spectre
+## 4. Mô phỏng bằng ADE L
 
-Thứ tự `include` (đường dẫn tính từ thư mục `tb/`), giống mọi testbench của TV4:
+Testbench schematic có sẵn trong thư viện `tv4` (`tb_TSPC_LFSR_8bit`, `tb_LT_RTPG_8bit`, `tb_TSPC_CFSR_8bit`…): kích thích, tải, ba nguồn đo công suất riêng (`VVDD`, `VVDDCK`, `VVDDL`). Sau layout: mở view config `post` của cùng testbench, khối lấy `av_extracted`. Cột Outputs so với golden model nằm trong `ade/tv4_ade.il` (nạp trong CIW trước khi mở ADE). Cách dựng và cách đo: [docs/3_mo_phong.md](docs/3_mo_phong.md).
+
+Ghép ở mức netlist Spectre (không qua schematic), thứ tự `include`:
 
 ```text
 include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
-include "../depend/tv3/cells/cells.scs"           // cell TV3: INV_X1, XOR2_X1, XOR2_TG6, NOR3, AOI21, XNOR2...
-include "../depend/tv3/blocks/XORTAP8.scs"        // mạng XOR hồi tiếp của TV3
-include "../depend/tv3/blocks/CFSR_FB_OPT3.scs"   // khối hồi tiếp CFSR của TV3
-include "../depend/tv2/cells/cells.scs"           // TSPC_DFF_R, TSPC_DFF_S của TV2 (cells_asad/: bản thêm as/ad)
-include "../cells/cells.scs"                      // cell của TV4: AND2_T, MUX2_N, INV_CLK, lớp DFF_MS (tự include MS_DFF_SetReset của TV1)
-include "../blocks/LFSR_8bit.scs"                 // MS/TSPC_LFSR_8bit, _CMOS, TSPC_CFSR_8bit
-include "../blocks/LT_RTPG_8bit.scs"              // LT_RTPG_8bit
+include "depend/tv3/cells/cells.scs"           // cell TV3: INV_X1, XOR2_X1, XOR2_TG6, NOR3, AOI21, XNOR2...
+include "depend/tv3/blocks/XORTAP8.scs"        // mạng XOR hồi tiếp của TV3
+include "depend/tv3/blocks/CFSR_FB_OPT3.scs"   // khối hồi tiếp CFSR của TV3
+include "depend/tv2/cells/cells.scs"           // TSPC_DFF_R, TSPC_DFF_S của TV2
+include "cells/cells.scs"                      // cell của TV4: AND2_T, MUX2_N, INV_CLK, lớp DFF_MS (tự include MS_DFF_SetReset của TV1)
+include "blocks/LFSR_8bit.scs"                 // MS/TSPC_LFSR_8bit, _CMOS, TSPC_CFSR_8bit
+include "blocks/LT_RTPG_8bit.scs"              // LT_RTPG_8bit
 ```
 
-Mẫu testbench có sẵn: `tb/tb_TSPC_LFSR.scs` (kích thích, tải, ba nguồn đo công suất riêng). Netlist sau layout của dải TSPC: `layout/rcx/TSPC_LFSR_8bit_post.scs` (thay cho khối trong `LFSR_8bit.scs`, cùng chân).
+Netlist trích RC sau layout của các dải (HSPICE): `layout/rcx/<dải>_rcx.sp`, cùng chân với khối trong `blocks/`.
 
 ## 5. Chạy lại kết quả
-
-Mọi lệnh gõ trong **terminal**, đứng ở thư mục `Huynh_Anh_Tuan/`, không gõ trong CIW của Virtuoso.
 
 | Bước | Lệnh | Máy |
 |---|---|---|
 | Golden model | `cd golden_model && matlab -batch lfsr_golden_tv4` | máy có MATLAB |
-| Sinh testbench | `python3 scripts/gen_tb.py` | bất kỳ (Python 3) |
-| Spectre 3 corner | `bash scripts/run_tv4.sh` (hoặc `bash scripts/run_tv4.sh tb/tb_TSPC_LFSR_NN.scs`) | máy ảo Cadence |
-| Tần số tối đa | `bash scripts/run_fmax.sh tb_TSPC_LFSR NN "500 400 350 320 300 290 280"` | máy ảo Cadence |
-| Layout (GDS, CDL, hình) | `python3 scripts/layout/build_layout.py` | bất kỳ (Python 3 + gdstk, matplotlib) |
-| Layout dải CFSR và LT-RTPG | `python3 scripts/layout/build_layout_2.py` | bất kỳ (Python 3 + gdstk) |
-| DRC / LVS / RCX | `bash scripts/layout/assura.sh drc\|lvs\|rcx TSPC_LFSR_8bit` | máy ảo Cadence (Assura 4.1) |
-| So sánh các khối CFSR | `python3 scripts/gen_tb_cfsr_cmp.py && bash scripts/run_cfsr_cmp.sh` | máy ảo Cadence |
+| Bảng mong đợi cho ADE L | `python3 ade/gen_exp.py` | bất kỳ (Python 3) |
+| ADE L một testbench | CIW: `load("<repo>/Huynh_Anh_Tuan/ade/tv4_ade.il")`, mở ADE L của `tv4/tb_*` | máy ảo Cadence |
+| Cả bảng (500 MHz, f_max, PVT, sườn clock) | `ocean -nograph < ade/batch/<file>.il`, rồi `python3 ade/tong_hop.py` | máy ảo Cadence |
+| Layout (GDS, CDL, hình) | `python3 scripts/layout/build_layout.py`, `build_layout_2.py` | bất kỳ (Python 3 + gdstk, matplotlib) |
+| DRC / LVS | `bash scripts/layout/assura.sh drc\|lvs TSPC_LFSR_8bit` | máy ảo Cadence (Assura 4.1) |
+| RCX ra `av_extracted`, config sau layout | `bash ade/rcx_dfii.sh`, rồi CIW: `load("ade/tv4_cfg.il")` | máy ảo Cadence |
 
 Chi tiết từng bước: [docs/3_mo_phong.md](docs/3_mo_phong.md), [docs/5_layout.md](docs/5_layout.md) mục 5.7.
 

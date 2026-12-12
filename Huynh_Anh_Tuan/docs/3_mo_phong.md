@@ -1,116 +1,110 @@
-# 3. Testbench và cách mô phỏng
+# 3. Testbench và cách mô phỏng (ADE L)
 
 [← 2. Thiết kế mạch](2_thiet_ke_mach.md) · [README](../README.md) · [4. Kết quả →](4_ket_qua.md) · [5. Layout →](5_layout.md)
+
+Từ 12/12/2026 mọi số liệu của TV4 đo bằng **ADE L trong Virtuoso**, giống cách các thành viên khác trong nhóm. Testbench là schematic trong thư viện `tv4`. ADE L netlist từ schematic rồi chạy Spectre, và các cột Outputs tính kết quả ngay trong ADE. Các lượt quét nhiều điểm (f_max, PVT, sườn clock) chạy bằng OCEAN. OCEAN gọi cùng bộ netlist và Spectre với ADE L, chỉ khác là chạy tự động từng điểm.
 
 ## 3.1. Luồng kiểm chứng
 
 ```mermaid
 flowchart LR
-    M["golden_model/lfsr_golden_tv4.m<br/>(MATLAB)"] -- "out/*.csv" --> G["scripts/gen_tb.py"]
-    G -- "tb/*.scs<br/>tb/*.exp" --> S["Spectre<br/>scripts/run_tv4.sh"]
-    S -- "tran.tran (psfascii)" --> C["scripts/check_tv4.awk"]
-    C --> R["PASS n/301<br/>trễ CLK→Q, công suất<br/>dòng RESULT"]
-    N["scripts/ngspice/<br/>precheck_ngspice.py"] -. "kiểm tra nối dây trước" .-> S
+    M["golden_model/lfsr_golden_tv4.m<br/>(MATLAB)"] -- "bảng mong đợi" --> E["ade/exp/*.exp"]
+    S["Schematic testbench<br/>tv4/tb_*"] --> A["ADE L<br/>(Spectre, gpdk090)"]
+    E --> O["Outputs ADE<br/>ade/tv4_ade.il"]
+    A --> O
+    O --> R["số vector đúng /301<br/>trễ CLK→Q max<br/>P_DUT, P_clk, P_tải"]
+    A -. "quét nhiều điểm" .-> C["OCEAN<br/>ade/batch/*.il"] --> V["ade/so_lieu/*.csv"]
 ```
 
-## 3.2. Testbench (`tb/`)
+## 3.2. Testbench (schematic trong thư viện `tv4`)
 
 | Testbench | Mạch | Corner | Ghi chú |
 |---|---|---|---|
-| `tb_MS_LFSR` | MS_LFSR_8bit | NN, SS, FF | mỗi Q tải 1 INV_X1 |
-| `tb_TSPC_LFSR` | TSPC_LFSR_8bit | NN, SS, FF | như trên |
-| `tb_TSPC_LFSR_CMOS` | TSPC_LFSR_8bit_CMOS | NN, SS, FF | như trên |
-| `tb_TSPC_CFSR` | TSPC_CFSR_8bit | NN, SS, FF | chuỗi 256 trạng thái từ 0x00 |
-| `tb_LT_RTPG_LP0`, `tb_LT_RTPG_LP1` | TSPC_LFSR_8bit + LT_RTPG_8bit, LP = 0 / 1 | NN, SS, FF | mỗi V_i tải 4 INV_X1 (giả lập ngõ vào CUT) |
-| `tb_MS_LFSR_slew`, `tb_TSPC_LFSR_slew` | clock nối thẳng nguồn, không qua đệm | NN | quét độ dốc sườn clock |
-| `tb_MS_LFSR_post`, `tb_TSPC_LFSR_post` | netlist trích RC sau layout (`layout/rcx/*_post.scs`) | NN, SS, FF | giống `tb_*_LFSR`, chỉ thay khối LFSR; xem [5. Layout](5_layout.md) |
+| `tb_TSPC_LFSR_8bit` | TSPC_LFSR_8bit | NN, SS, FF | mỗi Q tải 1 INV_X1 |
+| `tb_TSPC_LFSR_8bit_CMOS` | TSPC_LFSR_8bit_CMOS | NN, SS, FF | như trên |
+| `tb_TSPC_CFSR_8bit` | TSPC_CFSR_8bit (CFSR_FB_OPT3) | NN, SS, FF | 256 trạng thái từ 0x00 |
+| `tb_MS_LFSR_8bit` | MS_LFSR_8bit (cell TV1) | NN, SS, FF | inverter tạo CLKB lấy nguồn VDD của DUT |
+| `tb_MS_LFSR_ck` | MS_LFSR_8bit_ck | NN, SS, FF | inverter tạo CLKB lấy nguồn VDDCK: P_clk gồm cả phần tạo CLKB |
+| `tb_LT_RTPG_8bit` | TSPC_LFSR_8bit + LT_RTPG_8bit | NN, SS, FF | biến `lp` = 0 / 1; mỗi V_i tải 4 INV_X1 (giả lập ngõ vào CUT) |
+| `tb_TSPC_LFSR_slew`, `tb_MS_LFSR_slew` | clock nối thẳng nguồn, không qua đệm | NN | quét độ dốc sườn clock (biến `trf`) |
+| `tb_cmp_CFSR_CMOS`, `tb_cmp_CFSR_FB`, `tb_cmp_CFSR_OPT` | TSPC_CFSR_8bit với khối hồi tiếp CFSR_FB_CMOS / CFSR_FB / CFSR_FB_OPT của TV3 | NN, SS, FF | so sánh khối hồi tiếp ([4.4](4_ket_qua.md#44-so-sánh-khối-hồi-tiếp-cfsr-của-tv3-trong-thanh-ghi-tspc)) |
 
-Mỗi testbench gồm: thân `tb_<tên>.scs`, ba file corner `tb_<tên>_<NN|SS|FF>.scs` (chỉ khác `section=` của model) và bảng mong đợi `tb_<tên>.exp`. Tất cả sinh bằng `python3 scripts/gen_tb.py`, không sửa tay (trừ các bản `_asad`, `_ck` thêm ngày 24/11, xem 3.4).
+Sau layout không có testbench riêng: cùng testbench nhưng chạy view **config** để chọn netlist trích RC của khối (`av_extracted`, Assura RCX):
 
-**Kích thích** (T = 2 ns, 500 MHz):
-- RST = 1 trong [0; 0,5T] rồi về 0; cạnh lên clock thứ k tại thời điểm kT;
+| Config | Khối gắn `av_extracted` |
+|---|---|
+| `tb_TSPC_LFSR_8bit/post`, `tb_TSPC_CFSR_8bit/post`, `tb_MS_LFSR_8bit/post` | cả khối thanh ghi |
+| `tb_LT_RTPG_clk2/post` | TSPC_LFSR_8bit và LT_RTPG_8bit (hai dải layout, clock vào từng dải qua 1 tầng đệm) |
+| `tb_cmp_CFSR_{CMOS,FB,OPT}/rcx`, `tb_TSPC_CFSR_8bit/rcxfb` | chỉ khối hồi tiếp của TV3, flip-flop vẫn là schematic |
+
+**Kích thích** (giống nhau ở mọi testbench; biến thiết kế `tclk`, `vdd`, `trf`, `lp`):
+- RST = 1 trong [0; 0,5T] rồi về 0; cạnh lên clock thứ k ở thời điểm kT;
 - **300 cạnh clock → 301 vector** (k = 0..300): đi qua trọn chu kỳ 255, quay về seed 0x01 rồi chạy tiếp 45 chu kỳ;
-- clock lý tưởng (sườn 20 ps) qua 2 tầng `INV_CLK` để có sườn và tải thật.
+- CLK là `vpulse` lý tưởng (sườn `trf` = 20 ps) qua 2 tầng `INV_CLK` để có sườn và tải thật;
+- `tran` dài 301,2·T, `errpreset = moderate`, `maxstep = 20 ps`, 27 °C;
+- Model Libraries: `gpdk090.scs` section NN / SS / FF, thêm `ade/luu_tin_hieu.scs` (lưu dòng 3 nguồn và các nút CLK, RST, Q, V).
 
 **Ba nguồn riêng** để tách công suất:
 
-| Nguồn | Cấp cho | Đo |
+| Nguồn | Cấp cho | Cột Outputs |
 |---|---|---|
-| `VVDD` | mạch đang thử (DUT) | P_DUT |
-| `VVDDCK` | 2 INV_CLK đệm clock | P_clock |
-| `VVDDL` | tải INV_X1 ở ngõ ra | P_tải (công suất ngõ vào CUT) |
+| `VVDD` | mạch đang thử (DUT) | `P_DUT_uW` |
+| `VVDDCK` | 2 INV_CLK đệm clock | `P_clk_uW` |
+| `VVDDL` | tải INV_X1 ở ngõ ra | `P_tai_uW` (công suất ngõ vào CUT) |
 
-**Bảng mong đợi `.exp`** (cùng định dạng với TV3, thêm nhiều ngõ ra):
+![Testbench tb_TSPC_LFSR_8bit](images/ade/sch_tb_TSPC_LFSR_8bit.png)
+
+## 3.3. Các cột Outputs (`ade/tv4_ade.il`)
+
+Nạp `load("<repo>/Huynh_Anh_Tuan/ade/tv4_ade.il")` trong CIW trước khi mở ADE. Mỗi testbench có 5 cột:
+
+| Cột | Biểu thức | Ý nghĩa |
+|---|---|---|
+| `so_vector_dung_301` | `tv4aPass("<exp>" VAR("tclk") VAR("vdd"))` | số vector đúng; lấy mẫu tại (k+1)T − 5 % T, mức logic phải cách ray ≤ 10 % VDD |
+| `tre_max_ps` | `tv4aTre(...)` | trễ CLK→Q lớn nhất: lần cắt VDD/2 cuối cùng của mỗi ngõ ra trong chu kỳ k, trừ kT + 10 ps (giữa sườn clock lý tưởng, đã gồm 2 tầng đệm) |
+| `P_DUT_uW`, `P_clk_uW`, `P_tai_uW` | `tv4aP("/VVDD/PLUS" VAR("vdd"))` … | VDD × trung bình \|dòng\| của từng nguồn trên cả 301 chu kỳ |
+
+Bảng mong đợi `ade/exp/{lfsr,cfsr,lt_lp0,lt_lp1}.exp` sinh từ golden model MATLAB:
 ```text
 T 2e-09                          chu kỳ clock (s)
-MARGIN 1e-10                     lấy mẫu tại (k+1)T - MARGIN = 5 % T trước cạnh kế tiếp
+MARGIN 1e-10                     lấy mẫu 5 % T trước cạnh kế tiếp
 STRICT 1                         mức ra phải cách ray <= 10 % VDD
 OUT Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7
 V 0 0 10000000 ; k=0 Q=01        vector k, có đo trễ (0/1), bit mong đợi theo thứ tự OUT
 V 1 1 11000000 ; k=1 Q=03
 ```
+Mạch đạt khi **mọi** vector đúng (301/301).
 
-**Kiểm tra** (`scripts/check_tv4.awk`, mở rộng từ `check.awk` của TV3 (bản 14/11)): đọc `tran.tran` (psfascii), so từng ngõ ra ở từng vector, đo trễ CLK→Q lớn nhất (lần cắt VDD/2 cuối của ngõ ra, tính từ giữa sườn clock lý tưởng, đã gồm 2 tầng đệm) và công suất trung bình của 3 nguồn. Mạch đạt khi **mọi** vector đúng.
+![ADE L tb_TSPC_LFSR_8bit NN](images/ade/ade_TSPC_LFSR.png)
 
-## 3.3. Chạy Spectre
+## 3.4. Chạy hàng loạt bằng OCEAN
 
-Cần Cadence MMSIM (Spectre) và model gpdk090. Đường dẫn model nằm ở biến `MODEL` trong `scripts/gen_tb.py` (mặc định `/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs`); đổi xong chạy lại `gen_tb.py`.
-
-```bash
-cd Huynh_Anh_Tuan
-bash scripts/run_tv4.sh                                   # 30 testbench NN/SS/FF: 24 trước layout + 6 hậu layout (khoảng 70 phút)
-bash scripts/run_tv4.sh tb/tb_TSPC_LFSR_NN.scs            # một testbench
-```
-
-Kết quả trong `out/` (không đưa lên git):
-
-| File | Nội dung |
-|---|---|
-| `out/<tb>.check` | PASS/FAIL, số vector đúng, vector có trễ lớn nhất, công suất 3 nguồn |
-| `out/spectre_results.txt` | một dòng `RESULT` mỗi lần chạy |
-| `out/<tb>/tran.tran.gz` | dạng sóng (nén; đặt `KEEP_RAW=1` để giữ nguyên) |
-
-Ví dụ một dòng kết quả:
-```text
-PASS: 301/301 vector dung, 0 sai
-RESULT tb_TSPC_LFSR_NN PASS 301/301 T=2e-09 tre_ps=186.6 P_dut_uW=63.456 P_clk_uW=24.047 P_tai_uW=3.300 ...
-```
-
-Xem dạng sóng: `gunzip out/tb_TSPC_LFSR_NN/tran.tran.gz && viva -datadir out/tb_TSPC_LFSR_NN &`.
-
-## 3.4. Tần số tối đa và độ dốc sườn clock
-
-```bash
-# f_max: quét chu kỳ clock (ps), mỗi điểm chạy đủ 301 vector
-bash scripts/run_fmax.sh tb_TSPC_LFSR NN "500 400 350 320 300 280 260 250"
-bash scripts/run_fmax.sh tb_MS_LFSR   SS "1000 900 800 700 650 600"
-
-# Sườn clock: quét thời gian lên/xuống (ps), T = 2 ns
-bash scripts/run_slew.sh tb_TSPC_LFSR_slew NN "20 100 200 300 400 600 800"
-```
-
-f_max là tần số cao nhất mà mọi vector đều đúng và mọi chu kỳ dài hơn cũng đúng. Kết quả: `out/fmax_<tb>_<corner>.txt`, `out/slew_<tb>_<corner>.txt`.
-
-### PVT
-
-```bash
-# 3 corner x VDD x nhiet do, 500 MHz, moi diem 301 vector; ket qua out/pvt_<tb>.txt
-bash scripts/run_pvt.sh tb_TSPC_LFSR_post "NN SS FF" "0.8 1.0 1.2" "0 27 125"
-bash scripts/run_pvt.sh tb_MS_LFSR        "NN SS FF" "0.8 1.0 1.2" "0 27 125"
-```
-
-Script đổi mọi nguồn 1,2 V trong testbench (DUT, clock, tải, xung CLK/RST) thành VDD đang quét, đổi `temp`, rồi kiểm tra bằng `check_tv4.awk -v VDDV=<VDD>` (ngưỡng VDD/2, mức logic cách ray ≤ 10 % VDD). Mỗi bản 27 điểm, khoảng 3 phút mỗi điểm.
-
-### Testbench thêm ngày 24/11/2026
-
-| Testbench | Khác với bản gốc | Dùng để |
+| File | Nội dung | Kết quả |
 |---|---|---|
-| `tb_TSPC_LFSR_asad_{NN,SS,FF}`, `tb_TSPC_LFSR_asad_slew_NN` | include `depend/tv2/cells_asad/` (netlist TV2 thêm as/ad, sinh bằng `scripts/add_asad.py`) | so sánh công bằng với MS của TV1 (netlist TV1 có as/ad) |
-| `tb_MS_LFSR_ck_{NN,SS,FF}` | inverter tạo CLKB bên trong khối MS lấy nguồn từ VVDDCK | P_clk của MS gồm cả công suất tạo CLKB (công suất mạng clock đầy đủ) |
+| `ade/batch/a_500MHz_truoc_layout.il` | 7 mạch × NN/SS/FF, 500 MHz | `ade/so_lieu/a_500MHz_truoc_layout.csv` |
+| `ade/batch/a2_so_sanh_cfsr.il` | 4 khối hồi tiếp × (schematic, RCX) × 3 corner | `a2_so_sanh_cfsr.csv` |
+| `ade/batch/b_500MHz_sau_layout.il` | 5 mạch sau layout × 3 corner | `b_500MHz_sau_layout.csv` |
+| `ade/batch/c_fmax_truoc_layout.il`, `d_fmax_sau_layout.il` | quét chu kỳ, bước 10–20 ps, dừng sau 2 điểm sai liên tiếp | `c_*.csv`, `d_fmax_sau_layout.csv` |
+| `ade/batch/e_pvt.il` | 3 corner × VDD 0,8/1,0/1,2 V × 0/27/125 °C | `e_pvt.csv` |
+| `ade/batch/f_suon_clock.il` | sườn clock 20–1000 ps, NN | `f_suon_clock.csv` |
 
-## 3.5. Virtuoso: thư viện `tv4`
+```bash
+cd ~/cds_work                                  # thư mục có cds.lib khai thư viện tv4
+ocean -nograph < Huynh_Anh_Tuan/ade/batch/c_fmax_truoc_layout.il > c.log
+python3 Huynh_Anh_Tuan/ade/tong_hop.py         # gom CSV thành ade/so_lieu/TONG_HOP.md
+```
 
-Schematic và symbol vẽ tự động từ netlist (thư viện `tv4` tạo trước bằng `scripts/cadence/tv4_lib.il`), nên luôn khớp với mạch đã mô phỏng. Bản đã vẽ sẵn (thư viện `tv4` và layout `tv4_lay`) có trong [`cadence/`](../cadence/README.md): chỉ cần thêm một dòng `SOFTINCLUDE` vào `cds.lib` là mở được, không phải chạy lại các bước dưới.
+Mỗi dòng CSV: `nhan, cell, corner, T_ps, VDD, temp_C, trf_ps, ket_qua, dung, tong, tre_max_ps, P_DUT_uW, P_clk_uW, P_tai_uW, E_DUT_pJ, E_clk_pJ`. Điểm đã có trong CSV không chạy lại (chạy tiếp được khi bị ngắt). Muốn chạy song song nhiều tiến trình OCEAN thì đặt `tv4aTag` khác nhau để mỗi tiến trình có thư mục netlist riêng. f_max là chu kỳ nhỏ nhất mà nó và mọi chu kỳ lớn hơn đều đúng 301/301. PVT đổi mọi nguồn 1,2 V (DUT, clock, tải, xung CLK/RST) theo biến `vdd`, và kiểm tra ở ngưỡng VDD/2.
+
+Đường dẫn trong các file `.il` (`/home/buet/pjck_tv4/gh10/ade/`, model `/home/buet/cadence/gpdk090_v4.6/...`) là của máy ảo TV4; đổi lại nếu chạy ở máy khác.
+
+## 3.5. Ảnh minh chứng
+
+`ade/chup_anh.sh` mở từng testbench trong ADE L (NN, 500 MHz), chạy, chụp cửa sổ ADE (cột Outputs có giá trị) rồi mở kết quả trong ViVA dạng strip (0–42 ns) và chụp toàn màn hình. Ảnh nằm ở `docs/images/ade/` (`ade_<mạch>.png`, `viva_<mạch>.png`). `ade/tv4_bieu_do.il` vẽ các đường quét từ CSV thành đồ thị ViVA (`bd_*.png`).
+
+## 3.6. Virtuoso: thư viện `tv4`
+
+Schematic và symbol vẽ tự động từ netlist (thư viện `tv4` tạo trước bằng `scripts/cadence/tv4_lib.il`), nên luôn khớp với mạch đã mô phỏng. Bản đã vẽ sẵn (thư viện `tv4` gồm cả testbench và config, layout `tv4_lay`) có trong [`cadence/`](../cadence/README.md): chỉ cần thêm một dòng `SOFTINCLUDE` vào `cds.lib` là mở được.
 
 ```bash
 cd scripts/cadence/ve_dep
@@ -118,28 +112,8 @@ python3 run.py                       # kiem tra hinh hoc + anh xem truoc (prev/)
 python3 emit_skill.py ve_dep.il      # netlist -> SKILL
 ```
 
-Trong CIW của Virtuoso (cần thư viện `tv4` gắn gpdk090, và thư viện gốc của TV3 `TV3_CELLS`, TV2 `TV2_TSPC` khai báo với tên `TV3_NEW`, `TV2_NEW` để chép cell của hai bạn):
+Trong CIW (cần thư viện `tv4` gắn gpdk090 và thư viện của TV2, TV3 khai báo với tên `TV2_NEW`, `TV3_NEW` để chép cell):
 ```lisp
-load("<thu muc>/scripts/cadence/ve_dep/ve_dep.il")   ; chep cell TV2/TV3, ve symbol + schematic TV4 va 3 testbench, chay schCheck
+load("<thu muc>/scripts/cadence/ve_dep/ve_dep.il")   ; chep cell TV2/TV3, ve symbol + schematic + testbench, chay schCheck
 ```
-
-Nhật ký ghi ở `/home/buet/pjck_tv4/ve_dep_log.txt` (biến `vdLog` đầu file); đổi đường dẫn này nếu máy khác. Kiểm tra netlist: xuất netlist từng cell bằng ADE rồi `python3 netcmp.py <thu_muc_netlist> <repo>`.
-
-Mô phỏng bằng ADE L: tạo cell testbench có DUT lấy từ `tv4`, nguồn `vdc` 1,2 V cho VDD, `vpulse` cho CLK (chu kỳ 2 ns, sườn 20 ps) và RST (1 → 0 tại 1 ns); Model Libraries trỏ tới `gpdk090.scs`, section NN; `tran` 602 ns, `moderate`; cách dựng giống testbench Spectre ở mục 3.2.
-
-Mô phỏng testbench schematic ngay trong Virtuoso (luồng ADE/OCEAN), trong CIW (chỉ nạp file để dùng `vkSim`, `vkExport`; không gọi `vkAll`, `vkTb` vì hai hàm này vẽ lại theo kiểu cũ):
-```lisp
-load("<thu muc>/scripts/cadence/ve_khoi_de_doc.il")
-vkSim("tb_TSPC_LFSR_8bit" "NN" '("CLK" "RST" "Q0" "Q1" "Q2" "Q3" "Q4" "Q5" "Q6" "Q7") nil "<thu muc ra>")
-vkExport("TSPC_LFSR_8bit" "schematic" "<ra>.png" 4800 2700)
-```
-`vkSim` ghi giá trị các tín hiệu tại (k+1)T − 0,1 ns ra file `<tb>_<corner>_mau.txt`, so với bảng `.exp` như testbench netlist (22/11/2026: tb_TSPC_LFSR, tb_TSPC_CFSR, tb_LT_RTPG LP = 0 và 1 đều 301/301; 04/12/2026: tb_TSPC_CFSR_8bit với CFSR_FB_OPT3, NN, 301/301). Ảnh dạng sóng chụp từ ViVA rồi ghép dải giá trị bus bằng `scripts/hinh/ghep_dang_song.py`.
-
-## 3.6. Kiểm tra nhanh bằng ngspice (không cần Cadence)
-
-```bash
-python3 scripts/ngspice/precheck_ngspice.py                 # 6 testbench NN
-python3 scripts/ngspice/precheck_ngspice.py tb_TSPC_LFSR    # một testbench
-```
-
-Script dịch netlist Spectre sang SPICE, dùng mô hình MOS level 1 giả (VT 0,35 V) và cùng bảng `.exp`. Chỉ để bắt lỗi nối dây, thứ tự chân, logic trước khi chạy Spectre; số trễ và công suất ở đây **không** dùng làm kết quả. Đã bắt được 2 lỗi trước khi vào Spectre: trùng tên nút hoa/thường (SPICE không phân biệt `d` và `D`) và chia sẻ điện tích ở chân SET của TSPC tạm.
+Config sau layout: `ade/rcx_dfii.sh` chạy Assura LVS + RCX xuất `av_extracted`, rồi `load("ade/tv4_cfg.il")` chép `av_extracted` vào `tv4` và tạo các view config ở 3.2.

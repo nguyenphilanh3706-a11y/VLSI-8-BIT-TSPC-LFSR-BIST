@@ -2,9 +2,9 @@
 
 [← 4. Kết quả](4_ket_qua.md) · [README](../README.md)
 
-Tuần 3: layout hai dải LFSR 8 bit (`TSPC_LFSR_8bit`, `MS_LFSR_8bit`; dải MS làm lại ngày 06/12/2026 với layout của TV1) khớp bước (pitch-matched) với cell của TV3, kiểm tra DRC/LVS bằng Assura, trích RC và mô phỏng hậu layout so với golden model. Ngày 04/12/2026 làm thêm layout dải `TSPC_CFSR_8bit` và `LT_RTPG_8bit` (mục 5.6).
+Tuần 3: layout hai dải LFSR 8 bit (`TSPC_LFSR_8bit`, `MS_LFSR_8bit`; dải MS làm lại ngày 06/12/2026 với layout của TV1) khớp bước (pitch-matched) với cell của TV3, kiểm tra DRC/LVS bằng Assura, trích RC (`av_extracted`) và mô phỏng hậu layout bằng ADE L so với golden model. Ngày 04/12/2026 làm thêm layout dải `TSPC_CFSR_8bit` và `LT_RTPG_8bit` (mục 5.6).
 
-> **Cả hai dải dùng layout flip-flop thật.** Dải TSPC dùng layout của TV2 (`TSPC_DFF_S`, `TSPC_DFF_R`, branch `cell/TSPC_DFF(2)` commit `ac228bf`, bản sao trong [`depend/tv2/layout/`](../depend/tv2/NGUON.md)). Dải MS dùng các cell con trong layout của TV1 (`NOR`, `TG`, `INV_QB`, `FILL2`, commit `2d9711a`, 06/12/2026, khung cao 2,76 µm; bản sao đổi tên `TV1_*` trong [`depend/tv1/layout/`](../depend/tv1/NGUON.md)), xếp thành 8 flip-flop `MS_DFF_SetReset` trong một hàng. Số của dải TSPC dùng flip-flop tạm (21/11) giữ ở cuối mục 5.5 để đối chiếu.
+> **Cả hai dải dùng layout flip-flop thật.** Dải TSPC dùng layout của TV2 (`TSPC_DFF_S`, `TSPC_DFF_R`, branch `cell/TSPC_DFF(2)` commit `ac228bf`, bản sao trong [`depend/tv2/layout/`](../depend/tv2/NGUON.md)). Dải MS dùng các cell con trong layout của TV1 (`NOR`, `TG`, `INV_QB`, `FILL2`, commit `2d9711a`, 06/12/2026, khung cao 2,76 µm; bản sao đổi tên `TV1_*` trong [`depend/tv1/layout/`](../depend/tv1/NGUON.md)), xếp thành 8 flip-flop `MS_DFF_SetReset` trong một hàng.
 
 > Mọi ảnh layout trong mục này chụp trực tiếp trong Virtuoso Layout Suite (GDS nhập bằng `strmin` vào thư viện `tv4_lay`, gắn tech `gpdk090`), ngày 28/11/2026.
 
@@ -127,55 +127,51 @@ Lần DRC đầu của dải với cell TV2 báo 16 lỗi METAL2.A.1 (đệm Met
 
 Ảnh trên là terminal trong máy ảo Cadence in tóm tắt file báo cáo Assura (`.sum`, `.err`, `.csm`) của lần chạy cuối; dòng LVS lấy từ bước LVS trong `assura.sh rcx`. Báo cáo LVS gốc: [`layout/assura/`](../layout/assura/). Netlist so sánh `layout/cdl/*.cdl` sinh thẳng từ netlist Spectre đã mô phỏng (`scs2cdl.py`), nên LVS khớp nghĩa là layout đúng với mạch đã kiểm chứng bằng golden model.
 
-Trích RC đầy đủ (R + C nối đất, decoupled), netlist trong [`layout/rcx/`](../layout/rcx/):
+Trích RC (Assura RCX, R + C nối đất) xuất thẳng thành view **`av_extracted`** trong Virtuoso (`ade/rcx_dfii.sh`: GDS nhập vào thư viện `tv4_post` bằng `strmin`, Assura LVS + RCX ở chế độ DFII). View này chép vào thư viện `tv4` (`ade/tv4_cfg.il`), và testbench sau layout chạy trong ADE L qua view config ([3.2](3_mo_phong.md#32-testbench-schematic-trong-thư-viện-tv4)). LVS ở bước này cũng khớp cho cả 4 dải (TSPC_LFSR_8bit, TSPC_CFSR_8bit, MS_LFSR_8bit, LT_RTPG_8bit) và khối CFSR_FB_OPT3 của TV3.
 
-| Dải | MOS | Điện trở | Tụ |
-|---|---:|---:|---:|
-| TSPC_LFSR_8bit (flip-flop TV2) | 144 | 1087 | 666 |
-| MS_LFSR_8bit (cell TV1) | 364 | 2680 | 1881 |
-
-MS có 364 MOS trong layout so với 234 của netlist vì INV_CLK vẽ 2 ngón và trong layout TV1 mỗi MOS của NOR (pMOS 960 nm, nMOS 240 nm) chia 2 ngón (234 + 2 + 32 × 4 = 364); LVS gộp ngón nên vẫn khớp. Số điện trở và tụ gấp khoảng 2,5 lần dải TSPC vì 40 net nội bộ của 8 flip-flop (m1, m2, m3, s1, s2) đều đi qua Metal3/Metal4 giữa các cell con.
+Dải MS có 364 MOS trong layout so với 234 của netlist vì INV_CLK vẽ 2 ngón và trong layout TV1 mỗi MOS của NOR (pMOS 960 nm, nMOS 240 nm) chia 2 ngón (234 + 2 + 32 × 4 = 364); LVS gộp ngón nên vẫn khớp. 40 net nội bộ của 8 flip-flop MS (m1, m2, m3, s1, s2) đều đi qua Metal3/Metal4 giữa các cell con, nên dải MS có nhiều R, C dây hơn hẳn dải TSPC.
 
 ## 5.5. Mô phỏng hậu layout
 
-> Số của cả hai dải đều dùng layout flip-flop thật (TSPC: TV2, MS: TV1). So sánh trước layout ở [4.2](4_ket_qua.md#42-so-sánh-ở-nn); PVT của dải TSPC sau layout (27/27 điểm PASS) ở [4.7](4_ket_qua.md#47-pvt).
+> Số của cả hai dải đều dùng layout flip-flop thật (TSPC: TV2, MS: TV1). So sánh trước layout ở [4.2](4_ket_qua.md#42-so-sánh-ở-nn); PVT của dải TSPC sau layout ở [4.7](4_ket_qua.md#47-pvt).
 
-Testbench `tb/tb_*_post_{NN,SS,FF}.scs` giống hệt testbench trước layout (cùng 300 cạnh clock, cùng tải, cùng clock qua 2 INV_CLK đệm), chỉ thay khối LFSR bằng netlist trích RC `layout/rcx/<dải>_post.scs`. Kết quả so với golden model ([`results/hau_layout.txt`](../results/hau_layout.txt)):
+ADE L, cùng testbench schematic với trước layout (cùng 300 cạnh clock, cùng tải, cùng clock qua 2 INV_CLK đệm), chạy view config `post` để khối LFSR lấy `av_extracted`. Số liệu: [`ade/so_lieu/b_500MHz_sau_layout.csv`](../ade/so_lieu/b_500MHz_sau_layout.csv), [`d_fmax_sau_layout.csv`](../ade/so_lieu/d_fmax_sau_layout.csv).
 
 | Dải (hậu layout) | Corner | Kết quả | Trễ CLK→Q (ps) | P_DUT (µW) | P_clock (µW) |
 |---|---|---|---:|---:|---:|
-| TSPC_LFSR_8bit (flip-flop TV2) | NN | PASS 301/301 | 238,8 | 61,5 | 40,7 |
-| | SS | PASS 301/301 | 335,7 | 57,2 | 39,9 |
-| | FF | PASS 301/301 | 186,8 | 66,8 | 41,8 |
-| MS_LFSR_8bit (cell TV1) | NN | PASS 301/301 | 454,2 | 165,3 | 45,0 |
-| | SS | PASS 301/301 | 643,8 | 156,9 | 44,6 |
-| | FF | PASS 301/301 | 351,5 | 175,4 | 45,5 |
+| TSPC_LFSR_8bit (flip-flop TV2) | NN | PASS 301/301 | 233,9 | 61,1 | 38,9 |
+| | SS | PASS 301/301 | 328,7 | 56,9 | 38,1 |
+| | FF | PASS 301/301 | 183,1 | 66,3 | 40,0 |
+| MS_LFSR_8bit (cell TV1) | NN | PASS 301/301 | 448,3 | 165,2 | 43,2 |
+| | SS | PASS 301/301 | 635,4 | 156,8 | 42,8 |
+| | FF | PASS 301/301 | 347,0 | 175,2 | 43,7 |
+
+![ADE L: TSPC_LFSR_8bit sau layout, NN](images/ade/ade_TSPC_LFSR_post.png)
+
+![ViVA: TSPC_LFSR_8bit sau layout, NN, 0–42 ns](images/ade/viva_TSPC_LFSR_post.png)
 
 So sánh ở NN, 500 MHz, sau layout:
-
-![So sánh sau layout](images/so_sanh_hau_layout.png)
 
 | | TSPC_LFSR_8bit | MS_LFSR_8bit | TSPC so với MS |
 |---|---:|---:|---:|
 | Diện tích dải (µm²) | 218,10 | 485,87 | −55,1 % |
 | Diện tích cell một flip-flop (µm²) | 23,96 (TSPC_DFF_R) | 44,71 (9 cell con TV1) | −46,4 % |
-| Trễ CLK→Q (ps) | 238,8 | 454,2 | −47,4 % |
-| P_DUT + P_clock (µW) | 102,3 | 210,3 | −51,4 % |
-| f_max NN (301/301 đúng) | 2,63 GHz (380 ps đúng, 370 ps sai) | 1,30 GHz (770 ps đúng, 740 ps sai) | ×2,02 |
-| f_max SS | 1,85 GHz (540 ps đúng, 530 ps sai) | 0,91 GHz (1100 ps đúng, 1050 ps sai) | ×2,04 |
+| Trễ CLK→Q (ps) | 233,9 | 448,3 | −47,8 % |
+| P_DUT + P_clock (µW) | 100,1 | 208,3 | −52,0 % |
+| f_max NN (301/301 đúng) | 2,63 GHz (380 ps đúng, 370 ps sai) | 1,32 GHz (760 ps đúng, 740 ps sai) | ×2,0 |
+| f_max SS | 1,85 GHz (540 ps đúng, 530 ps sai) | 0,93 GHz (1080 ps đúng, 1060 ps sai) | ×2,0 |
 
-Ở SS và FF tỉ lệ gần như giữ nguyên: trễ −47,9 % và −46,9 %, tổng công suất −51,8 % và −50,8 %.
+Ở SS và FF tỉ lệ gần như giữ nguyên: trễ −48,3 % và −47,2 %, tổng công suất −52,4 % và −51,4 %.
+
+![f_max sau layout](images/ade/bd_fmax_sau_layout.png)
 
 Nhận xét:
-- Cả ba corner đều đúng 301/301, **không có lỗi race** như flip-flop tạm ở corner FF (xem phần lịch sử bên dưới). Ở flip-flop TV2, nMOS tầng 1 (M3, 0,24 µm) nhỏ hơn hai nMOS nối tiếp của tầng 2 (M4, M5, 0,48 µm) và có keeper trên nút Y; đây có thể là lý do lề hold đủ, nhưng chưa tách riêng để chứng minh.
-- So với trước layout (cùng flip-flop TV2): trễ tăng 28 % (186,6 → 238,8 ps), f_max NN giảm 24 % (3,45 → 2,63 GHz), SS giảm 22 % (2,38 → 1,85 GHz). P_clock tăng 70 % (24,0 → 40,7 µW) vì 2 INV_CLK đệm phải nạp dây CLK chạy dọc 60 µm của dải. P_DUT lại giảm nhẹ (63,5 → 61,5 µW), có thể vì netlist trước layout không có `ad/as/pd/ps` nên Spectre lấy diện tích khuếch tán mặc định lớn hơn thực tế (TV2 cũng ghi nhận điều này ở mức cell).
-- Ở các điểm sai đã mở log (NN 350 ps, SS 530 ps), bit sai đầu tiên là **Q0** (vector 9), tức đường giới hạn đi qua khối hồi tiếp: Q0 → XOR2_TG6 → XOR2_X1 → D0 của FF0. Trong layout, dây Q0 dài 62 µm và dây D0 quay về đầu hàng dài 75 µm.
-- **Thử đặt khối XOR ở đầu hàng** (trước FF0, `TSPC_XOR=-1`) để rút dây Q0, D0 (còn 19 µm và 4 µm), đổi lại Q5–Q7 dài 60–73 µm. DRC 0, LVS khớp, 3 corner PASS; trễ CLK→Q giảm 6,5 % (223,2 ps) nhưng f_max NN không tăng (400 ps đúng, 380 ps sai 295/301), nên giữ cách đặt cũ (XOR cuối hàng, cùng kiểu với dải MS). Số liệu ở [`results/hau_layout.txt`](../results/hau_layout.txt).
-- **So với MS của TV1 sau layout**, TSPC hơn ở mọi chỉ số: diện tích −55,1 %, trễ −47,4 %, công suất −51,4 %, f_max gấp khoảng 2 lần ở cả NN và SS. Trước layout hai bản gần ngang về trễ (+1,3 %) và TSPC chỉ hơn 20,2 % về công suất, nên phần chênh lớn thêm sau layout đến từ dây.
-- **Vì sao MS chậm đi nhiều sau layout** (trễ 141,2 → 454,2 ps, ×3,2; TSPC ×1,7): dải MS dài 176 µm (gấp 2,2 lần TSPC), nên dây Q0 từ FF0 tới khối XOR ở cuối hàng dài 151 µm (TSPC 62 µm), CLK và CLKB chạy dọc 161 µm. Trong RCX, tụ dây của Q0 là 32 fF và của CLKB là 45 fF, trong khi Q0 được kéo bởi NOR của TV1 (nMOS 240 nm) và CLKB bởi một INV_CLK; 40 net nội bộ của flip-flop mỗi net thêm khoảng 2,8–3,3 fF dây, lớn hơn tải cổng của cổng truyền 120 nm. Ở các điểm sai đã mở log (NN 740 ps, SS 1050 ps), bit sai đầu tiên cũng là **Q0**, giống bản TSPC. P_DUT tăng từ 69,8 lên 165,3 µW, phần lớn do nạp các tụ dây này (CLKB nạp từ nguồn DUT vì INV_CLK nằm trong dải).
-- f_max SS của MS sau layout (0,91 GHz) thấp hơn mục tiêu 1,2–1,5 GHz; bản MS chỉ là khối chuẩn để so sánh, không dùng trong BIST.
-
-Dải TSPC bản 21/11 (8 DFF_TSPC_TMP của TV4), để đối chiếu: 159,47 µm²; NN 201,5 ps, P_DUT 54,7 µW, P_clock 35,1 µW; SS 283,6 ps; FF 157,1 ps; f_max NN 3,45 GHz. Flip-flop tạm nhỏ và nhanh hơn vì không có keeper và chỉ có 17T kích thước nhỏ, nhưng không có keeper nên không giữ được trạng thái khi clock dừng.
+- Cả ba corner đều đúng 301/301, **không có lỗi race** như flip-flop tạm ở corner FF (xem phần lịch sử bên dưới).
+- So với trước layout (cùng flip-flop TV2): trễ tăng 76 % (132,8 → 233,9 ps), f_max NN giảm một nửa (5,26 → 2,63 GHz), SS giảm 52 % (3,85 → 1,85 GHz). P_clock tăng 75 % (22,2 → 38,9 µW) vì 2 INV_CLK đệm phải nạp dây CLK chạy dọc 60 µm của dải; P_DUT tăng 61 % (37,9 → 61,1 µW) do tụ dây của các net Q và net nội bộ.
+- Đường giới hạn đi qua khối hồi tiếp: Q0 → XOR2_TG6 → XOR2_X1 → D0 của FF0. Trong layout, dây Q0 dài 62 µm và dây D0 quay về đầu hàng dài 75 µm.
+- **So với MS của TV1 sau layout**, TSPC hơn ở mọi chỉ số: diện tích −55,1 %, trễ −47,8 %, công suất −52,0 %, f_max gấp 2 lần ở cả NN và SS. Trước layout trễ hai bản gần ngang (TSPC +5,1 %) và TSPC hơn 19,7 % về công suất, nên phần chênh lớn thêm sau layout đến từ dây.
+- **Vì sao MS chậm đi nhiều sau layout** (trễ 126,4 → 448,3 ps, ×3,5; TSPC ×1,8): dải MS dài 176 µm (gấp 2,2 lần TSPC), nên dây Q0 từ FF0 tới khối XOR ở cuối hàng dài 151 µm (TSPC 62 µm), CLK và CLKB chạy dọc 161 µm. Q0 được kéo bởi NOR của TV1 (nMOS 240 nm) và CLKB bởi một INV_CLK; mỗi net nội bộ của flip-flop thêm tụ dây lớn hơn tải cổng của cổng truyền 120 nm. P_DUT tăng từ 63,6 lên 165,2 µW, phần lớn do nạp các tụ dây này (CLKB nạp từ nguồn DUT vì INV_CLK nằm trong dải).
+- f_max SS của MS sau layout (0,93 GHz) thấp hơn mục tiêu 1,2–1,5 GHz; bản MS chỉ là khối chuẩn để so sánh, không dùng trong BIST.
 
 ### Lỗi race tìm thấy ở hậu layout của bản flip-flop tạm (21/11) và cách sửa
 
@@ -216,42 +212,47 @@ Những điểm khác dải LFSR (`scripts/layout/build_layout_2.py`, `tv3access
 
 **DRC, LVS, RCX** (Assura 4.1, gpdk090):
 
-| Dải | DRC | LVS | RCX (MOS / R / C) |
-|---|---|---|---|
-| TSPC_CFSR_8bit | **0 lỗi** | **khớp** (TSPC_DFF_R, XOR2_TG6B, NOR3_LP30, AOI21_LP, XOR2_TG6, XNOR2_TG6, top) | 156 / 1176 / 743 |
-| LT_RTPG_8bit | **0 lỗi** | **khớp** (INV_X1, NAND2_X1, XOR2_X1, TSPC_DFF_R, top) | 362 / 2432 / 1727 |
+| Dải | DRC | LVS |
+|---|---|---|
+| TSPC_CFSR_8bit | **0 lỗi** | **khớp** (TSPC_DFF_R, XOR2_TG6B, NOR3_LP30, AOI21_LP, XOR2_TG6, XNOR2_TG6, top) |
+| LT_RTPG_8bit | **0 lỗi** | **khớp** (INV_X1, NAND2_X1, XOR2_X1, TSPC_DFF_R, top) |
 
 Lần DRC đầu của dải CFSR báo lỗi lưới 0,005 µm (đoạn Metal3 ngắn được nối dài đối xứng quanh điểm giữa lệch lưới) và VIA1.E.2 (Via1 sát đầu sóc Metal1); đã sửa trong `rowgen.py` (nối dài về phía rãnh, giữ lưới) và `tv3access.py`.
 
-**Mô phỏng hậu layout** (testbench như trước layout, khối thay bằng netlist RCX; 500 MHz):
+**Mô phỏng hậu layout** (ADE L, config `post`; 500 MHz):
 
 | Hậu layout | Corner | Kết quả | Trễ (ps) | P_DUT (µW) | P_clock (µW) | P tải CUT (µW) |
 |---|---|---|---:|---:|---:|---:|
-| TSPC_CFSR_8bit | NN | PASS 301/301 | 210,2 | 64,0 | 39,5 | – |
-| | SS | PASS 301/301 | 297,8 | 59,8 | 38,7 | – |
-| | FF | PASS 301/301 | 163,7 | 69,3 | 40,6 | – |
-| TSPC_LFSR_8bit + LT_RTPG_8bit, LP = 1 | NN | PASS 301/301 | 282,2 | 154,9 | 89,5 | 7,26 |
-| | SS | PASS 301/301 | 402,2 | 143,2 | 88,0 | 6,57 |
-| | FF | PASS 301/301 | 218,5 | 169,3 | 91,4 | 8,26 |
-| TSPC_LFSR_8bit + LT_RTPG_8bit, LP = 0 | NN | PASS 301/301 | 356,1 | 162,9 | 89,5 | 13,68 |
-| | SS | PASS 301/301 | 501,3 | 150,7 | 88,0 | 12,75 |
-| | FF | PASS 301/301 | 278,3 | 177,9 | 91,4 | 14,87 |
+| TSPC_CFSR_8bit | NN | PASS 301/301 | 205,6 | 63,7 | 37,7 | – |
+| | SS | PASS 301/301 | 291,1 | 59,5 | 36,9 | – |
+| | FF | PASS 301/301 | 160,3 | 68,9 | 38,8 | – |
+| TSPC_LFSR_8bit + LT_RTPG_8bit, LP = 1 | NN | PASS 301/301 | 279,1 | 154,1 | 86,8 | 4,60 |
+| | SS | PASS 301/301 | 397,6 | 142,6 | 85,3 | 3,81 |
+| | FF | PASS 301/301 | 216,3 | 168,4 | 88,7 | 5,71 |
+| TSPC_LFSR_8bit + LT_RTPG_8bit, LP = 0 | NN | PASS 301/301 | 351,7 | 162,1 | 86,8 | 8,30 |
+| | SS | PASS 301/301 | 495,1 | 150,1 | 85,3 | 7,20 |
+| | FF | PASS 301/301 | 275,0 | 177,0 | 88,7 | 9,69 |
 
-Ở testbench LT-RTPG, cả hai dải dùng netlist RCX. P_DUT và P_clock là của cả hai dải.
+Ở testbench LT-RTPG (`tb_LT_RTPG_clk2`), cả hai dải dùng `av_extracted`. P_DUT và P_clock là của cả hai dải.
+
+![ADE L: TSPC_CFSR_8bit sau layout, NN](images/ade/ade_TSPC_CFSR_post.png)
+
+![ADE L: LFSR + LT_RTPG sau layout, LP = 1, NN](images/ade/ade_LT_LP1_post.png)
+
+![ViVA: LFSR + LT_RTPG sau layout, LP = 1, 0–42 ns](images/ade/viva_LT_LP1_post.png)
 
 | TSPC_CFSR_8bit | Trước layout | Sau layout | Thay đổi |
 |---|---:|---:|---:|
-| Trễ CLK→Q NN | 163,5 ps | 210,2 ps | +28,6 % |
-| P_DUT + P_clock NN | 89,7 µW | 103,5 µW | +15,4 % |
-| f_max NN | 3,33 GHz (300 ps) | **2,22 GHz** (450 ps đúng, 420 ps sai) | −33 % |
-| f_max SS | 2,33 GHz (430 ps) | **1,54 GHz** (650 ps đúng, 600 ps sai) | −34 % |
+| Trễ CLK→Q NN | 120,3 ps | 205,6 ps | +70,9 % |
+| P_DUT + P_clock NN | 61,0 µW | 101,4 µW | +66,3 % |
+| f_max NN | 5,00 GHz (200 ps) | **2,27 GHz** (440 ps đúng, 430 ps sai) | −55 % |
+| f_max SS | 3,57 GHz (280 ps) | **1,59 GHz** (630 ps đúng, 620 ps sai) | −56 % |
 
 Nhận xét:
 
-- Cả hai dải đúng golden model ở cả 3 corner sau layout. f_max của dải CFSR (2,22 GHz ở NN, 1,54 GHz ở SS) vẫn trên mức mục tiêu 1,2–1,5 GHz của đề tài. Mức giảm f_max lớn hơn dải LFSR (−24 %) vì vòng hồi tiếp CFSR dài hơn: Q6, Q7 ở cuối hàng đi tới XNOR2_TG6, rồi net t67n chạy ngược về XOR2_TG6B ở đầu hàng (khoảng 80 µm).
-- **Cây clock khi ghép LFSR với LT-RTPG:** lần chạy đầu dùng một cặp INV_CLK cho cả 16 flip-flop của hai dải. Kết quả: NN và SS đúng, nhưng **FF sai** (thanh ghi LFSR rơi về 0 từ vector 7). Sau layout, dây CLK tổng cộng khoảng 250 µm làm sườn clock chậm, vượt giới hạn sườn của TSPC (xem 4.4). Testbench hậu layout của LT-RTPG vì vậy cho mỗi dải **một nhánh đệm clock riêng** (ckb → INV_CLK → CLK cho LFSR, ckb → INV_CLK → CLKT cho LT-RTPG), như một cây clock thực tế; khi đó cả 3 corner đều đúng. **TV6 cần lưu ý khi ghép top BIST: mỗi khối TSPC nên có nhánh đệm clock riêng, sườn ≤ 200 ps.**
-- **LT-RTPG sau layout:** bật LP = 1 giảm công suất tải ngõ vào CUT 13,67 → 7,26 µW (**−46,9 %** ở NN; SS −48,5 %, FF −44,4 %), gần mức −44,8 % trước layout và −50 % số bit lật của golden model. Trễ tới V khi LP = 1 thấp hơn LP = 0 (282,2 so với 356,1 ps ở NN).
-- Số liệu: [`results/hau_layout_cfsr_lt.txt`](../results/hau_layout_cfsr_lt.txt), f_max: [`results/fmax/`](../results/fmax/).
+- Cả hai dải đúng golden model ở cả 3 corner sau layout. f_max của dải CFSR (2,27 GHz ở NN, 1,59 GHz ở SS) vẫn trên mức mục tiêu 1,2–1,5 GHz của đề tài. Vòng hồi tiếp CFSR dài: Q6, Q7 ở cuối hàng đi tới XNOR2_TG6, rồi net t67n chạy ngược về XOR2_TG6B ở đầu hàng (khoảng 80 µm), nên f_max sau layout của CFSR thấp hơn LFSR (2,27 so với 2,63 GHz ở NN).
+- **Cây clock khi ghép LFSR với LT-RTPG:** dùng chung một cặp INV_CLK cho cả 16 flip-flop của hai dải thì sau layout dây CLK tổng cộng khoảng 250 µm làm sườn clock chậm, vượt giới hạn sườn của TSPC (xem [4.6](4_ket_qua.md#46-độ-dốc-sườn-clock-nn-t--2-ns-clock-nối-thẳng-nguồn)); ở corner FF thanh ghi LFSR rơi về 0. Testbench hậu layout của LT-RTPG vì vậy cho mỗi dải **một nhánh đệm clock riêng** (ckb → INV_CLK → CLK cho LFSR, ckb → INV_CLK → CLKT cho LT-RTPG), như một cây clock thực tế; khi đó cả 3 corner đều đúng. **TV6 cần lưu ý khi ghép top BIST: mỗi khối TSPC nên có nhánh đệm clock riêng, sườn ≤ 200 ps.**
+- **LT-RTPG sau layout:** bật LP = 1 giảm công suất tải ngõ vào CUT 8,30 → 4,60 µW (**−44,6 %** ở NN; SS −47,1 %, FF −41,1 %), gần mức −41,7 % trước layout và −50 % số bit lật của golden model. Trễ tới V khi LP = 1 thấp hơn LP = 0 (279,1 so với 351,7 ps ở NN).
 
 **Thứ tự lát bit của LT_RTPG_8bit và tần số tối đa**
 
@@ -259,40 +260,35 @@ Lát bit i dùng Q(i) và Q(i+1), riêng lát bit 7 dùng Q7 và Q0 (quay vòng)
 
 | LFSR + LT_RTPG | NN | SS |
 |---|---|---|
-| f_max trước layout, LP = 0 / LP = 1 | 2,63 / 2,78 GHz | 1,79 / 2,00 GHz |
-| **f_max sau layout**, LP = 0 và LP = 1 | **≥ 2,00 GHz** (đúng mọi điểm đã thử, nhỏ nhất 500 ps) | **1,56 GHz** (640 ps đúng, 610 ps sai) |
+| f_max trước layout, LP = 0 / LP = 1 | 3,85 / 4,17 GHz | 2,78 / 2,94 GHz |
+| **f_max sau layout**, LP = 0 và LP = 1 | **2,27 GHz** (440 ps đúng, 420 ps sai) | **1,61 GHz** (620 ps đúng, 600 ps sai) |
 
-Khối sinh mẫu (LFSR + LT_RTPG) chạy đúng ở **cả dải mục tiêu 1,2–1,5 GHz ở mọi corner**; ở SS lề còn khoảng 4 % so với 1,5 GHz và 30 % so với 1,2 GHz. Số liệu: [`results/fmax/`](../results/fmax/) (`tb_LT_RTPG_*`).
+Khối sinh mẫu (LFSR + LT_RTPG) chạy đúng ở **cả dải mục tiêu 1,2–1,5 GHz ở mọi corner**; ở SS lề còn khoảng 7 % so với 1,5 GHz và 34 % so với 1,2 GHz. Số liệu: [`ade/so_lieu/d_fmax_sau_layout.csv`](../ade/so_lieu/d_fmax_sau_layout.csv).
 
 ## 5.7. Cách chạy lại
 
-Các lệnh gõ trong **terminal**, đứng ở thư mục gốc `Huynh_Anh_Tuan/`, không gõ trong CIW của Virtuoso:
-- bước 1 và lệnh `rcx2scs.py` ở bước 3: máy nào có Python 3 cũng được (Windows, Linux);
-- bước 2 và lệnh `run_tv4.sh` ở bước 3: terminal Linux của máy có Cadence (Assura 4.1, Spectre, gpdk090), ví dụ máy ảo CentOS của nhóm.
-
-Chỉ phần xem layout cuối mục mới làm trong giao diện Virtuoso.
+Bước 1 chạy trên máy nào có Python 3 cũng được (Windows, Linux). Bước 2–4 chạy trên máy có Cadence (Assura 4.1, Virtuoso/ADE L, gpdk090), ví dụ máy ảo CentOS của nhóm. Lệnh `bash` gõ trong terminal; lệnh `load(...)` gõ trong CIW của Virtuoso.
 
 ```bash
 # 1. Sinh GDS + CDL + hình xem nhanh vào out/hinh_layout/ (Python 3, gdstk, matplotlib)
 pip install gdstk matplotlib
-python3 scripts/layout/build_layout.py
+python3 scripts/layout/build_layout.py              # cell lá + TSPC_LFSR_8bit
+python3 scripts/layout/build_layout_2.py            # TSPC_CFSR_8bit, LT_RTPG_8bit, MS_LFSR_8bit
 
-# 2. DRC / LVS / RCX (terminal máy Cadence; biến PDK trỏ tới gpdk090_v4.6)
+# 2. DRC (terminal máy Cadence; biến PDK trỏ tới gpdk090_v4.6)
 bash scripts/layout/assura.sh drc TSPC_LFSR_8bit
-bash scripts/layout/assura.sh lvs TSPC_LFSR_8bit
-bash scripts/layout/assura.sh rcx TSPC_LFSR_8bit
 
-# 3. Đổi netlist RCX (HSPICE) sang Spectre (Python 3) rồi mô phỏng hậu layout (terminal máy Cadence)
-python3 scripts/layout/rcx2scs.py out/assura/rcx_TSPC_LFSR_8bit/TSPC_LFSR_8bit_rcx.sp \
-        layout/rcx/TSPC_LFSR_8bit_post.scs TSPC_LFSR_8bit "CLK RST Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 VDD GND"
-bash scripts/run_tv4.sh tb/tb_TSPC_LFSR_post_NN.scs
-
-# 4. Dải TSPC_CFSR_8bit, LT_RTPG_8bit (mục 5.6) và MS_LFSR_8bit (cell TV1, mục 5.3): sinh GDS + CDL rồi chạy bước 2, 3 với tên dải tương ứng
-python3 scripts/layout/build_layout_2.py            # cả ba dải; hoặc thêm tham số CFSR / LT / MS
-bash scripts/run_tv4.sh tb/tb_TSPC_CFSR_post_NN.scs
-bash scripts/run_tv4.sh tb/tb_LT_RTPG_post_LP1_NN.scs
-bash scripts/run_tv4.sh tb/tb_MS_LFSR_post_NN.scs
+# 3. Nhập GDS vào thư viện tv4_post, Assura LVS + RCX xuất view av_extracted
+bash ade/rcx_dfii.sh
 ```
+
+```lisp
+; 4. Trong CIW: chép av_extracted vào tv4, tạo view config, rồi mở ADE L với view "post"
+load("<repo>/Huynh_Anh_Tuan/ade/tv4_cfg.il")
+load("<repo>/Huynh_Anh_Tuan/ade/tv4_ade.il")
+```
+
+Chạy cả bảng sau layout bằng OCEAN: `ocean -nograph < ade/batch/b_500MHz_sau_layout.il` (500 MHz) và `ade/batch/d_fmax_sau_layout.il` (f_max), xem [3.4](3_mo_phong.md#34-chạy-hàng-loạt-bằng-ocean).
 
 Để xem trong Virtuoso: *File → Import → Stream*, chọn `layout/gds/TSPC_LFSR_8bit.gds`, tech library `gpdk090`.
 
@@ -303,8 +299,8 @@ bash scripts/run_tv4.sh tb/tb_MS_LFSR_post_NN.scs
 | `scripts/layout/pinaccess.py` | tìm vùng đặt Via2 của từng chân trong cell |
 | `scripts/layout/scs2cdl.py` | netlist Spectre → CDL cho LVS |
 | `scripts/layout/render.py` | vẽ hình PNG xem nhanh từ GDS (ghi vào `out/hinh_layout/`; ảnh trong tài liệu chụp từ Virtuoso) |
-| `scripts/layout/build_layout.py` | cell lá của TV4 và dải TSPC_LFSR_8bit (GDS + CDL của TV2 trong `depend/tv2/layout/`), CDL, hình, cập nhật `dien_tich.json`; biến `TSPC_XOR` đổi chỗ đặt khối XOR, `MS_TMP=1` sinh lại dải MS cũ với flip-flop tạm |
-| `scripts/layout/assura.sh` | DRC / LVS / RCX trên GDS |
-| `scripts/layout/rcx2scs.py` | netlist RCX → file include Spectre cho testbench hậu layout |
+| `scripts/layout/build_layout.py` | cell lá của TV4 và dải TSPC_LFSR_8bit (GDS + CDL của TV2 trong `depend/tv2/layout/`), CDL, hình, cập nhật `dien_tich.json` |
 | `scripts/layout/build_layout_2.py` | dải `TSPC_CFSR_8bit`, `LT_RTPG_8bit` (mục 5.6) và `MS_LFSR_8bit` (cell con layout TV1), ghép cell của TV1/TV2/TV3, cập nhật `dien_tich.json` |
 | `scripts/layout/tv3access.py` | điểm nối Via1 + đệm Metal2 cho chân chỉ có Metal1 trong cell của TV3 |
+| `scripts/layout/assura.sh` | DRC / LVS trên GDS |
+| `ade/rcx_dfii.sh`, `ade/tv4_cfg.il` | LVS + RCX ra `av_extracted`, config sau layout cho ADE L |
