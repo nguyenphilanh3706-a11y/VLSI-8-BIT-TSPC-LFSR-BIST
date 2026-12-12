@@ -4,7 +4,7 @@ Hai thư viện OpenAccess (Virtuoso IC6.1.5, gpdk090) lấy từ máy ảo Cade
 
 | Thư viện | Nội dung | Kích thước |
 |---|---|---|
-| `tv4/` | 49 cell schematic + symbol, 15 testbench schematic, view config `post`/`rcx` và `av_extracted` của các dải (64 cell) | ~7 MB |
+| `tv4/` | 49 cell schematic + symbol, 16 testbench schematic, view config `post`/`rcx` và `av_extracted` của các dải (64 cell) | ~7 MB |
 | `tv4_lay/` | layout bốn dải `TSPC_LFSR_8bit`, `MS_LFSR_8bit`, `TSPC_CFSR_8bit`, `LT_RTPG_8bit` và các cell con (20 cell) | ~0,5 MB |
 
 ## Mở thư viện
@@ -28,7 +28,7 @@ Muốn dùng khối của TV4 trong mạch của mình (ví dụ TV5/TV6 ghép B
 | Khối của TV4 | `TSPC_LFSR_8bit`, `TSPC_LFSR_8bit_CMOS`, `TSPC_CFSR_8bit`, `MS_LFSR_8bit`, `LT_RTPG_8bit`; `MS_LFSR_8bit_ck` (inverter tạo CLKB lấy nguồn VDDCK), `TSPC_CFSR_8bit_OPT3/_CMOS/_FB/_OPT` (thanh ghi 8 TSPC_DFF_R, so sánh khối hồi tiếp) | khối chính, symbol hình chữ nhật; `TSPC_LFSR_8bit`, `TSPC_CFSR_8bit`, `MS_LFSR_8bit`, `LT_RTPG_8bit` có thêm view `av_extracted` (sau layout) |
 | Cell của TV4 | `AND2_T`, `MUX2_N`, `INV_CLK`, `DFF_MS` (lớp chuyển đổi), `DFF_MS_TMP`, `DFF_TSPC_TMP` (flip-flop tạm) | cổng dùng ký hiệu logic chuẩn; `DFF_MS_TMP`, `DFF_TSPC_TMP` không còn dùng |
 | **Bản sao** cell TV1 | `MS_DFF_SetReset`, `TV1_NOR`, `TV1_TG`, `TV1_INV_QB` | vẽ từ netlist xuất từ thư viện của TV1 (`depend/tv1/`); **bản gốc là của TV1** |
-| Testbench | `tb_TSPC_LFSR_8bit`, `tb_TSPC_LFSR_8bit_CMOS`, `tb_TSPC_CFSR_8bit`, `tb_MS_LFSR_8bit`, `tb_MS_LFSR_ck`, `tb_LT_RTPG_8bit`, `tb_LT_RTPG_clk2`, `tb_TSPC_LFSR_slew`, `tb_MS_LFSR_slew`, `tb_cmp_CFSR_CMOS/_FB/_OPT/_OPT3`; `tb_DO_TRE_LFSR`, `tb_DO_TRE_LT` (đo trễ theo chuẩn nhóm, xem `Delay_Q/`) | đo bằng ADE L, khớp golden model 301/301 ([docs/3_mo_phong.md](../docs/3_mo_phong.md)); view config `post` (sau layout), `rcx` (khối hồi tiếp TV3 sau layout) |
+| Testbench | `tb_TSPC_LFSR_8bit`, `tb_TSPC_LFSR_8bit_CMOS`, `tb_TSPC_CFSR_8bit`, `tb_MS_LFSR_8bit`, `tb_MS_LFSR_ck`, `tb_LT_RTPG_8bit`, `tb_LT_RTPG_clk2`, `tb_TSPC_LFSR_slew`, `tb_MS_LFSR_slew`, `tb_cmp_CFSR_CMOS/_FB/_OPT/_OPT3`; `tb_DO_TRE_LFSR`, `tb_DO_TRE_CFSR`, `tb_DO_TRE_LT` (đo trễ theo chuẩn nhóm, xem `Delay_Q/`) | đo bằng ADE L, khớp golden model 301/301 ([docs/3_mo_phong.md](../docs/3_mo_phong.md)); view config `post` (sau layout), `rcx` (khối hồi tiếp TV3 sau layout) |
 | **Bản sao** cell TV2 | `TSPC_DFF_S`, `TSPC_DFF_R`, `TSPC_DFF_R_OPT` | chép nguyên schematic + symbol từ thư viện `TV2_TSPC` của TV2; **bản gốc là của TV2** |
 | **Bản sao** cell TV3 | `INV_X1`, `NAND2_X1`, `NOR2_X1`, `NOR3_X1`, `AOI21_X1`, `XNOR2_X1`, `XOR2_X1`, `XOR2_TG6`, `XORTAP8`, `XORTAP8_CMOS`, `ZERO7`, `CFSR_FB_CMOS`, `CFSR_FB`, `CFSR_FB_OPT`, `CFSR_FB_OPT3`, `CFSR_FB_O16` (V34, + `DPL_XOR_O16`, `INV_O16`, `XOR2_5T_O16`, `NAND3_O16`, `OAI21_O16`, `XOR2_C2TG_NOINV_O16`; + `NOR3_LP30`, `AOI21_LP`, `XNOR2_TG6`, `XOR2_TG6B`) | chép nguyên schematic + symbol từ thư viện `TV3_CELLS` của TV3 (đổi tham chiếu sang `tv4`); **bản gốc là của TV3** |
 

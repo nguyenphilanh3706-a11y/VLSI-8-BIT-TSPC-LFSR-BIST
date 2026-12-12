@@ -19,7 +19,7 @@ Cách chạy:
 
 ```
 python3 run.py                       # kiểm tra + ảnh xem trước
-python3 emit_skill.py ve_dep.il      # sinh SKILL (ONLY_TB=DO: chi 2 testbench do tre tb_DO_TRE_LFSR, tb_DO_TRE_LT)
+python3 emit_skill.py ve_dep.il      # sinh SKILL (ONLY_TB=DO: 3 testbench do tre tb_DO_TRE_LFSR, tb_DO_TRE_LT, tb_DO_TRE_CFSR; ONLY_TB=DOC: chi tb_DO_TRE_CFSR)
 # trong CIW:  load("ve_dep.il")      # cần thư viện TV3_NEW (TV3_CELLS) và TV2_NEW (TV2_TSPC) để chép cell của TV2, TV3
 python3 netcmp.py <thu_muc_netlist_virtuoso> <repo>
 ```

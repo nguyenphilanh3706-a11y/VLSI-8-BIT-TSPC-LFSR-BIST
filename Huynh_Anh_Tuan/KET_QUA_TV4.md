@@ -38,6 +38,7 @@ Huỳnh Anh Tuấn (TV4). Cập nhật 12/12/2026. Trang này tóm tắt kết q
 P mạng clock của MS gồm cả inverter tạo CLKB nằm trong khối (`tb_MS_LFSR_ck`).
 
 - **PVT** (3 corner × VDD 0,8/1,0/1,2 V × 0/27/125 °C): **81/81 điểm PASS 301/301** (MS, TSPC trước layout, TSPC sau layout). Trễ xấu nhất ở SS, 0,8 V, 125 °C: MS 420,1 ps, TSPC 437,4 ps, TSPC sau layout 758,7 ps.
+- **Trễ theo chuẩn nhóm** ([Delay_Q](Delay_Q/README.md): CLK sườn 50 ps, tải 10 fF, mốc 50 %): t_pcq NN / SS của LFSR 103,7 / 146,5 ps, của TSPC_CFSR_8bit (V34 + R_OPT) 95,2 / 133,6 ps; t_ccq ở FF 60,0 / 50,6 ps.
 - **LT-RTPG bật:** công suất tải ngõ vào CUT 7,03 → 4,10 µW (**−41,7 %**).
 - **Tải clock:** 32 cổng MOS nối clock (TSPC) so với 66 (MS), không cần CLKB; nhưng công suất mạng clock của TSPC cao hơn 36,5 % vì MOS nối clock của cell TV2 rộng 240–480 nm (cổng truyền TV1 chỉ 120 nm).
 - **Sườn clock:** TSPC đúng tới 200 ps, sai từ 300 ps; MS của TV1 đúng tới 1000 ps.

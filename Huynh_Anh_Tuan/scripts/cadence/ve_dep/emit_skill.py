@@ -229,6 +229,8 @@ def main(out):
     tbl.update(cells.tb_do_layouts(syms))
     if os.environ.get("ONLY_TB") == "DO":
         tbl = cells.tb_do_layouts(syms)
+    if os.environ.get("ONLY_TB") == "DOC":
+        tbl = {"tb_DO_TRE_CFSR": cells.tb_do_layouts(syms)["tb_DO_TRE_CFSR"]}
     if os.environ.get("ONLY_TB") == "ADE":
         tbl = dict(cells.tb_layouts(syms))
     if os.environ.get("ONLY_TB") == "V34":
